@@ -33,7 +33,7 @@ class PlatformSettingsExternalLauncher implements SettingsExternalLauncher {
   PlatformSettingsExternalLauncher(this._locationService);
 
   static const String privacyPolicyUrl =
-      'https://taskinaliramazan.github.io/kissadanogren/privacy.html';
+      'https://taskinaliramazan-coder.github.io/kissadanogren/privacy.html';
   static const String feedbackEmailDisplay = 'kissadaogren@gmail.com';
   static const String feedbackEmailAddress = 'kissadaogren@gmail.com';
 

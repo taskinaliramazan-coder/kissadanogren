@@ -32,7 +32,7 @@ class DailyContentRepository {
 
   /// Ücretsiz statik JSON uç noktası (GitHub Pages HTTPS; erişilemezse yerel önbellek ve yedek JSON kullanılır).
   static final Uri defaultRemoteContentUri = Uri.https(
-    'taskinaliramazan.github.io',
+    'taskinaliramazan-coder.github.io',
     '/kissadanogren/content.json',
   );
 

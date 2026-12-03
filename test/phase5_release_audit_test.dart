@@ -251,7 +251,7 @@ void main() {
       expect(storeListing, contains('kissadaogren@gmail.com'));
       expect(
         storeListing,
-        contains('https://taskinaliramazan.github.io/kissadanogren/privacy.html'),
+        contains('https://taskinaliramazan-coder.github.io/kissadanogren/privacy.html'),
       );
       expect(storeListing, isNot(contains('[Geliştirici/Marka Adınız]')));
       expect(storeListing, isNot(contains('[destek@eposta.com]')));

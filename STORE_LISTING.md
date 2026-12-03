@@ -18,7 +18,7 @@ Bu dosya, **Kıssadan Öğren** (`com.kissadanogren.app`, sürüm `1.0.0+1`) uyg
 | **İçerik Derecelendirmesi (IARC)** | Herkes (`PEGI 3` / `Everyone`) |
 | **Geliştirici / Veri Sorumlusu** | `Kıssadan Öğren` |
 | **Destek E-postası** | `kissadaogren@gmail.com` |
-| **Gizlilik Politikası URL** | `https://taskinaliramazan.github.io/kissadanogren/privacy.html` |
+| **Gizlilik Politikası URL** | `https://taskinaliramazan-coder.github.io/kissadanogren/privacy.html` |
 
 ---
 
