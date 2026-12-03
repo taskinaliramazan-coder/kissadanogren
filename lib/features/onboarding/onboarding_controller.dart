@@ -1,0 +1,312 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
+
+import '../../core/constants/turkey_cities.dart';
+import '../../core/database/app_database.dart';
+import '../../core/database/database_provider.dart';
+import '../../core/location/location_provider.dart';
+import '../../core/notifications/notification_provider.dart';
+import '../../core/security/secure_prefs.dart';
+import '../qibla/qibla_calculator.dart';
+
+/// Verilen GPS koordinatına en yakın Türkiye ilini bulur.
+TurkeyCity findNearestTurkeyCity({
+  required double latitude,
+  required double longitude,
+}) {
+  TurkeyCity nearest = kDefaultTurkeyCity;
+  double bestDistance = double.infinity;
+  for (final TurkeyCity city in kTurkeyCities) {
+    final double d = QiblaCalculator.calculateHaversineMeters(
+      lat1: latitude,
+      lng1: longitude,
+      lat2: city.latitude,
+      lng2: city.longitude,
+    );
+    if (d < bestDistance) {
+      bestDistance = d;
+      nearest = city;
+    }
+  }
+  return nearest;
+}
+
+/// İlk açılış tamamlanma durumunun başlangıç değeri (main.dart'ta override edilir).
+final initialOnboardingCompletedProvider = Provider<bool>((ref) => false);
+
+/// İlk açılış tamamlanma durumunu yöneten Riverpod Notifier.
+class OnboardingCompletedNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(initialOnboardingCompletedProvider);
+
+  Future<void> markCompleted() async {
+    final SecurePrefs prefs = ref.read(securePrefsProvider);
+    await prefs.setOnboardingCompleted(true);
+    state = true;
+  }
+
+  Future<void> reset() async {
+    final SecurePrefs prefs = ref.read(securePrefsProvider);
+    await prefs.setOnboardingCompleted(false);
+    state = false;
+  }
+}
+
+final onboardingCompletedProvider =
+    NotifierProvider<OnboardingCompletedNotifier, bool>(
+  OnboardingCompletedNotifier.new,
+);
+
+/// İsteğe bağlı konum izni sonucu.
+enum LocationRequestOutcome {
+  idle,
+  granted,
+  denied,
+  serviceDisabled,
+}
+
+/// Konum izni isteme arayüzü (cihazda Geolocator, testte mocklanabilir).
+abstract interface class LocationPermissionHandler {
+  Future<LocationRequestOutcome> requestOptionalPermission();
+}
+
+/// Ücretsiz açık kaynak Geolocator ile isteğe bağlı konum izni isteyen uygulama.
+class GeolocatorPermissionHandler implements LocationPermissionHandler {
+  @override
+  Future<LocationRequestOutcome> requestOptionalPermission() async {
+    try {
+      final bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        return LocationRequestOutcome.serviceDisabled;
+      }
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.whileInUse ||
+          permission == LocationPermission.always) {
+        return LocationRequestOutcome.granted;
+      }
+      return LocationRequestOutcome.denied;
+    } catch (_) {
+      return LocationRequestOutcome.denied;
+    }
+  }
+}
+
+final locationPermissionHandlerProvider = Provider<LocationPermissionHandler>(
+  (ref) => GeolocatorPermissionHandler(),
+);
+
+/// 3 adımlı ilk açılış (onboarding) akışının durum modeli.
+@immutable
+class OnboardingState {
+  const OnboardingState({
+    this.currentStep = 0,
+    this.selectedCity = const TurkeyCity(
+      plateCode: 34,
+      name: 'İstanbul',
+      latitude: 41.0082,
+      longitude: 28.9784,
+    ),
+    this.cityQuery = '',
+    this.locationOutcome = LocationRequestOutcome.idle,
+    this.isRequestingLocation = false,
+    this.notificationsEnabled = true,
+    this.prayerAlertsEnabled = true,
+    this.dailyContentAlertsEnabled = true,
+    this.isSubmitting = false,
+  });
+
+  final int currentStep; // 0: Marka & Tema, 1: Şehir / Konum, 2: Bildirimler
+  final TurkeyCity selectedCity;
+  final String cityQuery;
+  final LocationRequestOutcome locationOutcome;
+  final bool isRequestingLocation;
+  final bool notificationsEnabled;
+  final bool prayerAlertsEnabled;
+  final bool dailyContentAlertsEnabled;
+  final bool isSubmitting;
+
+  OnboardingState copyWith({
+    int? currentStep,
+    TurkeyCity? selectedCity,
+    String? cityQuery,
+    LocationRequestOutcome? locationOutcome,
+    bool? isRequestingLocation,
+    bool? notificationsEnabled,
+    bool? prayerAlertsEnabled,
+    bool? dailyContentAlertsEnabled,
+    bool? isSubmitting,
+  }) {
+    return OnboardingState(
+      currentStep: currentStep ?? this.currentStep,
+      selectedCity: selectedCity ?? this.selectedCity,
+      cityQuery: cityQuery ?? this.cityQuery,
+      locationOutcome: locationOutcome ?? this.locationOutcome,
+      isRequestingLocation: isRequestingLocation ?? this.isRequestingLocation,
+      notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+      prayerAlertsEnabled: prayerAlertsEnabled ?? this.prayerAlertsEnabled,
+      dailyContentAlertsEnabled:
+          dailyContentAlertsEnabled ?? this.dailyContentAlertsEnabled,
+      isSubmitting: isSubmitting ?? this.isSubmitting,
+    );
+  }
+}
+
+/// 3 adımlı ilk açılış akışı kontrolcüsü.
+class OnboardingController extends Notifier<OnboardingState> {
+  @override
+  OnboardingState build() => const OnboardingState();
+
+  void goToStep(int step) {
+    final int clamped = step.clamp(0, 2);
+    state = state.copyWith(currentStep: clamped);
+  }
+
+  void nextStep() {
+    if (state.currentStep < 2) {
+      state = state.copyWith(currentStep: state.currentStep + 1);
+    }
+  }
+
+  void previousStep() {
+    if (state.currentStep > 0) {
+      state = state.copyWith(currentStep: state.currentStep - 1);
+    }
+  }
+
+  void setCityQuery(String query) {
+    state = state.copyWith(cityQuery: query);
+  }
+
+  void selectCity(TurkeyCity city) {
+    state = state.copyWith(selectedCity: city);
+  }
+
+  Future<void> requestOptionalLocationPermission() async {
+    state = state.copyWith(isRequestingLocation: true);
+    final LocationPermissionHandler handler =
+        ref.read(locationPermissionHandlerProvider);
+    final LocationRequestOutcome outcome =
+        await handler.requestOptionalPermission();
+    final SecurePrefs prefs = ref.read(securePrefsProvider);
+    await prefs.setLocationPermissionGranted(
+      outcome == LocationRequestOutcome.granted,
+    );
+
+    TurkeyCity resolvedCity = state.selectedCity;
+    if (outcome == LocationRequestOutcome.granted) {
+      try {
+        final GeoCoordinate? gps = await ref
+            .read(deviceLocationServiceProvider)
+            .getCurrentCoordinate()
+            .timeout(
+              const Duration(seconds: 6),
+              onTimeout: () => null,
+            );
+        if (gps != null) {
+          resolvedCity = findNearestTurkeyCity(
+            latitude: gps.latitude,
+            longitude: gps.longitude,
+          );
+          await prefs.setSelectedCity(
+            cityName: resolvedCity.name,
+            plateCode: resolvedCity.plateCode,
+            latitude: gps.latitude,
+            longitude: gps.longitude,
+          );
+        }
+      } catch (_) {
+        // GPS okunamazsa manuel seçili şehir korunur.
+      }
+    }
+
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      isRequestingLocation: false,
+      locationOutcome: outcome,
+      selectedCity: resolvedCity,
+    );
+  }
+
+  void setNotificationsEnabled(bool enabled) {
+    state = state.copyWith(
+      notificationsEnabled: enabled,
+      prayerAlertsEnabled: enabled ? state.prayerAlertsEnabled : false,
+      dailyContentAlertsEnabled:
+          enabled ? state.dailyContentAlertsEnabled : false,
+    );
+  }
+
+  void setPrayerAlertsEnabled(bool enabled) {
+    state = state.copyWith(
+      prayerAlertsEnabled: enabled,
+      notificationsEnabled: enabled || state.dailyContentAlertsEnabled,
+    );
+  }
+
+  void setDailyContentAlertsEnabled(bool enabled) {
+    state = state.copyWith(
+      dailyContentAlertsEnabled: enabled,
+      notificationsEnabled: enabled || state.prayerAlertsEnabled,
+    );
+  }
+
+  /// Tüm ilk açılış tercihlerini şifreli depoya (ve DB tercihlerine) yazar, ana kabuğa geçer.
+  Future<void> completeOnboarding({bool syncDatabase = true}) async {
+    if (state.isSubmitting) return;
+    state = state.copyWith(isSubmitting: true);
+    try {
+      final SecurePrefs prefs = ref.read(securePrefsProvider);
+      await prefs.setSelectedCity(
+        cityName: state.selectedCity.name,
+        plateCode: state.selectedCity.plateCode,
+        latitude: state.selectedCity.latitude,
+        longitude: state.selectedCity.longitude,
+      );
+      await prefs.setNotificationPreferences(
+        enabled: state.notificationsEnabled,
+        prayerAlerts: state.prayerAlertsEnabled,
+        dailyContentAlerts: state.dailyContentAlertsEnabled,
+      );
+
+      if (syncDatabase) {
+        try {
+          final AppDatabase db = ref.read(appDatabaseProvider);
+          await db.upsertPreference('selected_city', state.selectedCity.name);
+          await db.upsertPreference(
+            'notifications_enabled',
+            state.notificationsEnabled.toString(),
+          );
+        } catch (_) {
+          // Test veya kısıtlı ortamlarda şifreli depo kaydı yine de tamamlanır.
+        }
+      }
+
+      await ref
+          .read(selectedCityProvider.notifier)
+          .selectCity(state.selectedCity);
+      try {
+        await ref
+            .read(notificationCenterProvider.notifier)
+            .applyOnboardingPreferences(
+              masterEnabled: state.notificationsEnabled,
+              prayerAlertsEnabled: state.prayerAlertsEnabled,
+              dailyContentAlertsEnabled: state.dailyContentAlertsEnabled,
+            );
+      } catch (_) {
+        // Kısıtlı test ortamlarında bildirim eşitlemesi sessizce geçer.
+      }
+      await ref.read(onboardingCompletedProvider.notifier).markCompleted();
+    } finally {
+      state = state.copyWith(isSubmitting: false);
+    }
+  }
+}
+
+final onboardingControllerProvider =
+    NotifierProvider<OnboardingController, OnboardingState>(
+  OnboardingController.new,
+);

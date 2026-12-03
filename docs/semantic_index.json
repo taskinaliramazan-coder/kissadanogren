@@ -1,0 +1,1480 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T15:37:25Z",
+  "generated_on": "kaggle",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "backend": "cpu",
+  "item_count": 56,
+  "concepts": [
+    {
+      "id": "sabir_zorluk",
+      "label": "Sabır ve Ferahlık",
+      "featured": true,
+      "aliases": [
+        "sabir",
+        "sabır",
+        "zorluk",
+        "sikinti",
+        "sıkıntı",
+        "daraldim",
+        "daraldım",
+        "bunaldım",
+        "bunaldim",
+        "imtihan",
+        "ferahlik",
+        "ferahlık",
+        "kolaylik",
+        "kolaylık",
+        "stres",
+        "yorgunum",
+        "uzuntu",
+        "üzüntü",
+        "huzun",
+        "hüzün",
+        "teselli",
+        "umut"
+      ],
+      "matches": [
+        [
+          "soz_14",
+          0.663
+        ],
+        [
+          "soz_01",
+          0.6545
+        ],
+        [
+          "soz_04",
+          0.6326
+        ],
+        [
+          "soz_12",
+          0.6279
+        ],
+        [
+          "soz_03",
+          0.598
+        ],
+        [
+          "soz_07",
+          0.5971
+        ],
+        [
+          "ayet_01",
+          0.5947
+        ],
+        [
+          "soz_11",
+          0.5887
+        ],
+        [
+          "soz_05",
+          0.5532
+        ],
+        [
+          "soz_06",
+          0.5472
+        ],
+        [
+          "soz_08",
+          0.5443
+        ],
+        [
+          "ayet_11",
+          0.5396
+        ]
+      ]
+    },
+    {
+      "id": "niyet_ihlas",
+      "label": "Niyet ve İhlas",
+      "featured": true,
+      "aliases": [
+        "niyet",
+        "ihlas",
+        "samimiyet",
+        "gosteris",
+        "gösteriş",
+        "riya",
+        "kalp",
+        "amel"
+      ],
+      "matches": [
+        [
+          "ayet_04",
+          0.7899
+        ],
+        [
+          "ayet_02",
+          0.7778
+        ],
+        [
+          "ayet_14",
+          0.7397
+        ],
+        [
+          "ayet_07",
+          0.7369
+        ],
+        [
+          "hadis_06",
+          0.7333
+        ],
+        [
+          "soz_06",
+          0.7314
+        ],
+        [
+          "soz_02",
+          0.7251
+        ],
+        [
+          "soz_05",
+          0.725
+        ],
+        [
+          "ayet_11",
+          0.7169
+        ],
+        [
+          "ayet_09",
+          0.714
+        ],
+        [
+          "hadis_10",
+          0.7087
+        ],
+        [
+          "hadis_05",
+          0.7078
+        ]
+      ]
+    },
+    {
+      "id": "emanet_sorumluluk",
+      "label": "Emanet ve Sorumluluk",
+      "featured": true,
+      "aliases": [
+        "emanet",
+        "sorumluluk",
+        "kul hakki",
+        "kul hakkı",
+        "adalet",
+        "guven",
+        "güven",
+        "hak",
+        "hukuk",
+        "toplum",
+        "gemi",
+        "dürüstlük",
+        "durustluk"
+      ],
+      "matches": [
+        [
+          "soz_09",
+          0.685
+        ],
+        [
+          "ayet_09",
+          0.4777
+        ],
+        [
+          "hadis_05",
+          0.4125
+        ],
+        [
+          "hadis_12",
+          0.4037
+        ],
+        [
+          "soz_12",
+          0.3928
+        ],
+        [
+          "ayet_11",
+          0.3912
+        ],
+        [
+          "hadis_09",
+          0.3838
+        ],
+        [
+          "kissa_02",
+          0.3822
+        ],
+        [
+          "kissa_01",
+          0.3821
+        ],
+        [
+          "ayet_14",
+          0.378
+        ],
+        [
+          "soz_13",
+          0.3663
+        ],
+        [
+          "kissa_13",
+          0.3536
+        ]
+      ]
+    },
+    {
+      "id": "dua_tevekkul",
+      "label": "Dua ve Tevekkül",
+      "featured": true,
+      "aliases": [
+        "dua",
+        "tevekkul",
+        "tevekkül",
+        "teslimiyet",
+        "yalvaris",
+        "yakarış",
+        "yardim",
+        "yardım",
+        "sığınmak",
+        "siginmak",
+        "huzur",
+        "maneviyat"
+      ],
+      "matches": [
+        [
+          "ayet_04",
+          0.8495
+        ],
+        [
+          "soz_06",
+          0.7413
+        ],
+        [
+          "hadis_11",
+          0.7307
+        ],
+        [
+          "ayet_14",
+          0.7304
+        ],
+        [
+          "hadis_03",
+          0.7281
+        ],
+        [
+          "ayet_06",
+          0.7151
+        ],
+        [
+          "ayet_12",
+          0.7094
+        ],
+        [
+          "ayet_07",
+          0.7022
+        ],
+        [
+          "ayet_09",
+          0.6999
+        ],
+        [
+          "ayet_02",
+          0.6938
+        ],
+        [
+          "soz_05",
+          0.6879
+        ],
+        [
+          "hadis_08",
+          0.6828
+        ]
+      ]
+    },
+    {
+      "id": "merhamet_sefkat",
+      "label": "Merhamet ve Şefkat",
+      "featured": true,
+      "aliases": [
+        "merhamet",
+        "sefkat",
+        "şefkat",
+        "nezaket",
+        "cocuk",
+        "çocuk",
+        "sevgi",
+        "affetmek",
+        "af",
+        "bagislama",
+        "bağışlama",
+        "hosgoru",
+        "hoşgörü",
+        "iyilik"
+      ],
+      "matches": [
+        [
+          "soz_09",
+          0.5995
+        ],
+        [
+          "ayet_12",
+          0.593
+        ],
+        [
+          "ayet_09",
+          0.5726
+        ],
+        [
+          "hadis_05",
+          0.5623
+        ],
+        [
+          "ayet_08",
+          0.5368
+        ],
+        [
+          "ayet_04",
+          0.5043
+        ],
+        [
+          "hadis_02",
+          0.5009
+        ],
+        [
+          "ayet_10",
+          0.4989
+        ],
+        [
+          "ayet_14",
+          0.4978
+        ],
+        [
+          "soz_05",
+          0.4862
+        ],
+        [
+          "ayet_02",
+          0.4737
+        ],
+        [
+          "soz_12",
+          0.47
+        ]
+      ]
+    },
+    {
+      "id": "sukur_bereket",
+      "label": "Şükür ve Bereket",
+      "featured": true,
+      "aliases": [
+        "sukur",
+        "şükür",
+        "bereket",
+        "nimet",
+        "rizik",
+        "rızık",
+        "kanaat",
+        "hamd",
+        "bolluk"
+      ],
+      "matches": [
+        [
+          "ayet_04",
+          0.8009
+        ],
+        [
+          "ayet_13",
+          0.7672
+        ],
+        [
+          "soz_05",
+          0.7642
+        ],
+        [
+          "ayet_05",
+          0.7511
+        ],
+        [
+          "ayet_14",
+          0.7299
+        ],
+        [
+          "hadis_05",
+          0.7232
+        ],
+        [
+          "ayet_07",
+          0.7085
+        ],
+        [
+          "ayet_09",
+          0.6901
+        ],
+        [
+          "ayet_12",
+          0.6887
+        ],
+        [
+          "ayet_11",
+          0.6827
+        ],
+        [
+          "hadis_04",
+          0.6664
+        ],
+        [
+          "ayet_02",
+          0.6615
+        ]
+      ]
+    },
+    {
+      "id": "ofke_dil",
+      "label": "Öfke ve Dil Afeti",
+      "featured": false,
+      "aliases": [
+        "ofke",
+        "öfke",
+        "sinir",
+        "giybet",
+        "gıybet",
+        "dedikodu",
+        "dil",
+        "soz",
+        "söz",
+        "sukut",
+        "sükut",
+        "susmak",
+        "tartisma",
+        "tartışma",
+        "kavga"
+      ],
+      "matches": [
+        [
+          "soz_04",
+          0.7498
+        ],
+        [
+          "soz_14",
+          0.4611
+        ],
+        [
+          "soz_03",
+          0.4523
+        ],
+        [
+          "hadis_07",
+          0.4298
+        ],
+        [
+          "soz_07",
+          0.4275
+        ],
+        [
+          "soz_08",
+          0.4119
+        ],
+        [
+          "soz_12",
+          0.4097
+        ],
+        [
+          "kissa_08",
+          0.3952
+        ],
+        [
+          "soz_01",
+          0.379
+        ],
+        [
+          "hadis_14",
+          0.372
+        ],
+        [
+          "hadis_06",
+          0.3545
+        ],
+        [
+          "soz_02",
+          0.3518
+        ]
+      ]
+    },
+    {
+      "id": "aile_anne_baba",
+      "label": "Anne Baba ve Aile",
+      "featured": false,
+      "aliases": [
+        "anne",
+        "baba",
+        "aile",
+        "evlat",
+        "akraba",
+        "es",
+        "eş",
+        "evlilik",
+        "hurmet",
+        "hürmet"
+      ],
+      "matches": [
+        [
+          "kissa_02",
+          0.4674
+        ],
+        [
+          "soz_09",
+          0.4328
+        ],
+        [
+          "ayet_11",
+          0.4005
+        ],
+        [
+          "ayet_10",
+          0.3992
+        ],
+        [
+          "ayet_09",
+          0.3728
+        ],
+        [
+          "hadis_06",
+          0.3646
+        ],
+        [
+          "ayet_04",
+          0.3541
+        ],
+        [
+          "ayet_05",
+          0.3442
+        ],
+        [
+          "hadis_14",
+          0.3408
+        ],
+        [
+          "hadis_02",
+          0.3406
+        ],
+        [
+          "ayet_14",
+          0.3396
+        ],
+        [
+          "hadis_12",
+          0.3335
+        ]
+      ]
+    },
+    {
+      "id": "kibir_tevazu",
+      "label": "Tevazu ve Alçakgönüllülük",
+      "featured": false,
+      "aliases": [
+        "tevazu",
+        "kibir",
+        "ego",
+        "nefis",
+        "edep",
+        "alcakgonulluluk",
+        "alçakgönüllülük",
+        "gurur"
+      ],
+      "matches": [
+        [
+          "soz_01",
+          0.6608
+        ],
+        [
+          "soz_03",
+          0.6192
+        ],
+        [
+          "soz_13",
+          0.6161
+        ],
+        [
+          "soz_08",
+          0.6105
+        ],
+        [
+          "ayet_12",
+          0.5978
+        ],
+        [
+          "soz_05",
+          0.597
+        ],
+        [
+          "hadis_05",
+          0.5921
+        ],
+        [
+          "ayet_11",
+          0.5892
+        ],
+        [
+          "soz_09",
+          0.5882
+        ],
+        [
+          "soz_14",
+          0.5838
+        ],
+        [
+          "ayet_09",
+          0.5801
+        ],
+        [
+          "ayet_08",
+          0.574
+        ]
+      ]
+    },
+    {
+      "id": "ilim_hikmet",
+      "label": "İlim ve Hikmet",
+      "featured": false,
+      "aliases": [
+        "ilim",
+        "bilgi",
+        "hikmet",
+        "tefekkur",
+        "tefekkür",
+        "akil",
+        "akıl",
+        "ogrenmek",
+        "öğrenmek"
+      ],
+      "matches": [
+        [
+          "soz_01",
+          0.5953
+        ],
+        [
+          "soz_08",
+          0.5906
+        ],
+        [
+          "ayet_11",
+          0.589
+        ],
+        [
+          "soz_03",
+          0.5841
+        ],
+        [
+          "soz_07",
+          0.574
+        ],
+        [
+          "soz_12",
+          0.559
+        ],
+        [
+          "soz_11",
+          0.5578
+        ],
+        [
+          "soz_05",
+          0.5568
+        ],
+        [
+          "soz_13",
+          0.5565
+        ],
+        [
+          "hadis_07",
+          0.5564
+        ],
+        [
+          "soz_10",
+          0.5516
+        ],
+        [
+          "ayet_04",
+          0.543
+        ]
+      ]
+    },
+    {
+      "id": "yardim_sadaka",
+      "label": "İnfak ve Yardımlaşma",
+      "featured": false,
+      "aliases": [
+        "sadaka",
+        "infak",
+        "zekat",
+        "paylasmak",
+        "paylaşmak",
+        "komsu",
+        "komşu",
+        "yetim",
+        "fakir",
+        "ikram",
+        "yardimlasma",
+        "yardımlaşma",
+        "comertlik",
+        "cömertlik"
+      ],
+      "matches": [
+        [
+          "ayet_14",
+          0.6141
+        ],
+        [
+          "soz_01",
+          0.5993
+        ],
+        [
+          "hadis_05",
+          0.5653
+        ],
+        [
+          "soz_14",
+          0.5642
+        ],
+        [
+          "ayet_04",
+          0.5522
+        ],
+        [
+          "ayet_11",
+          0.5453
+        ],
+        [
+          "soz_10",
+          0.5449
+        ],
+        [
+          "soz_12",
+          0.5448
+        ],
+        [
+          "soz_05",
+          0.5433
+        ],
+        [
+          "soz_13",
+          0.5426
+        ],
+        [
+          "soz_09",
+          0.5217
+        ],
+        [
+          "ayet_09",
+          0.5184
+        ]
+      ]
+    },
+    {
+      "id": "namaz_ibadet",
+      "label": "Namaz ve Zikir",
+      "featured": false,
+      "aliases": [
+        "namaz",
+        "husu",
+        "huşu",
+        "secde",
+        "zikir",
+        "tesbih",
+        "ibadet",
+        "tovbe",
+        "tövbe",
+        "istigfar",
+        "istiğfar"
+      ],
+      "matches": [
+        [
+          "ayet_04",
+          0.8402
+        ],
+        [
+          "hadis_04",
+          0.7354
+        ],
+        [
+          "ayet_07",
+          0.7233
+        ],
+        [
+          "ayet_05",
+          0.7111
+        ],
+        [
+          "ayet_02",
+          0.6968
+        ],
+        [
+          "soz_05",
+          0.6956
+        ],
+        [
+          "kissa_14",
+          0.6946
+        ],
+        [
+          "kissa_12",
+          0.6917
+        ],
+        [
+          "ayet_11",
+          0.6913
+        ],
+        [
+          "hadis_11",
+          0.69
+        ],
+        [
+          "ayet_13",
+          0.6844
+        ],
+        [
+          "hadis_06",
+          0.6805
+        ]
+      ]
+    },
+    {
+      "id": "dostluk_kardeslik",
+      "label": "Dostluk ve Kardeşlik",
+      "featured": false,
+      "aliases": [
+        "dost",
+        "dostluk",
+        "kardeslik",
+        "kardeşlik",
+        "vefa",
+        "arkadas",
+        "arkadaş",
+        "birlik",
+        "muhabbet"
+      ],
+      "matches": [
+        [
+          "ayet_10",
+          0.6454
+        ],
+        [
+          "ayet_04",
+          0.6037
+        ],
+        [
+          "hadis_02",
+          0.5979
+        ],
+        [
+          "ayet_02",
+          0.5688
+        ],
+        [
+          "ayet_14",
+          0.5547
+        ],
+        [
+          "soz_05",
+          0.5435
+        ],
+        [
+          "ayet_05",
+          0.4708
+        ],
+        [
+          "hadis_05",
+          0.465
+        ],
+        [
+          "ayet_09",
+          0.4633
+        ],
+        [
+          "ayet_07",
+          0.4422
+        ],
+        [
+          "ayet_12",
+          0.4382
+        ],
+        [
+          "ayet_13",
+          0.4351
+        ]
+      ]
+    },
+    {
+      "id": "zaman_omur",
+      "label": "Vakit ve Ömür Bilinci",
+      "featured": false,
+      "aliases": [
+        "zaman",
+        "vakit",
+        "omur",
+        "ömür",
+        "erteleme",
+        "ahiret",
+        "olum",
+        "ölüm",
+        "kiymet",
+        "kıymet"
+      ],
+      "matches": [
+        [
+          "soz_12",
+          0.5403
+        ],
+        [
+          "soz_03",
+          0.4689
+        ],
+        [
+          "soz_01",
+          0.4582
+        ],
+        [
+          "soz_04",
+          0.4522
+        ],
+        [
+          "ayet_11",
+          0.4498
+        ],
+        [
+          "soz_07",
+          0.4426
+        ],
+        [
+          "soz_11",
+          0.4396
+        ],
+        [
+          "soz_02",
+          0.4296
+        ],
+        [
+          "kissa_12",
+          0.4267
+        ],
+        [
+          "soz_05",
+          0.422
+        ],
+        [
+          "hadis_07",
+          0.4093
+        ],
+        [
+          "soz_06",
+          0.398
+        ]
+      ]
+    }
+  ],
+  "item_tags": {
+    "ayet_01": [
+      "Sabır ve Ferahlık",
+      "Tevazu ve Alçakgönüllülük"
+    ],
+    "hadis_01": [
+      "Niyet ve İhlas",
+      "Dua ve Tevekkül"
+    ],
+    "soz_01": [
+      "Tevazu ve Alçakgönüllülük",
+      "Sabır ve Ferahlık"
+    ],
+    "kissa_01": [
+      "Namaz ve Zikir",
+      "Niyet ve İhlas"
+    ],
+    "ayet_02": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "hadis_02": [
+      "Dua ve Tevekkül",
+      "Niyet ve İhlas"
+    ],
+    "soz_02": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "kissa_02": [
+      "Namaz ve Zikir",
+      "Dua ve Tevekkül"
+    ],
+    "ayet_03": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "hadis_03": [
+      "Dua ve Tevekkül",
+      "Namaz ve Zikir"
+    ],
+    "soz_03": [
+      "Tevazu ve Alçakgönüllülük",
+      "Sabır ve Ferahlık"
+    ],
+    "kissa_03": [
+      "Dua ve Tevekkül",
+      "Namaz ve Zikir"
+    ],
+    "ayet_04": [
+      "Dua ve Tevekkül",
+      "Namaz ve Zikir"
+    ],
+    "hadis_04": [
+      "Namaz ve Zikir",
+      "Şükür ve Bereket"
+    ],
+    "soz_04": [
+      "Öfke ve Dil Afeti",
+      "Sabır ve Ferahlık"
+    ],
+    "kissa_04": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "ayet_05": [
+      "Şükür ve Bereket",
+      "Namaz ve Zikir"
+    ],
+    "hadis_05": [
+      "Şükür ve Bereket",
+      "Niyet ve İhlas"
+    ],
+    "soz_05": [
+      "Şükür ve Bereket",
+      "Niyet ve İhlas"
+    ],
+    "kissa_05": [
+      "Namaz ve Zikir",
+      "Şükür ve Bereket"
+    ],
+    "ayet_06": [
+      "Dua ve Tevekkül",
+      "Niyet ve İhlas"
+    ],
+    "hadis_06": [
+      "Niyet ve İhlas",
+      "Dua ve Tevekkül"
+    ],
+    "soz_06": [
+      "Dua ve Tevekkül",
+      "Niyet ve İhlas"
+    ],
+    "kissa_06": [
+      "Namaz ve Zikir",
+      "Şükür ve Bereket"
+    ],
+    "ayet_07": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "hadis_07": [
+      "İlim ve Hikmet",
+      "Niyet ve İhlas"
+    ],
+    "soz_07": [
+      "Niyet ve İhlas",
+      "Sabır ve Ferahlık"
+    ],
+    "kissa_07": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "ayet_08": [
+      "Dua ve Tevekkül",
+      "Niyet ve İhlas"
+    ],
+    "hadis_08": [
+      "Dua ve Tevekkül",
+      "Namaz ve Zikir"
+    ],
+    "soz_08": [
+      "Tevazu ve Alçakgönüllülük",
+      "İlim ve Hikmet"
+    ],
+    "kissa_08": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "ayet_09": [
+      "Niyet ve İhlas",
+      "Dua ve Tevekkül"
+    ],
+    "hadis_09": [
+      "Niyet ve İhlas",
+      "Şükür ve Bereket"
+    ],
+    "soz_09": [
+      "Emanet ve Sorumluluk",
+      "Merhamet ve Şefkat"
+    ],
+    "kissa_09": [
+      "İnfak ve Yardımlaşma",
+      "Tevazu ve Alçakgönüllülük"
+    ],
+    "ayet_10": [
+      "Dostluk ve Kardeşlik",
+      "Namaz ve Zikir"
+    ],
+    "hadis_10": [
+      "Niyet ve İhlas",
+      "Dua ve Tevekkül"
+    ],
+    "soz_10": [
+      "İlim ve Hikmet",
+      "İnfak ve Yardımlaşma"
+    ],
+    "kissa_10": [
+      "Namaz ve Zikir",
+      "Niyet ve İhlas"
+    ],
+    "ayet_11": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "hadis_11": [
+      "Dua ve Tevekkül",
+      "Namaz ve Zikir"
+    ],
+    "soz_11": [
+      "Sabır ve Ferahlık",
+      "Tevazu ve Alçakgönüllülük"
+    ],
+    "kissa_11": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "ayet_12": [
+      "Dua ve Tevekkül",
+      "Şükür ve Bereket"
+    ],
+    "hadis_12": [
+      "Namaz ve Zikir",
+      "Niyet ve İhlas"
+    ],
+    "soz_12": [
+      "Sabır ve Ferahlık",
+      "Niyet ve İhlas"
+    ],
+    "kissa_12": [
+      "Namaz ve Zikir",
+      "Niyet ve İhlas"
+    ],
+    "ayet_13": [
+      "Şükür ve Bereket",
+      "Namaz ve Zikir"
+    ],
+    "hadis_13": [
+      "Dua ve Tevekkül",
+      "Niyet ve İhlas"
+    ],
+    "soz_13": [
+      "Niyet ve İhlas",
+      "Şükür ve Bereket"
+    ],
+    "kissa_13": [
+      "Şükür ve Bereket",
+      "Dua ve Tevekkül"
+    ],
+    "ayet_14": [
+      "Niyet ve İhlas",
+      "Dua ve Tevekkül"
+    ],
+    "hadis_14": [
+      "Niyet ve İhlas",
+      "Namaz ve Zikir"
+    ],
+    "soz_14": [
+      "Sabır ve Ferahlık",
+      "Niyet ve İhlas"
+    ],
+    "kissa_14": [
+      "Namaz ve Zikir",
+      "Dua ve Tevekkül"
+    ]
+  },
+  "related": {
+    "ayet_01": [
+      "soz_08",
+      "soz_14",
+      "soz_01"
+    ],
+    "hadis_01": [
+      "hadis_13",
+      "hadis_08",
+      "hadis_06"
+    ],
+    "soz_01": [
+      "soz_11",
+      "soz_05",
+      "soz_13"
+    ],
+    "kissa_01": [
+      "kissa_06",
+      "kissa_08",
+      "kissa_02"
+    ],
+    "ayet_02": [
+      "ayet_04",
+      "soz_05",
+      "ayet_12"
+    ],
+    "hadis_02": [
+      "hadis_06",
+      "ayet_04",
+      "hadis_11"
+    ],
+    "soz_02": [
+      "soz_07",
+      "ayet_02",
+      "soz_05"
+    ],
+    "kissa_02": [
+      "kissa_14",
+      "kissa_06",
+      "kissa_13"
+    ],
+    "ayet_03": [
+      "ayet_06",
+      "ayet_07",
+      "ayet_12"
+    ],
+    "hadis_03": [
+      "hadis_11",
+      "hadis_08",
+      "ayet_04"
+    ],
+    "soz_03": [
+      "soz_12",
+      "soz_01",
+      "soz_11"
+    ],
+    "kissa_03": [
+      "kissa_07",
+      "kissa_14",
+      "ayet_04"
+    ],
+    "ayet_04": [
+      "ayet_07",
+      "hadis_11",
+      "hadis_04"
+    ],
+    "hadis_04": [
+      "ayet_07",
+      "hadis_08",
+      "hadis_13"
+    ],
+    "soz_04": [
+      "soz_12",
+      "soz_01",
+      "soz_14"
+    ],
+    "kissa_04": [
+      "kissa_08",
+      "kissa_11",
+      "hadis_04"
+    ],
+    "ayet_05": [
+      "ayet_04",
+      "hadis_04",
+      "ayet_07"
+    ],
+    "hadis_05": [
+      "ayet_09",
+      "hadis_09",
+      "ayet_12"
+    ],
+    "soz_05": [
+      "soz_01",
+      "ayet_02",
+      "ayet_04"
+    ],
+    "kissa_05": [
+      "kissa_13",
+      "kissa_06",
+      "kissa_10"
+    ],
+    "ayet_06": [
+      "soz_06",
+      "ayet_03",
+      "kissa_11"
+    ],
+    "hadis_06": [
+      "hadis_11",
+      "hadis_08",
+      "hadis_13"
+    ],
+    "soz_06": [
+      "ayet_06",
+      "hadis_06",
+      "ayet_07"
+    ],
+    "kissa_06": [
+      "kissa_13",
+      "kissa_14",
+      "kissa_02"
+    ],
+    "ayet_07": [
+      "ayet_04",
+      "hadis_04",
+      "hadis_13"
+    ],
+    "hadis_07": [
+      "hadis_06",
+      "soz_07",
+      "ayet_05"
+    ],
+    "soz_07": [
+      "soz_14",
+      "soz_02",
+      "soz_11"
+    ],
+    "kissa_07": [
+      "kissa_14",
+      "kissa_03",
+      "kissa_11"
+    ],
+    "ayet_08": [
+      "ayet_12",
+      "kissa_08",
+      "kissa_13"
+    ],
+    "hadis_08": [
+      "hadis_11",
+      "hadis_13",
+      "hadis_14"
+    ],
+    "soz_08": [
+      "soz_07",
+      "soz_03",
+      "soz_01"
+    ],
+    "kissa_08": [
+      "kissa_11",
+      "kissa_04",
+      "hadis_04"
+    ],
+    "ayet_09": [
+      "hadis_05",
+      "soz_09",
+      "hadis_09"
+    ],
+    "hadis_09": [
+      "hadis_05",
+      "ayet_09",
+      "ayet_14"
+    ],
+    "soz_09": [
+      "ayet_09",
+      "hadis_05",
+      "ayet_12"
+    ],
+    "kissa_09": [
+      "kissa_06",
+      "kissa_02",
+      "kissa_14"
+    ],
+    "ayet_10": [
+      "hadis_02",
+      "ayet_04",
+      "ayet_07"
+    ],
+    "hadis_10": [
+      "hadis_06",
+      "hadis_11",
+      "ayet_04"
+    ],
+    "soz_10": [
+      "soz_07",
+      "soz_14",
+      "soz_01"
+    ],
+    "kissa_10": [
+      "kissa_14",
+      "kissa_06",
+      "kissa_05"
+    ],
+    "ayet_11": [
+      "ayet_04",
+      "hadis_06",
+      "ayet_05"
+    ],
+    "hadis_11": [
+      "hadis_13",
+      "hadis_08",
+      "hadis_14"
+    ],
+    "soz_11": [
+      "soz_01",
+      "soz_14",
+      "soz_07"
+    ],
+    "kissa_11": [
+      "kissa_08",
+      "hadis_06",
+      "ayet_06"
+    ],
+    "ayet_12": [
+      "hadis_05",
+      "ayet_07",
+      "ayet_09"
+    ],
+    "hadis_12": [
+      "hadis_13",
+      "hadis_06",
+      "ayet_04"
+    ],
+    "soz_12": [
+      "soz_14",
+      "soz_03",
+      "ayet_12"
+    ],
+    "kissa_12": [
+      "kissa_14",
+      "kissa_11",
+      "ayet_06"
+    ],
+    "ayet_13": [
+      "ayet_07",
+      "ayet_04",
+      "ayet_12"
+    ],
+    "hadis_13": [
+      "hadis_11",
+      "hadis_08",
+      "hadis_06"
+    ],
+    "soz_13": [
+      "soz_06",
+      "soz_01",
+      "ayet_07"
+    ],
+    "kissa_13": [
+      "kissa_06",
+      "hadis_13",
+      "kissa_14"
+    ],
+    "ayet_14": [
+      "ayet_04",
+      "hadis_05",
+      "ayet_09"
+    ],
+    "hadis_14": [
+      "hadis_11",
+      "hadis_08",
+      "hadis_13"
+    ],
+    "soz_14": [
+      "soz_07",
+      "soz_12",
+      "soz_11"
+    ],
+    "kissa_14": [
+      "kissa_13",
+      "kissa_06",
+      "kissa_12"
+    ]
+  }
+}
