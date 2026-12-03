@@ -47,14 +47,20 @@ Türkiye'nin 81 ili için Diyanet hesaplama yöntemiyle (method=13) aylık namaz
 • Çevrimdışı Yerel Vakit Bildirimleri
 İmsak, Güneş, Öğle, İkindi, Akşam ve Yatsı vakitleri için ayrı ayrı hatırlatma seçebilir; vaktinde veya 10, 15, 30 dakika öncesinden sesli ya da titreşimli bildirim alabilirsiniz. Bildirimler tamamen cihaz içinde planlanır ve telefon yeniden başlatıldığında korunur.
 
-• Kıble Pusulası ve Yakındaki Camiler
-Cihazınızın pusula sensörüyle kıble yönünü hassas biçimde gösterir; pusula sensörü olmayan cihazlarda dahi gerçek kuzeye göre kıble açısını sunar. İsteğe bağlı olarak 5 km yarıçap içindeki camileri OpenStreetMap haritası üzerinde görüntüleyip tek dokunuşla yol tarifi alabilirsiniz.
+• Seccade Görünümlü Kıble Pusulası ve Yakındaki Camiler
+Mihraplı seccade pusulasıyla kıble yönünü hassas biçimde gösterir, hizalandığında hafif titreşimle uyarır; pusula sensörü olmayan cihazlarda dahi gerçek kuzeye göre kıble açısını sunar. İsteğe bağlı olarak 5 km yarıçap içindeki camileri OpenStreetMap haritası üzerinde görüntüleyip tek dokunuşla yol tarifi alabilirsiniz.
+
+• 114 Sure Dizini, Dualar, Ezanlar ve Kaza Namazı Takibi
+Kur'an-ı Kerim'in 114 suresini Mekkî/Medenî ayrımı ve Türkçe aramayla listeleyip Diyanet Mushaf'ına tek dokunuşla ulaşabilir; günlük sahih duaları, ezan/kamet metinlerini okuyabilir, kaza namazlarınızı yıl/ay/gün hesabıyla cihazınızda güvenle takip edebilirsiniz.
+
+• Dini Gün ve Geceler Takvimi
+2026–2027 Diyanet takvimine göre kandil, bayram ve mübarek günleri kalan gün sayacıyla her an elinizin altında tutar.
 
 • Kalıcı Zikirmatik
 Hedef belirleyerek zikirlerinizi takip edebilir, sesli, titreşimli veya sessiz modlar arasında geçiş yapabilirsiniz. Sayaçlarınız yalnızca cihazınızda güvenle saklanır.
 
-• Günün Ayeti, Hadisi, Tefekkür Sözü ve Sahih Kıssası
-Her gün Diyanet meali ve sahih hadis kaynaklarından özenle derlenen ayet, hadis, tefekkür notu ve kıssalar 14 günlük çevrimdışı arşiv olarak cihazınızda hazır tutulur.
+• Kaydırmalı Günün Ayeti, Hadisi, Sözü ve Sesli Kıssası
+Her gün Diyanet meali ve sahih hadis kaynaklarından özenle derlenen ayet, hadis, tefekkür notu ve sesli kıssalar 14 günlük çevrimdışı arşiv olarak cihazınızda hazır tutulur; sağa/sola kaydırarak veya konu/duygu aramasıyla anında ulaşabilirsiniz.
 
 • Hazır Mesajlar ve Favorilerim
 Cuma, Kandil, Bayram ve Ramazan için özenli tebrik mesajlarını tek dokunuşla kopyalayıp paylaşabilir; beğendiğiniz ayet, hadis ve kıssaları Favorilerim arşivinizde toplayabilirsiniz.
