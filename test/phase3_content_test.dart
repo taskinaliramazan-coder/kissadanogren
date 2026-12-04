@@ -751,23 +751,23 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Sekme 3: Sureler (ikonlu alt çubuk)
+        // Sekme 2: Kur'an-ı Kerim (Sureler)
         await tester.tap(find.byIcon(Icons.menu_book_outlined));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Sekme 4: Zikirmatik (ikonlu alt çubuk)
-        await tester.tap(find.byIcon(Icons.grain_rounded));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-
-        // Sekme 5: Günlük Okumalar & Hazır Mesajlar
+        // Sekme 3: Okumalar & Hazır Mesajlar
         await tester.tap(find.byIcon(Icons.auto_stories_outlined));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
         // Segmented geçiş: Hazır Mesajlar
         await tester.tap(find.text('Hazır Mesajlar'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Sekme 4: Vakit & Kıble (+ Zikir)
+        await tester.tap(find.byIcon(Icons.explore_outlined));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 

@@ -7,7 +7,6 @@ import '../../core/audio/audio_player_service.dart';
 import '../../core/sharing/share_service.dart';
 import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/islamic_pattern_painter.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../favorites/favorites_provider.dart';
 import '../streak/spiritual_streak_provider.dart';
@@ -657,50 +656,36 @@ class _CollageDailyContentCardState extends State<_CollageDailyContentCard> {
       Color bg,
       Color border,
       Color accent,
-      Color pattern,
-      bool doubleFrame,
       bool quoteMark,
     }) style = switch (item.type) {
-      // Günün Ayeti: Mat şampanya altını çerçeveli geometrik tezhip kartı
       DailyContentType.ayet => (
-          bg: isDark ? const Color(0xFF1B2823) : const Color(0xFFFCF9F0),
-          border: AppColors.champagneGold,
+          bg: isDark ? const Color(0xFF1B2823) : const Color(0xFFFCFBF7),
+          border: AppColors.champagneGold.withValues(alpha: isDark ? 0.45 : 0.70),
           accent: isDark
               ? AppColors.champagneGoldLight
               : AppColors.champagneGoldDeep,
-          pattern: AppColors.champagneGold,
-          doubleFrame: true,
           quoteMark: false,
         ),
-      // Günün Hadisi: Adaçayı-krem katmanlı klasik varak kartı
       DailyContentType.hadis => (
           bg: isDark ? AppColors.darkCard : AppColors.lightCream,
-          border: isDark ? AppColors.mintGreen.withValues(alpha: 0.45) : AppColors.sage,
+          border: isDark ? AppColors.darkBorder : AppColors.lightBorder,
           accent: scheme.primary,
-          pattern: AppColors.mintGreen,
-          doubleFrame: true,
           quoteMark: false,
         ),
-      // İlham Verici Söz: Minimal tipografik kolaj
       DailyContentType.soz => (
           bg: isDark ? const Color(0xFF1A2521) : AppColors.sandCream,
+          border: AppColors.champagneGold.withValues(alpha: 0.45),
+          accent: isDark
+              ? AppColors.champagneGoldLight
+              : AppColors.champagneGoldDeep,
+          quoteMark: true,
+        ),
+      DailyContentType.kissa => (
+          bg: isDark ? const Color(0xFF1D2925) : const Color(0xFFFAF6EC),
           border: AppColors.champagneGold.withValues(alpha: 0.55),
           accent: isDark
               ? AppColors.champagneGoldLight
               : AppColors.champagneGoldDeep,
-          pattern: AppColors.deepSage,
-          doubleFrame: false,
-          quoteMark: true,
-        ),
-      // Kıssadan Öğren Hikâyesi: Sıcak kum/altın detaylı hikâye kartı
-      DailyContentType.kissa => (
-          bg: isDark ? const Color(0xFF1E2924) : const Color(0xFFF9F4E8),
-          border: AppColors.champagneGold.withValues(alpha: 0.72),
-          accent: isDark
-              ? AppColors.champagneGoldLight
-              : AppColors.champagneGoldDeep,
-          pattern: AppColors.champagneGold,
-          doubleFrame: false,
           quoteMark: false,
         ),
     };
@@ -708,141 +693,109 @@ class _CollageDailyContentCardState extends State<_CollageDailyContentCard> {
     return Container(
       decoration: BoxDecoration(
         color: style.bg,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: style.border, width: 1.25),
-        boxShadow: AppShadows.softCard(theme.brightness),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: style.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // PNG paylaşımına dâhil edilen kolaj gövdesi + alt Kıssadan Öğren imzası
+          // PNG paylaşımına dâhil edilen saf editoryal gövde + alt Kıssadan Öğren imzası
           RepaintBoundary(
             key: _pngKey,
             child: ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(21),
+                top: Radius.circular(17),
               ),
               child: Container(
                 color: style.bg,
-                child: Stack(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPatternPainter(
-                          lineColor: style.pattern,
-                          opacity: isDark ? 0.055 : 0.065,
-                          cellSize: 72,
-                        ),
-                      ),
+                    Container(
+                      height: 2.5,
+                      color: style.accent.withValues(alpha: 0.65),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-                      child: Container(
-                        padding: style.doubleFrame
-                            ? const EdgeInsets.all(14)
-                            : const EdgeInsets.all(4),
-                        decoration: style.doubleFrame
-                            ? BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: style.border.withValues(alpha: 0.45),
-                                  width: 0.9,
-                                ),
-                              )
-                            : null,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Tür üst şeridi
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: style.accent.withValues(alpha: 0.14),
-                                    borderRadius: BorderRadius.circular(9),
-                                  ),
-                                  child: Icon(
-                                    item.type.icon,
-                                    size: 16,
+                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.type.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelMedium?.copyWith(
                                     color: style.accent,
+                                    letterSpacing: 0.4,
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    item.type.label,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color: style.accent,
-                                    ),
-                                  ),
-                                ),
-                                if (widget.dateBadge != null) ...[
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    widget.dateBadge!,
-                                    style: theme.textTheme.labelSmall,
-                                  ),
-                                ],
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            if (style.quoteMark)
-                              Text(
-                                '“',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.displayFontFamily,
-                                  fontSize: 44,
-                                  height: 0.72,
-                                  color: style.accent.withValues(alpha: 0.55),
                                 ),
                               ),
+                              if (widget.dateBadge != null) ...[
+                                const SizedBox(width: 6),
+                                Text(
+                                  widget.dateBadge!,
+                                  style: theme.textTheme.labelSmall,
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          if (style.quoteMark)
                             Text(
-                              item.title,
-                              style: theme.textTheme.headlineSmall?.copyWith(
+                              '“',
+                              style: TextStyle(
                                 fontFamily: AppTheme.displayFontFamily,
+                                fontSize: 40,
+                                height: 0.72,
+                                color: style.accent.withValues(alpha: 0.5),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              item.body,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                fontFamily: item.type == DailyContentType.soz
-                                    ? AppTheme.displayFontFamily
-                                    : AppTheme.bodyFontFamily,
-                              ),
+                          Text(
+                            item.title,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontFamily: AppTheme.displayFontFamily,
                             ),
-                            const SizedBox(height: 12),
-                            Text(
-                              'Kaynak: ${item.sourceRef}',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: style.accent,
-                              ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            item.body,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontFamily: item.type == DailyContentType.soz
+                                  ? AppTheme.displayFontFamily
+                                  : AppTheme.bodyFontFamily,
                             ),
-                            const SizedBox(height: 8),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                const BrandLogo(size: 16),
-                                const SizedBox(width: 5),
-                                Flexible(
-                                  child: Text(
-                                    'Kıssadan Öğren',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      fontFamily: AppTheme.displayFontFamily,
-                                      fontWeight: FontWeight.w700,
-                                      color: scheme.primary,
-                                    ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Kaynak: ${item.sourceRef}',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: style.accent,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              const BrandLogo(size: 16),
+                              const SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  'Kıssadan Öğren',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    fontFamily: AppTheme.displayFontFamily,
+                                    fontWeight: FontWeight.w700,
+                                    color: scheme.primary,
                                   ),
                                 ),
-                              ],
-                            ),
-                          ],
-                        ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ],

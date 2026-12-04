@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/feature_flags.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/islamic_pattern_painter.dart';
 import '../daily_content/daily_content_provider.dart'
     show contentAssetBundleProvider;
 import 'taboo_models.dart';
@@ -620,20 +619,9 @@ class _TabooGameScreenState extends ConsumerState<TabooGameScreen> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(23),
-                        child: Stack(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Positioned.fill(
-                              child: CustomPaint(
-                                painter: IslamicGeometricPatternPainter(
-                                  lineColor: AppColors.champagneGold,
-                                  opacity: 0.055,
-                                  cellSize: 68,
-                                ),
-                              ),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
                                 // Kart Başlığı (Ana Kelime)
                                 Container(
                                   padding: const EdgeInsets.fromLTRB(
@@ -723,8 +711,6 @@ class _TabooGameScreenState extends ConsumerState<TabooGameScreen> {
                                 ),
                               ],
                             ),
-                          ],
-                        ),
                       ),
                     ),
                   ),

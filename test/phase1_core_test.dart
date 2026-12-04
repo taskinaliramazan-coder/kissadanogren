@@ -454,7 +454,7 @@ void main() {
     );
 
     testWidgets(
-      '5 ikonlu (yazısız) alt sekme ve 3 üst hızlı erişim butonu (Dini Günler, Favoriler, Ayarlar) sorunsuz çalışır',
+      '4 ikonlu (yazısız) alt sekme ve 2 üst hızlı erişim butonu (Favoriler, Ayarlar) sorunsuz çalışır',
       (WidgetTester tester) async {
         final InMemorySecureStore secureStore = InMemorySecureStore();
 
@@ -470,23 +470,15 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // 5 yazısız ikon sekmenin varlığı ve geçişi
+        // 4 yazısız ikon sekmenin varlığı ve geçişi
         final BottomNavigationBar navBar = tester.widget<BottomNavigationBar>(
           find.byKey(const ValueKey<String>('main_bottom_nav')),
         );
-        expect(navBar.items.length, 5);
+        expect(navBar.items.length, 4);
         expect(navBar.showSelectedLabels, isFalse);
         expect(navBar.showUnselectedLabels, isFalse);
-        expect(find.byKey(const ValueKey<String>('tab_prayer_times')),
-            findsOneWidget);
-
-        await tester.tap(find.byIcon(Icons.explore_outlined));
-        await tester.pumpAndSettle();
         expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('Kıble & Camiler'),
-          ),
+          find.byKey(const ValueKey<String>('tab_kissa_home')),
           findsOneWidget,
         );
 
@@ -495,17 +487,7 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(AppBar),
-            matching: find.text('Sureler'),
-          ),
-          findsOneWidget,
-        );
-
-        await tester.tap(find.byIcon(Icons.grain_rounded));
-        await tester.pumpAndSettle();
-        expect(
-          find.descendant(
-            of: find.byType(AppBar),
-            matching: find.text('Zikirmatik'),
+            matching: find.text('Kur’an-ı Kerim'),
           ),
           findsOneWidget,
         );
@@ -515,21 +497,22 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(AppBar),
-            matching: find.text('Günlük Okumalar'),
+            matching: find.text('Okumalar'),
           ),
           findsOneWidget,
         );
 
-        // Üst hızlı erişim 1: Dini Gün ve Geceler
-        await tester.tap(
-          find.byKey(const ValueKey<String>('quick_action_religious_days')),
+        await tester.tap(find.byIcon(Icons.explore_outlined));
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.text('Vakit & Kıble'),
+          ),
+          findsOneWidget,
         );
-        await tester.pumpAndSettle();
-        expect(find.text('Dini Gün ve Geceler'), findsOneWidget);
-        await tester.tap(find.byType(BackButton));
-        await tester.pumpAndSettle();
 
-        // Üst hızlı erişim 2: Favoriler
+        // Üst hızlı erişim 1: Favoriler
         await tester
             .tap(find.byKey(const ValueKey<String>('quick_action_favorites')));
         await tester.pumpAndSettle();
@@ -537,7 +520,7 @@ void main() {
         await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
 
-        // Üst hızlı erişim 3: Ayarlar ve anlık tema geçişi
+        // Üst hızlı erişim 2: Ayarlar ve anlık tema geçişi
         await tester
             .tap(find.byKey(const ValueKey<String>('quick_action_settings')));
         await tester.pumpAndSettle();

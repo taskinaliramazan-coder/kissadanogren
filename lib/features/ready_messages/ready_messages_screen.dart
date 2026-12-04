@@ -6,7 +6,6 @@ import '../../core/constants/turkey_cities.dart' show normalizeTurkishQuery;
 import '../../core/sharing/share_service.dart';
 import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/theme/islamic_pattern_painter.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../daily_content/content_models.dart';
 import '../daily_content/daily_content_provider.dart';
@@ -387,12 +386,8 @@ class _CollageMessageCardState extends State<_CollageMessageCard> {
     return Container(
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkCard : AppColors.lightCream,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: AppColors.champagneGold.withValues(alpha: isDark ? 0.35 : 0.55),
-          width: 1.2,
-        ),
-        boxShadow: AppShadows.softCard(theme.brightness),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: scheme.outline, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -401,60 +396,37 @@ class _CollageMessageCardState extends State<_CollageMessageCard> {
             key: _pngKey,
             child: ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(21),
+                top: Radius.circular(17),
               ),
               child: Container(
                 color: isDark ? AppColors.darkCard : AppColors.lightCream,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPatternPainter(
-                          lineColor: accent,
-                          opacity: 0.055,
-                          cellSize: 68,
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Row(
-                            children: [
-                              Icon(item.category.icon, size: 17, color: accent),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  item.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontFamily: AppTheme.displayFontFamily,
-                                  ),
-                                ),
+                          Expanded(
+                            child: Text(
+                              item.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontFamily: AppTheme.displayFontFamily,
                               ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 9,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: accent.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(99),
-                                ),
-                                child: Text(
-                                  item.category.label,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: accent,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
+                          const SizedBox(width: 8),
+                          Text(
+                            item.category.label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: accent,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
                           if (item.imageAsset != null &&
                               item.imageAsset!.trim().isNotEmpty) ...[
                             const SizedBox(height: 10),
@@ -508,8 +480,6 @@ class _CollageMessageCardState extends State<_CollageMessageCard> {
                         ],
                       ),
                     ),
-                  ],
-                ),
               ),
             ),
           ),

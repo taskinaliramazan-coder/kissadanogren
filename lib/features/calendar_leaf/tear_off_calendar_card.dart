@@ -403,20 +403,20 @@ class _TearOffCalendarCardState extends ConsumerState<TearOffCalendarCard>
         ),
         const SizedBox(height: 10),
 
-        // Alt etkileşim çubuğu: Arka Yüzü Çevir · Sakla · Görsel Paylaş · Yaprağı Kopar
+        // Alt etkileşim çubuğu — yalın, kutusuz metin aksiyonları
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: 4,
+          runSpacing: 4,
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            OutlinedButton.icon(
+            TextButton.icon(
               key: const ValueKey<String>('calendar_flip_button'),
               onPressed: _toggleFlip,
-              style: OutlinedButton.styleFrom(
+              style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
               icon: Icon(
                 _showingBack
@@ -424,48 +424,48 @@ class _TearOffCalendarCardState extends ConsumerState<TearOffCalendarCard>
                     : Icons.flip_to_back_rounded,
                 size: 17,
               ),
-              label: Text(_showingBack ? 'Ön Yüze Dön' : 'Arka Yüzü Çevir'),
+              label: Text(_showingBack ? 'Ön Yüz' : 'Arka Yüz'),
             ),
-            OutlinedButton.icon(
+            TextButton.icon(
               key: const ValueKey<String>('calendar_save_leaf_button'),
               onPressed: () => _toggleSaveLeaf(currentLeaf),
-              style: OutlinedButton.styleFrom(
+              style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 foregroundColor: isSaved ? scheme.primary : null,
               ),
               icon: Icon(
                 isSaved
                     ? Icons.bookmark_rounded
-                    : Icons.bookmark_add_outlined,
+                    : Icons.bookmark_outline_rounded,
                 size: 17,
               ),
               label: Text(isSaved ? 'Saklandı' : 'Sakla'),
             ),
-            OutlinedButton.icon(
+            TextButton.icon(
               key: const ValueKey<String>('calendar_share_png_button'),
               onPressed: _isSharingPng ? null : () => _shareAsPng(currentLeaf),
-              style: OutlinedButton.styleFrom(
+              style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               ),
               icon: const Icon(Icons.image_outlined, size: 17),
-              label: const Text('Görsel Paylaş'),
+              label: const Text('Görsel'),
             ),
             if (dates.length > 1)
-              FilledButton.tonalIcon(
+              TextButton.icon(
                 key: const ValueKey<String>('calendar_tear_next_button'),
                 onPressed: _isTearing
                     ? null
                     : () => _tearToNextDay(dates, currentIndex),
-                style: FilledButton.styleFrom(
+                style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 ),
-                icon: const Icon(Icons.swipe_left_rounded, size: 17),
+                icon: const Icon(Icons.chevron_right_rounded, size: 18),
                 label: const Text('Yaprağı Yırt'),
               ),
           ],
@@ -519,15 +519,6 @@ class _CalendarFrontFace extends StatelessWidget {
           borderRadius: BorderRadius.circular(21),
           child: Stack(
             children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: IslamicGeometricPatternPainter(
-                    lineColor: isDark ? AppColors.champagneGoldLight : AppColors.deepSage,
-                    opacity: 0.055,
-                    cellSize: 68,
-                  ),
-                ),
-              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -801,19 +792,8 @@ class _CalendarBackFace extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(21),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: CustomPaint(
-                painter: IslamicGeometricPatternPainter(
-                  lineColor: AppColors.champagneGold,
-                  opacity: 0.06,
-                  cellSize: 74,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(18),
+        child: Padding(
+          padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -929,8 +909,6 @@ class _CalendarBackFace extends StatelessWidget {
                 ],
               ),
             ),
-          ],
-        ),
       ),
     );
   }

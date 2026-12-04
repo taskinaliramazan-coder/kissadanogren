@@ -60,7 +60,10 @@ import 'prayer_times_provider.dart';
 /// - Günün Ayeti ve Günün Hadisi özet kartları
 /// - Açılır 30 günlük çevrimdışı imsakiye
 class PrayerTimesScreen extends ConsumerStatefulWidget {
-  const PrayerTimesScreen({super.key});
+  const PrayerTimesScreen({super.key, this.compactMode = false});
+
+  /// `WorshipHubScreen` içinde yalnızca vakitler ve 30 günlük imsakiyeyi gösterir.
+  final bool compactMode;
 
   @override
   ConsumerState<PrayerTimesScreen> createState() => _PrayerTimesScreenState();
@@ -231,56 +234,58 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
             ],
           ],
 
-          const SizedBox(height: 16),
-
-          // Yırtmalı Dijital Takvim Yaprağı (Ön yüz + 3D Arka yüz + Sola yırtma + Sakla/PNG Paylaş)
-          TearOffCalendarCard(
-            todayPrayer: state.bundle?.today,
-            cityName: state.city.name,
-          ),
-          const SizedBox(height: 16),
-
-          // Günlük Manevi Seri Kartı (Takvim · Kıssa · Zikir)
-          const SpiritualStreakCard(),
-          const SizedBox(height: 16),
-
-          // Manevi Araçlar: Dualar & Ezan, Kaza Namazları, Dini Günler
-          _HomeQuickModulesRow(
-            onOpenDuas: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const DuasAndAdhanScreen(),
-              ),
-            ),
-            onOpenQada: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const QadaTrackerScreen(),
-              ),
-            ),
-            onOpenReligiousDays: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ReligiousDaysScreen(),
-              ),
-            ),
-          ),
-
-          // Ana Ekranda Günün Ayeti ve Günün Hadisi
-          if (todayAyet != null) ...[
+          if (!widget.compactMode) ...[
             const SizedBox(height: 16),
-            _HomeDailySpotlightCard(
-              key: const ValueKey<String>('home_today_ayet_card'),
-              item: todayAyet,
-              onCopy: () => _copyDailyItem(todayAyet),
-              onShare: () => _shareDailyItem(todayAyet),
+
+            // Yırtmalı Dijital Takvim Yaprağı
+            TearOffCalendarCard(
+              todayPrayer: state.bundle?.today,
+              cityName: state.city.name,
             ),
-          ],
-          if (todayHadis != null) ...[
-            const SizedBox(height: 12),
-            _HomeDailySpotlightCard(
-              key: const ValueKey<String>('home_today_hadis_card'),
-              item: todayHadis,
-              onCopy: () => _copyDailyItem(todayHadis),
-              onShare: () => _shareDailyItem(todayHadis),
+            const SizedBox(height: 16),
+
+            // Günlük Manevi Seri Kartı
+            const SpiritualStreakCard(),
+            const SizedBox(height: 16),
+
+            // Manevi Araçlar: Dualar & Ezan, Kaza Namazları, Dini Günler
+            _HomeQuickModulesRow(
+              onOpenDuas: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const DuasAndAdhanScreen(),
+                ),
+              ),
+              onOpenQada: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const QadaTrackerScreen(),
+                ),
+              ),
+              onOpenReligiousDays: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ReligiousDaysScreen(),
+                ),
+              ),
             ),
+
+            // Ana Ekranda Günün Ayeti ve Günün Hadisi
+            if (todayAyet != null) ...[
+              const SizedBox(height: 16),
+              _HomeDailySpotlightCard(
+                key: const ValueKey<String>('home_today_ayet_card'),
+                item: todayAyet,
+                onCopy: () => _copyDailyItem(todayAyet),
+                onShare: () => _shareDailyItem(todayAyet),
+              ),
+            ],
+            if (todayHadis != null) ...[
+              const SizedBox(height: 12),
+              _HomeDailySpotlightCard(
+                key: const ValueKey<String>('home_today_hadis_card'),
+                item: todayHadis,
+                onCopy: () => _copyDailyItem(todayHadis),
+                onShare: () => _shareDailyItem(todayHadis),
+              ),
+            ],
           ],
 
           // 30 Günlük Çevrimdışı İmsakiye
@@ -416,7 +421,6 @@ class _PatternCountdownHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final bool isDark = theme.brightness == Brightness.dark;
     final PrayerAtmosphere atmosphere = PrayerAtmosphere.forPrayer(
       prayer: info.currentPrayer,
       brightness: theme.brightness,
@@ -436,20 +440,11 @@ class _PatternCountdownHeroCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: atmosphere.gradientColors,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: atmosphere.borderColor),
-        boxShadow: AppShadows.softCard(theme.brightness),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(23),
-        child: CustomPaint(
-          painter: IslamicGeometricPatternPainter(
-            lineColor: accent,
-            opacity: isDark ? 0.06 : 0.07,
-            cellSize: 70,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -547,8 +542,6 @@ class _PatternCountdownHeroCard extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ),
       ),
     );
   }

@@ -87,28 +87,23 @@ abstract final class AppContrast {
   }
 }
 
-/// Katmanlı yumuşak derinlik gölgeleri (aydınlık & karanlık mod uyumlu).
+/// Katmanlı yumuşak derinlik gölgeleri (yalnızca seçili odak kartlarında çok hafif kullanılır).
 abstract final class AppShadows {
   static List<BoxShadow> softCard(Brightness brightness) {
     if (brightness == Brightness.dark) {
       return const <BoxShadow>[
         BoxShadow(
-          color: Color(0x38080F0D),
-          blurRadius: 18,
-          offset: Offset(0, 8),
+          color: Color(0x24070D0B),
+          blurRadius: 12,
+          offset: Offset(0, 4),
         ),
       ];
     }
     return const <BoxShadow>[
       BoxShadow(
-        color: Color(0x10275345),
-        blurRadius: 18,
-        offset: Offset(0, 7),
-      ),
-      BoxShadow(
-        color: Color(0x0A8C6B32),
-        blurRadius: 6,
-        offset: Offset(0, 2),
+        color: Color(0x0A275345),
+        blurRadius: 12,
+        offset: Offset(0, 4),
       ),
     ];
   }

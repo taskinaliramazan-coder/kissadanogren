@@ -6,22 +6,20 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../daily_content/daily_contents_screen.dart';
 import '../favorites/favorites_screen.dart';
-import '../prayer_times/prayer_times_screen.dart';
-import '../qibla/qibla_mosques_tab.dart';
+import '../home/kissa_home_screen.dart';
 import '../ready_messages/ready_messages_screen.dart';
-import '../religious_days/religious_days_screen.dart';
 import '../settings/settings_screen.dart';
 import '../surahs/surah_list_screen.dart';
 import '../taboo/taboo_game_screen.dart';
-import '../tasbih/tasbih_screen.dart';
+import 'worship_hub_screen.dart';
 
-/// Aktif alt sekme indeksini tutan Riverpod Notifier (5 sekme).
+/// Aktif alt sekme indeksini tutan Riverpod Notifier (4 yalın sekme).
 class SelectedTabNotifier extends Notifier<int> {
   @override
   int build() => 0;
 
   void select(int index) {
-    state = index.clamp(0, 4);
+    state = index.clamp(0, 3);
   }
 }
 
@@ -29,7 +27,7 @@ final selectedTabProvider = NotifierProvider<SelectedTabNotifier, int>(
   SelectedTabNotifier.new,
 );
 
-/// Günlük İçerikler ve Hazır Mesajları tek bir derli toplu sekmede birleştiren görünüm.
+/// Günlük Okumalar (Kıssalar, Ayetler, Hadisler, Sözler), Hazır Mesajlar ve Kıssa Tabu çatısı.
 class DailyAndMessagesHub extends StatefulWidget {
   const DailyAndMessagesHub({super.key});
 
@@ -42,69 +40,15 @@ class _DailyAndMessagesHubState extends State<DailyAndMessagesHub> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 10, 18, 4),
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 4),
           child: Column(
             children: [
-              // Öne çıkan "Kıssa Tabu" İslami Bilgi Oyunu şeridi
-              InkWell(
-                key: const ValueKey<String>('open_taboo_game_banner'),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const TabooGameScreen(),
-                    ),
-                  );
-                },
-                borderRadius: BorderRadius.circular(14),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? AppColors.darkCard
-                        : AppColors.lightCream,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: AppColors.champagneGold.withValues(alpha: 0.65),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.style_outlined,
-                        size: 20,
-                        color: AppColors.champagneGold,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          'Kıssa Tabu • İslami Bilgi Oyunu (105 Kart)',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style:
-                              Theme.of(context).textTheme.labelLarge?.copyWith(
-                                    fontFamily: AppTheme.displayFontFamily,
-                                  ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Oyna →',
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<int>(
@@ -134,6 +78,52 @@ class _DailyAndMessagesHubState extends State<DailyAndMessagesHub> {
                   },
                 ),
               ),
+              const SizedBox(height: 8),
+              // Sade tek satır Kıssa Tabu girişi (kalabalık kart/ikon yok)
+              InkWell(
+                key: const ValueKey<String>('open_taboo_game_banner'),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const TabooGameScreen(),
+                    ),
+                  );
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: scheme.outline),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Kıssa Tabu • 105 Kartlık İslami Bilgi Oyunu',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            fontFamily: AppTheme.displayFontFamily,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Oyna →',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: scheme.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -155,21 +145,19 @@ class _DailyAndMessagesHubState extends State<DailyAndMessagesHub> {
   }
 }
 
-/// Kıssadan Öğren 5 ikonlu (yazısız) minimal ana navigasyon kabuğu:
-/// 0) Ana Sayfa (Vakitler & Günlük Akış)
-/// 1) Kıble & Camiler
-/// 2) Sureler (114 Sure)
-/// 3) Zikirmatik
-/// 4) Günlük İçerikler & Hazır Mesajlar
+/// Kıssadan Öğren — 4 yalın, yazısız, editoryal ana sekme kabuğu:
+/// 0) Kıssadan Öğren (Bugün: Takvim Yaprağı, Günün Kıssası & Keşfet)
+/// 1) Kur’an-ı Kerim (114 Sure Dizini)
+/// 2) Okumalar (Ayet · Hadis · Söz · Kıssa · Hazır Mesajlar · Kıssa Tabu)
+/// 3) Vakit & Kıble (Namaz Vakitleri · Seccade Kıble · Camiler · Zikir)
 class MainShell extends ConsumerWidget {
   const MainShell({super.key});
 
   static const List<String> tabTitles = <String>[
     'Kıssadan Öğren',
-    'Kıble & Camiler',
-    'Sureler',
-    'Zikirmatik',
-    'Günlük Okumalar',
+    'Kur’an-ı Kerim',
+    'Okumalar',
+    'Vakit & Kıble',
   ];
 
   @override
@@ -182,31 +170,29 @@ class MainShell extends ConsumerWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
 
-    const List<Widget> pages = <Widget>[
-      PrayerTimesScreen(
-        key: ValueKey<String>('tab_prayer_times'),
+    final List<Widget> pages = <Widget>[
+      KissaHomeScreen(
+        key: const ValueKey<String>('tab_kissa_home'),
+        onOpenWorshipTab: () => ref.read(selectedTabProvider.notifier).select(3),
+        onOpenQuranTab: () => ref.read(selectedTabProvider.notifier).select(1),
       ),
-      QiblaMosquesTab(
-        key: ValueKey<String>('tab_qibla_mosques'),
-      ),
-      SurahListScreen(
+      const SurahListScreen(
         key: ValueKey<String>('tab_surahs'),
       ),
-      TasbihScreen(
-        key: ValueKey<String>('tab_tasbih'),
-        embedded: true,
-      ),
-      DailyAndMessagesHub(
+      const DailyAndMessagesHub(
         key: ValueKey<String>('tab_daily_hub'),
+      ),
+      const WorshipHubScreen(
+        key: ValueKey<String>('tab_worship_hub'),
       ),
     ];
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 16,
+        titleSpacing: 18,
         title: Row(
           children: [
-            const BrandLogo(size: 26),
+            const BrandLogo(size: 24),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -219,21 +205,9 @@ class MainShell extends ConsumerWidget {
         ),
         actions: <Widget>[
           IconButton(
-            key: const ValueKey<String>('quick_action_religious_days'),
-            tooltip: 'Dini Gün ve Geceler',
-            icon: const Icon(Icons.nights_stay_outlined),
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const ReligiousDaysScreen(),
-                ),
-              );
-            },
-          ),
-          IconButton(
             key: const ValueKey<String>('quick_action_favorites'),
             tooltip: 'Favoriler',
-            icon: const Icon(Icons.bookmark_outline_rounded),
+            icon: const Icon(Icons.bookmark_outline_rounded, size: 22),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -245,7 +219,7 @@ class MainShell extends ConsumerWidget {
           IconButton(
             key: const ValueKey<String>('quick_action_settings'),
             tooltip: 'Ayarlar',
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(Icons.settings_outlined, size: 22),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -254,7 +228,7 @@ class MainShell extends ConsumerWidget {
               );
             },
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 6),
         ],
       ),
       body: IndexedStack(
@@ -273,39 +247,33 @@ class MainShell extends ConsumerWidget {
           showSelectedLabels: false,
           showUnselectedLabels: false,
           type: BottomNavigationBarType.fixed,
-          iconSize: 25,
+          iconSize: 24,
           onTap: (int index) =>
               ref.read(selectedTabProvider.notifier).select(index),
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
               activeIcon: Icon(Icons.home_rounded),
-              label: 'Ana Sayfa',
-              tooltip: 'Ana Sayfa',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.explore_outlined),
-              activeIcon: Icon(Icons.explore_rounded),
-              label: 'Kıble & Camiler',
-              tooltip: 'Kıble & Camiler',
+              label: 'Bugün',
+              tooltip: 'Bugün',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.menu_book_outlined),
               activeIcon: Icon(Icons.menu_book_rounded),
-              label: 'Sureler',
-              tooltip: 'Sureler',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.grain_rounded),
-              activeIcon: Icon(Icons.toll_rounded),
-              label: 'Zikirmatik',
-              tooltip: 'Zikirmatik',
+              label: 'Kur’an-ı Kerim',
+              tooltip: 'Kur’an-ı Kerim',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.auto_stories_outlined),
               activeIcon: Icon(Icons.auto_stories_rounded),
-              label: 'Günlük Okumalar',
-              tooltip: 'Günlük Okumalar ve Mesajlar',
+              label: 'Okumalar',
+              tooltip: 'Okumalar',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.explore_outlined),
+              activeIcon: Icon(Icons.explore_rounded),
+              label: 'Vakit & Kıble',
+              tooltip: 'Vakit & Kıble',
             ),
           ],
         ),
