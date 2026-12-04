@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/notifications/notification_provider.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../daily_content/daily_contents_screen.dart';
 import '../favorites/favorites_screen.dart';
@@ -11,6 +12,7 @@ import '../ready_messages/ready_messages_screen.dart';
 import '../religious_days/religious_days_screen.dart';
 import '../settings/settings_screen.dart';
 import '../surahs/surah_list_screen.dart';
+import '../taboo/taboo_game_screen.dart';
 import '../tasbih/tasbih_screen.dart';
 
 /// Aktif alt sekme indeksini tutan Riverpod Notifier (5 sekme).
@@ -44,26 +46,95 @@ class _DailyAndMessagesHubState extends State<DailyAndMessagesHub> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 10, 18, 4),
-          child: SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<int>(
-              key: const ValueKey<String>('daily_messages_segmented'),
-              showSelectedIcon: false,
-              segments: const <ButtonSegment<int>>[
-                ButtonSegment<int>(
-                  value: 0,
-                  label: Text('Günlük Okumalar'),
+          child: Column(
+            children: [
+              // Öne çıkan "Kıssa Tabu" İslami Bilgi Oyunu şeridi
+              InkWell(
+                key: const ValueKey<String>('open_taboo_game_banner'),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const TabooGameScreen(),
+                    ),
+                  );
+                },
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.darkCard
+                        : AppColors.lightCream,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppColors.champagneGold.withValues(alpha: 0.65),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.style_outlined,
+                        size: 20,
+                        color: AppColors.champagneGold,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Kıssa Tabu • İslami Bilgi Oyunu (105 Kart)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    fontFamily: AppTheme.displayFontFamily,
+                                  ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Oyna →',
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                    ],
+                  ),
                 ),
-                ButtonSegment<int>(
-                  value: 1,
-                  label: Text('Hazır Mesajlar'),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<int>(
+                  key: const ValueKey<String>('daily_messages_segmented'),
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<int>>[
+                    ButtonSegment<int>(
+                      value: 0,
+                      label: Text(
+                        'Günlük Okumalar',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    ButtonSegment<int>(
+                      value: 1,
+                      label: Text(
+                        'Hazır Mesajlar',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                  selected: <int>{_section},
+                  onSelectionChanged: (Set<int> selected) {
+                    setState(() => _section = selected.first);
+                  },
                 ),
-              ],
-              selected: <int>{_section},
-              onSelectionChanged: (Set<int> selected) {
-                setState(() => _section = selected.first);
-              },
-            ),
+              ),
+            ],
           ),
         ),
         Expanded(

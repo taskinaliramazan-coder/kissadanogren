@@ -1,7 +1,11 @@
 package com.kissadanogren.app
 
+import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -12,6 +16,9 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlin.random.Random
 
 class MainActivity : FlutterActivity() {
     private val shareChannelName = "com.kissadanogren/share"
@@ -65,8 +72,13 @@ class MainActivity : FlutterActivity() {
                                 "$packageName.fileprovider",
                                 file
                             )
+                            val mimeType = if (fileName.lowercase(Locale.ROOT).endsWith(".png")) {
+                                "image/png"
+                            } else {
+                                "image/jpeg"
+                            }
                             val intent = Intent(Intent.ACTION_SEND).apply {
-                                type = "image/jpeg"
+                                type = mimeType
                                 putExtra(Intent.EXTRA_STREAM, uri)
                                 if (!text.isNullOrBlank()) {
                                     putExtra(Intent.EXTRA_TEXT, text)
@@ -112,6 +124,11 @@ class MainActivity : FlutterActivity() {
 
                 "stop" -> {
                     stopAllAudio()
+                    result.success(true)
+                }
+
+                "playPaperTear" -> {
+                    playSoftPaperTear()
                     result.success(true)
                 }
 
@@ -233,6 +250,59 @@ class MainActivity : FlutterActivity() {
                     notifyPlaybackCompleted()
                 }
             }
+        }
+    }
+
+    private fun playSoftPaperTear() {
+        try {
+            val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null && audioManager.ringerMode != AudioManager.RINGER_MODE_NORMAL) {
+                return
+            }
+            Thread {
+                try {
+                    val sampleRate = 22050
+                    val durationMs = 210
+                    val numSamples = (sampleRate * durationMs) / 1000
+                    val pcm = ShortArray(numSamples)
+                    var prev = 0.0
+                    val rng = Random(System.nanoTime())
+                    for (i in 0 until numSamples) {
+                        val t = i.toDouble() / numSamples
+                        val env = sin(PI * t) * (1.0 - 0.35 * t)
+                        val white = rng.nextDouble(-1.0, 1.0)
+                        // Yumuşak yüksek geçişli kağıt hışırtısı
+                        val crisp = (white - 0.55 * prev)
+                        prev = white
+                        val sample = (crisp * env * 4200.0).toInt().coerceIn(-32767, 32767)
+                        pcm[i] = sample.toShort()
+                    }
+                    val track = AudioTrack.Builder()
+                        .setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build()
+                        )
+                        .setAudioFormat(
+                            AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build()
+                        )
+                        .setBufferSizeInBytes(pcm.size * 2)
+                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .build()
+                    track.write(pcm, 0, pcm.size)
+                    track.play()
+                    Thread.sleep(durationMs.toLong() + 40L)
+                    track.stop()
+                    track.release()
+                } catch (_: Exception) {
+                }
+            }.start()
+        } catch (_: Exception) {
         }
     }
 

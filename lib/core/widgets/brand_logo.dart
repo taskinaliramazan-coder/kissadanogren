@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Kıssadan Öğren resmi "Açık Yaprak" logo sembolü.
+/// Kıssadan Öğren resmi "Rahle" (Altın Oran) logo sembolü.
 /// Aydınlık ve karanlık temaya otomatik uyum sağlar.
 class BrandLogo extends StatelessWidget {
   const BrandLogo({

@@ -101,6 +101,15 @@ class PlatformContentAudioService implements ContentAudioService {
       // Sessizce yoksay
     }
   }
+
+  /// Takvim yaprağı koparılırken yumuşak kağıt yırtılma sesi çalar (sessiz modda susar).
+  static Future<void> playPaperTearSound() async {
+    try {
+      await _channel.invokeMethod<bool>('playPaperTear');
+    } catch (_) {
+      // Test veya desteklenmeyen platformda sessizce geçer
+    }
+  }
 }
 
 final contentAudioServiceProvider = Provider<ContentAudioService>(

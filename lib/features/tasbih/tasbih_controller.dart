@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
 import '../../core/time/clock_provider.dart';
+import '../streak/spiritual_streak_provider.dart';
 import 'tasbih_feedback_service.dart';
 import 'tasbih_models.dart';
 
@@ -171,6 +172,14 @@ class TasbihController extends Notifier<TasbihState> {
       await feedback.onTargetCompleted(mode);
     } else {
       await feedback.onStep(mode);
+    }
+
+    try {
+      await ref
+          .read(spiritualStreakProvider.notifier)
+          .recordActivity(SpiritualActivity.zikir);
+    } catch (_) {
+      // Seri kaydı zikir sayacını asla engellemez.
     }
   }
 

@@ -11,6 +11,11 @@ abstract final class AppColors {
   static const Color sandCream = Color(0xFFF3EFE5); // Kum / Krem
   static const Color lightCream = Color(0xFFFCFBF7); // Açık Krem
 
+  // Mat şampanya altını vurgu katmanı (tezhip & takvim çerçeveleri)
+  static const Color champagneGold = Color(0xFFC9A86A);
+  static const Color champagneGoldLight = Color(0xFFE2C891);
+  static const Color champagneGoldDeep = Color(0xFF8C6B32);
+
   // Aydınlık yardımcı tokenlar (WCAG AA >= 4.5:1)
   static const Color lightMutedText = Color(0xFF3A5F52);
   static const Color lightBorder = Color(0xFFD6DDD7);
@@ -82,10 +87,37 @@ abstract final class AppContrast {
   }
 }
 
+/// Katmanlı yumuşak derinlik gölgeleri (aydınlık & karanlık mod uyumlu).
+abstract final class AppShadows {
+  static List<BoxShadow> softCard(Brightness brightness) {
+    if (brightness == Brightness.dark) {
+      return const <BoxShadow>[
+        BoxShadow(
+          color: Color(0x38080F0D),
+          blurRadius: 18,
+          offset: Offset(0, 8),
+        ),
+      ];
+    }
+    return const <BoxShadow>[
+      BoxShadow(
+        color: Color(0x10275345),
+        blurRadius: 18,
+        offset: Offset(0, 7),
+      ),
+      BoxShadow(
+        color: Color(0x0A8C6B32),
+        blurRadius: 6,
+        offset: Offset(0, 2),
+      ),
+    ];
+  }
+}
+
 /// Kıssadan Öğren Aydınlık ve Karanlık pastel tema fabrikası.
 abstract final class AppTheme {
   static const String displayFontFamily = 'Lora';
-  static const String bodyFontFamily = 'DM Sans';
+  static const String bodyFontFamily = 'Plus Jakarta Sans';
   static const String arabicFontFamily = 'Amiri';
 
   /// Gövde metinlerinde minimum 15sp kuralını garanti eden zarif tipografi ölçeği.

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,12 +7,15 @@ import '../../core/constants/turkey_cities.dart';
 import '../../core/location/city_picker_sheet.dart';
 import '../../core/sharing/share_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/islamic_pattern_painter.dart';
 import '../../core/time/clock_provider.dart';
+import '../calendar_leaf/tear_off_calendar_card.dart';
 import '../daily_content/content_models.dart';
 import '../daily_content/daily_content_provider.dart';
 import '../prayers_duas/duas_and_adhan_screen.dart';
 import '../qada/qada_tracker_screen.dart';
 import '../religious_days/religious_days_screen.dart';
+import '../streak/spiritual_streak_provider.dart';
 import 'prayer_times_models.dart';
 import 'prayer_times_provider.dart';
 
@@ -231,6 +233,17 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
 
           const SizedBox(height: 16),
 
+          // Yırtmalı Dijital Takvim Yaprağı (Ön yüz + 3D Arka yüz + Sola yırtma + Sakla/PNG Paylaş)
+          TearOffCalendarCard(
+            todayPrayer: state.bundle?.today,
+            cityName: state.city.name,
+          ),
+          const SizedBox(height: 16),
+
+          // Günlük Manevi Seri Kartı (Takvim · Kıssa · Zikir)
+          const SpiritualStreakCard(),
+          const SizedBox(height: 16),
+
           // Manevi Araçlar: Dualar & Ezan, Kaza Namazları, Dini Günler
           _HomeQuickModulesRow(
             onOpenDuas: () => Navigator.of(context).push(
@@ -404,34 +417,36 @@ class _PatternCountdownHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final bool isDark = theme.brightness == Brightness.dark;
-    final Color bgStart = isDark ? const Color(0xFF1A2924) : AppColors.deepSage;
-    final Color bgEnd =
-        isDark ? const Color(0xFF13201C) : const Color(0xFF1E4337);
-    final Color fg = AppColors.lightCream;
-    final Color mutedFg = AppColors.sandCream.withValues(alpha: 0.86);
-    final Color accent = AppColors.mintGreen;
+    final PrayerAtmosphere atmosphere = PrayerAtmosphere.forPrayer(
+      prayer: info.currentPrayer,
+      brightness: theme.brightness,
+    );
+    final Color fg = atmosphere.foregroundColor;
+    final Color mutedFg = atmosphere.mutedForegroundColor;
+    final Color accent = atmosphere.accentColor;
 
     final String nextHour =
         '${info.nextPrayerDateTime.hour.toString().padLeft(2, '0')}:'
         '${info.nextPrayerDateTime.minute.toString().padLeft(2, '0')}';
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: <Color>[bgStart, bgEnd],
-          ),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.sage,
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: atmosphere.gradientColors,
         ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: atmosphere.borderColor),
+        boxShadow: AppShadows.softCard(theme.brightness),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(23),
         child: CustomPaint(
-          painter: _IslamicPatternPainter(
-            color: accent.withValues(alpha: isDark ? 0.10 : 0.14),
+          painter: IslamicGeometricPatternPainter(
+            lineColor: accent,
+            opacity: isDark ? 0.06 : 0.07,
+            cellSize: 70,
           ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
@@ -537,69 +552,6 @@ class _PatternCountdownHeroCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// İnce, zarif 8 köşeli İslami yıldız ve kemer filigran deseni.
-class _IslamicPatternPainter extends CustomPainter {
-  const _IslamicPatternPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
-
-    // Sağ üstte zarif 8 köşeli geometrik yıldız motifi
-    final Offset starCenter = Offset(size.width - 34, 42);
-    _drawEightPointStar(canvas, starCenter, 58, stroke);
-    _drawEightPointStar(canvas, starCenter, 34, stroke);
-    canvas.drawCircle(starCenter, 72, stroke);
-
-    // Sol altta yumuşak kemer arkı
-    final Path arch = Path()
-      ..addArc(
-        Rect.fromCircle(
-          center: Offset(28, size.height + 24),
-          radius: 92,
-        ),
-        -math.pi,
-        math.pi,
-      );
-    canvas.drawPath(arch, stroke);
-  }
-
-  void _drawEightPointStar(
-    Canvas canvas,
-    Offset center,
-    double radius,
-    Paint paint,
-  ) {
-    for (int rot = 0; rot < 2; rot++) {
-      final double offsetAngle = rot * (math.pi / 4);
-      final Path square = Path();
-      for (int i = 0; i < 4; i++) {
-        final double angle = offsetAngle + (i * math.pi / 2);
-        final Offset pt = Offset(
-          center.dx + math.cos(angle) * radius,
-          center.dy + math.sin(angle) * radius,
-        );
-        if (i == 0) {
-          square.moveTo(pt.dx, pt.dy);
-        } else {
-          square.lineTo(pt.dx, pt.dy);
-        }
-      }
-      square.close();
-      canvas.drawPath(square, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _IslamicPatternPainter oldDelegate) =>
-      oldDelegate.color != color;
 }
 
 /// İmsak → Yatsı yana doğru (yatay) sıralı minimal namaz vakti şeridi.

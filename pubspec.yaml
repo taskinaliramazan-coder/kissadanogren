@@ -46,6 +46,7 @@ flutter:
   assets:
     - assets/data/fallback_content.json
     - assets/data/semantic_index.json
+    - assets/data/islamic_taboo_cards.json
     - assets/images/messages/
     - assets/audio/kissa/
     - assets/icon/app_logo.png
