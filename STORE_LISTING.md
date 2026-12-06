@@ -1,6 +1,6 @@
 # Google Play Mağaza Listeleme & Veri Güvenliği Taslağı — Kıssadan Öğren
 
-Bu dosya, **Kıssadan Öğren** (`com.kissadanogren.app`, sürüm `1.0.0+1`) uygulamasının Google Play Console mağaza sayfası ve Veri Güvenliği (Data Safety) formu için hazırlanmış Türkçe taslaktır.
+Bu dosya, **Kıssadan Öğren** (`com.kissadanogren.app`, sürüm `1.1.0+3`) uygulamasının Google Play Console mağaza sayfası ve Veri Güvenliği (Data Safety) formu için hazırlanmış Türkçe taslaktır.
 
 ---
 
@@ -10,8 +10,8 @@ Bu dosya, **Kıssadan Öğren** (`com.kissadanogren.app`, sürüm `1.0.0+1`) uyg
 | --- | --- |
 | **Uygulama Adı** (`<= 30 karakter`) | `Kıssadan Öğren` *(14 karakter)* |
 | **Paket / Bundle Kimliği** | `com.kissadanogren.app` |
-| **Sürüm** | `1.0.0+1` |
-| **Varsayılan Dil** | Türkçe (`tr-TR`) |
+| **Sürüm** | `1.1.0+3` |
+| **Varsayılan Dil** | Türkçe (`tr-TR`) + İngilizce, Almanca, Arapça (RTL) |
 | **Kategori** | Yaşam Tarzı (`Lifestyle`) |
 | **Etiketler (Tags)** | Namaz Vakitleri, Kıble, Zikirmatik, İslami Yaşam, Günlük Ayet ve Hadis |
 | **Ücretlendirme** | %100 Ücretsiz — Uygulama içi satın alma yok, reklam yok |
@@ -50,11 +50,14 @@ Türkiye'nin 81 ili için Diyanet hesaplama yöntemiyle (method=13) aylık namaz
 • Seccade Görünümlü Kıble Pusulası ve Yakındaki Camiler
 Mihraplı seccade pusulasıyla kıble yönünü hassas biçimde gösterir, hizalandığında hafif titreşimle uyarır; pusula sensörü olmayan cihazlarda dahi gerçek kuzeye göre kıble açısını sunar. İsteğe bağlı olarak 5 km yarıçap içindeki camileri OpenStreetMap haritası üzerinde görüntüleyip tek dokunuşla yol tarifi alabilirsiniz.
 
-• 114 Sure Dizini, Dualar, Ezanlar ve Kaza Namazı Takibi
-Kur'an-ı Kerim'in 114 suresini Mekkî/Medenî ayrımı ve Türkçe aramayla listeleyip Diyanet Mushaf'ına tek dokunuşla ulaşabilir; günlük sahih duaları, ezan/kamet metinlerini okuyabilir, kaza namazlarınızı yıl/ay/gün hesabıyla cihazınızda güvenle takip edebilirsiniz.
+• 114 Sure Uygulama İçi Kur'an-ı Kerim, 30 Cüz Hatim ve Kıssa Kütüphanesi
+Kur'an-ı Kerim'in 114 suresini hiçbir dış siteye yönlendirmeden doğrudan uygulama içinde Amiri Arapça metin, Diyanet meali ve 3 okuyucu seçeneğiyle okuyup dinleyebilir; 30 Cüz Hatim takibi yapabilirsiniz. Kıssa Kütüphanesi'nde 6 kategori, Hâl Rehberi, 3 okuma modu, 3 Hisse, mini testler ve Tefekkür Notu ile kalıcı öğrenme elde edersiniz.
 
-• Dini Gün ve Geceler Takvimi
-2026–2027 Diyanet takvimine göre kandil, bayram ve mübarek günleri kalan gün sayacıyla her an elinizin altında tutar.
+• 7 Modüllü Oyun & Öğrenme Merkezi (Elif-Ba, İlmihal, Minik Kâşifler, Namaz, Kızma Birader, Tarih, Tabu)
+Diyanet uyumlu 28 harfli Elif-Ba akademisi, Dinimi Öğreniyorum, %100 reklamsız çocuk köşesi Minik Kâşifler, adım adım Erkek/Kadın Namaz Öğren rehberi, Bilgili Kızma Birader, 4 kademeli Dini Tarih Yolculuğu ve 105 kartlı Kıssa Tabu tek çatı altında çevrimdışı çalışır.
+
+• 2026–2030+ Dini Günler, İyilik Bahçesi, Zekât Hesaplayıcı ve Ana Ekran Widget'ı
+Çok yıllık Diyanet takvimi, PNG Tebrik Kartı Stüdyosu, günlük sadaka takibiyle büyüyen İyilik Bahçesi, Diyanet 80,18 gr nisaplı Zekât/Fitre hesaplayıcı, JSON yedekleme ve Android ana ekran vakit widget'ı her an elinizin altındadır.
 
 • Kalıcı Zikirmatik
 Hedef belirleyerek zikirlerinizi takip edebilir, sesli, titreşimli veya sessiz modlar arasında geçiş yapabilirsiniz. Sayaçlarınız yalnızca cihazınızda güvenle saklanır.

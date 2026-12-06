@@ -12,6 +12,7 @@ import '../../core/widgets/persistent_mini_player.dart';
 import '../alarm/alarm_hub_screen.dart';
 import '../calendar_leaf/tear_off_calendar_card.dart';
 import '../favorites/favorites_screen.dart';
+import '../games/games_hub_screen.dart';
 import '../home_vakit/home_vakit_screen.dart';
 import '../kissa/kissa_library_screen.dart';
 import '../mosques/nearby_mosques_view.dart';
@@ -21,7 +22,6 @@ import '../qibla/qibla_compass_view.dart';
 import '../religious_days/religious_days_screen.dart';
 import '../settings/settings_screen.dart';
 import '../surahs/surah_list_screen.dart';
-import '../taboo/taboo_game_screen.dart';
 import '../tasbih/tasbih_hub_screen.dart';
 
 /// Aktif alt sekme indeksini tutan Riverpod Notifier (6 kesin sekme: 0..5).
@@ -138,7 +138,7 @@ class _MainShellState extends ConsumerState<MainShell> {
         todayPrayer: todayPrayer,
         cityName: prayerState.city.name,
       ),
-      const _GamesPreviewTab(key: ValueKey<String>('tab_games')),
+      const GamesHubScreen(key: ValueKey<String>('tab_games')),
       const _QiblaHubTab(key: ValueKey<String>('tab_qibla')),
       const TasbihHubScreen(
         key: ValueKey<String>('tab_tasbih'),
@@ -549,29 +549,6 @@ class _QiblaHubTabState extends State<_QiblaHubTab> {
           child: _section == 0
               ? const QiblaCompassView()
               : const NearbyMosquesView(),
-        ),
-      ],
-    );
-  }
-}
-
-class _GamesPreviewTab extends StatelessWidget {
-  const _GamesPreviewTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Card(
-          child: ListTile(
-            title: const Text('Kıssa Tabu'),
-            subtitle: const Text('105 Kartlık İslami Bilgi Oyunu'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const TabooGameScreen()),
-            ),
-          ),
         ),
       ],
     );

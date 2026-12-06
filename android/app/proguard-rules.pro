@@ -48,6 +48,9 @@
 -keep class com.hemanthraj.fluttercompass.** { *; }
 -keep class io.flutter.plugins.urllauncher.** { *; }
 
-# 7. Kotlin Coroutines / Desugaring uyumluluğu
+# 7. Uygulama yerel Kotlin bileşenleri (MainActivity & PrayerHomeWidgetProvider)
+-keep class com.kissadanogren.app.** { *; }
+
+# 8. Kotlin Coroutines / Desugaring uyumluluğu
 -dontwarn kotlinx.coroutines.**
 -dontwarn java.lang.invoke.StringConcatFactory
