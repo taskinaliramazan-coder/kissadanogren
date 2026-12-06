@@ -311,19 +311,36 @@ class _DaysAndCalendarPageState extends ConsumerState<_DaysAndCalendarPage> {
             ),
             Expanded(
               child: _section == 0
-                  ? ListView(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        AppTheme.pageHorizontalPadding,
-                        8,
-                        AppTheme.pageHorizontalPadding,
-                        24,
-                      ),
-                      children: [
-                        TearOffCalendarCard(
-                          todayPrayer: prayerState.bundle?.today,
-                          cityName: prayerState.city.name,
-                        ),
-                      ],
+                  ? Builder(
+                      builder: (BuildContext context) {
+                        final DateTime now = ref.watch(clockProvider)();
+                        final int hijriOffset =
+                            ref.watch(hijriOffsetDaysProvider);
+                        final DailyPrayerTimes resolvedToday =
+                            prayerState.bundle?.today ??
+                                OfflinePrayerService.calculateRange(
+                                  cityName: prayerState.city.name,
+                                  latitude: prayerState.city.latitude,
+                                  longitude: prayerState.city.longitude,
+                                  startDate: now,
+                                  days: 1,
+                                  hijriOffsetDays: hijriOffset,
+                                ).first;
+                        return ListView(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            AppTheme.pageHorizontalPadding,
+                            8,
+                            AppTheme.pageHorizontalPadding,
+                            24,
+                          ),
+                          children: [
+                            TearOffCalendarCard(
+                              todayPrayer: resolvedToday,
+                              cityName: prayerState.city.name,
+                            ),
+                          ],
+                        );
+                      },
                     )
                   : const ReligiousDaysScreen(embedded: true),
             ),
@@ -395,22 +412,26 @@ class MonthlyImsakiyeScreen extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // Tablo başlığı
+            // Sabit sütun başlıkları (Tarih | İmsak | Güneş | Öğle | İkindi | Akşam | Yatsı)
             Container(
+              key: const ValueKey<String>('imsakiye_header_row'),
               color: isDark
                   ? AppColors.darkSoftSurface
                   : AppColors.lightSoftSurface,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
               child: Row(
                 children: [
                   SizedBox(
-                    width: 64,
+                    width: 82,
                     child: Text(
                       l10n.t('imsakiyeColumnDate'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
+                        color: isDark
+                            ? AppColors.darkInkText
+                            : AppColors.lapisPrimary,
                       ),
                     ),
                   ),
@@ -423,7 +444,10 @@ class MonthlyImsakiyeScreen extends ConsumerWidget {
                           maxLines: 1,
                           textAlign: TextAlign.center,
                           style: theme.textTheme.labelSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
+                            color: isDark
+                                ? AppColors.darkInkText
+                                : AppColors.lapisPrimary,
                           ),
                         ),
                       ),
@@ -441,35 +465,54 @@ class MonthlyImsakiyeScreen extends ConsumerWidget {
                   final DailyPrayerTimes d = days[index];
                   final bool isToday = d.dateKey == todayKey;
                   final DateTime dt = parseDateKey(d.dateKey);
-                  final Color brass = isDark
-                      ? AppColors.matteBrassDark
-                      : AppColors.matteBrass;
+                  final Color petrol = isDark
+                      ? AppColors.aegeanPetrolDark
+                      : AppColors.aegeanPetrol;
 
                   return Container(
-                    color: isToday
-                        ? brass.withValues(alpha: isDark ? 0.16 : 0.12)
-                        : Colors.transparent,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 11,
+                    key: isToday
+                        ? const ValueKey<String>('imsakiye_today_row')
+                        : ValueKey<String>('imsakiye_row_$index'),
+                    decoration: BoxDecoration(
+                      color: isToday
+                          ? petrol.withValues(alpha: isDark ? 0.24 : 0.13)
+                          : Colors.transparent,
+                      border: isToday
+                          ? BorderDirectional(
+                              start: BorderSide(color: petrol, width: 3.5),
+                            )
+                          : null,
+                    ),
+                    padding: EdgeInsetsDirectional.fromSTEB(
+                      isToday ? 8.5 : 12,
+                      11,
+                      12,
+                      11,
                     ),
                     child: Row(
                       children: [
                         SizedBox(
-                          width: 64,
-                          child: Text(
-                            formatLocalizedShortDay(context, dt),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              fontWeight:
-                                  isToday ? FontWeight.w800 : FontWeight.w600,
-                              color: isToday
-                                  ? (isDark
-                                      ? AppColors.matteBrassDark
-                                      : AppColors.lapisPrimary)
-                                  : theme.colorScheme.onSurface,
-                              fontFeatures: AppTheme.tabularFigures,
+                          width: 82,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              formatLocalizedImsakiyeDate(
+                                context,
+                                dt,
+                                language: l10n.language,
+                              ),
+                              maxLines: 1,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                fontWeight:
+                                    isToday ? FontWeight.w800 : FontWeight.w600,
+                                color: isToday
+                                    ? (isDark
+                                        ? AppColors.darkAccent
+                                        : AppColors.aegeanPetrol)
+                                    : theme.colorScheme.onSurface,
+                                fontFeatures: AppTheme.tabularFigures,
+                              ),
                             ),
                           ),
                         ),
@@ -485,7 +528,11 @@ class MonthlyImsakiyeScreen extends ConsumerWidget {
                                   fontWeight: isToday
                                       ? FontWeight.w800
                                       : FontWeight.w500,
-                                  color: theme.colorScheme.onSurface,
+                                  color: isToday
+                                      ? (isDark
+                                          ? AppColors.darkInkText
+                                          : AppColors.lapisPrimary)
+                                      : theme.colorScheme.onSurface,
                                   fontFeatures: AppTheme.tabularFigures,
                                 ),
                               ),

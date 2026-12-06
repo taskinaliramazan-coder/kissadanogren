@@ -3,10 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_l10n.dart';
 import '../../../core/services/remote_sync_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/ornate_headers.dart';
-import '../../../core/widgets/pattern_painters.dart';
+import '../../../core/widgets/app_ui_components.dart';
+import '../../home_vakit/goodness_garden_provider.dart';
 
 @immutable
 class _HikmetQuestion {
@@ -55,10 +56,8 @@ const List<_HikmetQuestion> _kFallbackHikmetQuestions = <_HikmetQuestion>[
   ),
 ];
 
-/// Şartname Bölüm 5.4 — Bilgili Kızma Birader (İslami Ludo).
-///
-/// Selçuklu 4 renk paleti (Selçuklu Petrolü, Fecir Bakırı, Mat Pirinç, Adaçayı),
-/// 1 Oyuncu + 3 Bot veya 2–4 Kişi (Aynı Cihaz) modu ve 8 yıldızlı Hikmet Karesi.
+/// Bilgili Kızma Birader — Tek satır oyuncu sayısı, yön oklu / geçiş kareli tahta,
+/// `#1E875F` / `#C94040` Hikmet Karesi geri bildirimi ve İyilik Bahçesi ödülü.
 class LudoGameScreen extends ConsumerStatefulWidget {
   const LudoGameScreen({super.key});
 
@@ -72,25 +71,25 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
 
   final math.Random _rng = math.Random();
 
-  bool _vsBotsMode = true; // true: 1 Oyuncu + 3 Bot, false: 2-4 Kişi Aynı Cihaz
-  int _humanPlayers = 2; // aynı cihaz modunda 2..4
-  int _currentTurn = 0; // 0..3
+  bool _vsBotsMode = true;
+  int _humanPlayers = 2;
+  int _currentTurn = 0;
   int _lastDice = 1;
   bool _hasBonusRoll = false;
   int? _winnerIndex;
-  String _statusText = 'Zarı atarak yolculuğa başla! Yıldızlı kareler Hikmet sorusu açar.';
+  String _statusText =
+      'Zarı atarak yolculuğa başla! Yıldızlı kareler Hikmet sorusu açar.';
 
-  // Her oyuncunun piyon konumu (-1: yuva, 0..23: tur, 24: hedefe ulaştı)
   final List<int> _positions = <int>[0, 0, 0, 0];
   final List<bool> _shieldActive = <bool>[false, false, false, false];
   List<_HikmetQuestion> _questions = _kFallbackHikmetQuestions;
   int _questionCursor = 0;
 
   static const List<Color> _playerColors = <Color>[
-    AppColors.seljukTeal,
-    AppColors.dawnCopper,
+    AppColors.lapisPrimary,
+    AppColors.aegeanPetrol,
     AppColors.matteBrass,
-    Color(0xFF4E7A66), // Adaçayı
+    Color(0xFF8E324D),
   ];
 
   @override
@@ -142,6 +141,7 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
 
   Future<void> _rollDice() async {
     if (_winnerIndex != null) return;
+    final AppL10n l10n = AppL10n(ref.read(appLanguageProvider));
     final int roll = _rng.nextInt(6) + 1;
     final int player = _currentTurn;
     final int nextPos = math.min(_trackLength, _positions[player] + roll);
@@ -150,10 +150,10 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
       _lastDice = roll;
       _positions[player] = nextPos;
       _hasBonusRoll = false;
-      _statusText = '${_playerName(player)} $roll attı → Kare $nextPos / $_trackLength.';
+      _statusText =
+          '${_playerName(player)} $roll attı → Kare $nextPos / $_trackLength.';
     });
 
-    // Aynı karedeki korumasız rakibi başa gönder
     if (nextPos > 0 && nextPos < _trackLength) {
       for (int other = 0; other < _activePlayerCount; other++) {
         if (other != player && _positions[other] == nextPos) {
@@ -179,12 +179,24 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
         _winnerIndex = player;
         _statusText = 'Tebrikler! ${_playerName(player)} hedefe ilk ulaştı.';
       });
+      if (!_isBot(player)) {
+        await ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+              drops: 1,
+              reason: l10n.t('gameLudoTitle'),
+            );
+        if (mounted) {
+          showAppSnackBar(
+            context,
+            l10n.t('gardenRewardEarned'),
+            isSuccess: true,
+          );
+        }
+      }
       return;
     }
 
-    // Yıldızlı Hikmet Karesi (insan oyuncu için soru penceresi açılır)
     if (_hikmetSquares.contains(nextPos) && !_isBot(player)) {
-      final bool answeredCorrect = await _openHikmetDialog();
+      final bool answeredCorrect = await _openHikmetDialog(l10n);
       if (!mounted) return;
       if (answeredCorrect) {
         setState(() {
@@ -205,7 +217,6 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
     final int next = (_currentTurn + 1) % _activePlayerCount;
     setState(() => _currentTurn = next);
 
-    // Sıra Bot'taysa anında temiz bir hamle simüle edilir (asılı timer yok)
     if (_isBot(next)) {
       Future<void>.microtask(() {
         if (!mounted || _winnerIndex != null || _currentTurn != next) return;
@@ -229,7 +240,7 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
     }
   }
 
-  Future<bool> _openHikmetDialog() async {
+  Future<bool> _openHikmetDialog(AppL10n l10n) async {
     final _HikmetQuestion q = _questions[_questionCursor % _questions.length];
     _questionCursor++;
     final bool? result = await showDialog<bool>(
@@ -239,44 +250,152 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
         int? picked;
         return StatefulBuilder(
           builder: (BuildContext ctx, StateSetter setLocal) {
+            final ThemeData theme = Theme.of(ctx);
+            final bool isDark = theme.brightness == Brightness.dark;
+            final bool isRight = picked != null && picked == q.correctIndex;
+
             return AlertDialog(
-              title: const Text('Hikmet Karesi Sorusu'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(q.question),
-                  const SizedBox(height: 12),
-                  for (int i = 0; i < q.options.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton(
-                          onPressed: picked != null
-                              ? null
-                              : () => setLocal(() => picked = i),
-                          child: Text(q.options[i]),
+              title: Text(l10n.t('ludoHikmetTitle')),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(q.question, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 12),
+                    for (int i = 0; i < q.options.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Builder(
+                          builder: (BuildContext context) {
+                            final bool selected = picked == i;
+                            final bool correctOpt = i == q.correctIndex;
+                            Color bg = isDark
+                                ? AppColors.darkSoftSurface
+                                : AppColors.lightSoftSurface;
+                            Color fg = isDark
+                                ? AppColors.darkInkText
+                                : AppColors.inkText;
+                            Color border = isDark
+                                ? AppColors.darkLine
+                                : AppColors.lightLine;
+                            IconData? icon;
+
+                            if (picked != null) {
+                              if (selected && correctOpt) {
+                                bg = AppColors.success; // #1E875F
+                                border = AppColors.success;
+                                fg = Colors.white;
+                                icon = Icons.check_circle_rounded;
+                              } else if (selected && !correctOpt) {
+                                bg = AppColors.error; // #C94040
+                                border = AppColors.error;
+                                fg = Colors.white;
+                                icon = Icons.cancel_rounded;
+                              } else if (correctOpt) {
+                                bg = AppColors.success.withValues(alpha: 0.16);
+                                border = AppColors.success;
+                                fg = isDark
+                                    ? AppColors.successDark
+                                    : AppColors.success;
+                                icon = Icons.check_circle_outline_rounded;
+                              }
+                            }
+
+                            return Material(
+                              color: bg,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                                side: BorderSide(color: border, width: 1.3),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                key: ValueKey<String>('ludo_hikmet_opt_$i'),
+                                onTap: picked != null
+                                    ? null
+                                    : () => setLocal(() => picked = i),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 12,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          q.options[i],
+                                          style: theme.textTheme.bodyMedium
+                                              ?.copyWith(
+                                            color: fg,
+                                            fontWeight: (selected ||
+                                                    (picked != null &&
+                                                        correctOpt))
+                                                ? FontWeight.w700
+                                                : FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      if (icon != null) ...[
+                                        const SizedBox(width: 8),
+                                        Icon(icon, size: 20, color: fg),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
-                    ),
-                  if (picked != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      picked == q.correctIndex
-                          ? 'Doğru! ${q.note}'
-                          : 'Bilgi Notu: ${q.note}',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
+                    if (picked != null) ...[
+                      const SizedBox(height: 4),
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: (isRight ? AppColors.success : AppColors.error)
+                              .withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isRight ? AppColors.success : AppColors.error,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isRight
+                                  ? l10n.t('ludoCorrectBadge')
+                                  : l10n.t('ludoWrongBadge'),
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: isRight
+                                    ? (isDark
+                                        ? AppColors.successDark
+                                        : AppColors.success)
+                                    : (isDark
+                                        ? AppColors.darkError
+                                        : AppColors.error),
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(q.note, style: theme.textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
               actions: [
                 if (picked != null)
                   FilledButton(
-                    onPressed: () =>
-                        Navigator.of(dialogContext).pop(picked == q.correctIndex),
-                    child: const Text('Devam Et'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor:
+                          isRight ? AppColors.success : AppColors.lapisPrimary,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () => Navigator.of(dialogContext).pop(isRight),
+                    child: Text(l10n.t('onboardingContinue')),
                   ),
               ],
             );
@@ -289,6 +408,7 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
     final bool isDark = theme.brightness == Brightness.dark;
@@ -296,124 +416,155 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bilgili Kızma Birader'),
+        title: Text(l10n.t('gameLudoTitle')),
         actions: [
           IconButton(
-            tooltip: 'Yeni Oyun',
+            tooltip: l10n.t('historyReset'),
             onPressed: _resetGame,
             icon: const Icon(Icons.refresh_rounded),
           ),
         ],
       ),
-      body: ListView(
-        key: const ValueKey<String>('ludo_game_screen'),
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
-        children: [
-          const SemseBrassHeader(
-            title: 'Selçuklu Kızma Birader',
-            subtitle: '8 yıldızlı Hikmet Karesi ile ekstra zar ve koruma kalkanı',
+      body: SafeArea(
+        child: ListView(
+          key: const ValueKey<String>('ludo_game_screen'),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            10,
+            AppTheme.pageHorizontalPadding,
+            28,
           ),
-          const SizedBox(height: 10),
-          // Mod Seçici (1 Oyuncu + 3 Bot | Aynı Cihaz 2–4 Kişi)
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              ChoiceChip(
-                key: const ValueKey<String>('ludo_mode_bots'),
-                label: const Text('1 Oyuncu + 3 Bot'),
-                selected: _vsBotsMode,
-                onSelected: (_) {
-                  setState(() => _vsBotsMode = true);
-                  _resetGame();
-                },
-              ),
-              ChoiceChip(
-                key: const ValueKey<String>('ludo_mode_local'),
-                label: Text('Aynı Cihaz ($_humanPlayers Kişi)'),
-                selected: !_vsBotsMode,
-                onSelected: (_) {
-                  setState(() => _vsBotsMode = false);
-                  _resetGame();
-                },
-              ),
-              if (!_vsBotsMode)
-                for (final int count in const <int>[2, 3, 4])
-                  ChoiceChip(
-                    visualDensity: VisualDensity.compact,
-                    label: Text('$count'),
-                    selected: _humanPlayers == count,
-                    onSelected: (_) {
-                      setState(() => _humanPlayers = count);
+          children: [
+            AppSectionHeader(
+              title: l10n.t('gameLudoTitle'),
+              subtitle: l10n.t('gameLudoSubtitle'),
+            ),
+            const SizedBox(height: 12),
+
+            // 1. Satır: Mod seçici (tek satırda tam hizalı)
+            Row(
+              children: [
+                Expanded(
+                  child: _AlignedModeButton(
+                    key: const ValueKey<String>('ludo_mode_bots'),
+                    label: l10n.t('ludoVsBots'),
+                    selected: _vsBotsMode,
+                    onTap: () {
+                      setState(() => _vsBotsMode = true);
                       _resetGame();
                     },
                   ),
-            ],
-          ),
-          const SizedBox(height: 12),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _AlignedModeButton(
+                    key: const ValueKey<String>('ludo_mode_local'),
+                    label:
+                        '${l10n.t('ludoSameDevice')} ($_humanPlayers)',
+                    selected: !_vsBotsMode,
+                    onTap: () {
+                      setState(() => _vsBotsMode = false);
+                      _resetGame();
+                    },
+                  ),
+                ),
+              ],
+            ),
 
-          // Selçuklu 4 Renk Vektör Oyun Tahtası
-          TezhipFrameBox(
-            padding: const EdgeInsets.all(10),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: CustomPaint(
-                key: const ValueKey<String>('ludo_board_canvas'),
-                painter: _SeljukLudoBoardPainter(
-                  positions: _positions.take(_activePlayerCount).toList(),
-                  shields: _shieldActive.take(_activePlayerCount).toList(),
-                  playerColors: _playerColors,
-                  hikmetSquares: _hikmetSquares,
-                  trackLength: _trackLength,
-                  lineColor: scheme.outline,
-                  brassColor: brass,
-                  surfaceColor: scheme.surfaceContainerLow,
+            // 2. Satır: Aynı Cihaz seçiliyse 2 · 3 · 4 kişi TEK SATIRDA eşit genişlikte
+            if (!_vsBotsMode) ...[
+              const SizedBox(height: 8),
+              Row(
+                key: const ValueKey<String>('ludo_player_count_row'),
+                children: [
+                  for (final int count in const <int>[2, 3, 4]) ...[
+                    Expanded(
+                      child: _AlignedModeButton(
+                        key: ValueKey<String>('ludo_count_$count'),
+                        label: '$count ${l10n.t('ludoPlayersUnit')}',
+                        selected: _humanPlayers == count,
+                        compact: true,
+                        onTap: () {
+                          setState(() => _humanPlayers = count);
+                          _resetGame();
+                        },
+                      ),
+                    ),
+                    if (count != 4) const SizedBox(width: 8),
+                  ],
+                ],
+              ),
+            ],
+            const SizedBox(height: 12),
+
+            // Yön oklu & geçiş kareli İznik Lapis Ludo Oyun Tahtası
+            AppStandardCard(
+              padding: const EdgeInsets.all(10),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: CustomPaint(
+                  key: const ValueKey<String>('ludo_board_canvas'),
+                  painter: _SeljukLudoBoardPainter(
+                    positions: _positions.take(_activePlayerCount).toList(),
+                    shields: _shieldActive.take(_activePlayerCount).toList(),
+                    playerColors: _playerColors,
+                    hikmetSquares: _hikmetSquares,
+                    trackLength: _trackLength,
+                    lineColor: scheme.outline,
+                    brassColor: brass,
+                    petrolColor: isDark
+                        ? AppColors.aegeanPetrolDark
+                        : AppColors.aegeanPetrol,
+                    surfaceColor:
+                        isDark ? AppColors.nightCard : AppColors.cardSurface,
+                    startLabel: l10n.t('ludoStartLabel'),
+                    homeLabel: l10n.t('ludoHomeLabel'),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
-          // Oyuncu Durumları
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              for (int i = 0; i < _activePlayerCount; i++)
-                Chip(
-                  avatar: CircleAvatar(
-                    backgroundColor: _playerColors[i],
-                    radius: 8,
-                  ),
-                  label: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '${_playerName(i)}: ${_positions[i]}/$_trackLength',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: _currentTurn == i
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+            // Oyuncu durumları
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (int i = 0; i < _activePlayerCount; i++)
+                  Chip(
+                    avatar: CircleAvatar(
+                      backgroundColor: _playerColors[i],
+                      radius: 8,
+                    ),
+                    label: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${_playerName(i)}: ${_positions[i]}/$_trackLength',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: _currentTurn == i
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            fontFeatures: AppTheme.tabularFigures,
+                          ),
                         ),
-                      ),
-                      if (_shieldActive[i]) ...[
-                        const SizedBox(width: 4),
-                        Icon(
-                          Icons.shield_outlined,
-                          size: 14,
-                          color: _playerColors[i],
-                        ),
+                        if (_shieldActive[i]) ...[
+                          const SizedBox(width: 4),
+                          Icon(
+                            Icons.shield_outlined,
+                            size: 14,
+                            color: _playerColors[i],
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 10),
+              ],
+            ),
+            const SizedBox(height: 12),
 
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
+            AppStandardCard(
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -426,8 +577,9 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
                         height: 48,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: _playerColors[_currentTurn].withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(12),
+                          color: _playerColors[_currentTurn]
+                              .withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: _playerColors[_currentTurn],
                             width: 1.5,
@@ -436,8 +588,10 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
                         child: Text(
                           '$_lastDice',
                           style: theme.textTheme.headlineSmall?.copyWith(
+                            fontFamily: AppTheme.bodyFontFamily,
                             color: _playerColors[_currentTurn],
                             fontWeight: FontWeight.w800,
+                            fontFeatures: AppTheme.tabularFigures,
                           ),
                         ),
                       ),
@@ -445,18 +599,23 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
                       Expanded(
                         child: FilledButton.icon(
                           key: const ValueKey<String>('ludo_roll_button'),
-                          onPressed: _winnerIndex == null ? _rollDice : _resetGame,
+                          onPressed:
+                              _winnerIndex == null ? _rollDice : _resetGame,
                           icon: Icon(
                             _winnerIndex == null
                                 ? Icons.casino_rounded
                                 : Icons.replay_rounded,
                           ),
-                          label: Text(
-                            _winnerIndex == null
-                                ? (_hasBonusRoll
-                                    ? '${_playerName(_currentTurn)} · Ekstra Zar At'
-                                    : '${_playerName(_currentTurn)} · Zar At')
-                                : 'Yeniden Oyna',
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              _winnerIndex == null
+                                  ? (_hasBonusRoll
+                                      ? '${_playerName(_currentTurn)} · Ekstra Zar At'
+                                      : '${_playerName(_currentTurn)} · Zar At')
+                                  : 'Yeniden Oyna',
+                              maxLines: 1,
+                            ),
                           ),
                         ),
                       ),
@@ -465,8 +624,64 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AlignedModeButton extends StatelessWidget {
+  const _AlignedModeButton({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.compact = false,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool isDark = theme.brightness == Brightness.dark;
+    final Color activeBg =
+        isDark ? AppColors.aegeanPetrolDark : AppColors.aegeanPetrol;
+    final Color idleBg =
+        isDark ? AppColors.darkSoftSurface : AppColors.lightSoftSurface;
+    final Color idleBorder = isDark ? AppColors.darkLine : AppColors.lightLine;
+
+    return Material(
+      color: selected ? activeBg : idleBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.chipRadius),
+        side: BorderSide(color: selected ? activeBg : idleBorder),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          height: compact ? 38 : 42,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          alignment: Alignment.center,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: selected
+                    ? Colors.white
+                    : (isDark ? AppColors.darkInkText : AppColors.inkText),
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+              ),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -481,7 +696,10 @@ class _SeljukLudoBoardPainter extends CustomPainter {
     required this.trackLength,
     required this.lineColor,
     required this.brassColor,
+    required this.petrolColor,
     required this.surfaceColor,
+    required this.startLabel,
+    required this.homeLabel,
   });
 
   final List<int> positions;
@@ -491,10 +709,12 @@ class _SeljukLudoBoardPainter extends CustomPainter {
   final int trackLength;
   final Color lineColor;
   final Color brassColor;
+  final Color petrolColor;
   final Color surfaceColor;
+  final String startLabel;
+  final String homeLabel;
 
   Offset _cellCenter(int step, Size size) {
-    // 7x7 çevre halkası (24 kare)
     final double pad = size.width * 0.10;
     final double usable = size.width - pad * 2;
     final double stepLen = usable / 6;
@@ -508,79 +728,198 @@ class _SeljukLudoBoardPainter extends CustomPainter {
     return Offset(pad, pad + (24 - s) * stepLen);
   }
 
+  void _drawArrow(Canvas canvas, Offset from, Offset to, Color color) {
+    final Offset mid = Offset((from.dx + to.dx) / 2, (from.dy + to.dy) / 2);
+    final double angle = math.atan2(to.dy - from.dy, to.dx - from.dx);
+    const double head = 5.0;
+    final Path p = Path()
+      ..moveTo(mid.dx + math.cos(angle) * head, mid.dy + math.sin(angle) * head)
+      ..lineTo(
+        mid.dx + math.cos(angle + 2.4) * head,
+        mid.dy + math.sin(angle + 2.4) * head,
+      )
+      ..lineTo(
+        mid.dx + math.cos(angle - 2.4) * head,
+        mid.dy + math.sin(angle - 2.4) * head,
+      )
+      ..close();
+    canvas.drawPath(p, Paint()..color = color);
+  }
+
+  void _paintLabel(
+    Canvas canvas,
+    String text,
+    Offset center,
+    Color color,
+    double fontSize,
+  ) {
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: FontWeight.w800,
+          color: color,
+          letterSpacing: 0.2,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, Offset(center.dx - tp.width / 2, center.dy - tp.height / 2));
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
-    final double cellR = size.width * 0.058;
+    final double cellR = size.width * 0.056;
+    final Offset center = Offset(size.width / 2, size.height / 2);
 
-    // 4 köşe Selçuklu renk evi
+    // 1) Dış parkur bağlantı çizgisi + saat yönü akış okları
+    final Paint trackLine = Paint()
+      ..color = lineColor
+      ..strokeWidth = 2.0
+      ..style = PaintingStyle.stroke;
+    for (int s = 0; s < trackLength; s++) {
+      final Offset a = _cellCenter(s, size);
+      final Offset b = _cellCenter((s + 1) % trackLength, size);
+      canvas.drawLine(a, b, trackLine);
+      if (s == 0 || s == 3 || s == 9 || s == 15 || s == 21) {
+        _drawArrow(canvas, a, b, petrolColor.withValues(alpha: 0.72));
+      }
+    }
+
+    // 2) 4 köşe başlangıç evi + dış parkura geçiş köprüsü + ok
     final List<Offset> corners = <Offset>[
-      Offset(size.width * 0.28, size.height * 0.28),
-      Offset(size.width * 0.72, size.height * 0.28),
-      Offset(size.width * 0.72, size.height * 0.72),
-      Offset(size.width * 0.28, size.height * 0.72),
+      Offset(size.width * 0.29, size.height * 0.29),
+      Offset(size.width * 0.71, size.height * 0.29),
+      Offset(size.width * 0.71, size.height * 0.71),
+      Offset(size.width * 0.29, size.height * 0.71),
     ];
+    final List<int> cornerEntrySteps = const <int>[0, 6, 12, 18];
     for (int i = 0; i < 4; i++) {
+      final Offset entry = _cellCenter(cornerEntrySteps[i], size);
+      canvas.drawLine(
+        corners[i],
+        entry,
+        Paint()
+          ..color = playerColors[i].withValues(alpha: 0.45)
+          ..strokeWidth = 2.2,
+      );
+      _drawArrow(
+        canvas,
+        corners[i],
+        entry,
+        playerColors[i].withValues(alpha: 0.75),
+      );
       canvas.drawCircle(
         corners[i],
-        size.width * 0.11,
+        size.width * 0.095,
         Paint()..color = playerColors[i].withValues(alpha: 0.14),
       );
       canvas.drawCircle(
         corners[i],
-        size.width * 0.11,
+        size.width * 0.095,
         Paint()
-          ..color = playerColors[i].withValues(alpha: 0.55)
+          ..color = playerColors[i].withValues(alpha: 0.58)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4,
+          ..strokeWidth = 1.5,
       );
     }
 
-    // Merkez hedef kubbe
-    final Offset center = Offset(size.width / 2, size.height / 2);
+    // 3) Ev giriş yolu (23. kareden merkez hedef kubbeye geçiş kareleri + yön oku)
+    final Offset lastSquare = _cellCenter(23, size);
+    final Paint homeLanePaint = Paint()
+      ..color = brassColor.withValues(alpha: 0.75)
+      ..strokeWidth = 3.0;
+    canvas.drawLine(lastSquare, center, homeLanePaint);
+    for (final double t in const <double>[0.32, 0.54, 0.74]) {
+      final Offset stepPt = Offset.lerp(lastSquare, center, t)!;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: stepPt, width: 10, height: 10),
+          const Radius.circular(3),
+        ),
+        Paint()..color = brassColor.withValues(alpha: 0.30),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: stepPt, width: 10, height: 10),
+          const Radius.circular(3),
+        ),
+        Paint()
+          ..color = brassColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+    }
+    _drawArrow(
+      canvas,
+      Offset.lerp(lastSquare, center, 0.55)!,
+      center,
+      brassColor,
+    );
+
+    // 4) Merkez hedef kubbe
     canvas.drawCircle(
       center,
-      size.width * 0.10,
-      Paint()..color = brassColor.withValues(alpha: 0.22),
+      size.width * 0.11,
+      Paint()..color = brassColor.withValues(alpha: 0.24),
     );
     canvas.drawCircle(
       center,
-      size.width * 0.10,
+      size.width * 0.11,
       Paint()
         ..color = brassColor
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6,
+        ..strokeWidth = 2.0,
     );
+    _paintLabel(canvas, homeLabel, center, brassColor, size.width * 0.032);
 
-    // 24 karelik parkur
+    // 5) 24 karelik dış parkur (0 = BAŞLA, 23 = EV GEÇİŞİ, yıldızlılar = Hikmet)
     for (int s = 0; s < trackLength; s++) {
       final Offset c = _cellCenter(s, size);
+      final bool isStart = s == 0;
+      final bool isGate = s == 23;
       final bool isHikmet = hikmetSquares.contains(s);
       canvas.drawCircle(
         c,
-        cellR,
+        isStart ? cellR * 1.15 : cellR,
         Paint()
-          ..color = isHikmet
-              ? brassColor.withValues(alpha: 0.24)
-              : surfaceColor,
+          ..color = isStart
+              ? petrolColor.withValues(alpha: 0.22)
+              : (isGate
+                  ? brassColor.withValues(alpha: 0.32)
+                  : (isHikmet
+                      ? brassColor.withValues(alpha: 0.18)
+                      : surfaceColor)),
       );
       canvas.drawCircle(
         c,
-        cellR,
+        isStart ? cellR * 1.15 : cellR,
         Paint()
-          ..color = isHikmet ? brassColor : lineColor
+          ..color = isStart
+              ? petrolColor
+              : (isHikmet ? brassColor : lineColor)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = isHikmet ? 1.5 : 1.0,
+          ..strokeWidth = (isStart || isGate) ? 2.0 : (isHikmet ? 1.5 : 1.0),
       );
-      if (isHikmet) {
-        canvas.drawCircle(c, 2.5, Paint()..color = brassColor);
+      if (isStart) {
+        _paintLabel(
+          canvas,
+          startLabel.substring(0, math.min(3, startLabel.length)),
+          c,
+          petrolColor,
+          size.width * 0.024,
+        );
+      } else if (isHikmet) {
+        canvas.drawCircle(c, 2.7, Paint()..color = brassColor);
       }
     }
 
-    // Oyuncu piyonları
+    // 6) Oyuncu piyonları
     for (int i = 0; i < positions.length; i++) {
       final Offset base = _cellCenter(positions[i], size);
-      final double dx = (i.isEven ? -1 : 1) * 5.0;
-      final double dy = (i < 2 ? -1 : 1) * 5.0;
+      final double dx = (i.isEven ? -1 : 1) * 5.2;
+      final double dy = (i < 2 ? -1 : 1) * 5.2;
       final Offset p = base + Offset(dx, dy);
       if (shields[i]) {
         canvas.drawCircle(

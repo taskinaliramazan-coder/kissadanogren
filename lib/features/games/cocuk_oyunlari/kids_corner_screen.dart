@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_player_service.dart';
 import '../../../core/config/ad_config.dart';
+import '../../../core/l10n/app_l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_ui_components.dart';
 import '../../../core/widgets/custom_icons.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
+import '../../home_vakit/goodness_garden_provider.dart';
 
 /// Çocuk Oyunları (Minik Kâşifler) — %100 Reklamsız, Sıfır Yapay Ses!
 /// Hafıza kartlarında gerçek insan Arapça harf telaffuzu + akustik tını;
@@ -29,19 +32,58 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
   final List<int> _flippedIndices = <int>[];
   int _moves = 0;
 
-  // 2) Resimli Abdest Sıralama Yapbozu (6 adım)
-  static const List<({int order, String title, IconData icon})> _abdestSteps =
-      <({int order, String title, IconData icon})>[
-    (order: 0, title: 'Niyet & Elleri Yıka', icon: Icons.clean_hands_rounded),
-    (order: 1, title: 'Ağza Su Ver (3 Kez)', icon: Icons.water_drop_rounded),
-    (order: 2, title: 'Burna Su Çek (3 Kez)', icon: Icons.air_rounded),
-    (order: 3, title: 'Yüzü Yıka (Farz)', icon: Icons.face_retouching_natural_rounded),
-    (order: 4, title: 'Kolları Dirseğe Kadar Yıka', icon: Icons.accessibility_new_rounded),
-    (order: 5, title: 'Başı Meshet & Ayakları Yıka', icon: Icons.verified_rounded),
+  // 2) Resimli Abdest Sıralama Yapbozu (7 adım — Başı Meshet & Ayakları Yıka ayrı 2 Farz!)
+  static const List<({int order, String titleKey, bool isFarz, IconData icon})>
+      _abdestSteps =
+      <({int order, String titleKey, bool isFarz, IconData icon})>[
+    (
+      order: 0,
+      titleKey: 'abdestStep0',
+      isFarz: false,
+      icon: Icons.clean_hands_rounded,
+    ),
+    (
+      order: 1,
+      titleKey: 'abdestStep1',
+      isFarz: false,
+      icon: Icons.water_drop_rounded,
+    ),
+    (
+      order: 2,
+      titleKey: 'abdestStep2',
+      isFarz: false,
+      icon: Icons.air_rounded,
+    ),
+    (
+      order: 3,
+      titleKey: 'abdestStep3',
+      isFarz: true,
+      icon: Icons.face_retouching_natural_rounded,
+    ),
+    (
+      order: 4,
+      titleKey: 'abdestStep4',
+      isFarz: true,
+      icon: Icons.accessibility_new_rounded,
+    ),
+    (
+      order: 5,
+      titleKey: 'abdestStep5',
+      isFarz: true,
+      icon: Icons.front_hand_outlined,
+    ),
+    (
+      order: 6,
+      titleKey: 'abdestStep6',
+      isFarz: true,
+      icon: Icons.directions_walk_rounded,
+    ),
   ];
-  final List<int> _puzzleOrder = <int>[2, 0, 4, 1, 5, 3];
+  final List<int> _puzzleOrder = <int>[3, 0, 5, 1, 6, 2, 4];
   int _nextExpectedStep = 0;
   String? _puzzleHint;
+  bool _abdestRewarded = false;
+  bool _memoryRewarded = false;
 
   // 3) Ayrı Okuma & Test Adımlı Kıssa Masalları
   int _selectedTaleIndex = 0;
@@ -154,26 +196,53 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                 contentId: 'kids_match_${_cards[a].id}',
                 audioAsset: 'assets/audio/elifba/${_cards[a].id}.mp3',
                 fallbackText: '',
-                title: 'Minik Kâşifler · ${_cards[a].name}',
+                title: 'Minik Kaşifler · ${_cards[a].name}',
                 subtitle: 'Gerçek Arapça Telaffuz',
                 sourceTag: 'kids',
               );
+          if (_matchedIndices.length == _cards.length && !_memoryRewarded) {
+            _memoryRewarded = true;
+            final AppL10n l10n = AppL10n(ref.read(appLanguageProvider));
+            ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+                  drops: 1,
+                  reason: l10n.t('gameKidsTitle'),
+                );
+            showAppSnackBar(
+              context,
+              l10n.t('gardenRewardEarned'),
+              isSuccess: true,
+            );
+          }
         }
       }
     });
   }
 
   void _onTapPuzzleStep(int order) {
+    final AppL10n l10n = AppL10n(ref.read(appLanguageProvider));
     setState(() {
       if (order == _nextExpectedStep) {
         _nextExpectedStep++;
         PlatformContentAudioService.playSuccessChimeSound();
-        _puzzleHint = _nextExpectedStep == _abdestSteps.length
-            ? 'Tebrikler! Tüm abdest adımlarını doğru sırayla tamamladın.'
-            : 'Harika! Şimdi sıradaki adımı seç.';
+        final bool allDone = _nextExpectedStep == _abdestSteps.length;
+        _puzzleHint = allDone
+            ? l10n.t('abdestCompleted')
+            : l10n.t('abdestNextGood');
+        if (allDone && !_abdestRewarded) {
+          _abdestRewarded = true;
+          ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+                drops: 1,
+                reason: 'Abdest Yapbozu',
+              );
+          showAppSnackBar(
+            context,
+            l10n.t('gardenRewardEarned'),
+            isSuccess: true,
+          );
+        }
       } else {
-        _puzzleHint =
-            'İpucu: Sıradaki adım "${_abdestSteps[_nextExpectedStep].title}" olmalı.';
+        // İlk veya sıradaki adımı doğrudan ifşa etmeyen genel yönlendirme ipucu
+        _puzzleHint = l10n.t('abdestGeneralHint');
       }
     });
   }
@@ -343,68 +412,144 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
               },
             ),
           ] else if (_section == 1) ...[
-            SemseBrassHeader(
-              title: 'Abdest Sıralama Yapbozu',
-              subtitle:
-                  'Adımları 1’den 6’ya doğru sırayla dokunarak diz ($_nextExpectedStep / 6)',
-              trailing: TextButton(
-                onPressed: () => setState(() {
-                  _nextExpectedStep = 0;
-                  _puzzleHint = null;
-                }),
-                child: const Text('Baştan'),
-              ),
-            ),
-            const SizedBox(height: 10),
-            if (_puzzleHint != null) ...[
-              TezhipFrameBox(
-                accentColor: AppColors.accentSky.foreground(brightness),
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  _puzzleHint!,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: _nextExpectedStep == _abdestSteps.length
-                        ? quranFg
-                        : copper,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-            ],
-            for (final int stepOrder in _puzzleOrder) ...[
-              Builder(
-                builder: (BuildContext context) {
-                  final step = _abdestSteps[stepOrder];
-                  final bool done = stepOrder < _nextExpectedStep;
-                  final Color skyFg = AppColors.accentSky.foreground(brightness);
-                  final Color skyTint = AppColors.accentSky.tint(brightness);
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
-                      key: ValueKey<String>('kids_abdest_step_$stepOrder'),
-                      leading: CircleAvatar(
-                        backgroundColor: done ? quranFg : skyTint,
-                        child: done
-                            ? Text(
-                                '${stepOrder + 1}',
-                                style: const TextStyle(
-                                  color: AppColors.ivoryCard,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              )
-                            : Icon(step.icon, color: skyFg),
+            Builder(
+              builder: (BuildContext context) {
+                final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
+                final bool isDark = brightness == Brightness.dark;
+                final Color farzFg =
+                    isDark ? AppColors.darkAccent : AppColors.aegeanPetrol;
+                final Color farzBg = isDark
+                    ? AppColors.darkSoftSurface
+                    : AppColors.accentQuran.tint(brightness);
+                final Color sunnetFg = isDark
+                    ? AppColors.matteBrassDark
+                    : AppColors.champagneGoldDeep;
+                final Color sunnetBg = AppColors.accentTasbih.tint(brightness);
+                final Color skyFg = AppColors.accentSky.foreground(brightness);
+                final Color skyTint = AppColors.accentSky.tint(brightness);
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SemseBrassHeader(
+                      title: 'Abdest Sıralama Yapbozu',
+                      subtitle:
+                          'Adımları 1’den ${_abdestSteps.length}’ye doğru sırayla diz ($_nextExpectedStep / ${_abdestSteps.length})',
+                      trailing: TextButton(
+                        onPressed: () => setState(() {
+                          _nextExpectedStep = 0;
+                          _puzzleHint = null;
+                          _abdestRewarded = false;
+                        }),
+                        child: Text(l10n.t('historyReset')),
                       ),
-                      title: Text(step.title, style: theme.textTheme.titleSmall),
-                      trailing: done
-                          ? Icon(Icons.check_circle_rounded, color: quranFg)
-                          : Icon(Icons.touch_app_rounded, color: skyFg),
-                      onTap: done ? null : () => _onTapPuzzleStep(stepOrder),
                     ),
-                  );
-                },
-              ),
-            ],
+                    const SizedBox(height: 10),
+                    if (_puzzleHint != null) ...[
+                      AppStandardCard(
+                        key: const ValueKey<String>('kids_abdest_hint_box'),
+                        padding: const EdgeInsets.all(12),
+                        borderColor: _nextExpectedStep == _abdestSteps.length
+                            ? AppColors.success
+                            : AppColors.matteBrass,
+                        child: Text(
+                          _puzzleHint!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: _nextExpectedStep == _abdestSteps.length
+                                ? (isDark
+                                    ? AppColors.successDark
+                                    : AppColors.success)
+                                : (isDark
+                                    ? AppColors.darkInkText
+                                    : AppColors.inkText),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    for (final int stepOrder in _puzzleOrder) ...[
+                      Builder(
+                        builder: (BuildContext context) {
+                          final step = _abdestSteps[stepOrder];
+                          final bool done = stepOrder < _nextExpectedStep;
+                          final String ruleLabel = step.isFarz
+                              ? l10n.t('abdestRuleFarz')
+                              : l10n.t('abdestRuleSunnet');
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: AppStandardCard(
+                              padding: EdgeInsets.zero,
+                              borderColor: done ? AppColors.success : null,
+                              child: ListTile(
+                                key: ValueKey<String>(
+                                  'kids_abdest_step_$stepOrder',
+                                ),
+                                leading: CircleAvatar(
+                                  backgroundColor:
+                                      done ? AppColors.success : skyTint,
+                                  child: done
+                                      ? Text(
+                                          '${stepOrder + 1}',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        )
+                                      : Icon(step.icon, color: skyFg),
+                                ),
+                                title: Text(
+                                  l10n.t(step.titleKey),
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                                subtitle: Padding(
+                                  padding: const EdgeInsets.only(top: 4),
+                                  child: Align(
+                                    alignment:
+                                        AlignmentDirectional.centerStart,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: step.isFarz ? farzBg : sunnetBg,
+                                        borderRadius: BorderRadius.circular(99),
+                                      ),
+                                      child: Text(
+                                        ruleLabel,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                          color:
+                                              step.isFarz ? farzFg : sunnetFg,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                trailing: done
+                                    ? const Icon(
+                                        Icons.check_circle_rounded,
+                                        color: AppColors.success,
+                                      )
+                                    : Icon(
+                                        Icons.touch_app_outlined,
+                                        color: skyFg,
+                                      ),
+                                onTap: done
+                                    ? null
+                                    : () => _onTapPuzzleStep(stepOrder),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
           ] else ...[
             SemseBrassHeader(
               title: 'Sahih Kıssa Masalları',

@@ -327,7 +327,7 @@ void main() {
             findsOneWidget);
         expect(tester.takeException(), isNull);
 
-        // 7) Kıssa & Bilgi Yarışması / Tabu
+        // 7) Bağımsız Bilgi Yarışması (Tabu ile üst üste binmez)
         await tester.pumpWidget(
           ProviderScope(
             key: const ValueKey<String>('p4_quiz'),
@@ -340,7 +340,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey<String>('launch_islamic_taboo_tile')),
-            findsOneWidget);
+            findsNothing);
+        expect(find.byKey(const ValueKey<String>('quiz_opt_0')), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

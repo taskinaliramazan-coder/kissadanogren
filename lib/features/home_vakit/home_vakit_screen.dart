@@ -1346,7 +1346,9 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '${l10n.t('totalDeedsLabel')}: ${garden.totalDeeds}',
+                                '${garden.currentStage.localizedLabel(l10n)} · ${garden.waterDrops} ${l10n.t('gardenWaterDrops')}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.labelMedium?.copyWith(
                                   color: isDark
                                       ? AppColors.darkAccent

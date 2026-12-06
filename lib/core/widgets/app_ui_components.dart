@@ -3,6 +3,78 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_l10n.dart';
 import '../theme/app_theme.dart';
 
+/// Tüm uygulama için standart 2 saniyelik, takılmayan `floating` SnackBar yardımcısı.
+void showAppSnackBar(
+  BuildContext context,
+  String message, {
+  bool isSuccess = false,
+  bool isError = false,
+  Duration duration = const Duration(seconds: 2),
+}) {
+  final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) return;
+  final bool isDark = Theme.of(context).brightness == Brightness.dark;
+  Color? bg;
+  if (isSuccess) {
+    bg = AppColors.success;
+  } else if (isError) {
+    bg = isDark ? AppColors.darkError : AppColors.error;
+  }
+  messenger
+    ..clearSnackBars()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: TextStyle(
+            color: (isError && isDark)
+                ? AppColors.nightGround
+                : AppColors.cardSurface,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: bg,
+        behavior: SnackBarBehavior.floating,
+        duration: duration,
+      ),
+    );
+}
+
+/// Sayfa geçişlerinde aktif SnackBar'ları otomatik temizleyen `NavigatorObserver`.
+class SnackBarClearingNavigatorObserver extends NavigatorObserver {
+  SnackBarClearingNavigatorObserver(this.messengerKey);
+
+  final GlobalKey<ScaffoldMessengerState> messengerKey;
+
+  void _clear() {
+    messengerKey.currentState?.clearSnackBars();
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (previousRoute != null) _clear();
+    super.didPush(route, previousRoute);
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _clear();
+    super.didPop(route, previousRoute);
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    _clear();
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _clear();
+    super.didRemove(route, previousRoute);
+  }
+}
+
 /// Faz 1 standart kart bileşeni:
 /// - `BorderRadius.circular(18)`
 /// - `padding`: varsayılan `EdgeInsets.all(16)` (veya `18`)

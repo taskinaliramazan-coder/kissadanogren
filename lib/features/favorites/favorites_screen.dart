@@ -24,7 +24,7 @@ class FavoritesScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(content: Text('Favori içerik panoya kopyalandı')),
+        const SnackBar(duration: Duration(seconds: 2), content: Text('Favori içerik panoya kopyalandı')),
       );
   }
 
@@ -43,7 +43,7 @@ class FavoritesScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          const SnackBar(duration: Duration(seconds: 2), 
             content: Text('Paylaşım menüsü bulunamadı, içerik panoya kopyalandı'),
           ),
         );
@@ -63,7 +63,7 @@ class FavoritesScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        SnackBar(duration: const Duration(seconds: 2), 
           content: Text('“${item.title}” favorilerden çıkarıldı'),
         ),
       );

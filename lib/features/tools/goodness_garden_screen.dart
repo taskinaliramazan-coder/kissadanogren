@@ -37,7 +37,7 @@ class _GoodnessGardenScreenState extends ConsumerState<GoodnessGardenScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('İyilik çiçeğine işlendi: $note')),
+        SnackBar(duration: const Duration(seconds: 2), content: Text('İyilik çiçeğine işlendi: $note')),
       );
   }
 
@@ -66,7 +66,7 @@ class _GoodnessGardenScreenState extends ConsumerState<GoodnessGardenScreen> {
           SemseBrassHeader(
             title: l10n.goodnessGardenTitle(displayName),
             subtitle:
-                '${garden.totalDeeds} iyilik günü • ${garden.bloomedFlowersCount} açan çiçek',
+                '${garden.totalDeeds} iyilik • ${garden.waterDrops} ${l10n.t('gardenWaterDrops')} • ${garden.bloomedFlowersCount} ${l10n.t('gardenStageTree')}',
           ),
           const SizedBox(height: 14),
 
@@ -92,10 +92,11 @@ class _GoodnessGardenScreenState extends ConsumerState<GoodnessGardenScreen> {
                     borderRadius: BorderRadius.circular(99),
                   ),
                   child: Text(
-                    'Aşama: ${garden.currentStage.label} (${garden.petalsInCurrentCycle} / 4 yaprak)',
+                    '${garden.currentStage.localizedLabel(l10n)} (${garden.petalsInCurrentCycle} / 4) · ${garden.waterDrops} ${l10n.t('gardenWaterDrops')}',
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: blossomFg,
                       fontWeight: FontWeight.w700,
+                      fontFeatures: AppTheme.tabularFigures,
                     ),
                   ),
                 ),
@@ -123,11 +124,50 @@ class _GoodnessGardenScreenState extends ConsumerState<GoodnessGardenScreen> {
                 const SizedBox(height: 10),
                 Text(
                   doneToday
-                      ? 'Bugünün iyilik yaprağı açtı. İstersen bugünkü iyilik notunu güncelleyebilirsin.'
-                      : 'Her 4 iyilik gününde bahçende yeni bir Selçuklu lale-lotus çiçeği açar.',
+                      ? 'Bugünün iyilik tohumu sulandı. Kıssa okuyup oyun/akademi tamamladıkça ağacın büyümeye devam eder.'
+                      : 'Tohum → Filiz → Yapraklı Fidan → Çiçek Açan Ağaç. Her 4 iyilik veya su damlasıyla yeni bir ağaç çiçek açar.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall,
                 ),
+                if (garden.recentRewards.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      for (final String r in garden.recentRewards.take(4))
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: qiblaTint,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.water_drop_outlined,
+                                size: 13,
+                                color: qiblaFg,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                r,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: qiblaFg,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 12),
                 // Hızlı iyilik niyet hapları
                 Wrap(

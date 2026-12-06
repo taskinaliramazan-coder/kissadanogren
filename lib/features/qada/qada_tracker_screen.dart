@@ -177,7 +177,7 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text(l10n.t('qadaInvalidInput'))),
+          SnackBar(duration: const Duration(seconds: 2), content: Text(l10n.t('qadaInvalidInput'))),
         );
       return;
     }
@@ -194,7 +194,7 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text(l10n.qadaAddedMessage(totalDays))),
+        SnackBar(duration: const Duration(seconds: 2), content: Text(l10n.qadaAddedMessage(totalDays))),
       );
   }
 

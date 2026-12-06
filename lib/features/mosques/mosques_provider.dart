@@ -28,6 +28,7 @@ class MosquesState {
     this.mosques = const <Mosque>[],
     this.selectedMosque,
     this.isLoading = false,
+    this.isGpsCoordinate = false,
     this.isFromCache = false,
     this.isOfflineFallback = false,
     this.statusMessage,
@@ -42,6 +43,7 @@ class MosquesState {
   final List<Mosque> mosques;
   final Mosque? selectedMosque;
   final bool isLoading;
+  final bool isGpsCoordinate;
   final bool isFromCache;
   final bool isOfflineFallback;
   final String? statusMessage;
@@ -57,6 +59,7 @@ class MosquesState {
     Mosque? selectedMosque,
     bool clearSelectedMosque = false,
     bool? isLoading,
+    bool? isGpsCoordinate,
     bool? isFromCache,
     bool? isOfflineFallback,
     String? statusMessage,
@@ -75,6 +78,7 @@ class MosquesState {
       selectedMosque:
           clearSelectedMosque ? null : (selectedMosque ?? this.selectedMosque),
       isLoading: isLoading ?? this.isLoading,
+      isGpsCoordinate: isGpsCoordinate ?? this.isGpsCoordinate,
       isFromCache: isFromCache ?? this.isFromCache,
       isOfflineFallback: isOfflineFallback ?? this.isOfflineFallback,
       statusMessage:
@@ -185,15 +189,22 @@ class MosquesController extends Notifier<MosquesState> {
         await ref.read(deviceLocationServiceProvider).fetchCurrentLocation();
     if (!ref.mounted) return;
     if (!result.isSuccess || result.coordinate == null) {
+      // Konum alınamazsa seçili namaz vakti şehrinin koordinatlarına güvenli fallback
+      final TurkeyCity fallbackCity = ref.read(selectedCityProvider);
       state = state.copyWith(
+        centerLat: fallbackCity.latitude,
+        centerLng: fallbackCity.longitude,
+        locationLabel: '${fallbackCity.name} Merkez',
+        isGpsCoordinate: false,
         locationAlertStatus: result.status,
         locationAlertMessage: result.message ??
-            'GPS konumu alınamadı. Manuel şehir seçebilir veya tekrar deneyebilirsiniz.',
+            'Konum alınamadı. ${fallbackCity.name} merkezi gösteriliyor; konum izni verebilir veya şehir seçebilirsiniz.',
       );
       return;
     }
     final GeoCoordinate gps = result.coordinate!;
     final int gen = ++_loadGeneration;
+    state = state.copyWith(isGpsCoordinate: true);
     await _load(
       lat: gps.latitude,
       lng: gps.longitude,

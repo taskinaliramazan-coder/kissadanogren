@@ -89,8 +89,10 @@ class ExploreHubScreen extends ConsumerWidget {
                 ),
               ],
               selected: <int>{subTab},
-              onSelectionChanged: (Set<int> s) =>
-                  ref.read(exploreSubTabProvider.notifier).select(s.first),
+              onSelectionChanged: (Set<int> s) {
+                ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+                ref.read(exploreSubTabProvider.notifier).select(s.first);
+              },
             ),
           ),
         ),
@@ -352,11 +354,7 @@ class _ReflectionMoodTabState extends ConsumerState<_ReflectionMoodTab> {
                       final String text = '$itemTitle\n\n$itemBody\n— $itemRef';
                       await ref.read(contentShareServiceProvider).copyText(text);
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(content: Text(l10n.t('copied'))),
-                        );
+                      showAppSnackBar(context, l10n.t('copied'));
                     },
                     icon: const Icon(Icons.copy_rounded, size: 17),
                     label: Text(l10n.t('copy')),

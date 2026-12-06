@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/ad_config.dart';
 import '../../../core/database/database_provider.dart';
+import '../../../core/l10n/app_l10n.dart';
 import '../../../core/services/ad_service.dart';
 import '../../../core/services/remote_sync_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/widgets/ornate_headers.dart';
-import '../../../core/widgets/pattern_painters.dart';
-import '../../taboo/taboo_game_screen.dart';
+import '../../../core/widgets/app_ui_components.dart';
+import '../../home_vakit/goodness_garden_provider.dart';
 
 @immutable
 class _QuizQuestion {
@@ -44,7 +44,8 @@ const List<_QuizQuestion> _kFallbackQuiz = <_QuizQuestion>[
     note: 'Fâtiha Suresi 7 ayettir ve namazın her rekâtında okunur.',
   ),
   _QuizQuestion(
-    question: "'Ameller ancak niyetlere göredir' hadisi hangi iki temel eserde yer alır?",
+    question:
+        "'Ameller ancak niyetlere göredir' hadisi hangi iki temel eserde yer alır?",
     options: <String>['Buhârî ve Müslim', 'Yalnızca yerel anlatı', 'Şiir divanı'],
     correctIndex: 0,
     note: "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1 ve Sahîh-i Müslim, İmâre, 155.",
@@ -57,11 +58,10 @@ const List<_QuizQuestion> _kFallbackQuiz = <_QuizQuestion>[
   ),
 ];
 
-/// Kıssa & Bilgi Yarışması (opsiyonel Tabu giriş kartı ile).
+/// Bağımsız tam ekran **Bilgi Yarışması** ekranı.
+/// (Kıssa Tabu ile üst üste bindirilmez; Kıssa Tabu ayrı `TabooGameScreen` rotasındadır.)
 class QuizTabuHubScreen extends ConsumerStatefulWidget {
-  const QuizTabuHubScreen({super.key, this.showTabooCard = true});
-
-  final bool showTabooCard;
+  const QuizTabuHubScreen({super.key});
 
   @override
   ConsumerState<QuizTabuHubScreen> createState() => _QuizTabuHubScreenState();
@@ -108,7 +108,10 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
 
       if (!mounted) return;
       setState(() {
-        final List<_QuizQuestion> combined = <_QuizQuestion>[...loaded, ...extra];
+        final List<_QuizQuestion> combined = <_QuizQuestion>[
+          ...loaded,
+          ...extra,
+        ];
         if (combined.isNotEmpty) _questions = combined;
         _dailyStreak = savedStreak;
       });
@@ -125,11 +128,21 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
     } catch (_) {}
   }
 
-  Future<void> _nextQuestion() async {
+  Future<void> _nextQuestion(AppL10n l10n) async {
     if (_index + 1 >= _questions.length) {
       setState(() => _roundFinished = true);
       await _incrementStreak();
-      // Yetişkin tur sonu politika noktası (Alpha'da AdConfig.adsEnabled=false → no-op)
+      await ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+            drops: 1,
+            reason: l10n.t('gameQuizTitle'),
+          );
+      if (mounted) {
+        showAppSnackBar(
+          context,
+          l10n.t('gardenRewardEarned'),
+          isSuccess: true,
+        );
+      }
       await ref
           .read(adServiceProvider)
           .showInterstitialIfAllowed(AdPolicyZone.adultGameRoundEnd);
@@ -152,93 +165,61 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
     final bool isDark = theme.brightness == Brightness.dark;
-    final Color copper =
-        isDark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
     final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
 
     final _QuizQuestion q = _questions[_index % _questions.length];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.showTabooCard ? 'Bilgi Yarışması & Tabu' : 'Bilgi Yarışması',
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.t('gameQuizTitle'))),
       body: SafeArea(
         child: ListView(
           key: const ValueKey<String>('quiz_tabu_hub_screen'),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            12,
+            AppTheme.pageHorizontalPadding,
+            28,
+          ),
           children: [
-            if (widget.showTabooCard) ...[
-              // 105 Kartlı İslami Tabu Hızlı Giriş Kartı
-              TezhipFrameBox(
-                child: ListTile(
-                  key: const ValueKey<String>('launch_islamic_taboo_tile'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: CircleAvatar(
-                    backgroundColor: copper.withValues(alpha: 0.16),
-                    child: Icon(Icons.groups_2_rounded, color: copper),
-                  ),
-                  title: Text(
-                    'Kıssa Tabu (105 Kart)',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  subtitle: const Text(
-                    'Ailece oynanan çevrimdışı İslami kelime ve kavram oyunu',
-                  ),
-                  trailing: FilledButton.tonal(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const TabooGameScreen(),
-                      ),
-                    ),
-                    child: const Text('Oyna'),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-
-            // Hızlı Kıssa & Bilgi Yarışması
-            SemseBrassHeader(
-              title: 'Kıssa & Bilgi Yarışması',
+            AppSectionHeader(
+              title: l10n.t('gameQuizTitle'),
               subtitle: 'Günlük Seri: $_dailyStreak · Puan: $_stars',
             ),
-          const SizedBox(height: 10),
+            const SizedBox(height: 12),
 
-          if (_roundFinished)
-            TezhipFrameBox(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Tur Tamamlandı!',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontFamily: AppTheme.displayFontFamily,
-                      color: scheme.primary,
+            if (_roundFinished)
+              AppStandardCard(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Tur Tamamlandı!',
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        color: scheme.primary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Toplam $_stars / ${_questions.length} yıldız kazandın. Günlük öğrenme serin $_dailyStreak oldu.',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 14),
-                  FilledButton.icon(
-                    onPressed: _restartQuiz,
-                    icon: const Icon(Icons.replay_rounded),
-                    label: const Text('Yeni Tur Başlat'),
-                  ),
-                ],
-              ),
-            )
-          else
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Toplam $_stars / ${_questions.length} doğru cevap. Günlük serin $_dailyStreak oldu.',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _restartQuiz,
+                      icon: const Icon(Icons.replay_rounded),
+                      label: const Text('Yeni Tur Başlat'),
+                    ),
+                  ],
+                ),
+              )
+            else
+              AppStandardCard(
+                padding: const EdgeInsets.all(18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -250,6 +231,7 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                           style: theme.textTheme.labelMedium?.copyWith(
                             color: brass,
                             fontWeight: FontWeight.w700,
+                            fontFeatures: AppTheme.tabularFigures,
                           ),
                         ),
                         Row(
@@ -258,75 +240,146 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                             Text(
                               '$_stars',
                               style: theme.textTheme.labelLarge?.copyWith(
-                                color: copper,
+                                color: brass,
                                 fontWeight: FontWeight.w700,
                                 fontFeatures: AppTheme.tabularFigures,
                               ),
                             ),
                             const SizedBox(width: 3),
-                            Icon(Icons.star_rounded, size: 16, color: copper),
+                            Icon(Icons.star_rounded, size: 17, color: brass),
                           ],
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     Text(
                       q.question,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontFamily: AppTheme.displayFontFamily,
-                      ),
+                      style: theme.textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
                     for (int oi = 0; oi < q.options.length; oi++)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: OutlinedButton(
-                          key: ValueKey<String>('quiz_opt_$oi'),
-                          style: OutlinedButton.styleFrom(
-                            alignment: AlignmentDirectional.centerStart,
-                            backgroundColor: _selectedOption == oi
-                                ? (oi == q.correctIndex ? scheme.primary : copper)
-                                    .withValues(alpha: 0.14)
-                                : null,
-                          ),
-                          onPressed: _selectedOption != null
-                              ? null
-                              : () {
-                                  setState(() {
-                                    _selectedOption = oi;
-                                    if (oi == q.correctIndex) _stars++;
-                                  });
-                                },
-                          child: Text(q.options[oi]),
+                        child: Builder(
+                          builder: (BuildContext context) {
+                            final bool selected = _selectedOption == oi;
+                            final bool isRight = oi == q.correctIndex;
+                            Color bg = isDark
+                                ? AppColors.darkSoftSurface
+                                : AppColors.lightSoftSurface;
+                            Color fg = isDark
+                                ? AppColors.darkInkText
+                                : AppColors.inkText;
+                            Color border = isDark
+                                ? AppColors.darkLine
+                                : AppColors.lightLine;
+                            IconData? icon;
+
+                            if (_selectedOption != null) {
+                              if (selected && isRight) {
+                                bg = AppColors.success;
+                                border = AppColors.success;
+                                fg = Colors.white;
+                                icon = Icons.check_circle_rounded;
+                              } else if (selected && !isRight) {
+                                bg = AppColors.error;
+                                border = AppColors.error;
+                                fg = Colors.white;
+                                icon = Icons.cancel_rounded;
+                              } else if (isRight) {
+                                bg = AppColors.success.withValues(alpha: 0.14);
+                                border = AppColors.success;
+                                fg = isDark
+                                    ? AppColors.successDark
+                                    : AppColors.success;
+                                icon = Icons.check_circle_outline_rounded;
+                              }
+                            }
+
+                            return Material(
+                              color: bg,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                                side: BorderSide(color: border, width: 1.3),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                key: ValueKey<String>('quiz_opt_$oi'),
+                                onTap: _selectedOption != null
+                                    ? null
+                                    : () {
+                                        setState(() {
+                                          _selectedOption = oi;
+                                          if (oi == q.correctIndex) _stars++;
+                                        });
+                                      },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 13,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          q.options[oi],
+                                          style: theme.textTheme.bodyMedium
+                                              ?.copyWith(
+                                            color: fg,
+                                            fontWeight: (selected ||
+                                                    (_selectedOption != null &&
+                                                        isRight))
+                                                ? FontWeight.w700
+                                                : FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                      if (icon != null) ...[
+                                        const SizedBox(width: 8),
+                                        Icon(icon, size: 20, color: fg),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     if (_selectedOption != null) ...[
                       const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: (_selectedOption == q.correctIndex
-                                  ? scheme.primary
-                                  : copper)
-                              .withValues(alpha: 0.10),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          _selectedOption == q.correctIndex
-                              ? 'Doğru! ${q.note}'
-                              : 'Doğrulama Notu: ${q.note}',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: _selectedOption == q.correctIndex
-                                ? scheme.primary
-                                : copper,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                      Builder(
+                        builder: (BuildContext context) {
+                          final bool ok = _selectedOption == q.correctIndex;
+                          final Color tone =
+                              ok ? AppColors.success : AppColors.error;
+                          return Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: tone.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: tone.withValues(alpha: 0.40),
+                              ),
+                            ),
+                            child: Text(
+                              ok
+                                  ? '${l10n.t('historyCorrectFeedback')} · ${q.note}'
+                                  : '${l10n.t('historyNotePrefix')}: ${q.note}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: isDark
+                                    ? AppColors.darkInkText
+                                    : AppColors.inkText,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       FilledButton(
                         key: const ValueKey<String>('quiz_next_button'),
-                        onPressed: _nextQuestion,
+                        onPressed: () => _nextQuestion(l10n),
                         child: Text(
                           _index + 1 >= _questions.length
                               ? 'Turu Bitir'
@@ -337,7 +390,6 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                   ],
                 ),
               ),
-            ),
           ],
         ),
       ),

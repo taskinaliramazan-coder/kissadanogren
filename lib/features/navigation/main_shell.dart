@@ -70,11 +70,13 @@ class _MainShellState extends ConsumerState<MainShell> {
   }
 
   void _openExploreSubTab(int subTabIndex) {
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
     ref.read(exploreSubTabProvider.notifier).select(subTabIndex);
     ref.read(selectedTabProvider.notifier).select(1);
   }
 
   void _openTasbihPage(AppL10n l10n) {
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
@@ -260,6 +262,7 @@ class _MainShellState extends ConsumerState<MainShell> {
               ),
             ],
             onTap: (int index) {
+              ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
               ref.read(selectedTabProvider.notifier).select(index);
             },
           ),

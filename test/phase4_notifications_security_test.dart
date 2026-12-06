@@ -608,14 +608,18 @@ void main() {
           contains(SparkFcmTopic.appAnnouncements.topicKey),
         );
 
-        // En alttaki Güvenlik kartına kadar kaydır ve taşma olmadığını doğrula
+        // En alttaki Güvenlik kartına kadar kaydır ve jargon temizliğini + sıfır taşmayı doğrula
         await tester.scrollUntilVisible(
-          find.text('HTTPS / TLSv1.3'),
+          find.text('Güvenli şifreli bağlantı'),
           200,
           scrollable: settingsScrollable,
         );
         await tester.pumpAndSettle();
-        expect(find.text('HTTPS / TLSv1.3'), findsOneWidget);
+        expect(find.text('Güvenli şifreli bağlantı'), findsOneWidget);
+        expect(find.textContaining('TLSv1.3'), findsNothing);
+        expect(find.textContaining('Ücretsiz Spark'), findsNothing);
+        expect(find.textContaining('method=13'), findsNothing);
+        expect(find.textContaining('JSON Yedek'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

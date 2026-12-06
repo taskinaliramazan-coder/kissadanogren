@@ -4,9 +4,11 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/turkey_cities.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/location/city_picker_sheet.dart';
 import '../../core/location/location_provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_ui_components.dart';
 import 'mosque_models.dart';
 import 'mosques_provider.dart';
 import 'mosques_repository.dart';
@@ -78,13 +80,16 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
     final MosquesState state = ref.watch(mosquesControllerProvider);
     final MosquesController controller =
         ref.read(mosquesControllerProvider.notifier);
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final TileProvider tileProvider = ref.watch(osmTileProviderProvider);
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
     final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
     final Color qiblaFg = AppColors.accentQibla.foreground(brightness);
     final Color qiblaTint = AppColors.accentQibla.tint(brightness);
     final LatLng center = LatLng(state.centerLat, state.centerLng);
+    final bool isGpsMode = state.isGpsCoordinate;
 
     return ListView(
       key: const ValueKey<String>('nearby_mosques_view'),
@@ -140,8 +145,10 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                           ),
                           Text(
                             state.isLoading
-                                ? 'Yakındaki camiler taranıyor...'
-                                : '5 km çevre • ${state.mosques.length} cami bulundu',
+                                ? l10n.t('mosquesScanning')
+                                : '5 km • ${state.mosques.length} cami',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: qiblaFg,
                             ),
@@ -152,13 +159,13 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                   ),
                   IconButton(
                     key: const ValueKey<String>('mosques_gps_button'),
-                    tooltip: 'GPS Konumumu Kullan',
+                    tooltip: l10n.t('mosquesUseGps'),
                     onPressed: state.isLoading ? null : controller.locateViaGps,
                     icon: Icon(Icons.my_location_rounded, color: qiblaFg),
                   ),
                   IconButton(
                     key: const ValueKey<String>('mosques_refresh_button'),
-                    tooltip: 'Camileri Yenile',
+                    tooltip: l10n.t('mosquesRefresh'),
                     onPressed: state.isLoading ? null : controller.refresh,
                     icon: Icon(
                       state.isLoading
@@ -185,115 +192,235 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
         ),
         const SizedBox(height: 14),
 
-        // Ücretsiz OpenStreetMap Harita Kartı (flutter_map)
+        // Ücretsiz OpenStreetMap Harita Kartı (flutter_map — boş gri ekran korumalı)
         Container(
           height: 276,
           decoration: BoxDecoration(
+            color: isDark
+                ? AppColors.darkSoftSurface
+                : AppColors.lightSoftSurface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: scheme.outline),
             boxShadow: AppShadows.softCard(brightness),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(19),
-            child: FlutterMap(
-              key: const ValueKey<String>('mosques_flutter_map'),
-              mapController: _mapController,
-              options: MapOptions(
-                initialCenter: center,
-                initialZoom: 13.5,
-              ),
+            child: Stack(
               children: [
-                TileLayer(
-                  urlTemplate:
-                      'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-                  fallbackUrl:
-                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.kissadanogren.app',
-                  tileProvider: tileProvider,
-                ),
-                CircleLayer(
-                  circles: <CircleMarker>[
-                    CircleMarker(
-                      point: center,
-                      radius: MosquesRepository.defaultRadiusMeters.toDouble(),
-                      useRadiusInMeter: true,
-                      color: qiblaFg.withValues(alpha: 0.10),
-                      borderColor: qiblaFg.withValues(alpha: 0.45),
-                      borderStrokeWidth: 1.4,
+                FlutterMap(
+                  key: const ValueKey<String>('mosques_flutter_map'),
+                  mapController: _mapController,
+                  options: MapOptions(
+                    initialCenter: center,
+                    initialZoom: 13.5,
+                    backgroundColor: isDark
+                        ? AppColors.darkSoftSurface
+                        : AppColors.lightSoftSurface,
+                  ),
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      fallbackUrl:
+                          'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.kissadanogren.app',
+                      tileProvider: tileProvider,
+                      evictErrorTileStrategy:
+                          EvictErrorTileStrategy.notVisibleRespectMargin,
                     ),
-                  ],
-                ),
-                MarkerLayer(
-                  markers: <Marker>[
-                    Marker(
-                      point: center,
-                      width: 28,
-                      height: 28,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.seljukTeal,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.ivoryCard,
-                            width: 3,
-                          ),
+                    CircleLayer(
+                      circles: <CircleMarker>[
+                        CircleMarker(
+                          point: center,
+                          radius:
+                              MosquesRepository.defaultRadiusMeters.toDouble(),
+                          useRadiusInMeter: true,
+                          color: qiblaFg.withValues(alpha: 0.10),
+                          borderColor: qiblaFg.withValues(alpha: 0.45),
+                          borderStrokeWidth: 1.4,
                         ),
-                      ),
+                      ],
                     ),
-                    for (final Mosque mosque in state.mosques)
-                      Marker(
-                        point: LatLng(mosque.latitude, mosque.longitude),
-                        width: 40,
-                        height: 40,
-                        child: GestureDetector(
-                          key: ValueKey<String>('mosque_pin_${mosque.osmId}'),
-                          onTap: () => _focusMosque(mosque),
+                    MarkerLayer(
+                      markers: <Marker>[
+                        Marker(
+                          point: center,
+                          width: 28,
+                          height: 28,
                           child: Container(
                             decoration: BoxDecoration(
-                              color: state.selectedMosque?.osmId == mosque.osmId
-                                  ? AppColors.dawnCopper
-                                  : qiblaFg,
+                              color: AppColors.lapisPrimary,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: AppColors.ivoryCard,
-                                width: 2.2,
+                                color: AppColors.cardSurface,
+                                width: 3,
                               ),
-                            ),
-                            child: const Icon(
-                              Icons.mosque_rounded,
-                              size: 18,
-                              color: AppColors.ivoryCard,
                             ),
                           ),
                         ),
+                        for (final Mosque mosque in state.mosques)
+                          Marker(
+                            point: LatLng(mosque.latitude, mosque.longitude),
+                            width: 40,
+                            height: 40,
+                            child: GestureDetector(
+                              key:
+                                  ValueKey<String>('mosque_pin_${mosque.osmId}'),
+                              onTap: () => _focusMosque(mosque),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: state.selectedMosque?.osmId ==
+                                          mosque.osmId
+                                      ? AppColors.matteBrass
+                                      : qiblaFg,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: AppColors.cardSurface,
+                                    width: 2.2,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.mosque_rounded,
+                                  size: 18,
+                                  color: AppColors.cardSurface,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.bottomEnd,
+                      child: Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color:
+                              scheme.surfaceContainerLow.withValues(alpha: 0.92),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: scheme.outline),
+                        ),
+                        child: Text(
+                          '© OpenStreetMap contributors',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurface,
+                          ),
+                        ),
                       ),
+                    ),
                   ],
                 ),
-                Align(
-                  alignment: Alignment.bottomRight,
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerLow.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: scheme.outline),
-                    ),
-                    child: Text(
-                      '© OpenStreetMap contributors',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurface,
+                if (!isGpsMode)
+                  PositionedDirectional(
+                    top: 10,
+                    start: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            scheme.surfaceContainerLow.withValues(alpha: 0.92),
+                        borderRadius: BorderRadius.circular(AppTheme.chipRadius),
+                        border: Border.all(color: scheme.outline),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.location_city_outlined,
+                            size: 13,
+                            color: qiblaFg,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            l10n.t('mosquesCityFallbackNote'),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurface,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                  ),
+                if (state.isLoading)
+                  PositionedDirectional(
+                    bottom: 10,
+                    start: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            scheme.surfaceContainerLow.withValues(alpha: 0.94),
+                        borderRadius: BorderRadius.circular(AppTheme.chipRadius),
+                        border: Border.all(color: scheme.outline),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: qiblaFg,
+                            ),
+                          ),
+                          const SizedBox(width: 7),
+                          Text(
+                            l10n.t('loading'),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: scheme.onSurface,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        if (!isGpsMode && state.locationAlertMessage == null) ...[
+          const SizedBox(height: 10),
+          AppStandardCard(
+            key: const ValueKey<String>('mosques_permission_banner'),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: [
+                Icon(Icons.my_location_outlined, size: 19, color: qiblaFg),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    l10n.t('mosquesPermissionBanner'),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                TextButton(
+                  key: const ValueKey<String>('mosques_request_perm_button'),
+                  onPressed: state.isLoading ? null : controller.locateViaGps,
+                  child: Text(
+                    l10n.t('mosquesGrantPermission'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
             ),
           ),
-        ),
+        ],
         if (state.locationAlertMessage != null) ...[
           const SizedBox(height: 12),
           Card(
@@ -385,60 +512,43 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
         ],
         const SizedBox(height: 14),
 
-        if (state.errorMessage != null && state.mosques.isEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  Icon(Icons.map_outlined, size: 36, color: qiblaFg),
-                  const SizedBox(height: 10),
-                  Text(
-                    state.errorMessage!,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.center,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: controller.refresh,
-                        icon: const Icon(Icons.refresh_rounded),
-                        label: const Text('Tekrar Dene'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _openManualCityPicker,
-                        icon: const Icon(Icons.location_city_rounded),
-                        label: const Text('Şehir Değiştir'),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+        if (state.isLoading && state.mosques.isEmpty)
+          AppLoadingState(message: l10n.t('mosquesScanning'))
+        else if (state.errorMessage != null && state.mosques.isEmpty)
+          AppErrorRetryState(
+            message: state.errorMessage!,
+            retryLabel: l10n.t('retry'),
+            onRetry: controller.refresh,
           )
         else if (!state.isLoading && state.mosques.isEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  Text(
-                    'Bu bölgede kayıtlı cami bulunamadı. GPS veya başka bir şehir seçip yenileyebilirsiniz.',
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: controller.refresh,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: const Text('Tekrar Ara'),
-                  ),
-                ],
-              ),
+          AppStandardCard(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                Text(
+                  'Bu bölgede kayıtlı cami bulunamadı. GPS veya başka bir şehir seçip yenileyebilirsiniz.',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: controller.refresh,
+                      icon: const Icon(Icons.refresh_rounded, size: 18),
+                      label: Text(l10n.t('mosquesSearchAgain')),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _openManualCityPicker,
+                      icon: const Icon(Icons.location_city_outlined, size: 18),
+                      label: Text(l10n.t('mosquesChangeCity')),
+                    ),
+                  ],
+                ),
+              ],
             ),
           )
         else

@@ -7,32 +7,42 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/audio/audio_player_service.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/time/clock_provider.dart';
 import '../prayer_times/prayer_times_models.dart' show formatDateKey;
 
-/// Yeşeren Sadaka & İyilik Çiçeği 4 büyüme aşaması.
+/// İyilik Bahçesi 4 görsel büyüme aşaması:
+/// Tohum -> Filiz -> Yapraklı Fidan -> Çiçek Açan Ağaç.
 enum FlowerGrowthStage {
   seed('Tohum', 0),
   sprout('Filiz', 1),
-  bud('Tomurcuk', 2),
-  bloom('Açan Çiçek', 3);
+  bud('Yapraklı Fidan', 2),
+  bloom('Çiçek Açan Ağaç', 3);
 
   const FlowerGrowthStage(this.label, this.stepIndex);
   final String label;
   final int stepIndex;
 
-  static FlowerGrowthStage fromTotalDeeds(int totalDeeds) {
-    if (totalDeeds <= 0) return FlowerGrowthStage.seed;
-    final int mod = totalDeeds % 4;
+  String localizedLabel(AppL10n l10n) {
+    return switch (this) {
+      FlowerGrowthStage.seed => l10n.t('gardenStageSeed'),
+      FlowerGrowthStage.sprout => l10n.t('gardenStageSprout'),
+      FlowerGrowthStage.bud => l10n.t('gardenStageSapling'),
+      FlowerGrowthStage.bloom => l10n.t('gardenStageTree'),
+    };
+  }
+
+  static FlowerGrowthStage fromTotalDeeds(int totalPoints) {
+    if (totalPoints <= 0) return FlowerGrowthStage.seed;
+    final int mod = totalPoints % 4;
     if (mod == 1) return FlowerGrowthStage.sprout;
-    if (mod == 2) return FlowerGrowthStage.bud;
-    if (mod == 3) return FlowerGrowthStage.bud;
+    if (mod == 2 || mod == 3) return FlowerGrowthStage.bud;
     return FlowerGrowthStage.bloom;
   }
 }
 
-/// Günlük hızlı iyilik niyet önerileri (tek dokunuşla çiçeğe yaprak ekler).
+/// Günlük hızlı iyilik niyet önerileri (tek dokunuşla bahçeyi sular).
 const List<String> kQuickGoodnessDeeds = <String>[
   'Tebessüm ettim',
   'Gönülden dua ettim',
@@ -47,6 +57,9 @@ class GoodnessGardenState {
   const GoodnessGardenState({
     this.completedDates = const <String>[],
     this.notesByDate = const <String, String>{},
+    this.waterDrops = 0,
+    this.rewardedEventKeys = const <String>[],
+    this.recentRewards = const <String>[],
     this.fridaySalawatCount = 0,
     this.fridaySalawatDate = '',
     this.isLoaded = false,
@@ -54,23 +67,35 @@ class GoodnessGardenState {
 
   final List<String> completedDates;
   final Map<String, String> notesByDate;
+  final int waterDrops;
+  final List<String> rewardedEventKeys;
+  final List<String> recentRewards;
   final int fridaySalawatCount;
   final String fridaySalawatDate;
   final bool isLoaded;
 
   int get totalDeeds => completedDates.length;
-  int get bloomedFlowersCount => totalDeeds ~/ 4;
-  int get petalsInCurrentCycle => totalDeeds == 0
+
+  /// Günlük iyilikler + modüllerden kazanılan su damlalarının toplam büyüme puanı.
+  int get totalGrowthPoints => totalDeeds + waterDrops;
+
+  int get bloomedFlowersCount => totalGrowthPoints ~/ 4;
+
+  int get petalsInCurrentCycle => totalGrowthPoints == 0
       ? 0
-      : (totalDeeds % 4 == 0 ? 4 : totalDeeds % 4);
+      : (totalGrowthPoints % 4 == 0 ? 4 : totalGrowthPoints % 4);
+
   FlowerGrowthStage get currentStage =>
-      FlowerGrowthStage.fromTotalDeeds(totalDeeds);
+      FlowerGrowthStage.fromTotalDeeds(totalGrowthPoints);
 
   bool isCompletedOn(String dateKey) => completedDates.contains(dateKey);
 
   GoodnessGardenState copyWith({
     List<String>? completedDates,
     Map<String, String>? notesByDate,
+    int? waterDrops,
+    List<String>? rewardedEventKeys,
+    List<String>? recentRewards,
     int? fridaySalawatCount,
     String? fridaySalawatDate,
     bool? isLoaded,
@@ -78,6 +103,9 @@ class GoodnessGardenState {
     return GoodnessGardenState(
       completedDates: completedDates ?? this.completedDates,
       notesByDate: notesByDate ?? this.notesByDate,
+      waterDrops: waterDrops ?? this.waterDrops,
+      rewardedEventKeys: rewardedEventKeys ?? this.rewardedEventKeys,
+      recentRewards: recentRewards ?? this.recentRewards,
       fridaySalawatCount: fridaySalawatCount ?? this.fridaySalawatCount,
       fridaySalawatDate: fridaySalawatDate ?? this.fridaySalawatDate,
       isLoaded: isLoaded ?? this.isLoaded,
@@ -88,9 +116,11 @@ class GoodnessGardenState {
 class GoodnessGardenController extends Notifier<GoodnessGardenState> {
   static const String prefKey = 'goodness_garden_v1';
 
+  Future<void>? _hydrationFuture;
+
   @override
   GoodnessGardenState build() {
-    Future<void>.microtask(_hydrate);
+    _hydrationFuture = _hydrate();
     return const GoodnessGardenState();
   }
 
@@ -113,9 +143,21 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
               if (k != null && v != null) notes[k.toString()] = v.toString();
             });
           }
+          final List<String> rewarded =
+              (decoded['rewarded_keys'] as List<dynamic>? ?? const <dynamic>[])
+                  .map((Object? e) => e.toString())
+                  .toList();
+          final List<String> recent =
+              (decoded['recent_rewards'] as List<dynamic>? ?? const <dynamic>[])
+                  .map((Object? e) => e.toString())
+                  .toList();
           state = GoodnessGardenState(
             completedDates: dates,
             notesByDate: notes,
+            waterDrops: ((decoded['water_drops'] as num?)?.toInt() ?? 0)
+                .clamp(0, 999999),
+            rewardedEventKeys: rewarded,
+            recentRewards: recent,
             fridaySalawatCount:
                 (decoded['friday_salawat'] as num?)?.toInt() ?? 0,
             fridaySalawatDate:
@@ -138,6 +180,9 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
         jsonEncode(<String, Object?>{
           'dates': next.completedDates,
           'notes': next.notesByDate,
+          'water_drops': next.waterDrops,
+          'rewarded_keys': next.rewardedEventKeys,
+          'recent_rewards': next.recentRewards,
           'friday_salawat': next.fridaySalawatCount,
           'friday_salawat_date': next.fridaySalawatDate,
         }),
@@ -145,10 +190,45 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
     } catch (_) {}
   }
 
+  /// Kıssa, Akademi veya Oyun tamamlandığında İyilik Bahçesi'ne otomatik su damlası ekler.
+  /// `uniqueKey` verilirse aynı ders/kıssa tekrar tekrar puan vermez; gerçekten eklendiyse `true` döner.
+  Future<bool> awardWaterDrop({
+    int drops = 1,
+    required String reason,
+    String? uniqueKey,
+  }) async {
+    if (drops <= 0) return false;
+    await _hydrationFuture;
+    if (!ref.mounted) return false;
+    if (uniqueKey != null && state.rewardedEventKeys.contains(uniqueKey)) {
+      return false;
+    }
+    final List<String> nextKeys = uniqueKey == null
+        ? state.rewardedEventKeys
+        : <String>[...state.rewardedEventKeys, uniqueKey];
+    final List<String> nextRecent = <String>[
+      '+$drops · $reason',
+      ...state.recentRewards,
+    ].take(8).toList();
+    PlatformContentAudioService.playSuccessChimeSound();
+    await _persist(
+      state.copyWith(
+        waterDrops: (state.waterDrops + drops).clamp(0, 999999),
+        rewardedEventKeys: nextKeys,
+        recentRewards: nextRecent,
+        isLoaded: true,
+      ),
+    );
+    return true;
+  }
+
   Future<void> markTodayDone({String? note}) async {
+    await _hydrationFuture;
+    if (!ref.mounted) return;
     final String todayKey = formatDateKey(ref.read(clockProvider)());
     final List<String> nextDates = List<String>.from(state.completedDates);
-    if (!nextDates.contains(todayKey)) {
+    final bool isNewToday = !nextDates.contains(todayKey);
+    if (isNewToday) {
       nextDates.add(todayKey);
     }
     final Map<String, String> nextNotes =
@@ -161,6 +241,7 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
       state.copyWith(
         completedDates: nextDates,
         notesByDate: nextNotes,
+        waterDrops: isNewToday ? state.waterDrops + 1 : state.waterDrops,
         isLoaded: true,
       ),
     );
@@ -185,9 +266,8 @@ final goodnessGardenProvider =
   GoodnessGardenController.new,
 );
 
-/// İnovatif Botanik & Selçuklu Tezhipli İyilik Çiçeği çizicisi:
-/// Katmanlı ışık halesi, kavisli botanik gövde, damarlı yapraklar,
-/// çift katmanlı lale-lotus taç yaprakları ve 8 köşeli altın polen kalbi.
+/// 4 Aşamalı Botanik İyilik Ağacı / Çiçeği çizicisi:
+/// `seed` (Tohum) -> `sprout` (Filiz) -> `bud` (Yapraklı Fidan) -> `bloom` (Çiçek Açan Ağaç).
 class GoodnessFlowerWidget extends StatelessWidget {
   const GoodnessFlowerWidget({
     super.key,
@@ -204,36 +284,39 @@ class GoodnessFlowerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final Brightness brightness = Theme.of(context).brightness;
     final bool isDark = brightness == Brightness.dark;
-    final double targetBloom = switch (stage) {
-      FlowerGrowthStage.seed => 0.15,
-      FlowerGrowthStage.sprout => 0.45,
-      FlowerGrowthStage.bud => 0.72,
+    final double targetProgress = switch (stage) {
+      FlowerGrowthStage.seed => 0.22,
+      FlowerGrowthStage.sprout => 0.48,
+      FlowerGrowthStage.bud => 0.76,
       FlowerGrowthStage.bloom => 1.0,
     };
 
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0.0, end: targetBloom),
-      duration: const Duration(milliseconds: 520),
-      curve: Curves.easeOutBack,
-      builder: (BuildContext context, double bloomProgress, _) {
+      tween: Tween<double>(begin: 0.0, end: targetProgress),
+      duration: const Duration(milliseconds: 480),
+      curve: Curves.easeOutCubic,
+      builder: (BuildContext context, double progress, _) {
         return SizedBox(
           width: size,
           height: size,
           child: CustomPaint(
-            painter: _BotanicalGoodnessFlowerPainter(
+            painter: _BotanicalGardenTreePainter(
               stage: stage,
-              bloomProgress: bloomProgress.clamp(0.0, 1.0),
+              progress: progress.clamp(0.0, 1.0),
               petalsFilled: petalsFilled,
-              stemColor: AppColors.accentQibla.foreground(brightness),
-              leafLight: isDark
-                  ? const Color(0xFF4B8E68)
-                  : const Color(0xFF5D9E77),
-              outerPetal: AppColors.accentBlossom.foreground(brightness),
-              innerPetal: isDark
-                  ? AppColors.dawnCopperDark
-                  : const Color(0xFFE07A5F),
-              goldColor: isDark ? AppColors.matteBrassDark : AppColors.matteBrass,
-              auraColor: AppColors.accentBlossom.tint(brightness),
+              trunkColor: isDark
+                  ? const Color(0xFF9C7B56)
+                  : const Color(0xFF6B4F35),
+              foliageDark: isDark
+                  ? AppColors.aegeanPetrolDark
+                  : AppColors.aegeanPetrol,
+              foliageLight: isDark
+                  ? AppColors.successDark
+                  : AppColors.success,
+              blossomColor: AppColors.accentBlossom.foreground(brightness),
+              goldColor:
+                  isDark ? AppColors.matteBrassDark : AppColors.matteBrass,
+              auraColor: AppColors.accentQuran.tint(brightness),
               isDark: isDark,
             ),
           ),
@@ -243,27 +326,27 @@ class GoodnessFlowerWidget extends StatelessWidget {
   }
 }
 
-class _BotanicalGoodnessFlowerPainter extends CustomPainter {
-  const _BotanicalGoodnessFlowerPainter({
+class _BotanicalGardenTreePainter extends CustomPainter {
+  const _BotanicalGardenTreePainter({
     required this.stage,
-    required this.bloomProgress,
+    required this.progress,
     required this.petalsFilled,
-    required this.stemColor,
-    required this.leafLight,
-    required this.outerPetal,
-    required this.innerPetal,
+    required this.trunkColor,
+    required this.foliageDark,
+    required this.foliageLight,
+    required this.blossomColor,
     required this.goldColor,
     required this.auraColor,
     required this.isDark,
   });
 
   final FlowerGrowthStage stage;
-  final double bloomProgress;
+  final double progress;
   final int petalsFilled;
-  final Color stemColor;
-  final Color leafLight;
-  final Color outerPetal;
-  final Color innerPetal;
+  final Color trunkColor;
+  final Color foliageDark;
+  final Color foliageLight;
+  final Color blossomColor;
   final Color goldColor;
   final Color auraColor;
   final bool isDark;
@@ -272,291 +355,245 @@ class _BotanicalGoodnessFlowerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final double w = size.width;
     final double h = size.height;
-    final Offset haloCenter = Offset(w * 0.5, h * 0.44);
+    final Offset center = Offset(w * 0.5, h * 0.48);
 
-    // 1) Yumuşak atmosferik ışık halesi ve dairesel botanik madalyon
-    final Paint haloPaint = Paint()
-      ..shader = RadialGradient(
-        colors: <Color>[
-          goldColor.withValues(alpha: isDark ? 0.24 : 0.28),
-          auraColor.withValues(alpha: isDark ? 0.25 : 0.72),
-          auraColor.withValues(alpha: 0.0),
-        ],
-        stops: const <double>[0.0, 0.58, 1.0],
-      ).createShader(Rect.fromCircle(center: haloCenter, radius: w * 0.48));
-    canvas.drawCircle(haloCenter, w * 0.48, haloPaint);
-
-    // İnce altın halka ve 4 aşama çentikleri
+    // 1) Dairesel madalyon ve ince pirinç çerçeve
     canvas.drawCircle(
-      haloCenter,
+      center,
+      w * 0.47,
+      Paint()
+        ..shader = RadialGradient(
+          colors: <Color>[
+            goldColor.withValues(alpha: isDark ? 0.18 : 0.22),
+            auraColor.withValues(alpha: isDark ? 0.35 : 0.78),
+            auraColor.withValues(alpha: 0.0),
+          ],
+          stops: const <double>[0.0, 0.65, 1.0],
+        ).createShader(Rect.fromCircle(center: center, radius: w * 0.47)),
+    );
+    canvas.drawCircle(
+      center,
       w * 0.44,
       Paint()
-        ..color = goldColor.withValues(alpha: 0.35)
+        ..color = goldColor.withValues(alpha: 0.42)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.0,
+        ..strokeWidth = 1.1,
     );
 
-    // 2) Organik toprak tepesi
+    // 2) Toprak tepesi
+    final double groundY = h * 0.84;
     final Path mound = Path()
-      ..moveTo(w * 0.20, h * 0.86)
-      ..quadraticBezierTo(w * 0.50, h * 0.74, w * 0.80, h * 0.86)
+      ..moveTo(w * 0.19, groundY)
+      ..quadraticBezierTo(w * 0.50, h * 0.72, w * 0.81, groundY)
       ..close();
     canvas.drawPath(
       mound,
       Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[
-            goldColor.withValues(alpha: 0.48),
-            stemColor.withValues(alpha: 0.30),
-          ],
-        ).createShader(Rect.fromLTWH(w * 0.20, h * 0.74, w * 0.60, h * 0.14)),
+        ..color = isDark ? const Color(0xFF3A2D24) : const Color(0xFF7D6249),
     );
 
-    // 3) Tohum aşaması: ışık saçan altın tohum + filiz ışınları
+    final double soilTopY = h * 0.77;
+
     if (stage == FlowerGrowthStage.seed) {
-      final Offset seedPos = Offset(w * 0.50, h * 0.72);
-      // Işınlar
-      final Paint rayPaint = Paint()
-        ..color = goldColor.withValues(alpha: 0.65)
-        ..strokeWidth = 1.3
-        ..strokeCap = StrokeCap.round;
-      for (int i = 0; i < 5; i++) {
-        final double a = -math.pi * 0.82 + i * (math.pi * 0.64 / 4);
-        canvas.drawLine(
-          Offset(seedPos.dx + math.cos(a) * w * 0.15,
-              seedPos.dy + math.sin(a) * h * 0.15),
-          Offset(seedPos.dx + math.cos(a) * w * 0.25,
-              seedPos.dy + math.sin(a) * h * 0.25),
-          rayPaint,
-        );
-      }
-      final Path seedPath = Path()
-        ..moveTo(seedPos.dx, seedPos.dy - h * 0.12)
-        ..quadraticBezierTo(
-            seedPos.dx + w * 0.13, seedPos.dy, seedPos.dx, seedPos.dy + h * 0.10)
-        ..quadraticBezierTo(
-            seedPos.dx - w * 0.13, seedPos.dy, seedPos.dx, seedPos.dy - h * 0.12);
-      canvas.drawPath(
-        seedPath,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: <Color>[AppColors.matteBrassDark, innerPetal],
-          ).createShader(
-              Rect.fromCircle(center: seedPos, radius: w * 0.14)),
+      // TOHUM: Toprakta altın ışıklı tohum + küçük su damlası
+      final double s = 0.7 + 0.3 * (progress / 0.22).clamp(0.0, 1.0);
+      final Rect seedRect = Rect.fromCenter(
+        center: Offset(w * 0.50, h * 0.72),
+        width: w * 0.18 * s,
+        height: h * 0.14 * s,
       );
+      canvas.drawOval(seedRect, Paint()..color = goldColor);
+      canvas.drawOval(
+        seedRect,
+        Paint()
+          ..color = trunkColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4,
+      );
+      _drawWaterDrop(canvas, Offset(w * 0.50, h * 0.47), w * 0.085);
       return;
     }
-
-    // 4) Zarif S-kavisli botanik gövde
-    final double stemTopY = switch (stage) {
-      FlowerGrowthStage.sprout => h * 0.50,
-      FlowerGrowthStage.bud => h * 0.37,
-      FlowerGrowthStage.bloom => h * 0.42,
-      FlowerGrowthStage.seed => h * 0.72,
-    };
-    final Path stem = Path()
-      ..moveTo(w * 0.50, h * 0.82)
-      ..quadraticBezierTo(w * 0.46, h * 0.64, w * 0.50, stemTopY);
-    canvas.drawPath(
-      stem,
-      Paint()
-        ..color = stemColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.6
-        ..strokeCap = StrokeCap.round,
-    );
-
-    // 5) Katmanlı damarlı yapraklar
-    _drawLeaf(
-      canvas,
-      origin: Offset(w * 0.49, h * 0.68),
-      tip: Offset(w * 0.23, h * 0.53),
-      ctrl1: Offset(w * 0.31, h * 0.68),
-      ctrl2: Offset(w * 0.38, h * 0.52),
-    );
-    _drawLeaf(
-      canvas,
-      origin: Offset(w * 0.50, h * 0.63),
-      tip: Offset(w * 0.77, h * 0.49),
-      ctrl1: Offset(w * 0.68, h * 0.63),
-      ctrl2: Offset(w * 0.61, h * 0.48),
-    );
 
     if (stage == FlowerGrowthStage.sprout) {
-      // Filiz üstünde parlak çiğ damlaları
-      canvas.drawCircle(
-        Offset(w * 0.50, stemTopY - 2),
-        w * 0.055,
-        Paint()..color = goldColor,
-      );
-      canvas.drawCircle(
-        Offset(w * 0.50 - 2, stemTopY - 4),
-        w * 0.02,
-        Paint()..color = Colors.white.withValues(alpha: 0.7),
-      );
-      return;
-    }
-
-    // 6) Tomurcuk: Selçuklu lale goncası (gül-mercan + altın parıltı)
-    if (stage == FlowerGrowthStage.bud) {
-      final Offset c = Offset(w * 0.50, stemTopY - h * 0.03);
-      _drawSculptedPetal(canvas, c, 0, w * 0.14, h * 0.24, outerPetal, innerPetal);
-      _drawSculptedPetal(canvas, c, -0.34, w * 0.10, h * 0.20, innerPetal, goldColor);
-      _drawSculptedPetal(canvas, c, 0.34, w * 0.10, h * 0.20, innerPetal, goldColor);
-      // Çanak yaprakları
-      canvas.drawArc(
-        Rect.fromCenter(center: Offset(c.dx, c.dy + h * 0.06), width: w * 0.22, height: h * 0.14),
-        0.15,
-        math.pi - 0.30,
-        false,
+      // FİLİZ: Narin kavisli gövde + 2 taze yaprak
+      final double t = (progress / 0.48).clamp(0.0, 1.0);
+      final double topY = soilTopY - h * 0.30 * t;
+      final Path stem = Path()
+        ..moveTo(w * 0.50, soilTopY + 2)
+        ..quadraticBezierTo(w * 0.47, (soilTopY + topY) / 2, w * 0.50, topY);
+      canvas.drawPath(
+        stem,
         Paint()
-          ..color = stemColor
+          ..color = foliageDark
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.0,
+          ..strokeWidth = w * 0.042
+          ..strokeCap = StrokeCap.round,
+      );
+      _drawLeaf(
+        canvas,
+        Offset(w * 0.50, topY + 2),
+        w * 0.20 * t,
+        -math.pi * 0.78,
+        foliageLight,
+      );
+      _drawLeaf(
+        canvas,
+        Offset(w * 0.50, topY + 2),
+        w * 0.20 * t,
+        -math.pi * 0.22,
+        foliageDark,
       );
       return;
     }
 
-    // 7) Tam Açan Selçuklu Lotus-Lale Çiçeği (8 dış + 6 iç katmanlı taç yaprak + 8 köşeli altın kalp)
-    final Offset flowerCenter = Offset(w * 0.50, h * 0.36);
-    final double scale = 0.78 + 0.22 * bloomProgress;
+    if (stage == FlowerGrowthStage.bud) {
+      // YAPRAKLI FİDAN: Genç gövde, iki yan dal, 5 yaprak + açmaya hazır tomurcuklar
+      final double t = (progress / 0.76).clamp(0.0, 1.0);
+      final double topY = soilTopY - h * 0.44 * t;
+      final Paint trunkPaint = Paint()
+        ..color = trunkColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.056
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(Offset(w * 0.50, soilTopY + 3), Offset(w * 0.50, topY + h * 0.08), trunkPaint);
 
-    // Dış 8 taç yaprak
-    for (int i = 0; i < 8; i++) {
-      final double angle = (i * math.pi / 4) - math.pi / 2;
-      _drawSculptedPetal(
-        canvas,
-        flowerCenter,
-        angle,
-        w * 0.115 * scale,
-        w * 0.26 * scale,
-        outerPetal,
-        innerPetal,
+      final Paint branchPaint = Paint()
+        ..color = trunkColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.032
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(
+        Offset(w * 0.50, h * 0.56),
+        Offset(w * 0.34, h * 0.45),
+        branchPaint,
       );
+      canvas.drawLine(
+        Offset(w * 0.50, h * 0.52),
+        Offset(w * 0.66, h * 0.42),
+        branchPaint,
+      );
+
+      _drawLeaf(canvas, Offset(w * 0.34, h * 0.45), w * 0.19 * t, -math.pi * 0.85, foliageLight);
+      _drawLeaf(canvas, Offset(w * 0.36, h * 0.47), w * 0.14 * t, -math.pi * 0.45, foliageDark);
+      _drawLeaf(canvas, Offset(w * 0.66, h * 0.42), w * 0.19 * t, -math.pi * 0.15, foliageLight);
+      _drawLeaf(canvas, Offset(w * 0.64, h * 0.44), w * 0.14 * t, -math.pi * 0.55, foliageDark);
+      _drawLeaf(canvas, Offset(w * 0.50, topY + h * 0.08), w * 0.21 * t, -math.pi * 0.5, foliageDark);
+
+      // Küçük pembe/altın tomurcuklar
+      if (petalsFilled >= 3) {
+        canvas.drawCircle(Offset(w * 0.50, topY + h * 0.02), w * 0.045 * t, Paint()..color = blossomColor);
+        canvas.drawCircle(Offset(w * 0.34, h * 0.41), w * 0.032 * t, Paint()..color = goldColor);
+      }
+      return;
     }
 
-    // İç 6 parlak taç yaprak
-    for (int i = 0; i < 6; i++) {
-      final double angle = (i * math.pi / 3) - math.pi / 6;
-      _drawSculptedPetal(
-        canvas,
-        flowerCenter,
-        angle,
-        w * 0.082 * scale,
-        w * 0.18 * scale,
-        innerPetal,
-        goldColor,
-      );
+    // ÇİÇEK AÇAN AĞAÇ: Güçlü gövde, dallar, dolgun petrol-zümrüt taç ve 5 Selçuklu çiçeği
+    final double t = progress.clamp(0.2, 1.0);
+    final Path trunk = Path()
+      ..moveTo(w * 0.44, soilTopY + 4)
+      ..quadraticBezierTo(w * 0.47, h * 0.62, w * 0.47, h * 0.48)
+      ..lineTo(w * 0.53, h * 0.48)
+      ..quadraticBezierTo(w * 0.53, h * 0.62, w * 0.56, soilTopY + 4)
+      ..close();
+    canvas.drawPath(trunk, Paint()..color = trunkColor);
+
+    // Katmanlı ağaç tacı
+    final List<(Offset, double, Color)> puffs = <(Offset, double, Color)>[
+      (Offset(w * 0.35, h * 0.43), w * 0.17 * t, foliageDark),
+      (Offset(w * 0.65, h * 0.43), w * 0.17 * t, foliageDark),
+      (Offset(w * 0.42, h * 0.30), w * 0.18 * t, foliageLight),
+      (Offset(w * 0.58, h * 0.30), w * 0.18 * t, foliageLight),
+      (Offset(w * 0.50, h * 0.38), w * 0.22 * t, foliageDark.withValues(alpha: 0.92)),
+      (Offset(w * 0.50, h * 0.26), w * 0.16 * t, foliageLight),
+    ];
+    for (final (Offset c, double r, Color col) in puffs) {
+      canvas.drawCircle(c, r, Paint()..color = col);
     }
 
-    // Altın polen kalbi ve küçük ışık zerrecikleri
-    canvas.drawCircle(
-      flowerCenter,
-      w * 0.095 * scale,
-      Paint()
-        ..shader = RadialGradient(
-          colors: <Color>[Colors.white, goldColor, innerPetal],
-          stops: const <double>[0.0, 0.55, 1.0],
-        ).createShader(
-            Rect.fromCircle(center: flowerCenter, radius: w * 0.10 * scale)),
+    // Açmış çiçekler (Mat Pirinç kalpli 5 taçlı çiçekler)
+    final List<Offset> flowers = <Offset>[
+      Offset(w * 0.50, h * 0.25),
+      Offset(w * 0.34, h * 0.39),
+      Offset(w * 0.66, h * 0.39),
+      Offset(w * 0.42, h * 0.46),
+      Offset(w * 0.58, h * 0.46),
+    ];
+    for (final Offset fc in flowers) {
+      _drawBlossom(canvas, fc, w * 0.058 * t);
+    }
+  }
+
+  void _drawWaterDrop(Canvas canvas, Offset center, double r) {
+    final Path drop = Path()
+      ..moveTo(center.dx, center.dy - r * 1.4)
+      ..quadraticBezierTo(
+        center.dx + r * 1.1,
+        center.dy + r * 0.1,
+        center.dx,
+        center.dy + r,
+      )
+      ..quadraticBezierTo(
+        center.dx - r * 1.1,
+        center.dy + r * 0.1,
+        center.dx,
+        center.dy - r * 1.4,
+      )
+      ..close();
+    canvas.drawPath(
+      drop,
+      Paint()..color = foliageDark.withValues(alpha: 0.85),
     );
-    // Çiçek etrafında yüzen 4 minik nur zerresi
-    final Paint motePaint = Paint()..color = goldColor.withValues(alpha: 0.78);
-    canvas.drawCircle(Offset(w * 0.18, h * 0.25), 2.1, motePaint);
-    canvas.drawCircle(Offset(w * 0.82, h * 0.23), 2.4, motePaint);
-    canvas.drawCircle(Offset(w * 0.79, h * 0.42), 1.8, motePaint);
-    canvas.drawCircle(Offset(w * 0.21, h * 0.43), 1.7, motePaint);
+    canvas.drawCircle(
+      Offset(center.dx - r * 0.22, center.dy + r * 0.15),
+      r * 0.22,
+      Paint()..color = Colors.white.withValues(alpha: 0.72),
+    );
   }
 
   void _drawLeaf(
-    Canvas canvas, {
-    required Offset origin,
-    required Offset tip,
-    required Offset ctrl1,
-    required Offset ctrl2,
-  }) {
-    final Path leaf = Path()
-      ..moveTo(origin.dx, origin.dy)
-      ..quadraticBezierTo(ctrl1.dx, ctrl1.dy, tip.dx, tip.dy)
-      ..quadraticBezierTo(ctrl2.dx, ctrl2.dy, origin.dx, origin.dy)
-      ..close();
-    canvas.drawPath(
-      leaf,
-      Paint()
-        ..shader = LinearGradient(
-          colors: <Color>[stemColor, leafLight],
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-        ).createShader(leaf.getBounds()),
-    );
-    // Orta damar çizgisi
-    canvas.drawLine(
-      origin,
-      Offset((origin.dx + tip.dx) * 0.52, (origin.dy + tip.dy) * 0.52),
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.32)
-        ..strokeWidth = 0.9,
-    );
-  }
-
-  void _drawSculptedPetal(
     Canvas canvas,
-    Offset center,
-    double angle,
-    double halfWidth,
+    Offset base,
     double length,
-    Color baseColor,
-    Color tipColor,
+    double angle,
+    Color color,
   ) {
     canvas.save();
-    canvas.translate(center.dx, center.dy);
+    canvas.translate(base.dx, base.dy);
     canvas.rotate(angle);
-    final Path petal = Path()
+    final Path leaf = Path()
       ..moveTo(0, 0)
-      ..cubicTo(
-        -halfWidth,
-        -length * 0.35,
-        -halfWidth * 0.75,
-        -length * 0.80,
-        0,
-        -length,
-      )
-      ..cubicTo(
-        halfWidth * 0.75,
-        -length * 0.80,
-        halfWidth,
-        -length * 0.35,
-        0,
-        0,
-      )
+      ..quadraticBezierTo(length * 0.5, -length * 0.42, length, 0)
+      ..quadraticBezierTo(length * 0.5, length * 0.42, 0, 0)
       ..close();
-    canvas.drawPath(
-      petal,
+    canvas.drawPath(leaf, Paint()..color = color);
+    canvas.drawLine(
+      Offset.zero,
+      Offset(length * 0.82, 0),
       Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: <Color>[baseColor, tipColor],
-        ).createShader(Rect.fromLTWH(-halfWidth, -length, halfWidth * 2, length)),
-    );
-    canvas.drawPath(
-      petal,
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.24)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.7,
+        ..color = Colors.white.withValues(alpha: 0.30)
+        ..strokeWidth = 0.8,
     );
     canvas.restore();
   }
 
+  void _drawBlossom(Canvas canvas, Offset center, double r) {
+    final Paint petalPaint = Paint()..color = blossomColor;
+    for (int i = 0; i < 5; i++) {
+      final double a = (i * 2 * math.pi) / 5 - math.pi / 2;
+      final Offset p = Offset(
+        center.dx + math.cos(a) * r * 0.68,
+        center.dy + math.sin(a) * r * 0.68,
+      );
+      canvas.drawCircle(p, r * 0.52, petalPaint);
+    }
+    canvas.drawCircle(center, r * 0.44, Paint()..color = goldColor);
+  }
+
   @override
-  bool shouldRepaint(covariant _BotanicalGoodnessFlowerPainter oldDelegate) =>
-      oldDelegate.stage != stage ||
-      oldDelegate.bloomProgress != bloomProgress ||
-      oldDelegate.petalsFilled != petalsFilled ||
-      oldDelegate.isDark != isDark;
+  bool shouldRepaint(covariant _BotanicalGardenTreePainter oldDelegate) {
+    return oldDelegate.stage != stage ||
+        oldDelegate.progress != progress ||
+        oldDelegate.petalsFilled != petalsFilled ||
+        oldDelegate.isDark != isDark;
+  }
 }

@@ -14,7 +14,6 @@ import '../../core/notifications/notification_models.dart';
 import '../../core/notifications/notification_provider.dart';
 import '../../core/notifications/spark_fcm_service.dart';
 import '../../core/security/secure_prefs.dart';
-import '../../core/security/tls_security_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_provider.dart';
 import '../daily_content/daily_content_provider.dart';
@@ -107,7 +106,7 @@ class SettingsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(
+          SnackBar(duration: const Duration(seconds: 2), 
             content: Text('Şehir ${picked.name} olarak güncellendi'),
           ),
         );
@@ -127,7 +126,7 @@ class SettingsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          const SnackBar(duration: Duration(seconds: 2), 
             content: Text(
               'Gizlilik Politikası bağlantısı panoya kopyalandı.',
             ),
@@ -149,7 +148,7 @@ class SettingsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          const SnackBar(duration: Duration(seconds: 2), 
             content: Text(
               'Geri bildirim adresi (kissadaogren@gmail.com) panoya kopyalandı.',
             ),
@@ -159,20 +158,19 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Future<void> _openBackupDialog(BuildContext context, WidgetRef ref) async {
+    final AppL10n l10n = AppL10n(ref.read(appLanguageProvider));
     final TextEditingController importCtrl = TextEditingController();
     await showDialog<void>(
       context: context,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('JSON Yedekleme & Geri Yükleme'),
+          title: Text(l10n.t('settingsBackupDialogTitle')),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Hatim, Elif-Ba, İyilik Bahçesi, Kaza ve Tefekkür Notlarınızı JSON olarak panoya kopyalayabilir veya yapıştırıp geri yükleyebilirsiniz.',
-                ),
+                Text(l10n.t('settingsBackupDialogDesc')),
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: () async {
@@ -184,22 +182,23 @@ class SettingsScreen extends ConsumerWidget {
                     Navigator.of(dialogContext).pop();
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
+                      ..clearSnackBars()
                       ..showSnackBar(
-                        const SnackBar(
-                          content: Text('JSON yedeğiniz panoya kopyalandı'),
+                        SnackBar(
+                          duration: const Duration(seconds: 2),
+                          content: Text(l10n.t('settingsBackupCopied')),
                         ),
                       );
                   },
                   icon: const Icon(Icons.copy_all_rounded, size: 18),
-                  label: const Text('JSON Yedeği Dışa Aktar'),
+                  label: Text(l10n.t('settingsBackupExportBtn')),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: importCtrl,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    hintText: 'Geri yüklenecek JSON yedeğini yapıştırın...',
+                  decoration: InputDecoration(
+                    hintText: l10n.t('settingsBackupPasteHint'),
                   ),
                 ),
               ],
@@ -208,7 +207,7 @@ class SettingsScreen extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Kapat'),
+              child: Text(l10n.t('close')),
             ),
             FilledButton(
               onPressed: () async {
@@ -220,22 +219,26 @@ class SettingsScreen extends ConsumerWidget {
                   Navigator.of(dialogContext).pop();
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
+                    ..clearSnackBars()
                     ..showSnackBar(
-                      SnackBar(content: Text('$count kayıt geri yüklendi')),
+                      SnackBar(
+                        duration: const Duration(seconds: 2),
+                        content: Text('$count kayıt geri yüklendi'),
+                      ),
                     );
                 } catch (_) {
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
+                    ..clearSnackBars()
                     ..showSnackBar(
-                      const SnackBar(
-                        content: Text('Geçerli bir Kıssadan Öğren JSON yedeği girin'),
+                      SnackBar(
+                        duration: const Duration(seconds: 2),
+                        content: Text(l10n.t('settingsBackupInvalid')),
                       ),
                     );
                 }
               },
-              child: const Text('İçe Aktar'),
+              child: Text(l10n.t('settingsBackupImportBtn')),
             ),
           ],
         );
@@ -311,7 +314,7 @@ class SettingsScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
+        const SnackBar(duration: Duration(seconds: 2), 
           content: Text('Tüm yerel veriler cihazınızdan sıfırlandı'),
         ),
       );
@@ -328,11 +331,13 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(favoritesControllerProvider);
     final NotificationCenterState notifState =
         ref.watch(notificationCenterProvider);
+    final AppLanguage appLanguage = ref.watch(appLanguageProvider);
+    final AppL10n l10n = AppL10n(appLanguage);
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ayarlar')),
+      appBar: AppBar(title: Text(l10n.t('settingsTitle'))),
       body: ListView(
         key: const ValueKey<String>('settings_list'),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -347,7 +352,7 @@ class SettingsScreen extends ConsumerWidget {
                   Text('Görünüm Teması', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(
-                    'Göz yormayan aydınlık kum ve karanlık adaçayı temaları arasında anında geçiş yapın.',
+                    'Göz yormayan aydınlık mermer ve karanlık gece temaları arasında anında geçiş yapın.',
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 14),
@@ -533,7 +538,7 @@ class SettingsScreen extends ConsumerWidget {
                                 style: theme.textTheme.titleMedium,
                               ),
                               Text(
-                                'Türkiye • Diyanet (method=13)',
+                                l10n.t('settingsCityCalcMethod'),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
@@ -597,7 +602,7 @@ class SettingsScreen extends ConsumerWidget {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  SnackBar(
+                  SnackBar(duration: const Duration(seconds: 2), 
                     content: Text(
                       '${selectedCity.name} için test bildirimi gönderildi',
                     ),
@@ -607,9 +612,10 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // 5) Ücretsiz Spark Katmanı FCM Konu Abonelikleri (Faz 4)
+          // 5) Duyuru ve Hatırlatma Tercihleri
           _SparkFcmTopicsCard(
             state: notifState,
+            l10n: l10n,
             onToggleTopic: (SparkFcmTopic topic) => ref
                 .read(notificationCenterProvider.notifier)
                 .toggleFcmTopic(topic),
@@ -647,10 +653,10 @@ class SettingsScreen extends ConsumerWidget {
                     value: '${notifState.scheduledCount} bildirim',
                   ),
                   const SizedBox(height: 8),
-                  const _InfoRow(
+                  _InfoRow(
                     icon: Icons.https_outlined,
-                    label: 'Ağ Güvenliği',
-                    value: 'HTTPS / ${TlsSecurityPolicy.minimumTlsVersion}',
+                    label: l10n.t('settingsNetworkSecurityLabel'),
+                    value: l10n.t('settingsNetworkSecurityValue'),
                   ),
                   const SizedBox(height: 8),
                   const _InfoRow(
@@ -744,11 +750,11 @@ class SettingsScreen extends ConsumerWidget {
                     color: scheme.primary,
                   ),
                   title: Text(
-                    'İlerlemeyi JSON Yedekle / Geri Yükle',
+                    l10n.t('settingsBackupTitle'),
                     style: theme.textTheme.bodyLarge,
                   ),
                   subtitle: Text(
-                    'Hatim, Elif-Ba, İyilik Bahçesi, kaza ve notlarınızı aktarın.',
+                    l10n.t('settingsBackupSubtitle'),
                     style: theme.textTheme.bodySmall,
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
@@ -1013,18 +1019,20 @@ class _LocalPrayerNotificationsCard extends StatelessWidget {
 class _SparkFcmTopicsCard extends StatelessWidget {
   const _SparkFcmTopicsCard({
     required this.state,
+    required this.l10n,
     required this.onToggleTopic,
   });
 
   final NotificationCenterState state;
+  final AppL10n l10n;
   final ValueChanged<SparkFcmTopic> onToggleTopic;
 
   String _statusBadgeText(SparkFcmStatus status) {
     return switch (status) {
-      SparkFcmStatus.synced => 'Spark Konu Aboneliği Eşitlendi',
-      SparkFcmStatus.notConfigured => 'Yerel Tercih Kayıtlı (Çevrimdışı Hazır)',
-      SparkFcmStatus.offlineDeferred => 'Çevrimdışı — Bağlantıda Eşitlenecek',
-      SparkFcmStatus.disabled => 'Konu Abonelikleri Kapalı',
+      SparkFcmStatus.synced => l10n.t('settingsAnnouncementsSynced'),
+      SparkFcmStatus.notConfigured => l10n.t('settingsAnnouncementsLocal'),
+      SparkFcmStatus.offlineDeferred => l10n.t('settingsAnnouncementsDeferred'),
+      SparkFcmStatus.disabled => l10n.t('settingsAnnouncementsOff'),
     };
   }
 
@@ -1042,12 +1050,12 @@ class _SparkFcmTopicsCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Duyuru Konuları (Ücretsiz Spark)',
+              l10n.t('settingsAnnouncementsTitle'),
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: 4),
             Text(
-              'Anonim Firebase Spark konu abonelikleri kullanılır; izleme, reklam veya kişisel profil oluşturulmaz.',
+              l10n.t('settingsAnnouncementsDesc'),
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 10),

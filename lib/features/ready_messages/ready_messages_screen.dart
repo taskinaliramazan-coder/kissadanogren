@@ -64,7 +64,7 @@ class _ReadyMessagesScreenState extends ConsumerState<ReadyMessagesScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Mesaj panoya kopyalandı')));
+      ..showSnackBar(const SnackBar(duration: Duration(seconds: 2), content: Text('Mesaj panoya kopyalandı')));
   }
 
   Future<void> _shareMessage(ReadyMessageItem item) async {
@@ -82,7 +82,7 @@ class _ReadyMessagesScreenState extends ConsumerState<ReadyMessagesScreen> {
     };
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(feedback)));
+      ..showSnackBar(SnackBar(duration: const Duration(seconds: 2), content: Text(feedback)));
   }
 
   Future<void> _shareMessageImage(
@@ -115,7 +115,7 @@ class _ReadyMessagesScreenState extends ConsumerState<ReadyMessagesScreen> {
         };
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(feedback)));
+          ..showSnackBar(SnackBar(duration: const Duration(seconds: 2), content: Text(feedback)));
         return;
       } catch (_) {
         // Asset okunamazsa RepaintBoundary PNG yakalamaya geç
@@ -149,7 +149,7 @@ class _ReadyMessagesScreenState extends ConsumerState<ReadyMessagesScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        SnackBar(duration: const Duration(seconds: 2), 
           content: Text(
             saved ? 'Mesaj favorilere eklendi' : 'Mesaj favorilerden çıkarıldı',
           ),

@@ -9,6 +9,7 @@ import '../../../core/services/remote_sync_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
+import '../../home_vakit/goodness_garden_provider.dart';
 
 @immutable
 class IlmihalQuestion {
@@ -175,6 +176,7 @@ class _DinimiOgreniyorumScreenState
   }
 
   Future<void> _markCompleted(String unitId) async {
+    final bool isFirstTime = !_completedUnitIds.contains(unitId);
     setState(() {
       _completedUnitIds = Set<String>.from(_completedUnitIds)..add(unitId);
     });
@@ -183,6 +185,13 @@ class _DinimiOgreniyorumScreenState
           .read(appDatabaseProvider)
           .upsertPreference(_prefKey, jsonEncode(_completedUnitIds.toList()));
     } catch (_) {}
+    if (isFirstTime) {
+      await ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+            drops: 1,
+            reason: 'Dinimi Öğreniyorum',
+            uniqueKey: 'ilmihal_$unitId',
+          );
+    }
   }
 
   @override

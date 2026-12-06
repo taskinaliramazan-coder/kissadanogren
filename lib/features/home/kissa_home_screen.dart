@@ -96,7 +96,7 @@ class _KissaHomeScreenState extends ConsumerState<KissaHomeScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        SnackBar(duration: const Duration(seconds: 2), 
           content: Text(
             saved ? 'Favorilerime kaydedildi' : 'Favorilerden çıkarıldı',
           ),

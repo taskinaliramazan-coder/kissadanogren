@@ -14,6 +14,7 @@ import '../../core/widgets/ornate_headers.dart';
 import '../../core/widgets/pattern_painters.dart';
 import '../../core/widgets/share_card_studio.dart';
 import '../favorites/favorites_provider.dart';
+import '../home_vakit/goodness_garden_provider.dart';
 
 @immutable
 class KissaQuizItem {
@@ -184,6 +185,7 @@ class KissaProgressController extends Notifier<KissaProgressState> {
   }
 
   Future<void> markLearned(String storyId) async {
+    final bool isNew = !state.learnedIds.contains(storyId);
     final Set<String> next = Set<String>.from(state.learnedIds)..add(storyId);
     state = KissaProgressState(
       learnedIds: next,
@@ -194,6 +196,15 @@ class KissaProgressController extends Notifier<KissaProgressState> {
           .read(appDatabaseProvider)
           .upsertPreference(learnedKey, jsonEncode(next.toList()));
     } catch (_) {}
+    if (isNew) {
+      try {
+        await ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+              drops: 1,
+              reason: 'Kıssa Okuma',
+              uniqueKey: 'kissa_$storyId',
+            );
+      } catch (_) {}
+    }
   }
 
   Future<void> saveReflectionNote(String storyId, String note) async {
@@ -978,7 +989,7 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
                         ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar()
                           ..showSnackBar(
-                            const SnackBar(
+                            const SnackBar(duration: Duration(seconds: 2), 
                               content: Text('Tefekkür notunuz kaydedildi'),
                             ),
                           );

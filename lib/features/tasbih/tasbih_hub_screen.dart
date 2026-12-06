@@ -152,7 +152,7 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(content: Text('${esma.turkish} Zikir Taşlarına aktarıldı')),
+        SnackBar(duration: const Duration(seconds: 2), content: Text('${esma.turkish} Zikir Taşlarına aktarıldı')),
       );
   }
 

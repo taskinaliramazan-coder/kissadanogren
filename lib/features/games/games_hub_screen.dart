@@ -73,8 +73,10 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                 ),
               ],
               selected: <int>{_section},
-              onSelectionChanged: (Set<int> s) =>
-                  setState(() => _section = s.first),
+              onSelectionChanged: (Set<int> s) {
+                ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+                setState(() => _section = s.first);
+              },
             ),
           ),
         ),
@@ -162,7 +164,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                   badge: l10n.t('gameQuizBadge'),
                   onTap: () => _open(
                     context,
-                    const QuizTabuHubScreen(showTabooCard: false),
+                    const QuizTabuHubScreen(),
                   ),
                 ),
                 _ModuleCard(

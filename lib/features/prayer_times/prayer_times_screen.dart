@@ -114,7 +114,7 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('İçerik panoya kopyalandı')));
+      ..showSnackBar(const SnackBar(duration: Duration(seconds: 2), content: Text('İçerik panoya kopyalandı')));
   }
 
   Future<void> _shareDailyItem(DailyContentItem item) async {

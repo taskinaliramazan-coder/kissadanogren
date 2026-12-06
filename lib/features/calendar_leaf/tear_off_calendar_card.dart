@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/audio/audio_player_service.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/sharing/share_service.dart';
 import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
@@ -124,7 +125,7 @@ class _TearOffCalendarCardState extends ConsumerState<TearOffCalendarCard>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        SnackBar(duration: const Duration(seconds: 2), 
           content: Text(
             saved
                 ? 'Takvim yaprağı Saklanan Yapraklar defterine eklendi'
@@ -161,7 +162,7 @@ class _TearOffCalendarCardState extends ConsumerState<TearOffCalendarCard>
         };
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(msg)));
+          ..showSnackBar(SnackBar(duration: const Duration(seconds: 2), content: Text(msg)));
       } else {
         await ref.read(contentShareServiceProvider).shareText(
               text:
@@ -630,46 +631,101 @@ class _CalendarFrontFace extends StatelessWidget {
                         ),
                         if (todayPrayer != null) ...[
                           const SizedBox(height: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: isDark
-                                  ? AppColors.darkSoftSurface
-                                  : AppColors.sandCream,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              'İmsak ${todayPrayer!.fajr}  •  Öğle ${todayPrayer!.dhuhr}  •  Akşam ${todayPrayer!.maghrib}  •  Yatsı ${todayPrayer!.isha}',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: scheme.onSurface,
-                                fontWeight: FontWeight.w600,
-                                fontFeatures: const <FontFeature>[
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
+                          Builder(
+                            builder: (BuildContext context) {
+                              final AppL10n l10n = AppL10n.fromContext(context);
+                              return Container(
+                                key: const ValueKey<String>(
+                                  'calendar_leaf_six_prayers',
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? AppColors.darkSoftSurface
+                                      : AppColors.lightSoftSurface,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: isDark
+                                        ? AppColors.darkLine
+                                        : AppColors.lightLine,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    for (final PrayerName p
+                                        in PrayerName.values)
+                                      Expanded(
+                                        child: Column(
+                                          key: ValueKey<String>(
+                                            'calendar_leaf_prayer_${p.name}',
+                                          ),
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                l10n.prayerName(p),
+                                                maxLines: 1,
+                                                style: theme
+                                                    .textTheme.labelSmall
+                                                    ?.copyWith(
+                                                  fontSize: 9.5,
+                                                  color:
+                                                      scheme.onSurfaceVariant,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              child: Text(
+                                                todayPrayer!.timeFor(p),
+                                                maxLines: 1,
+                                                style: theme
+                                                    .textTheme.labelSmall
+                                                    ?.copyWith(
+                                                  fontSize: 11,
+                                                  color: scheme.onSurface,
+                                                  fontWeight: FontWeight.w800,
+                                                  fontFeatures:
+                                                      AppTheme.tabularFigures,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
                           ),
                         ],
                         const SizedBox(height: 14),
                         // Günün hikmetli sözü
                         Container(
-                          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            14,
+                            12,
+                            14,
+                            12,
+                          ),
                           decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                color: AppColors.champagneGold,
+                            border: const BorderDirectional(
+                              start: BorderSide(
+                                color: AppColors.matteBrass,
                                 width: 3,
                               ),
                             ),
-                            color: AppColors.champagneGold
+                            color: AppColors.matteBrass
                                 .withValues(alpha: isDark ? 0.08 : 0.09),
-                            borderRadius: const BorderRadius.only(
-                              topRight: Radius.circular(12),
-                              bottomRight: Radius.circular(12),
+                            borderRadius: const BorderRadiusDirectional.only(
+                              topEnd: Radius.circular(12),
+                              bottomEnd: Radius.circular(12),
                             ),
                           ),
                           child: Column(

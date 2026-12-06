@@ -184,7 +184,7 @@ class _DuasAndAdhanScreenState extends ConsumerState<DuasAndAdhanScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Dua panoya kopyalandı')));
+      ..showSnackBar(const SnackBar(duration: Duration(seconds: 2), content: Text('Dua panoya kopyalandı')));
   }
 
   Future<void> _shareItem(DuaItem item) async {

@@ -11,6 +11,7 @@ import 'core/notifications/notification_provider.dart';
 import 'core/security/secure_prefs.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
+import 'core/widgets/app_ui_components.dart';
 import 'features/navigation/main_shell.dart';
 import 'features/onboarding/onboarding_controller.dart';
 import 'features/onboarding/onboarding_screen.dart';
@@ -61,12 +62,23 @@ Future<void> main() async {
 }
 
 /// Kıssadan Öğren kök uygulama widget'ı.
-/// 4 dilli anlık dil/RTL, Açık/Koyu/Sistem tema ve 3 adımlı kişiselleştirilmiş girişi yönetir.
-class KissadanOgrenApp extends ConsumerWidget {
+/// 4 dilli anlık dil/RTL, Açık/Koyu/Sistem tema, rota geçişinde SnackBar temizliği
+/// ve 3 adımlı kişiselleştirilmiş girişi yönetir.
+class KissadanOgrenApp extends ConsumerStatefulWidget {
   const KissadanOgrenApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<KissadanOgrenApp> createState() => _KissadanOgrenAppState();
+}
+
+class _KissadanOgrenAppState extends ConsumerState<KissadanOgrenApp> {
+  final GlobalKey<ScaffoldMessengerState> _messengerKey =
+      GlobalKey<ScaffoldMessengerState>();
+  late final SnackBarClearingNavigatorObserver _navObserver =
+      SnackBarClearingNavigatorObserver(_messengerKey);
+
+  @override
+  Widget build(BuildContext context) {
     final ThemeMode themeMode = ref.watch(themeModeProvider);
     final AppTextScale textScale = ref.watch(textScaleProvider);
     final AppLanguage appLanguage = ref.watch(appLanguageProvider);
@@ -75,6 +87,8 @@ class KissadanOgrenApp extends ConsumerWidget {
     return MaterialApp(
       title: 'Kıssadan Öğren',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: _messengerKey,
+      navigatorObservers: <NavigatorObserver>[_navObserver],
       locale: appLanguage.locale,
       supportedLocales: const <Locale>[
         Locale('tr', 'TR'),

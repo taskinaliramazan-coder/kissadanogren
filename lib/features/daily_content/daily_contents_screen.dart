@@ -118,7 +118,7 @@ class _DailyContentsScreenState extends ConsumerState<DailyContentsScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          const SnackBar(duration: Duration(seconds: 2), 
             content: Text('Sesli okuma bu cihazda şu an başlatılamadı'),
           ),
         );
@@ -139,7 +139,7 @@ class _DailyContentsScreenState extends ConsumerState<DailyContentsScreen> {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('İçerik panoya kopyalandı')));
+      ..showSnackBar(const SnackBar(duration: Duration(seconds: 2), content: Text('İçerik panoya kopyalandı')));
   }
 
   Future<void> _shareItem(BuildContext context, DailyContentItem item) async {
@@ -153,7 +153,7 @@ class _DailyContentsScreenState extends ConsumerState<DailyContentsScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
+          const SnackBar(duration: Duration(seconds: 2), 
             content: Text('Paylaşım menüsü bulunamadı, içerik panoya kopyalandı'),
           ),
         );
@@ -184,7 +184,7 @@ class _DailyContentsScreenState extends ConsumerState<DailyContentsScreen> {
       };
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(msg)));
+        ..showSnackBar(SnackBar(duration: const Duration(seconds: 2), content: Text(msg)));
     } else {
       await _shareItem(context, item);
     }
@@ -206,7 +206,7 @@ class _DailyContentsScreenState extends ConsumerState<DailyContentsScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
+        SnackBar(duration: const Duration(seconds: 2), 
           content: Text(
             saved ? 'Favorilerim arşivine eklendi' : 'Favorilerden çıkarıldı',
           ),

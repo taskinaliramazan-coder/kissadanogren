@@ -11,6 +11,7 @@ import '../../../core/services/remote_sync_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
+import '../../home_vakit/goodness_garden_provider.dart';
 import 'pronunciation_evaluator.dart';
 
 @immutable
@@ -318,12 +319,20 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
           expectedPhonetic: letter.ttsPhonetic,
         );
     if (!mounted) return;
+    final bool wasMastered = _masteredIds.contains(letter.id);
     setState(() {
       if (eval.isAccepted) {
         _masteredIds = Set<String>.from(_masteredIds)..add(letter.id);
       }
       _lastFeedback = eval.feedback;
     });
+    if (eval.isAccepted && !wasMastered) {
+      await ref.read(goodnessGardenProvider.notifier).awardWaterDrop(
+            drops: 1,
+            reason: 'Elif-Ba · ${letter.name}',
+            uniqueKey: 'elifba_${letter.id}',
+          );
+    }
     if (eval.isAccepted) {
       await _persistProgress();
     }
