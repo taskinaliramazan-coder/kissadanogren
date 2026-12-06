@@ -212,7 +212,7 @@ void main() {
         expect(pbxproj, isNot(contains('com.example')));
 
         final String pubspec = File('pubspec.yaml').readAsStringSync();
-        expect(pubspec, contains('version: 1.0.1+2'));
+        expect(pubspec, contains('version: 1.1.0+3'));
 
         expect(File('assets/icon/app_logo.png').existsSync(), isTrue);
       },
