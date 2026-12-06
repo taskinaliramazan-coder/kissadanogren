@@ -15,12 +15,7 @@ import 'namaz_ogren/namaz_ogren_screen.dart';
 import 'quiz_tabu/quiz_tabu_hub_screen.dart';
 import 'tarih_oyunu/history_journey_screen.dart';
 
-/// Şartname Bölüm 5.4 — 7 Modüllü Oyun & Öğrenme Merkezi (2 Temiz Üst Hap).
-///
-/// - Sekme A (Öğrenme Akademisi): Elif-Ba, Dinimi Öğreniyorum, Çocuk Oyunları
-///   (Minik Kâşifler · %100 Reklamsız), Namaz Öğren.
-/// - Sekme B (Zekâ & Aile Oyunları): Bilgili Kızma Birader, Dini Tarih Yolculuğu,
-///   Kıssa & Bilgi Yarışması / 105 Kartlı İslami Tabu.
+/// 7 Modüllü, Her Kartı Özgün Renk Kimlikli Oyun & Öğrenme Merkezi.
 class GamesHubScreen extends ConsumerStatefulWidget {
   const GamesHubScreen({super.key});
 
@@ -35,11 +30,8 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
   Widget build(BuildContext context) {
     final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
-    final bool isDark = theme.brightness == Brightness.dark;
-    final Color copper =
-        isDark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
-    final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
+    final Brightness brightness = theme.brightness;
+    final Color gamesFg = AppColors.accentGames.foreground(brightness);
 
     return Column(
       key: const ValueKey<String>('games_hub_screen'),
@@ -51,6 +43,12 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
             child: SegmentedButton<int>(
               key: const ValueKey<String>('games_hub_segmented'),
               showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: gamesFg,
+                selectedForegroundColor: brightness == Brightness.dark
+                    ? AppColors.nightGround
+                    : AppColors.ivoryCard,
+              ),
               segments: <ButtonSegment<int>>[
                 ButtonSegment<int>(
                   value: 0,
@@ -80,46 +78,46 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
               if (_section == 0) ...[
                 const SemseBrassHeader(
                   title: 'Öğrenme Akademisi',
-                  subtitle: 'Diyanet uyumlu 4 kademeli eğitim modülü',
+                  subtitle: 'Önce bilgi kartları, sonra ayrı pekiştirme testleri',
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_elifba'),
                   icon: Icons.menu_book_rounded,
-                  accent: copper,
+                  accent: AppColors.accentAlarm,
                   title: "Elif-Ba & Kur'an'a Geçiş",
                   subtitle:
-                      '28 harf mahreci, yazılışlar, harekeler, büyüyen Mushaf yolu ve sesli pratik',
-                  badge: 'Reklamsız',
+                      '28 harfte gerçek insan telaffuzu, yazılışlar, harekeler ve dinle-seç pratiği',
+                  badge: 'Gerçek Ses',
                   onTap: () => _open(context, const ElifbaScreen()),
                 ),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_dinimi'),
                   icon: Icons.school_rounded,
-                  accent: scheme.primary,
+                  accent: AppColors.accentDays,
                   title: 'Dinimi Öğreniyorum',
                   subtitle:
-                      'İmanın 6 şartı, İslam’ın 5 şartı, temizlik ve İslam ahlakı üniteleri',
-                  badge: 'İlmihal',
+                      'Adım adım ilmihal bilgi kartları, ardından ayrı pekiştirme testi',
+                  badge: 'Kart + Test',
                   onTap: () => _open(context, const DinimiOgreniyorumScreen()),
                 ),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_kids'),
                   icon: Icons.child_care_rounded,
-                  accent: brass,
+                  accent: AppColors.accentBlossom,
                   title: 'Minik Kâşifler (Çocuk Oyunları)',
                   subtitle:
-                      'Harf hafıza kartları, abdest sıralama yapbozu ve 3 sorulu sesli masallar',
+                      'Sesli harf hafıza, abdest sıralama yapbozu ve testli kıssa masalları',
                   badge: '%100 Reklamsız',
                   onTap: () => _open(context, const KidsCornerScreen()),
                 ),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_namaz'),
                   icon: Icons.mosque_rounded,
-                  accent: scheme.primary,
+                  accent: AppColors.accentQuran,
                   title: 'Namaz Öğren',
                   subtitle:
-                      'Abdest, 5 vakit erkek/kadın duruş çizimleri, sure-dualar ve 2 mini oyun',
+                      'Abdest, erkek/kadın duruş rehberi, kâri tilavetli sureler ve 2 mini oyun',
                   badge: '4 Bölüm',
                   onTap: () => _open(context, const NamazOgrenScreen()),
                 ),
@@ -128,11 +126,11 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                   title: 'Zekâ & Aile Oyunları',
                   subtitle: 'Çevrimdışı masa, tarih ve bilgi oyunları',
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_ludo'),
                   icon: Icons.casino_rounded,
-                  accent: copper,
+                  accent: AppColors.accentKissa,
                   title: 'Bilgili Kızma Birader',
                   subtitle:
                       '1 Oyuncu + 3 Bot veya aynı cihazda 2–4 kişi · 8 Hikmet Karesi',
@@ -142,7 +140,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_history'),
                   icon: Icons.history_edu_rounded,
-                  accent: brass,
+                  accent: AppColors.accentGames,
                   title: 'Dini Tarih Yolculuğu',
                   subtitle:
                       'Peygamberler, Asr-ı Saadet, bilim insanları, medeniyet ve kronoloji',
@@ -152,7 +150,7 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_quiz_tabu'),
                   icon: Icons.quiz_rounded,
-                  accent: scheme.primary,
+                  accent: AppColors.accentVakit,
                   title: 'Kıssa & Bilgi Yarışması / Tabu',
                   subtitle:
                       'Günlük serili sahih bilgi yarışması ve 105 kartlı İslami Tabu',
@@ -188,7 +186,7 @@ class _ModuleCard extends StatelessWidget {
   });
 
   final IconData icon;
-  final Color accent;
+  final ModuleAccent accent;
   final String title;
   final String subtitle;
   final String badge;
@@ -197,23 +195,30 @@ class _ModuleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final Brightness brightness = theme.brightness;
+    final Color fg = accent.foreground(brightness);
+    final Color tint = accent.tint(brightness);
+
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 9),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: TezhipFrameBox(
-          padding: const EdgeInsets.all(14),
+          accentColor: fg,
+          borderRadius: 16,
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
           child: Row(
             children: [
               Container(
-                width: 46,
-                height: 46,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(13),
+                  color: tint,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: fg.withValues(alpha: 0.25)),
                 ),
-                child: Icon(icon, color: accent, size: 24),
+                child: Icon(icon, color: fg, size: 24),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -237,13 +242,13 @@ class _ModuleCard extends StatelessWidget {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: accent.withValues(alpha: 0.14),
+                            color: tint,
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: Text(
                             badge,
                             style: theme.textTheme.labelSmall?.copyWith(
-                              color: accent,
+                              color: fg,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -256,7 +261,7 @@ class _ModuleCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(Icons.chevron_right_rounded, size: 20),
+              Icon(Icons.chevron_right_rounded, size: 20, color: fg),
             ],
           ),
         ),

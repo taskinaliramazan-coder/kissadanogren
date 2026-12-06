@@ -56,10 +56,24 @@ flutter:
     - assets/data/religious_days.json
     - assets/images/messages/
     - assets/audio/kissa/
+    - assets/audio/adhan/
+    - assets/audio/tesbihat/
+    - assets/audio/elifba/
+    - assets/audio/surahs/
     - assets/icon/app_logo.png
     - assets/icon/logo_symbol_light.png
     - assets/icon/logo_symbol_dark.png
   fonts:
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces-400.ttf
+          weight: 400
+        - asset: assets/fonts/Fraunces-500.ttf
+          weight: 500
+        - asset: assets/fonts/Fraunces-600.ttf
+          weight: 600
+        - asset: assets/fonts/Fraunces-700.ttf
+          weight: 700
     - family: Montserrat
       fonts:
         - asset: assets/fonts/Montserrat-400.ttf

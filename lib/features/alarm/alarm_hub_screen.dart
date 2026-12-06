@@ -9,20 +9,56 @@ import '../../core/database/database_provider.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/notifications/notification_models.dart';
 import '../../core/notifications/notification_provider.dart';
+import '../../core/services/prayer_service.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/time/clock_provider.dart';
 import '../prayer_times/prayer_times_models.dart';
+import '../prayer_times/prayer_times_provider.dart';
 
-/// Ezan ve uyarı sesi seçenekleri (Bölüm 5.4 — anında önizlemeli).
+/// Telifsiz gerçek insan ezan ve akustik uyarı sesi seçenekleri (sıfır yapay ses).
 enum AdhanSoundOption {
-  sabah('sabah', 'Sabah Ezanı', 'Sabah makamı ezan önizlemesi. Allahu Ekber.'),
-  hicaz('hicaz', 'Hicaz Makamı', 'Hicaz makamı ezan önizlemesi. Hayye ales salâh.'),
-  shortAdhan('short', 'Kısa Ezan', 'Kısa ezan çağrısı. Namaz vakti girdi.'),
-  softTone('soft', 'Yumuşak Ton', 'Huzurlu vakit hatırlatma tonu.'),
-  silent('silent', 'Sessiz', '');
+  sabah(
+    'sabah',
+    'Sabah Ezanı',
+    'Mişâri el-Afâsî • Kamu Malı (PDM 1.0)',
+    'assets/audio/adhan/adhan_sabah.mp3',
+  ),
+  hicaz(
+    'hicaz',
+    'Hicaz Makamı',
+    'Ahmed el-İmâdî • Kamu Malı (PDM 1.0)',
+    'assets/audio/adhan/adhan_hicaz.mp3',
+  ),
+  mekke(
+    'mekke',
+    'Mekke Ezanı',
+    'Mâcid el-Hamesânî • Kamu Malı (PDM 1.0)',
+    'assets/audio/adhan/adhan_mekke.mp3',
+  ),
+  shortAdhan(
+    'short',
+    'Kısa Ezan',
+    'Muhtar Hâc Süleyman • Kamu Malı (PDM 1.0)',
+    'assets/audio/adhan/adhan_kisa.mp3',
+  ),
+  softTone(
+    'soft',
+    'Yumuşak Akustik Ton',
+    'Huzurlu harmonik çınlama • Telifsiz',
+    'assets/audio/adhan/adhan_soft_chime.mp3',
+  ),
+  silent('silent', 'Sessiz Bildirim', 'Yalnızca görsel bildirim / titreşim', null);
 
-  const AdhanSoundOption(this.keyName, this.label, this.previewText);
+  const AdhanSoundOption(
+    this.keyName,
+    this.label,
+    this.creditLabel,
+    this.audioAsset,
+  );
   final String keyName;
   final String label;
-  final String previewText;
+  final String creditLabel;
+  final String? audioAsset;
 
   static AdhanSoundOption fromKey(String? raw) {
     return AdhanSoundOption.values.firstWhere(
@@ -39,42 +75,49 @@ enum SmartReminderKind {
     'Günlük Sadaka & İyilik Çiçeği',
     '19:30',
     'vakit',
+    Icons.local_florist_rounded,
   ),
   eveningTesbihat(
     'tesbihat',
     'Namaz Sonrası / Akşam Tesbihat',
     '21:00',
     'tasbih',
+    Icons.grain_rounded,
   ),
   dailyKissa(
     'kissa',
     'Günün Kıssası',
     '13:30',
     'kissa',
+    Icons.auto_stories_rounded,
   ),
   elifbaLesson(
     'elifba',
     'Elif-Ba Günlük Ders',
     '17:00',
     'games',
+    Icons.menu_book_rounded,
   ),
   fridayKehf(
     'friday_kehf',
     'Cuma Kehf & Salavat',
     'Cuma 10:00',
     'quran',
+    Icons.mosque_rounded,
   ),
   sunnahFasting(
     'sunnah_fast',
     'Pazartesi / Perşembe Orucu',
     'Pzr/Çrş 20:30',
     'days',
+    Icons.nights_stay_rounded,
   ),
   holyDaysMorning(
     'holy_days',
     'Kandil ve Dini Gün Sabahları',
     '08:30',
     'days',
+    Icons.auto_awesome_rounded,
   );
 
   const SmartReminderKind(
@@ -82,16 +125,17 @@ enum SmartReminderKind {
     this.title,
     this.defaultTimeLabel,
     this.routePayload,
+    this.icon,
   );
 
   final String keyName;
   final String title;
   final String defaultTimeLabel;
   final String routePayload;
+  final IconData icon;
 }
 
-/// İsimli akıllı bildirim metni oluşturucu — isim boşsa asla kırık noktalama üretmez,
-/// sıcak ve doğal genel hitaba düşer.
+/// İsimli akıllı bildirim metni oluşturucu — isim boşsa asla kırık noktalama üretmez.
 abstract final class SmartNotificationCopyBuilder {
   static String buildMessage({
     required SmartReminderKind kind,
@@ -224,7 +268,7 @@ final alarmCenterProvider =
   AlarmCenterController.new,
 );
 
-/// Bölüm 5.4 — 2 Üst Haplı Alarm ve Kişiye Özel Akıllı Bildirim Merkezi.
+/// Sadeleştirilmiş, kolay kullanılabilir, gerçek telifsiz ezan önizlemeli Alarm Merkezi.
 class AlarmHubScreen extends ConsumerStatefulWidget {
   const AlarmHubScreen({super.key});
 
@@ -235,14 +279,56 @@ class AlarmHubScreen extends ConsumerStatefulWidget {
 class _AlarmHubScreenState extends ConsumerState<AlarmHubScreen> {
   int _section = 0; // 0: Ezan Alarmları, 1: Akıllı Hatırlatmalar
 
+  IconData _prayerIcon(PrayerName p) => switch (p) {
+        PrayerName.fajr => Icons.nights_stay_rounded,
+        PrayerName.sunrise => Icons.wb_twilight_rounded,
+        PrayerName.dhuhr => Icons.wb_sunny_rounded,
+        PrayerName.asr => Icons.sunny_snowing,
+        PrayerName.maghrib => Icons.wb_twilight_outlined,
+        PrayerName.isha => Icons.bedtime_rounded,
+      };
+
+  ModuleAccent _prayerAccent(PrayerName p) => switch (p) {
+        PrayerName.fajr => AppColors.accentDays,
+        PrayerName.sunrise => AppColors.accentKissa,
+        PrayerName.dhuhr => AppColors.accentTasbih,
+        PrayerName.asr => AppColors.accentQibla,
+        PrayerName.maghrib => AppColors.accentAlarm,
+        PrayerName.isha => AppColors.accentGames,
+      };
+
+  ModuleAccent _reminderAccent(SmartReminderKind k) => switch (k) {
+        SmartReminderKind.dailyCharity => AppColors.accentBlossom,
+        SmartReminderKind.eveningTesbihat => AppColors.accentTasbih,
+        SmartReminderKind.dailyKissa => AppColors.accentKissa,
+        SmartReminderKind.elifbaLesson => AppColors.accentGames,
+        SmartReminderKind.fridayKehf => AppColors.accentQuran,
+        SmartReminderKind.sunnahFasting => AppColors.accentDays,
+        SmartReminderKind.holyDaysMorning => AppColors.accentAlarm,
+      };
+
   @override
   Widget build(BuildContext context) {
     final NotificationCenterState notifState =
         ref.watch(notificationCenterProvider);
     final AlarmCenterState alarmState = ref.watch(alarmCenterProvider);
+    final AudioPlayerState audioState = ref.watch(audioPlayerControllerProvider);
+    final PrayerTimesState prayerState =
+        ref.watch(prayerTimesControllerProvider);
     final String displayName = ref.watch(userDisplayNameProvider);
+    final DateTime now = ref.watch(clockProvider)();
+    final DailyPrayerTimes today = prayerState.bundle?.today ??
+        OfflinePrayerService.calculateRange(
+          cityName: prayerState.city.name,
+          latitude: prayerState.city.latitude,
+          longitude: prayerState.city.longitude,
+          startDate: now,
+          days: 1,
+        ).first;
+
     final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
+    final Brightness brightness = theme.brightness;
+    final Color alarmFg = AppColors.accentAlarm.foreground(brightness);
 
     return Column(
       key: const ValueKey<String>('alarm_hub_screen'),
@@ -254,6 +340,12 @@ class _AlarmHubScreenState extends ConsumerState<AlarmHubScreen> {
             child: SegmentedButton<int>(
               key: const ValueKey<String>('alarm_hub_segmented'),
               showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: alarmFg,
+                selectedForegroundColor: brightness == Brightness.dark
+                    ? AppColors.nightGround
+                    : AppColors.ivoryCard,
+              ),
               segments: const <ButtonSegment<int>>[
                 ButtonSegment<int>(
                   value: 0,
@@ -278,135 +370,421 @@ class _AlarmHubScreenState extends ConsumerState<AlarmHubScreen> {
         ),
         Expanded(
           child: _section == 0
-              ? _buildAdhanAlarmsTab(theme, scheme, notifState, alarmState)
-              : _buildSmartRemindersTab(theme, scheme, alarmState, displayName),
+              ? _buildAdhanAlarmsTab(
+                  theme: theme,
+                  notifState: notifState,
+                  alarmState: alarmState,
+                  audioState: audioState,
+                  today: today,
+                )
+              : _buildSmartRemindersTab(
+                  theme: theme,
+                  alarmState: alarmState,
+                  displayName: displayName,
+                ),
         ),
       ],
     );
   }
 
-  Widget _buildAdhanAlarmsTab(
-    ThemeData theme,
-    ColorScheme scheme,
-    NotificationCenterState notifState,
-    AlarmCenterState alarmState,
-  ) {
+  void _openSoundPickerSheet(AlarmCenterState alarmState) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (BuildContext ctx) {
+        return Consumer(
+          builder: (BuildContext context, WidgetRef ref, _) {
+            final AlarmCenterState current = ref.watch(alarmCenterProvider);
+            final AudioPlayerState audio =
+                ref.watch(audioPlayerControllerProvider);
+            final ThemeData theme = Theme.of(context);
+            final Brightness brightness = theme.brightness;
+            final Color alarmFg = AppColors.accentAlarm.foreground(brightness);
+            final Color alarmTint = AppColors.accentAlarm.tint(brightness);
+
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Ezan & Uyarı Sesi Seç',
+                              style: theme.textTheme.titleLarge,
+                            ),
+                            Text(
+                              'Telifsiz gerçek müezzin kayıtları ve akustik ton',
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          ref
+                              .read(audioPlayerControllerProvider.notifier)
+                              .stop();
+                          Navigator.of(ctx).pop();
+                        },
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  for (final AdhanSoundOption opt in AdhanSoundOption.values)
+                    Builder(
+                      builder: (_) {
+                        final bool selected = current.soundOption == opt;
+                        final String cid = 'adhan_preview_${opt.keyName}';
+                        final bool playing = audio.isPlaying(cid);
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Material(
+                            color: selected
+                                ? alarmTint
+                                : theme.colorScheme.surfaceContainerLow,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: BorderSide(
+                                color: selected
+                                    ? alarmFg
+                                    : theme.colorScheme.outline,
+                                width: selected ? 1.5 : 1,
+                              ),
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: ListTile(
+                            key: ValueKey<String>(
+                                'alarm_sound_sheet_${opt.keyName}'),
+                            dense: true,
+                            leading: Icon(
+                              selected
+                                  ? Icons.check_circle_rounded
+                                  : Icons.radio_button_unchecked_rounded,
+                              color: selected
+                                  ? alarmFg
+                                  : theme.colorScheme.onSurfaceVariant,
+                            ),
+                            title: Text(
+                              opt.label,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: selected
+                                    ? alarmFg
+                                    : theme.colorScheme.onSurface,
+                              ),
+                            ),
+                            subtitle: Text(
+                              opt.creditLabel,
+                              style: theme.textTheme.labelSmall,
+                            ),
+                            trailing: opt.audioAsset == null
+                                ? null
+                                : IconButton(
+                                    key: ValueKey<String>(
+                                        'alarm_sheet_preview_${opt.keyName}'),
+                                    tooltip: playing ? 'Durdur' : 'Dinle',
+                                    icon: Icon(
+                                      playing
+                                          ? Icons.stop_circle_rounded
+                                          : Icons.play_circle_fill_rounded,
+                                      size: 28,
+                                      color: alarmFg,
+                                    ),
+                                    onPressed: () => ref
+                                        .read(audioPlayerControllerProvider
+                                            .notifier)
+                                        .togglePlay(
+                                          contentId: cid,
+                                          audioAsset: opt.audioAsset,
+                                          fallbackText: '',
+                                          title: opt.label,
+                                          subtitle: opt.creditLabel,
+                                          sourceTag: 'alarm',
+                                        ),
+                                  ),
+                            onTap: () => ref
+                                .read(alarmCenterProvider.notifier)
+                                .setSound(opt),
+                          ),
+                          ),
+                        );
+                      },
+                    ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildAdhanAlarmsTab({
+    required ThemeData theme,
+    required NotificationCenterState notifState,
+    required AlarmCenterState alarmState,
+    required AudioPlayerState audioState,
+    required DailyPrayerTimes today,
+  }) {
     final PrayerNotificationPreferences prefs = notifState.preferences;
+    final Brightness brightness = theme.brightness;
+    final Color alarmFg = AppColors.accentAlarm.foreground(brightness);
+    final Color alarmTint = AppColors.accentAlarm.tint(brightness);
+    final bool masterOn = prefs.masterEnabled && prefs.prayerAlertsEnabled;
+    final int activeCount = masterOn ? prefs.enabledPrayers.length : 0;
+    final String activeSoundCid = 'adhan_preview_${alarmState.soundOption.keyName}';
+    final bool isPreviewPlaying = audioState.isPlaying(activeSoundCid);
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
       children: [
-        // 6 Vakit Ayrı Aç/Kapa
-        Card(
+        // 1) Sade Özet + Tek Dokunuşla Ezan Sesi Seç & Dinle Kartı
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: alarmTint.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: alarmFg.withValues(alpha: 0.28)),
+          ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final PrayerName p in PrayerName.values) ...[
-                SwitchListTile(
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: alarmFg,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Icon(
+                      Icons.notifications_active_rounded,
+                      color: brightness == Brightness.dark
+                          ? AppColors.nightGround
+                          : AppColors.ivoryCard,
+                      size: 21,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$activeCount / 6 Vakit Alarmı Açık',
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        Text(
+                          '${alarmState.soundOption.label} • ${prefs.leadMinutes == 0 ? 'Tam vaktinde' : '${prefs.leadMinutes} dk önce'}',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: alarmFg,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (alarmState.soundOption.audioAsset != null)
+                    IconButton(
+                      key: ValueKey<String>(
+                          'alarm_preview_${alarmState.soundOption.keyName}'),
+                      tooltip: isPreviewPlaying ? 'Durdur' : 'Ezanı Dinle',
+                      onPressed: () => ref
+                          .read(audioPlayerControllerProvider.notifier)
+                          .togglePlay(
+                            contentId: activeSoundCid,
+                            audioAsset: alarmState.soundOption.audioAsset,
+                            fallbackText: '',
+                            title: alarmState.soundOption.label,
+                            subtitle: alarmState.soundOption.creditLabel,
+                            sourceTag: 'alarm',
+                          ),
+                      icon: Icon(
+                        isPreviewPlaying
+                            ? Icons.stop_circle_rounded
+                            : Icons.play_circle_fill_rounded,
+                        color: alarmFg,
+                        size: 32,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              // Hızlı Ezan Değiştir & Vakit Öncesi Uyarı Çubuğu
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const ValueKey<String>('alarm_open_sound_sheet'),
+                      onPressed: () => _openSoundPickerSheet(alarmState),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: alarmFg,
+                        backgroundColor: theme.colorScheme.surfaceContainerLow,
+                        side: BorderSide(color: alarmFg.withValues(alpha: 0.35)),
+                        minimumSize: const Size(0, 42),
+                      ),
+                      icon: const Icon(Icons.music_note_rounded, size: 17),
+                      label: Text(
+                        'Ezan Sesi: ${alarmState.soundOption.label}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // 2) Vakit Öncesi Uyarı — Nizami 4’lü tek satır seçici
+        Text('Ne Zaman Hatırlatsın?', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (final int mins in const <int>[0, 15, 30, 45]) ...[
+              Expanded(
+                child: InkWell(
+                  key: ValueKey<String>('alarm_lead_$mins'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => ref
+                      .read(notificationCenterProvider.notifier)
+                      .setLeadMinutes(mins),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 160),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: BoxDecoration(
+                      color: prefs.leadMinutes == mins
+                          ? alarmFg
+                          : theme.colorScheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: prefs.leadMinutes == mins
+                            ? alarmFg
+                            : theme.colorScheme.outline,
+                      ),
+                    ),
+                    child: Text(
+                      mins == 0 ? 'Vaktinde' : '$mins dk önce',
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: prefs.leadMinutes == mins
+                            ? (brightness == Brightness.dark
+                                ? AppColors.nightGround
+                                : AppColors.ivoryCard)
+                            : theme.colorScheme.onSurface,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (mins != 45) const SizedBox(width: 6),
+            ],
+          ],
+        ),
+        const SizedBox(height: 14),
+
+        // 3) 6 Vakit Ayrı Renkli & Saatli Alarm Kartları
+        Text('Vakit Alarmları (${today.cityName})',
+            style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        for (final PrayerName p in PrayerName.values) ...[
+          Builder(
+            builder: (_) {
+              final ModuleAccent acc = _prayerAccent(p);
+              final Color pFg = acc.foreground(brightness);
+              final Color pTint = acc.tint(brightness);
+              final bool on = masterOn && prefs.enabledPrayers.contains(p);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Material(
+                  color: theme.colorScheme.surfaceContainerLow,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: on
+                          ? pFg.withValues(alpha: 0.42)
+                          : theme.colorScheme.outline,
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: SwitchListTile(
                   key: ValueKey<String>('alarm_prayer_${p.name}'),
-                  dense: true,
-                  title: Text(p.turkishLabel, style: theme.textTheme.bodyLarge),
-                  value: prefs.masterEnabled &&
-                      prefs.prayerAlertsEnabled &&
-                      prefs.enabledPrayers.contains(p),
+                  secondary: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: on ? pTint : theme.colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      _prayerIcon(p),
+                      color: on ? pFg : theme.colorScheme.onSurfaceVariant,
+                      size: 20,
+                    ),
+                  ),
+                  title: Text(
+                    p.turkishLabel,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  subtitle: Text(
+                    'Saat ${today.timeFor(p)} • ${on ? alarmState.soundOption.label : 'Kapalı'}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: on ? pFg : theme.colorScheme.onSurfaceVariant,
+                      fontFeatures: AppTheme.tabularFigures,
+                    ),
+                  ),
+                  value: on,
+                  activeThumbColor: brightness == Brightness.dark
+                      ? AppColors.nightGround
+                      : AppColors.ivoryCard,
+                  activeTrackColor: pFg,
                   onChanged: (_) => ref
                       .read(notificationCenterProvider.notifier)
                       .togglePrayer(p),
                 ),
-                if (p != PrayerName.isha) const Divider(height: 1),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // Vakit Öncesi Uyarı (Kapalı, 15, 30, 45 dk)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Vakit Öncesi Uyarı', style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    for (final int mins in const <int>[0, 15, 30, 45])
-                      ChoiceChip(
-                        key: ValueKey<String>('alarm_lead_$mins'),
-                        label: Text(mins == 0 ? 'Kapalı' : '$mins dk önce'),
-                        selected: prefs.leadMinutes == mins,
-                        onSelected: (_) => ref
-                            .read(notificationCenterProvider.notifier)
-                            .setLeadMinutes(mins),
-                      ),
-                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
-        ),
-        const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 6),
 
-        // Anında Dinlemeli (Önizlemeli) Ezan / Uyarı Sesi Seçici
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Ezan / Uyarı Sesi (Önizlemeli)',
-                    style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                for (final AdhanSoundOption opt in AdhanSoundOption.values)
-                  ListTile(
-                    key: ValueKey<String>('alarm_sound_${opt.keyName}'),
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(
-                      alarmState.soundOption == opt
-                          ? Icons.radio_button_checked_rounded
-                          : Icons.radio_button_off_rounded,
-                      color: alarmState.soundOption == opt
-                          ? scheme.primary
-                          : scheme.onSurfaceVariant,
-                    ),
-                    title: Text(opt.label),
-                    trailing: opt.previewText.isEmpty
-                        ? null
-                        : IconButton(
-                            key: ValueKey<String>(
-                                'alarm_preview_${opt.keyName}'),
-                            tooltip: 'Önizle',
-                            icon: const Icon(Icons.volume_up_outlined, size: 20),
-                            onPressed: () => ref
-                                .read(audioPlayerControllerProvider.notifier)
-                                .togglePlay(
-                                  contentId: 'adhan_preview_${opt.keyName}',
-                                  fallbackText: opt.previewText,
-                                  title: opt.label,
-                                  subtitle: 'Ezan Önizleme',
-                                  sourceTag: 'alarm',
-                                ),
-                          ),
-                    onTap: () =>
-                        ref.read(alarmCenterProvider.notifier).setSound(opt),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // Android Kalıcı Vakit Bildirim Çubuğu
+        // 4) Android Kalıcı Vakit Bildirim Çubuğu
         Card(
           child: SwitchListTile(
             key: const ValueKey<String>('alarm_persistent_bar_switch'),
-            title: Text('Kalıcı Vakit Bildirim Çubuğu',
-                style: theme.textTheme.titleSmall),
+            secondary: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: AppColors.accentVakit.tint(brightness),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(
+                Icons.view_day_outlined,
+                color: AppColors.accentVakit.foreground(brightness),
+                size: 19,
+              ),
+            ),
+            title: Text(
+              'Kalıcı Vakit Bildirim Çubuğu',
+              style: theme.textTheme.titleSmall,
+            ),
             subtitle: Text(
-              'Android bildirim çubuğunda sıradaki vakti ve kalan süreyi gösterir.',
-              style: theme.textTheme.bodySmall,
+              'Üst bildirim çubuğunda sıradaki vakti gösterir.',
+              style: theme.textTheme.labelSmall,
             ),
             value: alarmState.persistentPrayerBar,
             onChanged: (bool v) =>
@@ -417,52 +795,80 @@ class _AlarmHubScreenState extends ConsumerState<AlarmHubScreen> {
     );
   }
 
-  Widget _buildSmartRemindersTab(
-    ThemeData theme,
-    ColorScheme scheme,
-    AlarmCenterState alarmState,
-    String displayName,
-  ) {
+  Widget _buildSmartRemindersTab({
+    required ThemeData theme,
+    required AlarmCenterState alarmState,
+    required String displayName,
+  }) {
+    final Brightness brightness = theme.brightness;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
       children: [
-        Card(
-          child: Column(
-            children: [
-              for (int i = 0; i < SmartReminderKind.values.length; i++) ...[
-                Builder(
-                  builder: (_) {
-                    final SmartReminderKind kind = SmartReminderKind.values[i];
-                    final bool enabled =
-                        alarmState.enabledReminders.contains(kind);
-                    final String preview =
-                        SmartNotificationCopyBuilder.buildMessage(
-                      kind: kind,
-                      displayName: displayName,
-                    );
-                    return SwitchListTile(
-                      key: ValueKey<String>('smart_reminder_${kind.keyName}'),
-                      title: Text(
-                        '${kind.title} (${kind.defaultTimeLabel})',
-                        style: theme.textTheme.titleSmall,
+        for (final SmartReminderKind kind in SmartReminderKind.values) ...[
+          Builder(
+            builder: (_) {
+              final bool enabled = alarmState.enabledReminders.contains(kind);
+              final ModuleAccent acc = _reminderAccent(kind);
+              final Color fg = acc.foreground(brightness);
+              final Color tint = acc.tint(brightness);
+              final String preview = SmartNotificationCopyBuilder.buildMessage(
+                kind: kind,
+                displayName: displayName,
+              );
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 9),
+                child: Material(
+                  color: theme.colorScheme.surfaceContainerLow,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(
+                      color: enabled
+                          ? fg.withValues(alpha: 0.36)
+                          : theme.colorScheme.outline,
+                    ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: SwitchListTile(
+                  key: ValueKey<String>('smart_reminder_${kind.keyName}'),
+                  secondary: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: tint,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(kind.icon, color: fg, size: 20),
+                  ),
+                  title: Text(
+                    kind.title,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 2),
+                      Text(
+                        kind.defaultTimeLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: fg,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                      subtitle: Text(
-                        preview,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      value: enabled,
-                      onChanged: (_) => ref
-                          .read(alarmCenterProvider.notifier)
-                          .toggleReminder(kind),
-                    );
-                  },
+                      const SizedBox(height: 2),
+                      Text(preview, style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                  value: enabled,
+                  activeTrackColor: fg,
+                  onChanged: (_) => ref
+                      .read(alarmCenterProvider.notifier)
+                      .toggleReminder(kind),
                 ),
-                if (i < SmartReminderKind.values.length - 1)
-                  const Divider(height: 1),
-              ],
-            ],
+                ),
+              );
+            },
           ),
-        ),
+        ],
       ],
     );
   }

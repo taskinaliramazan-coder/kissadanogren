@@ -61,35 +61,30 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
     ),
   ];
 
-  static const List<({String title, String arabic, String reading, String meal})>
-      _prayerDuas =
-      <({String title, String arabic, String reading, String meal})>[
+  static const List<
+      ({
+        String title,
+        String arabic,
+        String reading,
+        String meal,
+        String? audioAsset,
+      })> _prayerDuas =
+      <({
+        String title,
+        String arabic,
+        String reading,
+        String meal,
+        String? audioAsset,
+      })>[
     (
-      title: 'Sübhâneke',
+      title: 'Fâtiha Suresi',
       arabic:
-          'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ',
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
       reading:
-          'Sübhânekellâhümme ve bi-hamdik ve tebârakesmük ve teâlâ ceddük ve lâ ilâhe ğayruk.',
+          'Elhamdü lillâhi rabbil âlemîn. Errahmânirrahîm. Mâliki yevmiddîn. İyyâke na’büdü ve iyyâke nesta’în. İhdinessırâtal müstakîm...',
       meal:
-          'Allah’ım! Seni eksik sıfatlardan tenzih eder, hamdinle överim. Senin adın mübarektir, şanın yücedir. Senden başka ilah yoktur.',
-    ),
-    (
-      title: 'Ettehiyyâtü (Tahiyyat)',
-      arabic:
-          'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
-      reading:
-          'Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühennebiyyü ve rahmetullâhi ve berekâtüh...',
-      meal:
-          'Dil, beden ve mal ile yapılan bütün ibadetler Allah’a mahsustur. Ey Peygamber! Allah’ın selamı, rahmeti ve bereketi senin üzerine olsun...',
-    ),
-    (
-      title: 'Rabbenâ Âtinâ',
-      arabic:
-          'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-      reading:
-          'Rabbenâ âtinâ fiddünyâ haseneten ve fil-âhirati haseneten ve kınâ azâbennâr.',
-      meal:
-          'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)',
+          'Hamd, âlemlerin Rabbi, Rahmân, Rahîm, hesap ve ceza gününün sahibi Allah’a mahsustur. Yalnız sana ibadet eder ve yalnız senden yardım dileriz...',
+      audioAsset: 'assets/audio/surahs/fatiha.mp3',
     ),
     (
       title: 'İhlâs Suresi',
@@ -99,6 +94,7 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
           'Kul hüvallâhü ehad. Allâhüssamed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.',
       meal:
           'De ki: O Allah birdir. Allah sameddir. O doğurmamış ve doğmamıştır. Hiçbir şey O’na denk değildir.',
+      audioAsset: 'assets/audio/surahs/ihlas.mp3',
     ),
     (
       title: 'Kevser Suresi',
@@ -108,6 +104,37 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
           'İnnâ a’taynâkel-kevser. Fesalli lirabbike venhar. İnne şânieke hüvel-ebter.',
       meal:
           'Şüphesiz biz sana Kevser’i verdik. O hâlde Rabbin için namaz kıl, kurban kes. Doğrusu sana buğzeden, soyu kesik olanın ta kendisidir.',
+      audioAsset: 'assets/audio/surahs/kevser.mp3',
+    ),
+    (
+      title: 'Rabbenâ Âtinâ',
+      arabic:
+          'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+      reading:
+          'Rabbenâ âtinâ fiddünyâ haseneten ve fil-âhirati haseneten ve kınâ azâbennâr.',
+      meal:
+          'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)',
+      audioAsset: 'assets/audio/surahs/rabbena.mp3',
+    ),
+    (
+      title: 'Sübhâneke',
+      arabic:
+          'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ',
+      reading:
+          'Sübhânekellâhümme ve bi-hamdik ve tebârakesmük ve teâlâ ceddük ve lâ ilâhe ğayruk.',
+      meal:
+          'Allah’ım! Seni eksik sıfatlardan tenzih eder, hamdinle överim. Senin adın mübarektir, şanın yücedir. Senden başka ilah yoktur.',
+      audioAsset: null,
+    ),
+    (
+      title: 'Ettehiyyâtü (Tahiyyat)',
+      arabic:
+          'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+      reading:
+          'Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühennebiyyü ve rahmetullâhi ve berekâtüh...',
+      meal:
+          'Dil, beden ve mal ile yapılan bütün ibadetler Allah’a mahsustur. Ey Peygamber! Allah’ın selamı, rahmeti ve bereketi senin üzerine olsun...',
+      audioAsset: null,
     ),
   ];
 
@@ -319,19 +346,26 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
                               ),
                             ),
                           ),
-                          IconButton(
-                            tooltip: 'Sesli Tekrar',
-                            icon: const Icon(Icons.volume_up_rounded),
-                            onPressed: () => ref
-                                .read(audioPlayerControllerProvider.notifier)
-                                .togglePlay(
-                                  contentId: 'namaz_dua_${item.title}',
-                                  fallbackText: '${item.title}. ${item.reading}',
-                                  title: item.title,
-                                  subtitle: 'Namaz Ezber Tekrarı',
-                                  sourceTag: 'namaz',
-                                ),
-                          ),
+                          if (item.audioAsset != null)
+                            IconButton(
+                              tooltip: 'Gerçek Tilaveti Dinle',
+                              icon: Icon(
+                                Icons.play_circle_fill_rounded,
+                                color: AppColors.accentQuran
+                                    .foreground(theme.brightness),
+                                size: 28,
+                              ),
+                              onPressed: () => ref
+                                  .read(audioPlayerControllerProvider.notifier)
+                                  .togglePlay(
+                                    contentId: 'namaz_dua_${item.title}',
+                                    audioAsset: item.audioAsset,
+                                    fallbackText: '',
+                                    title: item.title,
+                                    subtitle: 'Kâri: Mişâri Râşid el-Afâsî',
+                                    sourceTag: 'namaz',
+                                  ),
+                            ),
                         ],
                       ),
                       const SizedBox(height: 6),
@@ -382,6 +416,7 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
                         ? null
                         : () {
                             if (idx == _nextRukunStep) {
+                              PlatformContentAudioService.playSuccessChimeSound();
                               setState(() => _nextRukunStep++);
                             }
                           },
@@ -423,6 +458,8 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
                                 setState(() {
                                   if (_selectedMatchOption == null &&
                                       i == q.answer) {
+                                    PlatformContentAudioService
+                                        .playSuccessChimeSound();
                                     _matchScore++;
                                   }
                                   _selectedMatchOption = i;

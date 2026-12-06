@@ -154,6 +154,11 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
 
+                "playSuccessChime" -> {
+                    playSoftSuccessChime()
+                    result.success(true)
+                }
+
                 else -> result.notImplemented()
             }
         }
@@ -431,6 +436,63 @@ class MainActivity : FlutterActivity() {
                     track.write(pcm, 0, pcm.size)
                     track.play()
                     Thread.sleep(durationMs.toLong() + 20L)
+                    track.stop()
+                    track.release()
+                } catch (_: Exception) {
+                }
+            }.start()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun playSoftSuccessChime() {
+        try {
+            val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null && audioManager.ringerMode != AudioManager.RINGER_MODE_NORMAL) {
+                return
+            }
+            Thread {
+                try {
+                    val sampleRate = 22050
+                    val durationMs = 260
+                    val numSamples = (sampleRate * durationMs) / 1000
+                    val pcm = ShortArray(numSamples)
+                    for (i in 0 until numSamples) {
+                        val t = i.toDouble() / sampleRate
+                        val env1 = kotlin.math.exp(-t * 15.0)
+                        val tone1 = sin(2.0 * PI * 587.33 * t) * 0.55 +
+                            sin(2.0 * PI * 880.0 * t) * 0.25
+                        var sampleVal = tone1 * env1
+                        if (t > 0.085) {
+                            val t2 = t - 0.085
+                            val env2 = kotlin.math.exp(-t2 * 14.0)
+                            val tone2 = sin(2.0 * PI * 783.99 * t2) * 0.55 +
+                                sin(2.0 * PI * 1174.66 * t2) * 0.20
+                            sampleVal += tone2 * env2
+                        }
+                        val sample = (sampleVal * 9500.0).toInt().coerceIn(-32767, 32767)
+                        pcm[i] = sample.toShort()
+                    }
+                    val track = AudioTrack.Builder()
+                        .setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build()
+                        )
+                        .setAudioFormat(
+                            AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build()
+                        )
+                        .setBufferSizeInBytes(pcm.size * 2)
+                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .build()
+                    track.write(pcm, 0, pcm.size)
+                    track.play()
+                    Thread.sleep(durationMs.toLong() + 30L)
                     track.stop()
                     track.release()
                 } catch (_: Exception) {

@@ -1,16 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Kıssadan Öğren — Selçuklu-Editoryal Salname Kurumsal Renk Sistemi (v2.0 Şartname).
-/// Parlak veya neon yeşil tonlar kesinlikle kullanılmaz.
+/// Her modül / menü sekmesi için uyumlu, iç açıcı ve yüksek kontrastlı vurgu ikilisi.
+@immutable
+class ModuleAccent {
+  const ModuleAccent({
+    required this.light,
+    required this.lightTint,
+    required this.dark,
+    required this.darkTint,
+  });
+
+  final Color light;
+  final Color lightTint;
+  final Color dark;
+  final Color darkTint;
+
+  Color foreground(Brightness brightness) =>
+      brightness == Brightness.dark ? dark : light;
+
+  Color tint(Brightness brightness) =>
+      brightness == Brightness.dark ? darkTint : lightTint;
+}
+
+/// Kıssadan Öğren — Zenginleştirilmiş Selçuklu-Editoryal & Mücevher Pastel Renk Sistemi.
+/// Ferah, iç açıcı, birbiriyle uyumlu tonlar; parlak/neon yeşil kesinlikle kullanılmaz.
 abstract final class AppColors {
   // ── Kurumsal Ana Tokenlar (Açık Mod) ──
-  /// Selçuklu Çini Petrolü — Vakit Hero kartı, ana butonlar, aktif sekmeler, seccade gövdesi.
+  /// Selçuklu Çini Petrolü — Vakit Hero kartı, ana butonlar, seccade gövdesi.
   static const Color seljukTeal = Color(0xFF163C40);
 
-  /// Fecir Bakırı — Aktif sekme çizgisi, ikon noktaları, Hicri tarih, Elif-Ba ilerleme çubuğu.
+  /// Fecir Bakırı — Sıcak aksan, Hicri tarih, Elif-Ba ilerleme çubuğu.
   static const Color dawnCopper = Color(0xFFC4623F);
 
-  /// Mat Pirinç — 0.8px iç pervazlar, tezhip köşebentler, 33'lük durak taşı, Kur'an parıltısı.
+  /// Mat Pirinç — 0.8px iç pervazlar, tezhip köşebentler, 33'lük durak taşı.
   static const Color matteBrass = Color(0xFFC7A258);
 
   /// Aharlı Kâğıt (Zemin) ve Fildişi (Kart).
@@ -37,13 +59,94 @@ abstract final class AppColors {
   static const Color lightMutedText = Color(0xFF42585B);
   static const Color lightBorder = lightLine;
   static const Color lightSoftSurface = Color(0xFFECE5D8);
-  static const Color lightError = Color(0xFFA2452B); // Yumuşak Fecir Bakırı uyarı tonu
+  static const Color lightError = Color(0xFFA2452B);
 
   static const Color darkMutedText = Color(0xFFBBD0D2);
   static const Color darkSoftSurface = Color(0xFF213134);
   static const Color darkError = Color(0xFFE8987B);
 
-  // ── Geriye Dönük Uyumlu Takma Adlar (Eski modüllerin sorunsuz çalışması için) ──
+  // ── İç Açıcı Modül & Menü Vurgu Paleti (Her İkon / Menü İçin Özgün Kimlik) ──
+  static const ModuleAccent accentVakit = ModuleAccent(
+    light: Color(0xFF164E54),
+    lightTint: Color(0xFFE2F1F2),
+    dark: Color(0xFF6BC4C8),
+    darkTint: Color(0xFF183438),
+  );
+
+  static const ModuleAccent accentQuran = ModuleAccent(
+    light: Color(0xFF21544A),
+    lightTint: Color(0xFFE3F2ED),
+    dark: Color(0xFF72B8A6),
+    darkTint: Color(0xFF17332C),
+  );
+
+  static const ModuleAccent accentKissa = ModuleAccent(
+    light: Color(0xFF8C4B16),
+    lightTint: Color(0xFFFBF0E2),
+    dark: Color(0xFFE8A464),
+    darkTint: Color(0xFF362617),
+  );
+
+  static const ModuleAccent accentAlarm = ModuleAccent(
+    light: Color(0xFF9B3F28),
+    lightTint: Color(0xFFFCEBE6),
+    dark: Color(0xFFE89077),
+    darkTint: Color(0xFF39211C),
+  );
+
+  static const ModuleAccent accentDays = ModuleAccent(
+    light: Color(0xFF2C5082),
+    lightTint: Color(0xFFE6EEF9),
+    dark: Color(0xFF83B0E8),
+    darkTint: Color(0xFF1B2B42),
+  );
+
+  static const ModuleAccent accentGames = ModuleAccent(
+    light: Color(0xFF684282),
+    lightTint: Color(0xFFF1E8F7),
+    dark: Color(0xFFC29AE0),
+    darkTint: Color(0xFF2D2038),
+  );
+
+  static const ModuleAccent accentQibla = ModuleAccent(
+    light: Color(0xFF376348),
+    lightTint: Color(0xFFE7F2EB),
+    dark: Color(0xFF84C49B),
+    darkTint: Color(0xFF1B3023),
+  );
+
+  static const ModuleAccent accentTasbih = ModuleAccent(
+    light: Color(0xFF755017),
+    lightTint: Color(0xFFFAF1DF),
+    dark: Color(0xFFE0B86C),
+    darkTint: Color(0xFF352A17),
+  );
+
+  static const ModuleAccent accentBlossom = ModuleAccent(
+    light: Color(0xFF96334C),
+    lightTint: Color(0xFFFCEAF0),
+    dark: Color(0xFFE68CA2),
+    darkTint: Color(0xFF3A1E26),
+  );
+
+  static const ModuleAccent accentSky = ModuleAccent(
+    light: Color(0xFF2D657A),
+    lightTint: Color(0xFFE5F2F6),
+    dark: Color(0xFF7EC1D9),
+    darkTint: Color(0xFF19303A),
+  );
+
+  /// 6 Alt Sekmenin Sıralı Vurgu Renkleri: Vakit · Alarm · Günler · Oyun · Kıble · Tesbih.
+  static const List<ModuleAccent> bottomTabAccents = <ModuleAccent>[
+    accentVakit,
+    accentAlarm,
+    accentDays,
+    accentGames,
+    accentQibla,
+    accentTasbih,
+  ];
+
+  // ── Geriye Dönük Uyumlu Takma Adlar ──
   static const Color deepSage = seljukTeal;
   static const Color sage = Color(0xFF2A6369);
   static const Color mintGreen = Color(0xFF5D9699);

@@ -43,33 +43,69 @@ abstract final class AppContrast {
   }
 }
 
-/// İnce çizgisel ayrım odaklı çok hafif odak gölgeleri (sert siyah gölge kullanılmaz).
+/// Çok katmanlı, yumuşak atmosferik gölge sistemi (sert siyah gölge kullanılmaz).
 abstract final class AppShadows {
   static List<BoxShadow> softCard(Brightness brightness) {
     if (brightness == Brightness.dark) {
       return const <BoxShadow>[
         BoxShadow(
-          color: Color(0x1E081012),
-          blurRadius: 10,
-          offset: Offset(0, 3),
+          color: Color(0x28060D0F),
+          blurRadius: 14,
+          offset: Offset(0, 6),
+        ),
+        BoxShadow(
+          color: Color(0x14000000),
+          blurRadius: 4,
+          offset: Offset(0, 1),
         ),
       ];
     }
     return const <BoxShadow>[
       BoxShadow(
+        color: Color(0x0E163C40),
+        blurRadius: 18,
+        spreadRadius: -2,
+        offset: Offset(0, 8),
+      ),
+      BoxShadow(
+        color: Color(0x08163C40),
+        blurRadius: 4,
+        offset: Offset(0, 1),
+      ),
+    ];
+  }
+
+  static List<BoxShadow> floatingNav(Brightness brightness) {
+    if (brightness == Brightness.dark) {
+      return const <BoxShadow>[
+        BoxShadow(
+          color: Color(0x45040A0B),
+          blurRadius: 22,
+          offset: Offset(0, 8),
+        ),
+      ];
+    }
+    return const <BoxShadow>[
+      BoxShadow(
+        color: Color(0x18163C40),
+        blurRadius: 24,
+        spreadRadius: -3,
+        offset: Offset(0, 10),
+      ),
+      BoxShadow(
         color: Color(0x0A163C40),
-        blurRadius: 10,
-        offset: Offset(0, 3),
+        blurRadius: 6,
+        offset: Offset(0, 2),
       ),
     ];
   }
 }
 
-/// Kıssadan Öğren — Selçuklu-Editoryal Salname Açık ve Koyu Tema Fabrikası.
-/// Üçlü Tipografi: Lora (başlıklar & uzun kıssa) + Montserrat (arayüz & tabularFigures) + Amiri (Arapça & Kur'an).
+/// Kıssadan Öğren — Özgün Editoryal Üçlü Tipografi ve Açık/Koyu Tema Fabrikası.
+/// Tipografi: Fraunces (sıcak editoryal başlıklar & kıssa) + Plus Jakarta Sans (ferah modern arayüz) + Amiri (Osmanî Arapça).
 abstract final class AppTheme {
-  static const String displayFontFamily = 'Lora';
-  static const String bodyFontFamily = 'Montserrat';
+  static const String displayFontFamily = 'Fraunces';
+  static const String bodyFontFamily = 'Plus Jakarta Sans';
   static const String arabicFontFamily = 'Amiri';
 
   /// Titremeyen sabit genişlikli sayaç/saat rakamları için FontFeature listesi.
@@ -77,7 +113,7 @@ abstract final class AppTheme {
     FontFeature.tabularFigures(),
   ];
 
-  /// Gövde metinlerinde minimum 15sp kuralını garanti eden zarif üçlü tipografi ölçeği.
+  /// Gövde metinlerinde minimum 15sp kuralını garanti eden ferah üçlü tipografi ölçeği.
   static TextTheme _buildTextTheme({
     required Color primaryText,
     required Color mutedText,
@@ -87,44 +123,46 @@ abstract final class AppTheme {
         fontFamily: displayFontFamily,
         fontSize: 28,
         fontWeight: FontWeight.w600,
-        height: 1.24,
-        letterSpacing: -0.3,
+        height: 1.22,
+        letterSpacing: -0.4,
         color: primaryText,
       ),
       headlineMedium: TextStyle(
         fontFamily: displayFontFamily,
         fontSize: 23,
         fontWeight: FontWeight.w600,
-        height: 1.28,
-        letterSpacing: -0.2,
+        height: 1.26,
+        letterSpacing: -0.3,
         color: primaryText,
       ),
       headlineSmall: TextStyle(
         fontFamily: displayFontFamily,
-        fontSize: 19,
+        fontSize: 19.5,
         fontWeight: FontWeight.w600,
-        height: 1.32,
+        height: 1.30,
+        letterSpacing: -0.2,
         color: primaryText,
       ),
       titleLarge: TextStyle(
         fontFamily: displayFontFamily,
         fontSize: 18,
         fontWeight: FontWeight.w600,
-        height: 1.34,
+        height: 1.32,
+        letterSpacing: -0.15,
         color: primaryText,
       ),
       titleMedium: TextStyle(
         fontFamily: bodyFontFamily,
         fontSize: 16,
-        fontWeight: FontWeight.w600,
-        height: 1.38,
+        fontWeight: FontWeight.w700,
+        height: 1.36,
         color: primaryText,
       ),
       titleSmall: TextStyle(
         fontFamily: bodyFontFamily,
         fontSize: 15,
-        fontWeight: FontWeight.w600,
-        height: 1.38,
+        fontWeight: FontWeight.w700,
+        height: 1.36,
         color: primaryText,
       ),
       bodyLarge: TextStyle(
@@ -151,7 +189,7 @@ abstract final class AppTheme {
       labelLarge: TextStyle(
         fontFamily: bodyFontFamily,
         fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         height: 1.3,
         color: primaryText,
       ),
@@ -165,14 +203,14 @@ abstract final class AppTheme {
       labelSmall: TextStyle(
         fontFamily: bodyFontFamily,
         fontSize: 11.5,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w600,
         height: 1.25,
         color: mutedText,
       ),
     );
   }
 
-  /// Açık Mod — Aharlı Kâğıt (#F5F0E6), Fildişi (#FCFBF8), Selçuklu Çini Petrolü (#163C40), Fecir Bakırı (#C4623F), Mat Pirinç (#C7A258).
+  /// Açık Mod — Ferah Aharlı Kâğıt, Fildişi Kartlar, Çini Petrolü, Fecir Bakırı ve Mat Pirinç.
   static ThemeData get lightTheme {
     const ColorScheme colorScheme = ColorScheme(
       brightness: Brightness.light,
@@ -231,8 +269,30 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.lightLine, width: 1),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.ivoryCard,
+        selectedColor: AppColors.seljukTeal.withValues(alpha: 0.14),
+        side: const BorderSide(color: AppColors.lightLine),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        labelStyle: textTheme.labelMedium?.copyWith(color: AppColors.inkText),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: AppColors.ivoryCard,
+          selectedBackgroundColor: AppColors.seljukTeal,
+          selectedForegroundColor: AppColors.ivoryCard,
+          foregroundColor: AppColors.inkText,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          visualDensity: VisualDensity.compact,
+          side: const BorderSide(color: AppColors.lightLine),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: textTheme.labelMedium,
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -266,7 +326,7 @@ abstract final class AppTheme {
           foregroundColor: AppColors.seljukTeal,
           minimumSize: const Size(48, 50),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-          side: const BorderSide(color: AppColors.matteBrass, width: 1.1),
+          side: const BorderSide(color: AppColors.matteBrass, width: 1.15),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -318,7 +378,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// Koyu Mod — Gece Zemin (#11191A), Gece Kart (#1A2628), Çini Petrolü (#2A6369), Fecir Bakırı (#D97855), Mat Pirinç (#D4B470).
+  /// Koyu Mod — Dingin Gece Zemini, Yumuşak Kart Derinliği, Çini Petrolü & Mat Pirinç.
   static ThemeData get darkTheme {
     const ColorScheme colorScheme = ColorScheme(
       brightness: Brightness.dark,
@@ -377,8 +437,31 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.darkLine, width: 1),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.nightCard,
+        selectedColor: AppColors.seljukTealDark.withValues(alpha: 0.45),
+        side: const BorderSide(color: AppColors.darkLine),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        labelStyle:
+            textTheme.labelMedium?.copyWith(color: AppColors.darkInkText),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: AppColors.nightCard,
+          selectedBackgroundColor: AppColors.seljukTealDark,
+          selectedForegroundColor: AppColors.darkInkText,
+          foregroundColor: AppColors.darkMutedText,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          visualDensity: VisualDensity.compact,
+          side: const BorderSide(color: AppColors.darkLine),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: textTheme.labelMedium,
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
@@ -412,7 +495,7 @@ abstract final class AppTheme {
           foregroundColor: AppColors.darkInkText,
           minimumSize: const Size(48, 50),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-          side: const BorderSide(color: AppColors.matteBrassDark, width: 1.1),
+          side: const BorderSide(color: AppColors.matteBrassDark, width: 1.15),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),

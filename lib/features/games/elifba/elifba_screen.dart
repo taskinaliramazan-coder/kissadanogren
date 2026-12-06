@@ -216,6 +216,8 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
   int _quizCorrectCount = 0;
   String? _quizStatusMessage;
 
+  bool _revealQuizHint = false;
+
   @override
   void initState() {
     super.initState();
@@ -286,13 +288,26 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
   }
 
   Future<void> _speakLetter(ElifbaLetter letter) async {
+    // 28/28 gerçek anadili Arapça insan sesi (Lingua Libre CC-BY-SA, sıfır yapay ses)
     await ref.read(audioPlayerControllerProvider.notifier).togglePlay(
           contentId: 'elifba_${letter.id}',
-          fallbackText: '${letter.ttsPhonetic}. ${letter.makhraj}',
+          audioAsset: 'assets/audio/elifba/${letter.id}.mp3',
+          fallbackText: '',
           title: 'Elif-Ba · ${letter.name}',
-          subtitle: letter.makhraj,
+          subtitle: 'Gerçek Arapça Harf Telaffuzu',
           sourceTag: 'elifba',
         );
+  }
+
+  String? _surahAudioAssetFor(ElifbaExample ex) {
+    final String lower = ex.rule.toLowerCase();
+    if (lower.contains('besmele')) return 'assets/audio/surahs/besmele.mp3';
+    if (lower.contains('kevser')) return 'assets/audio/surahs/kevser.mp3';
+    if (lower.contains('ihl')) return 'assets/audio/surahs/ihlas.mp3';
+    if (lower.contains('fâtiha') || lower.contains('fatiha')) {
+      return 'assets/audio/surahs/fatiha.mp3';
+    }
+    return null;
   }
 
   Future<void> _practiceAndEvaluate(ElifbaLetter letter) async {
@@ -620,18 +635,6 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                       Text(ex.rule, style: theme.textTheme.bodySmall),
                     ],
                   ),
-                  trailing: IconButton(
-                    tooltip: 'Dinle',
-                    icon: const Icon(Icons.volume_up_rounded),
-                    onPressed: () =>
-                        ref.read(audioPlayerControllerProvider.notifier).togglePlay(
-                              contentId: 'elifba_ex_${ex.reading}',
-                              fallbackText: '${ex.reading}. ${ex.rule}',
-                              title: ex.rule,
-                              subtitle: ex.reading,
-                              sourceTag: 'elifba',
-                            ),
-                  ),
                 ),
               ),
           ] else ...[
@@ -655,14 +658,24 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                'Hedef Harf: ${target.name}',
+                                _revealQuizHint
+                                    ? 'İpucu: ${target.name}'
+                                    : 'Sesi dinle ve doğru harfi bul',
                                 style: theme.textTheme.titleMedium,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => setState(
+                                () => _revealQuizHint = !_revealQuizHint,
+                              ),
+                              child: Text(
+                                _revealQuizHint ? 'Gizle' : 'İpucu',
                               ),
                             ),
                             FilledButton.tonalIcon(
                               onPressed: () => _speakLetter(target),
                               icon: const Icon(Icons.volume_up_rounded, size: 18),
-                              label: const Text('Sesi Çal'),
+                              label: const Text('Dinle'),
                             ),
                           ],
                         ),
@@ -678,7 +691,9 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                                   final bool right = opt.id == target.id;
                                   setState(() {
                                     if (right) {
+                                      PlatformContentAudioService.playSuccessChimeSound();
                                       _quizCorrectCount++;
+                                      _revealQuizHint = false;
                                       _masteredIds =
                                           Set<String>.from(_masteredIds)
                                             ..add(target.id);
@@ -760,6 +775,26 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                         ),
                       ),
                       Text(ex.rule, style: theme.textTheme.bodySmall),
+                      if (_surahAudioAssetFor(ex) != null) ...[
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: FilledButton.tonalIcon(
+                            onPressed: () => ref
+                                .read(audioPlayerControllerProvider.notifier)
+                                .togglePlay(
+                                  contentId: 'elifba_surah_${ex.rule}',
+                                  audioAsset: _surahAudioAssetFor(ex),
+                                  fallbackText: '',
+                                  title: ex.rule,
+                                  subtitle: 'Kâri: Mişâri Râşid el-Afâsî',
+                                  sourceTag: 'elifba',
+                                ),
+                            icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                            label: const Text('Tilaveti Dinle'),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

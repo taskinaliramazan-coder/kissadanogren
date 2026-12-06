@@ -10,12 +10,12 @@ import '../../core/theme/app_theme.dart';
 import 'esmaul_husna_data.dart';
 import 'tasbih_controller.dart';
 
-/// 4 Tesbih Taşı Dokusu (Şartname Bölüm 5.6).
+/// 4 Tesbih Taşı Dokusu (renk dairesi seçicili).
 enum BeadTextureStyle {
-  seljukTeal('Çini Petrolü', Color(0xFF163C40), Color(0xFF2E6A70)),
-  amberCopper('Kehribar Bakır', Color(0xFFA84D2F), Color(0xFFD97855)),
-  oltuBlack('Oltu Siyahı', Color(0xFF1B2022), Color(0xFF3E4A4E)),
-  naturalWood('Doğal Ahşap', Color(0xFF6B4C32), Color(0xFF9C724E));
+  seljukTeal('Çini Petrolü', Color(0xFF163C40), Color(0xFF337A80)),
+  amberCopper('Kehribar Bakır', Color(0xFFA84D2F), Color(0xFFE0815F)),
+  oltuBlack('Oltu Siyahı', Color(0xFF1B2022), Color(0xFF475459)),
+  naturalWood('Doğal Ahşap', Color(0xFF6B4C32), Color(0xFFA87B54));
 
   const BeadTextureStyle(this.label, this.baseColor, this.highlightColor);
   final String label;
@@ -28,48 +28,76 @@ class _TesbihatStep {
     required this.title,
     required this.arabic,
     required this.reading,
+    required this.credit,
+    required this.audioAsset,
     required this.target,
   });
 
   final String title;
   final String arabic;
   final String reading;
+  final String credit;
+  final String audioAsset;
   final int target;
 }
 
+/// 100% gerçek insan kayıtlı namaz sonrası Sesli Tesbihat adımları (sıfır yapay ses).
 const List<_TesbihatStep> _kVoiceTesbihatSteps = <_TesbihatStep>[
   _TesbihatStep(
+    title: 'Âyetü’l-Kürsî (1)',
+    arabic:
+        'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ',
+    reading:
+        'Allâhü lâ ilâhe illâ hüvel hayyül kayyûm... (Bakara Suresi, 2:255)',
+    credit: 'Kâri: Mişâri Râşid el-Afâsî',
+    audioAsset: 'assets/audio/tesbihat/ayetel_kursi.mp3',
+    target: 1,
+  ),
+  _TesbihatStep(
     title: 'Sübhanallah (33)',
-    arabic: 'سُبْحَانَ اللَّهِ',
-    reading: 'Sübhanallah — Allah bütün eksikliklerden münezzehtir.',
+    arabic: 'سُبْحَانَ اللَّهِ عَمَّا يَصِفُونَ',
+    reading: 'Sübhanallah — Allah bütün eksikliklerden münezzehtir. (Sâffât, 159)',
+    credit: 'Kâri: Mişâri Râşid el-Afâsî',
+    audioAsset: 'assets/audio/tesbihat/subhanallah.mp3',
     target: 33,
   ),
   _TesbihatStep(
     title: 'Elhamdülillah (33)',
     arabic: 'الْحَمْدُ لِلَّهِ',
     reading: 'Elhamdülillah — Bütün hamd ve övgüler Allah’a mahsustur.',
+    credit: 'Gerçek Arapça İnsan Kaydı • Wikimedia (CC BY-SA)',
+    audioAsset: 'assets/audio/tesbihat/elhamdulillah.mp3',
     target: 33,
   ),
   _TesbihatStep(
     title: 'Allahu Ekber (33)',
     arabic: 'اللَّهُ أَكْبَرُ',
     reading: 'Allahu Ekber — Allah en büyüktür.',
+    credit: 'Gerçek Arapça İnsan Kaydı • Wikimedia (CC0)',
+    audioAsset: 'assets/audio/tesbihat/allahu_ekber.mp3',
     target: 33,
   ),
   _TesbihatStep(
-    title: 'Tevhid Duası (1)',
-    arabic:
-        'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+    title: 'Tevhid & Şehadet (1)',
+    arabic: 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ',
     reading:
-        'Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehül mülkü ve lehül hamdü ve hüve alâ külli şey’in kadîr.',
+        'Allah’tan başka ilah yoktur, Hz. Muhammed (s.a.v.) O’nun elçisidir.',
+    credit: 'Gerçek Arapça İnsan Kaydı • Wikimedia (CC BY-SA)',
+    audioAsset: 'assets/audio/tesbihat/tevhid.mp3',
+    target: 1,
+  ),
+  _TesbihatStep(
+    title: 'Sübhâne Rabbike (Kapanış)',
+    arabic:
+        'سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۝ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۝ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+    reading: 'Sübhâne rabbike rabbil izzeti ammâ yesifûn... (Sâffât, 180-182)',
+    credit: 'Kâri: Mişâri Râşid el-Afâsî',
+    audioAsset: 'assets/audio/tesbihat/subhane_rabbike.mp3',
     target: 1,
   ),
 ];
 
-/// Bölüm 5.6 — 3 Üst Haplı Tesbih Merkezi:
-/// 0) Dokunsal Kayan Zikir Taşları (4 taş dokusu, 33/66/99 durak taşı, tık sesi)
-/// 1) Sesli Tesbihat (üst yarı ses oynatıcı + aktif satır, alt yarı eşzamanlı kayan taşlar)
-/// 2) 99 Esmaül Hüsna (tek dokunuşla Zikir Taşlarına aktarım)
+/// 3 Üst Haplı, Nizami Seçicili ve Gerçek Sesli Tesbih Merkezi.
 class TasbihHubScreen extends ConsumerStatefulWidget {
   const TasbihHubScreen({super.key});
 
@@ -103,8 +131,13 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
 
   Future<void> _slideBead() async {
     _slideController.forward(from: 0);
+    final int next = (ref.read(tasbihControllerProvider).activeSession?.currentCount ?? 0) + 1;
     if (_beadClickSound) {
-      PlatformContentAudioService.playBeadClickSound();
+      if (next % 33 == 0) {
+        PlatformContentAudioService.playSuccessChimeSound();
+      } else {
+        PlatformContentAudioService.playBeadClickSound();
+      }
     } else {
       HapticFeedback.lightImpact();
     }
@@ -123,10 +156,154 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
       );
   }
 
+  void _openDhikrSelectorSheet(TasbihState state) {
+    final TextEditingController customCtrl = TextEditingController();
+    int customTarget = 33;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (BuildContext ctx) {
+        final ThemeData theme = Theme.of(ctx);
+        final Brightness brightness = theme.brightness;
+        final Color goldFg = AppColors.accentTasbih.foreground(brightness);
+        final Color goldTint = AppColors.accentTasbih.tint(brightness);
+
+        return StatefulBuilder(
+          builder: (BuildContext ctx, StateSetter setSheetState) {
+            return Padding(
+              padding: EdgeInsets.fromLTRB(
+                16,
+                14,
+                16,
+                MediaQuery.of(ctx).viewInsets.bottom + 20,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Zikir Seç veya Ekle',
+                          style: theme.textTheme.titleLarge,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 260),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: state.sessions.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 6),
+                      itemBuilder: (_, int i) {
+                        final TasbihSession s = state.sessions[i];
+                        final bool selected = state.activeSession?.id == s.id;
+                        return Material(
+                          color: selected
+                              ? goldTint
+                              : theme.colorScheme.surfaceContainerLow,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(
+                              color: selected
+                                  ? goldFg
+                                  : theme.colorScheme.outline,
+                            ),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: ListTile(
+                            dense: true,
+                            leading: Icon(
+                              selected
+                                  ? Icons.check_circle_rounded
+                                  : Icons.grain_rounded,
+                              color: goldFg,
+                            ),
+                            title: Text(s.title, style: theme.textTheme.titleSmall),
+                            subtitle: Text(
+                              '${s.currentCount} / ${s.targetCount} • Toplam ${s.totalCount}',
+                              style: theme.textTheme.labelSmall,
+                            ),
+                            onTap: () {
+                              ref
+                                  .read(tasbihControllerProvider.notifier)
+                                  .selectSession(s.id);
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const Divider(height: 22),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: customCtrl,
+                          decoration: const InputDecoration(
+                            isDense: true,
+                            hintText: 'Yeni zikir adı (ör. Estağfirullah)',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      DropdownButton<int>(
+                        value: customTarget,
+                        underline: const SizedBox.shrink(),
+                        items: const <int>[33, 66, 99, 100]
+                            .map((int v) =>
+                                DropdownMenuItem(value: v, child: Text('$v')))
+                            .toList(),
+                        onChanged: (int? v) {
+                          if (v != null) setSheetState(() => customTarget = v);
+                        },
+                      ),
+                      const SizedBox(width: 6),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: goldFg,
+                          minimumSize: const Size(48, 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                        ),
+                        onPressed: () async {
+                          final String t = customCtrl.text.trim();
+                          if (t.isEmpty) return;
+                          await ref
+                              .read(tasbihControllerProvider.notifier)
+                              .createCustomSession(
+                                title: t,
+                                targetCount: customTarget,
+                              );
+                          if (ctx.mounted) Navigator.of(ctx).pop();
+                        },
+                        child: const Text('Ekle'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final TasbihState tasbih = ref.watch(tasbihControllerProvider);
     final ThemeData theme = Theme.of(context);
+    final Brightness brightness = theme.brightness;
+    final Color goldFg = AppColors.accentTasbih.foreground(brightness);
 
     return Column(
       key: const ValueKey<String>('tasbih_hub_screen'),
@@ -138,6 +315,12 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
             child: SegmentedButton<int>(
               key: const ValueKey<String>('tasbih_hub_segmented'),
               showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: goldFg,
+                selectedForegroundColor: brightness == Brightness.dark
+                    ? AppColors.nightGround
+                    : AppColors.ivoryCard,
+              ),
               segments: const <ButtonSegment<int>>[
                 ButtonSegment<int>(
                   value: 0,
@@ -186,55 +369,88 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
     final TasbihSession? active = state.activeSession;
     final TasbihController ctrl = ref.read(tasbihControllerProvider.notifier);
     final ColorScheme scheme = theme.colorScheme;
+    final Brightness brightness = theme.brightness;
+    final Color goldFg = AppColors.accentTasbih.foreground(brightness);
+    final Color goldTint = AppColors.accentTasbih.tint(brightness);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
       children: [
-        // Zikir oturumu seçici
-        if (state.sessions.isNotEmpty)
-          SizedBox(
-            height: 38,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: state.sessions.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 6),
-              itemBuilder: (_, int i) {
-                final TasbihSession s = state.sessions[i];
-                return ChoiceChip(
-                  label: Text(s.title),
-                  selected: active?.id == s.id,
-                  onSelected: (_) => ctrl.selectSession(s.id),
-                );
-              },
+        // 1) Nizami Aktif Zikir Seçici Kartı (Tek Dokunuşla Düzenli Liste)
+        InkWell(
+          key: const ValueKey<String>('tasbih_open_selector'),
+          onTap: () => _openDhikrSelectorSheet(state),
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: goldTint.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: goldFg.withValues(alpha: 0.30)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: Icon(Icons.grain_rounded, color: goldFg, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Aktif Zikir',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: goldFg,
+                        ),
+                      ),
+                      Text(
+                        active?.title ?? 'Sübhanallah',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontFamily: AppTheme.displayFontFamily,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(99),
+                    border: Border.all(color: goldFg.withValues(alpha: 0.28)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Değiştir',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: goldFg,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Icon(Icons.keyboard_arrow_down_rounded,
+                          size: 16, color: goldFg),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-        const SizedBox(height: 10),
-
-        // 4 Taş Dokusu + Tık Sesi anahtarı
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            for (final BeadTextureStyle style in BeadTextureStyle.values)
-              ChoiceChip(
-                key: ValueKey<String>('bead_texture_${style.name}'),
-                visualDensity: VisualDensity.compact,
-                label: Text(style.label),
-                selected: _texture == style,
-                onSelected: (_) => setState(() => _texture = style),
-              ),
-            FilterChip(
-              visualDensity: VisualDensity.compact,
-              label: const Text('Tık Sesi'),
-              selected: _beadClickSound,
-              onSelected: (bool v) => setState(() => _beadClickSound = v),
-            ),
-          ],
         ),
         const SizedBox(height: 12),
 
-        // Kayan Fiziksel Tesbih Taşları Kartı
+        // 2) Kayan Fiziksel Tesbih Taşları Paneli
         _SlidingBeadsPanel(
           key: const ValueKey<String>('sliding_beads_panel'),
           title: active?.title ?? 'Sübhanallah',
@@ -246,33 +462,155 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
           onTapOrSwipe: _slideBead,
           onReset: () => ctrl.resetCurrent(),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
-        // Hızlı 33 / 66 / 99 hedef seçici
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final int target in const <int>[33, 66, 99]) ...[
-              ChoiceChip(
-                visualDensity: VisualDensity.compact,
-                label: Text('$target'),
-                selected: (active?.targetCount ?? 33) == target,
-                onSelected: (_) {
-                  if (active != null) {
-                    ctrl.createCustomSession(
-                      title: active.title,
-                      targetCount: target,
-                    );
-                  }
-                },
+        // 3) Nizami Tek Panel Kontrol Şeridi (Taş Dokusu · Hedef 33/66/99 · Tık Sesi)
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: scheme.outline),
+          ),
+          child: Column(
+            children: [
+              // Satır A: 4 Taş Dokusu Renk Boncukları + Tık Sesi (360px 1.30x taşmasız)
+              Row(
+                children: [
+                  Text('Taş:', style: theme.textTheme.labelMedium),
+                  const SizedBox(width: 6),
+                  for (final BeadTextureStyle style in BeadTextureStyle.values)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Tooltip(
+                        message: style.label,
+                        child: GestureDetector(
+                          key: ValueKey<String>('bead_texture_${style.name}'),
+                          onTap: () => setState(() => _texture = style),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 160),
+                            width: _texture == style ? 27 : 22,
+                            height: _texture == style ? 27 : 22,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: RadialGradient(
+                                center: const Alignment(-0.35, -0.35),
+                                colors: <Color>[
+                                  style.highlightColor,
+                                  style.baseColor,
+                                ],
+                              ),
+                              border: Border.all(
+                                color: _texture == style
+                                    ? AppColors.matteBrass
+                                    : scheme.outline,
+                                width: _texture == style ? 2.4 : 1,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  const Spacer(),
+                  Flexible(
+                    flex: 0,
+                    child: InkWell(
+                      onTap: () =>
+                          setState(() => _beadClickSound = !_beadClickSound),
+                      borderRadius: BorderRadius.circular(10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: _beadClickSound
+                              ? goldTint
+                              : scheme.surfaceContainerHigh,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              _beadClickSound
+                                  ? Icons.volume_up_rounded
+                                  : Icons.volume_off_rounded,
+                              size: 15,
+                              color: _beadClickSound
+                                  ? goldFg
+                                  : scheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              'Ses',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: _beadClickSound
+                                    ? goldFg
+                                    : scheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              if (target != 99) const SizedBox(width: 8),
+              const Divider(height: 20),
+              // Satır B: Nizami 33 / 66 / 99 Hedef Seçici
+              Row(
+                children: [
+                  Text('Hedef:', style: theme.textTheme.labelMedium),
+                  const SizedBox(width: 10),
+                  for (final int target in const <int>[33, 66, 99]) ...[
+                    Expanded(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () {
+                          if (active != null) {
+                            ctrl.createCustomSession(
+                              title: active.title,
+                              targetCount: target,
+                            );
+                          }
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 160),
+                          padding: const EdgeInsets.symmetric(vertical: 7),
+                          decoration: BoxDecoration(
+                            color: (active?.targetCount ?? 33) == target
+                                ? goldFg
+                                : scheme.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '$target',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: (active?.targetCount ?? 33) == target
+                                  ? (brightness == Brightness.dark
+                                      ? AppColors.nightGround
+                                      : AppColors.ivoryCard)
+                                  : scheme.onSurface,
+                              fontWeight: FontWeight.w800,
+                              fontFeatures: AppTheme.tabularFigures,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (target != 99) const SizedBox(width: 8),
+                  ],
+                ],
+              ),
             ],
-          ],
+          ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
-          'Taşlara dokunun veya sola/aşağı kaydırın; her 33/66/99 durakta Mat Pirinç imame parlar.',
+          'Dokunun veya kaydırın • ${_texture.label} • 33/66/99 durakta altın imame parlar.',
           textAlign: TextAlign.center,
           style: theme.textTheme.labelSmall?.copyWith(
             color: scheme.onSurfaceVariant,
@@ -282,7 +620,7 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
     );
   }
 
-  /// Bölüm 5.6: Üst yarıda ses oynatıcı ve aktif satır, alt yarıda aynı kayan tesbih taşları sabit.
+  /// Gerçek telifsiz insan sesli Sesli Tesbihat (üst oynatıcı + alt sabit kayan taşlar).
   Widget _buildVoiceTesbihatTab(
     BuildContext context,
     ThemeData theme,
@@ -293,13 +631,42 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
     final String contentId = 'voice_tesbihat_$_tesbihatIndex';
     final bool isPlaying = audio.isPlaying(contentId);
     final TasbihSession? active = state.activeSession;
+    final Brightness brightness = theme.brightness;
+    final Color goldFg = AppColors.accentTasbih.foreground(brightness);
+    final Color goldTint = AppColors.accentTasbih.tint(brightness);
 
     return Padding(
       key: const ValueKey<String>('voice_tesbihat_split_view'),
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
       child: Column(
         children: [
-          // ÜST YARI: Sesli Tesbihat oynatıcı + aktif satır
+          // Adım noktaları (1..6)
+          Row(
+            children: [
+              for (int i = 0; i < _kVoiceTesbihatSteps.length; i++) ...[
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => setState(() => _tesbihatIndex = i),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color: i == _tesbihatIndex
+                            ? goldFg
+                            : goldFg.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                  ),
+                ),
+                if (i < _kVoiceTesbihatSteps.length - 1)
+                  const SizedBox(width: 4),
+              ],
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          // ÜST YARI: Gerçek İnsan Sesli Tesbihat oynatıcı
           Expanded(
             child: Card(
               child: Padding(
@@ -316,31 +683,48 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
                               .read(audioPlayerControllerProvider.notifier)
                               .togglePlay(
                                 contentId: contentId,
-                                fallbackText: currentStep.reading,
+                                audioAsset: currentStep.audioAsset,
+                                fallbackText: '',
                                 title: currentStep.title,
-                                subtitle: 'Sesli Tesbihat',
+                                subtitle: currentStep.credit,
                                 sourceTag: 'tesbihat',
                               ),
                           icon: Icon(
                             isPlaying
-                                ? Icons.stop_circle_outlined
+                                ? Icons.stop_circle_rounded
                                 : Icons.play_circle_filled_rounded,
-                            size: 32,
-                            color: theme.colorScheme.primary,
+                            size: 36,
+                            color: goldFg,
                           ),
                         ),
                         Expanded(
-                          child: Text(
-                            currentStep.title,
-                            style: theme.textTheme.titleSmall,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${_tesbihatIndex + 1}/${_kVoiceTesbihatSteps.length} • ${currentStep.title}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              Text(
+                                currentStep.credit,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: goldFg,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           onPressed: () => setState(() {
-                            _tesbihatIndex =
-                                (_tesbihatIndex - 1 + _kVoiceTesbihatSteps.length) %
-                                    _kVoiceTesbihatSteps.length;
+                            _tesbihatIndex = (_tesbihatIndex -
+                                    1 +
+                                    _kVoiceTesbihatSteps.length) %
+                                _kVoiceTesbihatSteps.length;
                           }),
                           icon: const Icon(Icons.skip_previous_rounded),
                         ),
@@ -354,22 +738,34 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
                         ),
                       ],
                     ),
-                    const Divider(height: 10),
+                    const Divider(height: 12),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Column(
                           children: [
-                            Text(
-                              currentStep.arabic,
-                              textAlign: TextAlign.center,
-                              textDirection: TextDirection.rtl,
-                              style: TextStyle(
-                                fontFamily: AppTheme.arabicFontFamily,
-                                fontSize: 24,
-                                color: theme.colorScheme.primary,
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                color: goldTint.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                currentStep.arabic,
+                                textAlign: TextAlign.center,
+                                textDirection: TextDirection.rtl,
+                                style: TextStyle(
+                                  fontFamily: AppTheme.arabicFontFamily,
+                                  fontSize: 23,
+                                  height: 1.65,
+                                  color: theme.colorScheme.primary,
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             Text(
                               currentStep.reading,
                               textAlign: TextAlign.center,
@@ -385,6 +781,7 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
             ),
           ),
           const SizedBox(height: 10),
+
           // ALT YARI: Eşzamanlı sabit kayan tesbih taşları
           _SlidingBeadsPanel(
             key: const ValueKey<String>('voice_tesbihat_sliding_beads'),
@@ -405,6 +802,9 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
   }
 
   Widget _buildEsmaTab(BuildContext context, ThemeData theme) {
+    final Brightness brightness = theme.brightness;
+    final Color goldFg = AppColors.accentTasbih.foreground(brightness);
+    final Color goldTint = AppColors.accentTasbih.tint(brightness);
     final String q = _esmaQuery.trim().toLowerCase();
     final List<EsmaItem> items = q.isEmpty
         ? kEsmaulHusna99
@@ -442,14 +842,13 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
                 child: ListTile(
                   key: ValueKey<String>('esma_item_${esma.number}'),
                   leading: CircleAvatar(
-                    radius: 16,
-                    backgroundColor:
-                        theme.colorScheme.primary.withValues(alpha: 0.12),
+                    radius: 17,
+                    backgroundColor: goldTint,
                     child: Text(
                       '${esma.number}',
                       style: theme.textTheme.labelSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w800,
+                        color: goldFg,
                       ),
                     ),
                   ),
@@ -464,7 +863,7 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
                         textDirection: TextDirection.rtl,
                         style: TextStyle(
                           fontFamily: AppTheme.arabicFontFamily,
-                          fontSize: 20,
+                          fontSize: 21,
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -474,7 +873,7 @@ class _TasbihHubScreenState extends ConsumerState<TasbihHubScreen>
                   trailing: IconButton(
                     key: ValueKey<String>('esma_transfer_${esma.number}'),
                     tooltip: 'Zikir Taşlarına Aktar',
-                    icon: const Icon(Icons.arrow_forward_rounded),
+                    icon: Icon(Icons.arrow_forward_rounded, color: goldFg),
                     onPressed: () => _transferEsmaToBeads(esma),
                   ),
                 ),
@@ -515,11 +914,25 @@ class _SlidingBeadsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
-    final bool isMilestone =
-        currentCount > 0 && (currentCount % 33 == 0 || currentCount == targetCount);
+    final bool isMilestone = currentCount > 0 &&
+        (currentCount % 33 == 0 || currentCount == targetCount);
+    final double ratio =
+        targetCount > 0 ? (currentCount % targetCount == 0 && currentCount > 0 ? 1.0 : (currentCount % targetCount) / targetCount) : 0.0;
 
-    return Card(
+    return Container(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isMilestone
+              ? AppColors.matteBrass
+              : scheme.outline,
+          width: isMilestone ? 1.6 : 1,
+        ),
+        boxShadow: AppShadows.softCard(theme.brightness),
+      ),
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTapOrSwipe,
         onHorizontalDragEnd: (_) => onTapOrSwipe(),
         onVerticalDragEnd: (_) => onTapOrSwipe(),
@@ -554,12 +967,13 @@ class _SlidingBeadsPanel extends StatelessWidget {
                     key: const ValueKey<String>('beads_current_count'),
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontFamily: AppTheme.bodyFontFamily,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      fontSize: compact ? 26 : 34,
                       color: isMilestone ? AppColors.matteBrass : scheme.primary,
                       fontFeatures: AppTheme.tabularFigures,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 4),
                   IconButton(
                     tooltip: 'Sıfırla',
                     visualDensity: VisualDensity.compact,
@@ -568,9 +982,19 @@ class _SlidingBeadsPanel extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: LinearProgressIndicator(
+                  value: ratio.clamp(0.0, 1.0),
+                  minHeight: 4,
+                  color: isMilestone ? AppColors.matteBrass : texture.highlightColor,
+                  backgroundColor: scheme.surfaceContainerHigh,
+                ),
+              ),
               const SizedBox(height: 8),
               SizedBox(
-                height: compact ? 92 : 126,
+                height: compact ? 88 : 132,
                 width: double.infinity,
                 child: AnimatedBuilder(
                   animation: slideAnimation,
@@ -618,24 +1042,21 @@ class _CurvedBeadsPainter extends CustomPainter {
     final double w = size.width;
     final double h = size.height;
 
-    // Eğrisel tesbih ipi
     final Path stringPath = Path()
       ..moveTo(12, h * 0.72)
       ..quadraticBezierTo(w * 0.5, h * 0.14, w - 12, h * 0.72);
     final Paint stringPaint = Paint()
-      ..color = brassColor.withValues(alpha: 0.65)
+      ..color = brassColor.withValues(alpha: 0.72)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0;
+      ..strokeWidth = 2.2;
     canvas.drawPath(stringPath, stringPaint);
 
-    // 7 fiziksel tesbih taşı eğri üzerinde kayar
     const int beadCount = 7;
     for (int i = 0; i < beadCount; i++) {
       final double baseT = (i + 0.5) / beadCount;
       final double shift = (slideProgress * (1.0 / beadCount));
       final double t = (baseT + shift * 0.65).clamp(0.06, 0.94);
 
-      // İkinci derece Bezier koordinatı
       final double u = 1.0 - t;
       final double x = u * u * 12 + 2 * u * t * (w * 0.5) + t * t * (w - 12);
       final double y =
@@ -643,7 +1064,14 @@ class _CurvedBeadsPainter extends CustomPainter {
 
       final bool isDurakTasi = (i == 3 && isMilestone) ||
           ((count + i) % 33 == 0 && (count + i) > 0);
-      final double radius = isDurakTasi ? 16.5 : (i == 3 ? 15.0 : 12.5);
+      final double radius = isDurakTasi ? 17.5 : (i == 3 ? 16.0 : 13.0);
+
+      // Yumuşak taş gölgesi
+      canvas.drawCircle(
+        Offset(x, y + 3),
+        radius * 0.95,
+        Paint()..color = Colors.black.withValues(alpha: 0.12),
+      );
 
       final Paint beadPaint = Paint()
         ..shader = RadialGradient(
@@ -658,15 +1086,14 @@ class _CurvedBeadsPainter extends CustomPainter {
         Offset(x, y),
         radius,
         Paint()
-          ..color = brassColor.withValues(alpha: 0.35)
+          ..color = brassColor.withValues(alpha: 0.42)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.9,
+          ..strokeWidth = 0.95,
       );
-      // Işık yansıma noktası
       canvas.drawCircle(
         Offset(x - radius * 0.28, y - radius * 0.28),
-        math.max(2.0, radius * 0.18),
-        Paint()..color = Colors.white.withValues(alpha: 0.35),
+        math.max(2.2, radius * 0.19),
+        Paint()..color = Colors.white.withValues(alpha: 0.42),
       );
     }
   }

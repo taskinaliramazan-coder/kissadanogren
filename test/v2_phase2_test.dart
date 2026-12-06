@@ -171,23 +171,30 @@ void main() {
         );
         expect(hisseHeading, findsOneWidget);
 
-        // 2 mini soruyu doğru yanıtla → Öğrenildi rozeti belirir
-        final Finder q0 = find.byKey(const ValueKey<String>('kissa_quiz_0_0'));
+        // Ayrı ekranda açılan 2 mini soruyu doğru yanıtla → Öğrenildi rozeti belirir
+        final Finder openQuiz =
+            find.byKey(const ValueKey<String>('kissa_open_quiz_button'));
         await tester.scrollUntilVisible(
-          q0,
+          openQuiz,
           200,
           scrollable: find.byType(Scrollable).first,
         );
-        await tester.tap(q0);
+        await tester.tap(openQuiz);
         await tester.pumpAndSettle();
 
-        final Finder q1 = find.byKey(const ValueKey<String>('kissa_quiz_1_1'));
-        await tester.scrollUntilVisible(
-          q1,
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.tap(q1);
+        // Ayrı quiz ekranında metin gizlidir, sorular görünür
+        await tester.tap(find.byKey(const ValueKey<String>('kissa_quiz_0_0')));
+        await tester.pumpAndSettle();
+        final Finder q1Btn = find.byKey(const ValueKey<String>('kissa_quiz_1_1'));
+        await tester.ensureVisible(q1Btn);
+        await tester.pumpAndSettle();
+        await tester.tap(q1Btn);
+        await tester.pumpAndSettle();
+        final Finder finishBtn =
+            find.byKey(const ValueKey<String>('kissa_quiz_finish_button'));
+        await tester.ensureVisible(finishBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(finishBtn);
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('kissa_learned_badge')),

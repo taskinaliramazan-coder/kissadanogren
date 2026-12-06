@@ -51,6 +51,8 @@ class PlatformContentAudioService implements ContentAudioService {
     String? audioUrl,
     required String fallbackText,
   }) async {
+    // Yapay/robotik TTS sesi kesinlikle kullanılmaz; yalnızca telifsiz gerçek ses varlıkları ve
+    // doğrulanmış HTTPS insan tilavet/ezan kayıtları oynatılır.
     if (audioAsset != null && audioAsset.trim().isNotEmpty) {
       try {
         final bool? ok = await _channel.invokeMethod<bool>(
@@ -71,17 +73,14 @@ class PlatformContentAudioService implements ContentAudioService {
       } catch (_) {}
     }
 
-    if (fallbackText.trim().isNotEmpty) {
-      try {
-        final bool? ok = await _channel.invokeMethod<bool>(
-          'speakText',
-          <String, Object?>{'text': fallbackText.trim()},
-        );
-        if (ok == true) return AudioPlayMode.deviceTts;
-      } catch (_) {}
-    }
-
     return AudioPlayMode.unavailable;
+  }
+
+  /// Doğru cevap / eşleşme / başarı için yumuşak akustik tını çalar (sıfır yapay ses).
+  static Future<void> playSuccessChimeSound() async {
+    try {
+      await _channel.invokeMethod<bool>('playSuccessChime');
+    } catch (_) {}
   }
 
   @override

@@ -7,10 +7,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
 
-/// Şartname Bölüm 5.4 — Çocuk Oyunları (Minik Kâşifler).
-///
-/// Google Play Families Policy & İbadet Saygısı gereği kodla kilitli
-/// **%100 reklamsız** alandır (`AdPolicyZone.kidsCorner`).
+/// Çocuk Oyunları (Minik Kâşifler) — %100 Reklamsız, Sıfır Yapay Ses!
+/// Hafıza kartlarında gerçek insan Arapça harf telaffuzu + akustik tını;
+/// Masallarda önce okuma ekranı, sonra ayrı 3 soruluk pekiştirme testi!
 class KidsCornerScreen extends ConsumerStatefulWidget {
   const KidsCornerScreen({super.key});
 
@@ -21,7 +20,7 @@ class KidsCornerScreen extends ConsumerStatefulWidget {
 }
 
 class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
-  int _section = 0; // 0: Hafıza Kartları, 1: Abdest Sıralama, 2: Sesli Masallar
+  int _section = 0; // 0: Hafıza Kartları, 1: Abdest Sıralama, 2: Kıssa Masalları
 
   // 1) Elif-Ba Hafıza Kartları (6 çift = 12 büyük kart)
   late List<({String id, String arabic, String name})> _cards;
@@ -43,8 +42,9 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
   int _nextExpectedStep = 0;
   String? _puzzleHint;
 
-  // 3) 3 Kolay Sorulu Sesli Kıssa Masalları
+  // 3) Ayrı Okuma & Test Adımlı Kıssa Masalları
   int _selectedTaleIndex = 0;
+  bool _inTaleQuizMode = false;
   final Map<int, int> _taleAnswers = <int, int>{};
 
   static const List<_KidsTale> _tales = <_KidsTale>[
@@ -122,7 +122,6 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
       (id: 'sin', arabic: 'س', name: 'Sin'),
       (id: 'mim', arabic: 'م', name: 'Mim'),
     ];
-    // Deterministik ama eşler ayrık dizilim
     _cards = <({String id, String arabic, String name})>[
       base[0], base[3], base[1], base[4],
       base[2], base[0], base[5], base[1],
@@ -135,6 +134,7 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
 
   void _onTapMemoryCard(int idx) {
     if (_matchedIndices.contains(idx) || _flippedIndices.contains(idx)) return;
+    PlatformContentAudioService.playBeadClickSound();
     setState(() {
       if (_flippedIndices.length == 2) {
         _flippedIndices.clear();
@@ -148,10 +148,13 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
           _matchedIndices.add(a);
           _matchedIndices.add(b);
           _flippedIndices.clear();
+          // Gerçek insan Arapça harf kaydı + yumuşak tını (sıfır yapay ses!)
           ref.read(audioPlayerControllerProvider.notifier).togglePlay(
                 contentId: 'kids_match_${_cards[a].id}',
-                fallbackText: 'Aferin! ${_cards[a].name} harfini eşleştirdin.',
+                audioAsset: 'assets/audio/elifba/${_cards[a].id}.mp3',
+                fallbackText: '',
                 title: 'Minik Kâşifler · ${_cards[a].name}',
+                subtitle: 'Gerçek Arapça Telaffuz',
                 sourceTag: 'kids',
               );
         }
@@ -163,6 +166,7 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
     setState(() {
       if (order == _nextExpectedStep) {
         _nextExpectedStep++;
+        PlatformContentAudioService.playSuccessChimeSound();
         _puzzleHint = _nextExpectedStep == _abdestSteps.length
             ? 'Tebrikler! Tüm abdest adımlarını doğru sırayla tamamladın.'
             : 'Harika! Şimdi sıradaki adımı seç.';
@@ -177,35 +181,35 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
-    final bool isDark = theme.brightness == Brightness.dark;
+    final Brightness brightness = theme.brightness;
+    final Color blossomFg = AppColors.accentBlossom.foreground(brightness);
+    final Color blossomTint = AppColors.accentBlossom.tint(brightness);
+    final Color quranFg = AppColors.accentQuran.foreground(brightness);
     final Color copper =
-        isDark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
-    final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
+        brightness == Brightness.dark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Minik Kâşifler'),
-      ),
+      appBar: AppBar(title: const Text('Minik Kâşifler')),
       body: ListView(
         key: const ValueKey<String>('kids_corner_screen'),
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             decoration: BoxDecoration(
-              color: scheme.primary.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: brass.withValues(alpha: 0.5)),
+              color: blossomTint,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: blossomFg.withValues(alpha: 0.32)),
             ),
             child: Row(
               children: [
-                Icon(Icons.shield_rounded, color: scheme.primary, size: 18),
+                Icon(Icons.shield_rounded, color: blossomFg, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Çocuk Dostu Güvenli Alan · %100 Reklamsız',
                     style: theme.textTheme.labelMedium?.copyWith(
-                      color: scheme.primary,
+                      color: blossomFg,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -214,28 +218,47 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
+          Row(
             children: [
-              ChoiceChip(
-                key: const ValueKey<String>('kids_tab_memory'),
-                label: const Text('Harf Hafıza'),
-                selected: _section == 0,
-                onSelected: (_) => setState(() => _section = 0),
-              ),
-              ChoiceChip(
-                key: const ValueKey<String>('kids_tab_abdest'),
-                label: const Text('Abdest Yapbozu'),
-                selected: _section == 1,
-                onSelected: (_) => setState(() => _section = 1),
-              ),
-              ChoiceChip(
-                key: const ValueKey<String>('kids_tab_tales'),
-                label: const Text('Sesli Masallar'),
-                selected: _section == 2,
-                onSelected: (_) => setState(() => _section = 2),
-              ),
+              for (final (int idx, String keyName, String label, ModuleAccent acc)
+                  in const <(int, String, String, ModuleAccent)>[
+                (0, 'kids_tab_memory', 'Harf Hafıza', AppColors.accentBlossom),
+                (1, 'kids_tab_abdest', 'Abdest', AppColors.accentSky),
+                (2, 'kids_tab_tales', 'Masallar', AppColors.accentKissa),
+              ]) ...[
+                Expanded(
+                  child: InkWell(
+                    key: ValueKey<String>(keyName),
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => setState(() => _section = idx),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      padding: const EdgeInsets.symmetric(vertical: 9),
+                      decoration: BoxDecoration(
+                        color: _section == idx
+                            ? acc.foreground(brightness)
+                            : acc.tint(brightness),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: _section == idx
+                              ? (brightness == Brightness.dark
+                                  ? AppColors.nightGround
+                                  : AppColors.ivoryCard)
+                              : acc.foreground(brightness),
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (idx < 2) const SizedBox(width: 7),
+              ],
             ],
           ),
           const SizedBox(height: 14),
@@ -273,15 +296,15 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                     duration: const Duration(milliseconds: 180),
                     decoration: BoxDecoration(
                       color: matched
-                          ? copper.withValues(alpha: 0.16)
-                          : (revealed
-                              ? scheme.surface
-                              : scheme.primary.withValues(alpha: 0.12)),
+                          ? quranFg.withValues(alpha: 0.16)
+                          : (revealed ? scheme.surfaceContainerLow : blossomTint),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: matched
-                            ? copper
-                            : (revealed ? brass : scheme.outline),
+                            ? quranFg
+                            : (revealed
+                                ? AppColors.matteBrass
+                                : blossomFg.withValues(alpha: 0.35)),
                         width: matched ? 1.8 : 1.1,
                       ),
                     ),
@@ -296,7 +319,7 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                                     fontFamily: AppTheme.arabicFontFamily,
                                     fontSize: 34,
                                     height: 1.15,
-                                    color: scheme.primary,
+                                    color: matched ? quranFg : scheme.primary,
                                   ),
                                 ),
                                 Text(
@@ -310,7 +333,7 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                           : Icon(
                               Icons.auto_awesome_rounded,
                               size: 28,
-                              color: scheme.primary,
+                              color: blossomFg,
                             ),
                     ),
                   ),
@@ -333,12 +356,13 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
             const SizedBox(height: 10),
             if (_puzzleHint != null) ...[
               TezhipFrameBox(
+                accentColor: AppColors.accentSky.foreground(brightness),
                 padding: const EdgeInsets.all(12),
                 child: Text(
                   _puzzleHint!,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: _nextExpectedStep == _abdestSteps.length
-                        ? scheme.primary
+                        ? quranFg
                         : copper,
                     fontWeight: FontWeight.w600,
                   ),
@@ -351,28 +375,28 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                 builder: (BuildContext context) {
                   final step = _abdestSteps[stepOrder];
                   final bool done = stepOrder < _nextExpectedStep;
+                  final Color skyFg = AppColors.accentSky.foreground(brightness);
+                  final Color skyTint = AppColors.accentSky.tint(brightness);
                   return Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
                       key: ValueKey<String>('kids_abdest_step_$stepOrder'),
                       leading: CircleAvatar(
-                        backgroundColor: done
-                            ? scheme.primary
-                            : scheme.primary.withValues(alpha: 0.12),
+                        backgroundColor: done ? quranFg : skyTint,
                         child: done
                             ? Text(
                                 '${stepOrder + 1}',
-                                style: TextStyle(
-                                  color: scheme.onPrimary,
+                                style: const TextStyle(
+                                  color: AppColors.ivoryCard,
                                   fontWeight: FontWeight.w700,
                                 ),
                               )
-                            : Icon(step.icon, color: scheme.primary),
+                            : Icon(step.icon, color: skyFg),
                       ),
                       title: Text(step.title, style: theme.textTheme.titleSmall),
                       trailing: done
-                          ? Icon(Icons.check_circle_rounded, color: copper)
-                          : const Icon(Icons.touch_app_rounded),
+                          ? Icon(Icons.check_circle_rounded, color: quranFg)
+                          : Icon(Icons.touch_app_rounded, color: skyFg),
                       onTap: done ? null : () => _onTapPuzzleStep(stepOrder),
                     ),
                   );
@@ -380,9 +404,11 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
               ),
             ],
           ] else ...[
-            const SemseBrassHeader(
-              title: 'Sesli Kıssa Masalları',
-              subtitle: 'Dinle ve 3 kolay soruyu cevapla',
+            SemseBrassHeader(
+              title: 'Sahih Kıssa Masalları',
+              subtitle: _inTaleQuizMode
+                  ? '2. Aşama · Masal kapalı, şimdi 3 soruyu cevapla!'
+                  : '1. Aşama · Önce masalı dikkatle oku, sonra teste geç',
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -395,6 +421,7 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                     selected: _selectedTaleIndex == i,
                     onSelected: (_) => setState(() {
                       _selectedTaleIndex = i;
+                      _inTaleQuizMode = false;
                       _taleAnswers.clear();
                     }),
                   ),
@@ -404,48 +431,58 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
             Builder(
               builder: (BuildContext context) {
                 final _KidsTale tale = _tales[_selectedTaleIndex];
+                final Color kissaFg = AppColors.accentKissa.foreground(brightness);
+                if (!_inTaleQuizMode) {
+                  // SADECE OKUMA AŞAMASI (Sorular gizli!)
+                  return TezhipFrameBox(
+                    key: const ValueKey<String>('kids_tale_read_stage'),
+                    accentColor: kissaFg,
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          tale.title,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontFamily: AppTheme.displayFontFamily,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tale.tag,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: kissaFg,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          tale.storyText,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontFamily: AppTheme.displayFontFamily,
+                            fontSize: 17,
+                            height: 1.65,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        FilledButton.icon(
+                          key: const ValueKey<String>('kids_start_tale_quiz'),
+                          style: FilledButton.styleFrom(backgroundColor: kissaFg),
+                          onPressed: () =>
+                              setState(() => _inTaleQuizMode = true),
+                          icon: const Icon(Icons.quiz_rounded, size: 19),
+                          label: const Text('Okudum · 3 Soruluk Teste Geç'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                // SADECE TEST AŞAMASI (Masal metni gizli!)
                 return Column(
+                  key: const ValueKey<String>('kids_tale_quiz_stage'),
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TezhipFrameBox(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            tale.title,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontFamily: AppTheme.displayFontFamily,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            tale.tag,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: copper,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(tale.storyText, style: theme.textTheme.bodyLarge),
-                          const SizedBox(height: 12),
-                          FilledButton.icon(
-                            key: const ValueKey<String>('kids_play_tale'),
-                            onPressed: () => ref
-                                .read(audioPlayerControllerProvider.notifier)
-                                .togglePlay(
-                                  contentId: tale.id,
-                                  fallbackText: tale.storyText,
-                                  title: tale.title,
-                                  subtitle: tale.tag,
-                                  sourceTag: 'kids',
-                                ),
-                            icon: const Icon(Icons.volume_up_rounded),
-                            label: const Text('Masalı Sesli Dinle'),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 14),
                     for (int qi = 0; qi < tale.questions.length; qi++) ...[
                       Builder(
                         builder: (BuildContext context) {
@@ -474,9 +511,13 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                                           ),
                                           label: Text(q.opts[oi]),
                                           selected: chosen == oi,
-                                          onSelected: (_) => setState(
-                                            () => _taleAnswers[qi] = oi,
-                                          ),
+                                          onSelected: (_) {
+                                            setState(() => _taleAnswers[qi] = oi);
+                                            if (oi == q.ans) {
+                                              PlatformContentAudioService
+                                                  .playSuccessChimeSound();
+                                            }
+                                          },
                                         ),
                                     ],
                                   ),
@@ -485,11 +526,9 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                                     Text(
                                       chosen == q.ans
                                           ? 'Aferin! Doğru bildin.'
-                                          : 'Tekrar dene, masalda ipucu var!',
+                                          : 'Tekrar dene veya masala dönüp kontrol et!',
                                       style: theme.textTheme.bodySmall?.copyWith(
-                                        color: chosen == q.ans
-                                            ? scheme.primary
-                                            : copper,
+                                        color: chosen == q.ans ? quranFg : copper,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -501,6 +540,12 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                         },
                       ),
                     ],
+                    const SizedBox(height: 6),
+                    OutlinedButton.icon(
+                      onPressed: () => setState(() => _inTaleQuizMode = false),
+                      icon: const Icon(Icons.auto_stories_rounded, size: 18),
+                      label: const Text('Masalı Tekrar Oku'),
+                    ),
                   ],
                 );
               },

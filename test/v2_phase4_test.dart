@@ -161,6 +161,11 @@ void main() {
             findsOneWidget);
         expect(find.byKey(const ValueKey<String>('game_card_dinimi')),
             findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey<String>('game_card_kids')),
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.byKey(const ValueKey<String>('game_card_kids')),
             findsOneWidget);
         await tester.scrollUntilVisible(

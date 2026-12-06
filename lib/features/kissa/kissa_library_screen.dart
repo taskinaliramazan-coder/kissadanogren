@@ -615,7 +615,6 @@ class KissaReaderScreen extends ConsumerStatefulWidget {
 class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
   _ReaderThemeMode _readerTheme = _ReaderThemeMode.warmCream;
   double _fontSize = 17;
-  final Map<int, int> _selectedAnswers = <int, int>{};
   late final TextEditingController _noteController;
 
   @override
@@ -632,19 +631,16 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
     super.dispose();
   }
 
-  void _answerQuiz(int qIdx, int optIdx) {
-    setState(() => _selectedAnswers[qIdx] = optIdx);
-    if (widget.story.quiz.isNotEmpty &&
-        _selectedAnswers.length == widget.story.quiz.length) {
-      bool allCorrect = true;
-      for (int i = 0; i < widget.story.quiz.length; i++) {
-        if (_selectedAnswers[i] != widget.story.quiz[i].correctIndex) {
-          allCorrect = false;
-        }
-      }
-      if (allCorrect) {
-        ref.read(kissaProgressProvider.notifier).markLearned(widget.story.id);
-      }
+  Future<void> _openSeparatedQuiz() async {
+    final bool? passed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => _KissaSeparatedQuizScreen(story: widget.story),
+      ),
+    );
+    if (passed == true && mounted) {
+      await ref
+          .read(kissaProgressProvider.notifier)
+          .markLearned(widget.story.id);
     }
   }
 
@@ -732,96 +728,103 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Yerleşik Sesli Kıssa Oynatıcısı (hız + uyku zamanlayıcı)
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.seljukTeal,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    IconButton(
-                      key: const ValueKey<String>('kissa_audio_play_button'),
-                      onPressed: () => ref
-                          .read(audioPlayerControllerProvider.notifier)
-                          .togglePlay(
-                            contentId: widget.story.id,
-                            audioAsset: widget.story.audioAsset,
-                            audioUrl: widget.story.audioUrl,
-                            fallbackText:
-                                '${widget.story.title}. ${widget.story.body}',
-                            title: widget.story.title,
-                            subtitle: widget.story.sourceRef,
-                            sourceTag: 'kissa',
-                          ),
-                      icon: Icon(
-                        isPlaying
-                            ? Icons.stop_circle_outlined
-                            : Icons.play_circle_filled_rounded,
-                        color: AppColors.matteBrassDark,
-                        size: 32,
-                      ),
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            isPlaying
-                                ? 'Sesli Kıssa Oynatılıyor'
-                                : 'Sesli Kıssayı Dinle',
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: AppColors.ivoryCard,
-                            ),
-                          ),
-                          Text(
-                            'Tahmini okuma: ${widget.story.readMinutes} dk • Hız: ${audio.speed}x',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: AppColors.ivoryCard.withValues(alpha: 0.8),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    for (final double s in const <double>[0.75, 1.0, 1.25, 1.5])
-                      ActionChip(
-                        visualDensity: VisualDensity.compact,
-                        label: Text('${s}x'),
+          // Yalnızca gerçek stüdyo HTTPS ses kaydı varsa oynatıcı göster (yapay ses kullanılmaz)
+          if (widget.story.audioUrl != null &&
+              widget.story.audioUrl!.startsWith('https://')) ...[
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.seljukTeal,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        key: const ValueKey<String>('kissa_audio_play_button'),
                         onPressed: () => ref
                             .read(audioPlayerControllerProvider.notifier)
-                            .setSpeed(s),
-                      ),
-                    for (final int min in const <int>[15, 30])
-                      ActionChip(
-                        visualDensity: VisualDensity.compact,
-                        label: Text(
-                          audio.sleepMinutes == min
-                              ? '$min dk ✓'
-                              : 'Uyku $min dk',
+                            .togglePlay(
+                              contentId: widget.story.id,
+                              audioUrl: widget.story.audioUrl,
+                              fallbackText: '',
+                              title: widget.story.title,
+                              subtitle: widget.story.sourceRef,
+                              sourceTag: 'kissa',
+                            ),
+                        icon: Icon(
+                          isPlaying
+                              ? Icons.stop_circle_outlined
+                              : Icons.play_circle_filled_rounded,
+                          color: AppColors.matteBrassDark,
+                          size: 32,
                         ),
-                        onPressed: () => ref
-                            .read(audioPlayerControllerProvider.notifier)
-                            .setSleepTimer(
-                              audio.sleepMinutes == min ? null : min,
-                            ),
                       ),
-                  ],
-                ),
-              ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isPlaying
+                                  ? 'Sesli Kıssa Oynatılıyor'
+                                  : 'Sesli Kıssayı Dinle',
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: AppColors.ivoryCard,
+                              ),
+                            ),
+                            Text(
+                              'Tahmini okuma: ${widget.story.readMinutes} dk • Hız: ${audio.speed}x',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color:
+                                    AppColors.ivoryCard.withValues(alpha: 0.8),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (final double s in const <double>[
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.5,
+                      ])
+                        ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text('${s}x'),
+                          onPressed: () => ref
+                              .read(audioPlayerControllerProvider.notifier)
+                              .setSpeed(s),
+                        ),
+                      for (final int min in const <int>[15, 30])
+                        ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            audio.sleepMinutes == min
+                                ? '$min dk ✓'
+                                : 'Uyku $min dk',
+                          ),
+                          onPressed: () => ref
+                              .read(audioPlayerControllerProvider.notifier)
+                              .setSleepTimer(
+                                audio.sleepMinutes == min ? null : min,
+                              ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
 
           // Sınıflandırma & Kaynak etiketi
           Text(
@@ -872,20 +875,44 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
             const SizedBox(height: 16),
           ],
 
-          // 2 Soruluk Mini Pekiştirme Testi
+          // Ayrı Ekranda Açılan 2 Soruluk Pekiştirme Testi (Kıssa metni gizli!)
           if (widget.story.quiz.isNotEmpty) ...[
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
+                        Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: AppColors.accentKissa.tint(theme.brightness),
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: Icon(
+                            Icons.quiz_rounded,
+                            color: AppColors.accentKissa
+                                .foreground(theme.brightness),
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: Text(
-                            '2 Soruluk Mini Pekiştirme Testi',
-                            style: theme.textTheme.titleSmall,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Kıssa Pekiştirme Testi',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              Text(
+                                '${widget.story.quiz.length} soru · Metin kapalı ayrı ekranda çözülür',
+                                style: theme.textTheme.labelSmall,
+                              ),
+                            ],
                           ),
                         ),
                         if (isLearned)
@@ -896,39 +923,21 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    for (int qi = 0; qi < widget.story.quiz.length; qi++) ...[
-                      Text(
-                        '${qi + 1}) ${widget.story.quiz[qi].question}',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      key: const ValueKey<String>('kissa_open_quiz_button'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.accentKissa
+                            .foreground(theme.brightness),
                       ),
-                      const SizedBox(height: 6),
-                      for (int oi = 0;
-                          oi < widget.story.quiz[qi].options.length;
-                          oi++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: OutlinedButton(
-                            key: ValueKey<String>('kissa_quiz_${qi}_$oi'),
-                            onPressed: () => _answerQuiz(qi, oi),
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(double.infinity, 40),
-                              alignment: Alignment.centerLeft,
-                              backgroundColor: _selectedAnswers[qi] == oi
-                                  ? (oi == widget.story.quiz[qi].correctIndex
-                                      ? AppColors.seljukTeal
-                                          .withValues(alpha: 0.14)
-                                      : AppColors.dawnCopper
-                                          .withValues(alpha: 0.14))
-                                  : null,
-                            ),
-                            child: Text(widget.story.quiz[qi].options[oi]),
-                          ),
-                        ),
-                      const SizedBox(height: 8),
-                    ],
+                      onPressed: _openSeparatedQuiz,
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                      label: Text(
+                        isLearned
+                            ? 'Testi Tekrar Çöz'
+                            : 'Okudum · Pekiştirme Testine Geç',
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -998,6 +1007,124 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
               label: const Text('Kıssadan Öğren Video Anlatımını İzle'),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Kıssa metninden tamamen ayrılmış odaklı Pekiştirme Testi ekranı.
+class _KissaSeparatedQuizScreen extends StatefulWidget {
+  const _KissaSeparatedQuizScreen({required this.story});
+
+  final KissaStory story;
+
+  @override
+  State<_KissaSeparatedQuizScreen> createState() =>
+      _KissaSeparatedQuizScreenState();
+}
+
+class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
+  final Map<int, int> _selected = <int, int>{};
+
+  bool get _allCorrect {
+    for (int i = 0; i < widget.story.quiz.length; i++) {
+      if (_selected[i] != widget.story.quiz[i].correctIndex) return false;
+    }
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Brightness brightness = theme.brightness;
+    final Color kissaFg = AppColors.accentKissa.foreground(brightness);
+    final Color kissaTint = AppColors.accentKissa.tint(brightness);
+
+    return Scaffold(
+      appBar: AppBar(title: Text('${widget.story.title} · Test')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+              color: kissaTint,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              'Kıssa metni gizlendi · ${widget.story.quiz.length} soruyu doğru yanıtlayarak "Öğrenildi" rozetini kazan.',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: kissaFg,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          for (int qi = 0; qi < widget.story.quiz.length; qi++) ...[
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      '${qi + 1}) ${widget.story.quiz[qi].question}',
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 10),
+                    for (int oi = 0;
+                        oi < widget.story.quiz[qi].options.length;
+                        oi++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: OutlinedButton(
+                          key: ValueKey<String>('kissa_quiz_${qi}_$oi'),
+                          onPressed: () {
+                            setState(() => _selected[qi] = oi);
+                            if (oi == widget.story.quiz[qi].correctIndex) {
+                              PlatformContentAudioService.playSuccessChimeSound();
+                            }
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 44),
+                            alignment: Alignment.centerLeft,
+                            backgroundColor: _selected[qi] == oi
+                                ? (oi == widget.story.quiz[qi].correctIndex
+                                    ? AppColors.accentQuran
+                                        .foreground(brightness)
+                                        .withValues(alpha: 0.16)
+                                    : AppColors.dawnCopper
+                                        .withValues(alpha: 0.16))
+                                : null,
+                          ),
+                          child: Text(widget.story.quiz[qi].options[oi]),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          FilledButton.icon(
+            key: const ValueKey<String>('kissa_quiz_finish_button'),
+            style: FilledButton.styleFrom(backgroundColor: kissaFg),
+            onPressed:
+                _allCorrect ? () => Navigator.of(context).pop(true) : null,
+            icon: const Icon(Icons.verified_rounded, size: 18),
+            label: Text(
+              _allCorrect
+                  ? 'Tebrikler · Öğrenildi Rozetini Al'
+                  : 'Tüm soruları doğru yanıtla',
+            ),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).pop(false),
+            icon: const Icon(Icons.auto_stories_rounded, size: 18),
+            label: const Text('Kıssaya Dön'),
+          ),
         ],
       ),
     );

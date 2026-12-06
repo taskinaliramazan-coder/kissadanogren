@@ -11,7 +11,7 @@ import 'mosque_models.dart';
 import 'mosques_provider.dart';
 import 'mosques_repository.dart';
 
-/// Harita döşeme sağlayıcısı (üretimde özel User-Agent'lı OpenStreetMap, testte çevrimdışı bellek sağlayıcısı).
+/// Harita döşeme sağlayıcısı (üretimde OSM politikasına tam uyumlu User-Agent, testte bellek sağlayıcısı).
 final osmTileProviderProvider = Provider<TileProvider>((ref) {
   return NetworkTileProvider(
     headers: const <String, String>{
@@ -20,8 +20,7 @@ final osmTileProviderProvider = Provider<TileProvider>((ref) {
   );
 });
 
-/// OpenStreetMap (`flutter_map`) + Overpass API (5 km yarıçap) tabanlı
-/// ücretsiz Yakındaki Camiler haritası ve liste görünümü.
+/// OpenStreetMap (`flutter_map`) + çok katmanlı ücretsiz Cami Bulucu görünümü.
 class NearbyMosquesView extends ConsumerStatefulWidget {
   const NearbyMosquesView({super.key});
 
@@ -41,10 +40,8 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
   void _focusMosque(Mosque mosque) {
     ref.read(mosquesControllerProvider.notifier).selectMosque(mosque);
     try {
-      _mapController.move(LatLng(mosque.latitude, mosque.longitude), 15.0);
-    } catch (_) {
-      // Harita henüz ilk kez yerleşmeden çağrılırsa sessizce geçer.
-    }
+      _mapController.move(LatLng(mosque.latitude, mosque.longitude), 15.2);
+    } catch (_) {}
   }
 
   Future<void> _openManualCityPicker() async {
@@ -74,9 +71,7 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
             previous.centerLng != next.centerLng) {
           try {
             _mapController.move(LatLng(next.centerLat, next.centerLng), 13.5);
-          } catch (_) {
-            // Harita henüz yerleşmediyse sessizce geçer.
-          }
+          } catch (_) {}
         }
       },
     );
@@ -86,64 +81,120 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
     final TileProvider tileProvider = ref.watch(osmTileProviderProvider);
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
+    final Brightness brightness = theme.brightness;
+    final Color qiblaFg = AppColors.accentQibla.foreground(brightness);
+    final Color qiblaTint = AppColors.accentQibla.tint(brightness);
     final LatLng center = LatLng(state.centerLat, state.centerLng);
 
     return ListView(
       key: const ValueKey<String>('nearby_mosques_view'),
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
       children: [
-        // Üst konum & yenileme şeridi
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              children: [
-                Icon(Icons.mosque_outlined, color: scheme.primary),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        state.locationLabel,
-                        style: theme.textTheme.titleSmall,
-                      ),
-                      Text(
-                        '5 km yarıçap • ${state.mosques.length} cami (OpenStreetMap)',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
+        // Üst konum, şehir seçici, GPS ve yenileme şeridi
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: qiblaFg.withValues(alpha: 0.25)),
+            boxShadow: AppShadows.softCard(brightness),
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: qiblaTint,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(Icons.mosque_rounded, color: qiblaFg, size: 22),
                   ),
-                ),
-                IconButton(
-                  key: const ValueKey<String>('mosques_gps_button'),
-                  tooltip: 'GPS Konumumu Kullan',
-                  onPressed: state.isLoading ? null : controller.locateViaGps,
-                  icon: const Icon(Icons.my_location_rounded),
-                ),
-                IconButton(
-                  key: const ValueKey<String>('mosques_refresh_button'),
-                  tooltip: 'Camileri Yenile',
-                  onPressed: state.isLoading ? null : controller.refresh,
-                  icon: Icon(
-                    state.isLoading ? Icons.sync_rounded : Icons.refresh_rounded,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: InkWell(
+                      onTap: _openManualCityPicker,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  state.locationLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: 18,
+                                color: qiblaFg,
+                              ),
+                            ],
+                          ),
+                          Text(
+                            state.isLoading
+                                ? 'Yakındaki camiler taranıyor...'
+                                : '5 km çevre • ${state.mosques.length} cami bulundu',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: qiblaFg,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey<String>('mosques_gps_button'),
+                    tooltip: 'GPS Konumumu Kullan',
+                    onPressed: state.isLoading ? null : controller.locateViaGps,
+                    icon: Icon(Icons.my_location_rounded, color: qiblaFg),
+                  ),
+                  IconButton(
+                    key: const ValueKey<String>('mosques_refresh_button'),
+                    tooltip: 'Camileri Yenile',
+                    onPressed: state.isLoading ? null : controller.refresh,
+                    icon: Icon(
+                      state.isLoading
+                          ? Icons.sync_rounded
+                          : Icons.refresh_rounded,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ],
+              ),
+              if (state.isLoading) ...[
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(99),
+                  child: LinearProgressIndicator(
+                    minHeight: 4,
+                    color: qiblaFg,
+                    backgroundColor: qiblaTint,
                   ),
                 ),
               ],
-            ),
+            ],
           ),
         ),
         const SizedBox(height: 14),
 
         // Ücretsiz OpenStreetMap Harita Kartı (flutter_map)
-        ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            height: 280,
-            decoration: BoxDecoration(
-              border: Border.all(color: scheme.outline),
-              borderRadius: BorderRadius.circular(20),
-            ),
+        Container(
+          height: 276,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: scheme.outline),
+            boxShadow: AppShadows.softCard(brightness),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(19),
             child: FlutterMap(
               key: const ValueKey<String>('mosques_flutter_map'),
               mapController: _mapController,
@@ -153,7 +204,10 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate:
+                      'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+                  fallbackUrl:
+                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.kissadanogren.app',
                   tileProvider: tileProvider,
                 ),
@@ -163,31 +217,29 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                       point: center,
                       radius: MosquesRepository.defaultRadiusMeters.toDouble(),
                       useRadiusInMeter: true,
-                      color: AppColors.mintGreen.withValues(alpha: 0.14),
-                      borderColor: AppColors.sage.withValues(alpha: 0.55),
-                      borderStrokeWidth: 1.5,
+                      color: qiblaFg.withValues(alpha: 0.10),
+                      borderColor: qiblaFg.withValues(alpha: 0.45),
+                      borderStrokeWidth: 1.4,
                     ),
                   ],
                 ),
                 MarkerLayer(
                   markers: <Marker>[
-                    // Merkez / Kullanıcı Konumu
                     Marker(
                       point: center,
                       width: 28,
                       height: 28,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.deepSage,
+                          color: AppColors.seljukTeal,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.lightCream,
+                            color: AppColors.ivoryCard,
                             width: 3,
                           ),
                         ),
                       ),
                     ),
-                    // Cami İşaretçileri
                     for (final Mosque mosque in state.mosques)
                       Marker(
                         point: LatLng(mosque.latitude, mosque.longitude),
@@ -199,18 +251,18 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                           child: Container(
                             decoration: BoxDecoration(
                               color: state.selectedMosque?.osmId == mosque.osmId
-                                  ? AppColors.deepSage
-                                  : AppColors.sage,
+                                  ? AppColors.dawnCopper
+                                  : qiblaFg,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: AppColors.lightCream,
-                                width: 2,
+                                color: AppColors.ivoryCard,
+                                width: 2.2,
                               ),
                             ),
                             child: const Icon(
                               Icons.mosque_rounded,
                               size: 18,
-                              color: AppColors.lightCream,
+                              color: AppColors.ivoryCard,
                             ),
                           ),
                         ),
@@ -254,7 +306,7 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.location_off_rounded, color: scheme.primary),
+                      Icon(Icons.location_off_rounded, color: qiblaFg),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -305,24 +357,26 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: scheme.surfaceContainerLow,
+              color: qiblaTint.withValues(alpha: 0.65),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: scheme.outline),
+              border: Border.all(color: qiblaFg.withValues(alpha: 0.22)),
             ),
             child: Row(
               children: [
                 Icon(
                   state.isOfflineFallback
                       ? Icons.cloud_off_rounded
-                      : Icons.offline_pin_outlined,
+                      : Icons.verified_outlined,
                   size: 18,
-                  color: scheme.primary,
+                  color: qiblaFg,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     state.statusMessage!,
-                    style: theme.textTheme.bodySmall,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurface,
+                    ),
                   ),
                 ),
               ],
@@ -337,7 +391,7 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  Icon(Icons.map_outlined, size: 36, color: scheme.primary),
+                  Icon(Icons.map_outlined, size: 36, color: qiblaFg),
                   const SizedBox(height: 10),
                   Text(
                     state.errorMessage!,
@@ -358,7 +412,7 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
                       OutlinedButton.icon(
                         onPressed: _openManualCityPicker,
                         icon: const Icon(Icons.location_city_rounded),
-                        label: const Text('Manuel Şehir Seç'),
+                        label: const Text('Şehir Değiştir'),
                       ),
                     ],
                   ),
@@ -370,10 +424,20 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
           Card(
             child: Padding(
               padding: const EdgeInsets.all(20),
-              child: Text(
-                '5 km yarıçap içinde kayıtlı cami bulunamadı. Konumu yenileyebilirsiniz.',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium,
+              child: Column(
+                children: [
+                  Text(
+                    'Bu bölgede kayıtlı cami bulunamadı. GPS veya başka bir şehir seçip yenileyebilirsiniz.',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: controller.refresh,
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: const Text('Tekrar Ara'),
+                  ),
+                ],
               ),
             ),
           )
@@ -382,6 +446,8 @@ class _NearbyMosquesViewState extends ConsumerState<NearbyMosquesView> {
             _MosqueListCard(
               mosque: mosque,
               selected: state.selectedMosque?.osmId == mosque.osmId,
+              accentFg: qiblaFg,
+              accentTint: qiblaTint,
               onTap: () => _focusMosque(mosque),
               onDirections: () => controller.openDirections(mosque),
             ),
@@ -396,12 +462,16 @@ class _MosqueListCard extends StatelessWidget {
   const _MosqueListCard({
     required this.mosque,
     required this.selected,
+    required this.accentFg,
+    required this.accentTint,
     required this.onTap,
     required this.onDirections,
   });
 
   final Mosque mosque;
   final bool selected;
+  final Color accentFg;
+  final Color accentTint;
   final VoidCallback onTap;
   final VoidCallback onDirections;
 
@@ -414,7 +484,7 @@ class _MosqueListCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
-          color: selected ? scheme.primary : scheme.outline,
+          color: selected ? accentFg : scheme.outline,
           width: selected ? 1.8 : 1,
         ),
       ),
@@ -430,10 +500,14 @@ class _MosqueListCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.mintGreen.withValues(alpha: 0.22),
-                  borderRadius: BorderRadius.circular(12),
+                  color: selected ? accentFg : accentTint,
+                  borderRadius: BorderRadius.circular(13),
                 ),
-                child: Icon(Icons.mosque_rounded, color: scheme.primary),
+                child: Icon(
+                  Icons.mosque_rounded,
+                  color: selected ? AppColors.ivoryCard : accentFg,
+                  size: 22,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -444,7 +518,7 @@ class _MosqueListCard extends StatelessWidget {
                       mosque.name,
                       style: theme.textTheme.titleSmall,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
                       mosque.address != null && mosque.address!.isNotEmpty
                           ? '${mosque.formattedDistance} • ${mosque.address}'
@@ -459,6 +533,8 @@ class _MosqueListCard extends StatelessWidget {
                 key: ValueKey<String>('mosque_directions_${mosque.osmId}'),
                 onPressed: onDirections,
                 style: OutlinedButton.styleFrom(
+                  foregroundColor: accentFg,
+                  side: BorderSide(color: accentFg.withValues(alpha: 0.45)),
                   minimumSize: const Size(44, 42),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                 ),

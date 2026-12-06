@@ -15,9 +15,15 @@ abstract final class TlsSecurityPolicy {
   /// Uygulamanın yalnızca HTTPS üzerinden iletişim kurduğu ücretsiz açık kaynak uç noktaları.
   static const List<String> allowedHttpsHosts = <String>[
     'api.aladhan.com',
+    'api.alquran.cloud',
+    'cdn.islamic.network',
     'overpass-api.de',
     'overpass.kumi.systems',
+    'maps.mail.ru',
+    'nominatim.openstreetmap.org',
+    'photon.komoot.io',
     'tile.openstreetmap.org',
+    'basemaps.cartocdn.com',
     'raw.githubusercontent.com',
     'github.io',
     'fcm.googleapis.com',

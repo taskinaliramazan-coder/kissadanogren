@@ -226,8 +226,11 @@ void main() {
         // 1. sekmeye dön ve PNG Paylaşım Stüdyosunu aç
         await tester.tap(find.byKey(const ValueKey<String>('deck_tab_0')));
         await tester.pumpAndSettle();
-        await tester
-            .tap(find.byKey(const ValueKey<String>('deck_open_png_studio')));
+        final Finder pngStudioBtn =
+            find.byKey(const ValueKey<String>('deck_open_png_studio'));
+        await tester.ensureVisible(pngStudioBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(pngStudioBtn);
         await tester.pumpAndSettle();
         expect(find.text('Paylaşım Kartı Stüdyosu'), findsOneWidget);
         expect(tester.takeException(), isNull);

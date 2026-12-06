@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Kıssadan Öğren — Faz 4 Ağ Güvenliği Yapılandırması (HTTPS / TLS 1.3).
+  Kıssadan Öğren — Ağ Güvenliği Yapılandırması (HTTPS / TLS 1.3).
   - Tüm uygulama genelinde şifresiz (cleartext HTTP) trafik kesinlikle engellenir.
-  - Yalnızca sistem güvenilir kök sertifikaları (system CA) kabul edilir; kullanıcı/proxy MITM sertifikalarına izin verilmez.
-  - API 29+ (Android 10 ve üzeri) sistemlerde varsayılan olarak TLS 1.3 tercih edilir.
+  - Yalnızca sistem güvenilir kök sertifikaları (system CA) kabul edilir.
 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
@@ -18,7 +17,11 @@
         <domain includeSubdomains="true">cdn.islamic.network</domain>
         <domain includeSubdomains="true">overpass-api.de</domain>
         <domain includeSubdomains="true">overpass.kumi.systems</domain>
+        <domain includeSubdomains="true">maps.mail.ru</domain>
+        <domain includeSubdomains="true">nominatim.openstreetmap.org</domain>
+        <domain includeSubdomains="true">photon.komoot.io</domain>
         <domain includeSubdomains="true">tile.openstreetmap.org</domain>
+        <domain includeSubdomains="true">basemaps.cartocdn.com</domain>
         <domain includeSubdomains="true">raw.githubusercontent.com</domain>
         <domain includeSubdomains="true">github.io</domain>
         <domain includeSubdomains="true">fcm.googleapis.com</domain>

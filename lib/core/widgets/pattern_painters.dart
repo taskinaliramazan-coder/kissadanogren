@@ -83,19 +83,21 @@ class CornerGirihPainter extends CustomPainter {
   }
 }
 
-/// 1px kum/pirinç dış çerçeve + 0.8px iç tezhip pervazı ve zarif köşebentli kart.
+/// 1px dış çerçeve + yumuşak atmosferik gölge + 0.8px iç tezhip pervazı ve zarif köşebentli kart.
 class TezhipFrameBox extends StatelessWidget {
   const TezhipFrameBox({
     super.key,
     required this.child,
     this.backgroundColor,
-    this.borderRadius = 16,
+    this.accentColor,
+    this.borderRadius = 18,
     this.padding = const EdgeInsets.all(14),
     this.showCornerGirih = true,
   });
 
   final Widget child;
   final Color? backgroundColor;
+  final Color? accentColor;
   final double borderRadius;
   final EdgeInsetsGeometry padding;
   final bool showCornerGirih;
@@ -107,13 +109,35 @@ class TezhipFrameBox extends StatelessWidget {
     final Color bg = backgroundColor ??
         (isDark ? AppColors.nightCard : AppColors.ivoryCard);
     final Color outerBorder = isDark ? AppColors.darkLine : AppColors.lightLine;
-    final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
+    final Color brass =
+        accentColor ?? (isDark ? AppColors.matteBrassDark : AppColors.matteBrass);
 
     return Container(
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: outerBorder, width: 1),
+        border: Border.all(
+          color: accentColor != null
+              ? accentColor!.withValues(alpha: isDark ? 0.36 : 0.30)
+              : outerBorder,
+          width: 1,
+        ),
+        boxShadow: isDark
+            ? const <BoxShadow>[
+                BoxShadow(
+                  color: Color(0x22060D0F),
+                  blurRadius: 12,
+                  offset: Offset(0, 4),
+                ),
+              ]
+            : const <BoxShadow>[
+                BoxShadow(
+                  color: Color(0x0D163C40),
+                  blurRadius: 16,
+                  spreadRadius: -2,
+                  offset: Offset(0, 6),
+                ),
+              ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(borderRadius - 1),
@@ -138,7 +162,7 @@ class TezhipFrameBox extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(borderRadius - 4),
                       border: Border.all(
-                        color: brass.withValues(alpha: isDark ? 0.24 : 0.30),
+                        color: brass.withValues(alpha: isDark ? 0.22 : 0.26),
                         width: 0.8,
                       ),
                     ),

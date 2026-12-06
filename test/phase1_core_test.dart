@@ -116,10 +116,10 @@ void main() {
       );
     });
 
-    test('Tipografi Lora + Montserrat + Amiri ve minimum 15sp gövde kuralına uyar',
+    test('Tipografi Fraunces + Plus Jakarta Sans + Amiri ve minimum 15sp gövde kuralına uyar',
         () {
-      expect(AppTheme.displayFontFamily, 'Lora');
-      expect(AppTheme.bodyFontFamily, 'Montserrat');
+      expect(AppTheme.displayFontFamily, 'Fraunces');
+      expect(AppTheme.bodyFontFamily, 'Plus Jakarta Sans');
       expect(AppTheme.arabicFontFamily, 'Amiri');
       for (final ThemeData theme in <ThemeData>[
         AppTheme.lightTheme,
