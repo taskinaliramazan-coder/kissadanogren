@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T09:00:00Z",
+  "days": [
+    {
+      "id": "2026_mirac",
+      "date": "2026-01-15",
+      "title": "Miraç Kandili",
+      "hijri": "26 Receb 1447",
+      "note": "İsrâ ve Miraç gecesi",
+      "greeting": "Miraç Kandiliniz mübarek olsun. Kalbinize sekînet, hanenize bereket dileriz."
+    },
+    {
+      "id": "2026_berat",
+      "date": "2026-02-02",
+      "title": "Berat Kandili",
+      "hijri": "14 Şaban 1447",
+      "note": "Mağfiret ve rahmet gecesi",
+      "greeting": "Berat Kandiliniz mübarek olsun. Rahmet ve mağfiret kapılarının açıldığı hayırlı bir gece dileriz."
+    },
+    {
+      "id": "2026_ramazan",
+      "date": "2026-02-19",
+      "title": "Ramazan Başlangıcı",
+      "hijri": "1 Ramazan 1447",
+      "note": "On bir ayın sultanı, ilk oruç",
+      "greeting": "Hoş geldin ya Şehr-i Ramazan! Hayırlı, huzurlu ve bereketli bir Ramazan ayı dileriz."
+    },
+    {
+      "id": "2026_kadir",
+      "date": "2026-03-16",
+      "title": "Kadir Gecesi",
+      "hijri": "26 Ramazan 1447",
+      "note": "Bin aydan hayırlı gece",
+      "greeting": "Kadir Geceniz mübarek olsun. Bin aydan hayırlı bu gecede dualarınız kabul olsun."
+    },
+    {
+      "id": "2026_ramazan_bayrami",
+      "date": "2026-03-20",
+      "title": "Ramazan Bayramı (1. Gün)",
+      "hijri": "1 Şevval 1447",
+      "note": "3 gün (20–22 Mart 2026)",
+      "greeting": "Ramazan Bayramınız mübarek olsun. Sevdiklerinizle sağlık ve huzur dolu bayramlar dileriz."
+    },
+    {
+      "id": "2026_kurban_bayrami",
+      "date": "2026-05-27",
+      "title": "Kurban Bayramı (1. Gün)",
+      "hijri": "10 Zilhicce 1447",
+      "note": "4 gün (27–30 Mayıs 2026)",
+      "greeting": "Kurban Bayramınız mübarek olsun. Paylaşmanın ve kardeşliğin bereketi hanenize dolsun."
+    },
+    {
+      "id": "2026_mevlid",
+      "date": "2026-08-24",
+      "title": "Mevlid Kandili",
+      "hijri": "11 Rebiülevvel 1448",
+      "note": "Peygamber Efendimiz'in (s.a.v.) veladet gecesi",
+      "greeting": "Mevlid Kandiliniz mübarek olsun. Âlemlere rahmet Efendimiz'e (s.a.v.) salât ve selam ile."
+    },
+    {
+      "id": "2026_uc_aylar",
+      "date": "2026-12-10",
+      "title": "Üç Ayların Başlangıcı ve Regaib Kandili",
+      "hijri": "1 Receb 1448",
+      "note": "Receb, Şaban ve Ramazan mevsiminin kapısı",
+      "greeting": "Mübarek Üç Aylarınız ve Regaib Kandiliniz hayırlara vesile olsun."
+    },
+    {
+      "id": "2027_mirac",
+      "date": "2027-01-04",
+      "title": "Miraç Kandili",
+      "hijri": "26 Receb 1448",
+      "note": "İsrâ ve Miraç gecesi",
+      "greeting": "Miraç Kandiliniz mübarek olsun. Dualarınız kabul, gönlünüz ferah olsun."
+    },
+    {
+      "id": "2027_berat",
+      "date": "2027-01-22",
+      "title": "Berat Kandili",
+      "hijri": "14 Şaban 1448",
+      "note": "Mağfiret ve rahmet gecesi",
+      "greeting": "Berat Kandiliniz mübarek olsun. Hayırlı ve bereketli geceler dileriz."
+    },
+    {
+      "id": "2027_ramazan",
+      "date": "2027-02-08",
+      "title": "Ramazan Başlangıcı",
+      "hijri": "1 Ramazan 1448",
+      "note": "İlk oruç günü",
+      "greeting": "Hayırlı Ramazanlar! Sofranıza bereket, gönlünüze huzur dolsun."
+    },
+    {
+      "id": "2027_kadir",
+      "date": "2027-03-05",
+      "title": "Kadir Gecesi",
+      "hijri": "26 Ramazan 1448",
+      "note": "Bin aydan hayırlı gece",
+      "greeting": "Kadir Geceniz mübarek olsun."
+    },
+    {
+      "id": "2027_ramazan_bayrami",
+      "date": "2027-03-09",
+      "title": "Ramazan Bayramı (1. Gün)",
+      "hijri": "1 Şevval 1448",
+      "note": "3 gün (9–11 Mart 2027)",
+      "greeting": "Ramazan Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2027_kurban_bayrami",
+      "date": "2027-05-16",
+      "title": "Kurban Bayramı (1. Gün)",
+      "hijri": "10 Zilhicce 1448",
+      "note": "4 gün (16–19 Mayıs 2027)",
+      "greeting": "Kurban Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2027_mevlid",
+      "date": "2027-08-13",
+      "title": "Mevlid Kandili",
+      "hijri": "11 Rebiülevvel 1449",
+      "note": "Veladet gecesi",
+      "greeting": "Mevlid Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2027_regaib",
+      "date": "2027-12-02",
+      "title": "Regaib Kandili",
+      "hijri": "4 Receb 1449",
+      "note": "Receb ayının ilk cuma gecesi",
+      "greeting": "Regaib Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2027_mirac2",
+      "date": "2027-12-24",
+      "title": "Miraç Kandili",
+      "hijri": "26 Receb 1449",
+      "note": "İsrâ ve Miraç gecesi",
+      "greeting": "Miraç Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2028_berat",
+      "date": "2028-01-11",
+      "title": "Berat Kandili",
+      "hijri": "14 Şaban 1449",
+      "note": "Mağfiret ve rahmet gecesi",
+      "greeting": "Berat Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2028_ramazan",
+      "date": "2028-01-28",
+      "title": "Ramazan Başlangıcı",
+      "hijri": "1 Ramazan 1449",
+      "note": "İlk oruç günü",
+      "greeting": "Hayırlı Ramazanlar dileriz."
+    },
+    {
+      "id": "2028_kadir",
+      "date": "2028-02-22",
+      "title": "Kadir Gecesi",
+      "hijri": "26 Ramazan 1449",
+      "note": "Bin aydan hayırlı gece",
+      "greeting": "Kadir Geceniz mübarek olsun."
+    },
+    {
+      "id": "2028_ramazan_bayrami",
+      "date": "2028-02-26",
+      "title": "Ramazan Bayramı (1. Gün)",
+      "hijri": "1 Şevval 1449",
+      "note": "3 gün (26–28 Şubat 2028)",
+      "greeting": "Ramazan Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2028_kurban_bayrami",
+      "date": "2028-05-05",
+      "title": "Kurban Bayramı (1. Gün)",
+      "hijri": "10 Zilhicce 1449",
+      "note": "4 gün (5–8 Mayıs 2028)",
+      "greeting": "Kurban Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2028_mevlid",
+      "date": "2028-08-02",
+      "title": "Mevlid Kandili",
+      "hijri": "11 Rebiülevvel 1450",
+      "note": "Veladet gecesi",
+      "greeting": "Mevlid Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2028_regaib",
+      "date": "2028-11-23",
+      "title": "Regaib Kandili",
+      "hijri": "6 Receb 1450",
+      "note": "Receb ayının ilk cuma gecesi",
+      "greeting": "Regaib Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2029_ramazan",
+      "date": "2029-01-16",
+      "title": "Ramazan Başlangıcı",
+      "hijri": "1 Ramazan 1450",
+      "note": "İlk oruç günü",
+      "greeting": "Hayırlı Ramazanlar dileriz."
+    },
+    {
+      "id": "2029_kadir",
+      "date": "2029-02-10",
+      "title": "Kadir Gecesi",
+      "hijri": "26 Ramazan 1450",
+      "note": "Bin aydan hayırlı gece",
+      "greeting": "Kadir Geceniz mübarek olsun."
+    },
+    {
+      "id": "2029_ramazan_bayrami",
+      "date": "2029-02-14",
+      "title": "Ramazan Bayramı (1. Gün)",
+      "hijri": "1 Şevval 1450",
+      "note": "3 gün (14–16 Şubat 2029)",
+      "greeting": "Ramazan Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2029_kurban_bayrami",
+      "date": "2029-04-24",
+      "title": "Kurban Bayramı (1. Gün)",
+      "hijri": "10 Zilhicce 1450",
+      "note": "4 gün (24–27 Nisan 2029)",
+      "greeting": "Kurban Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2029_mevlid",
+      "date": "2029-07-23",
+      "title": "Mevlid Kandili",
+      "hijri": "11 Rebiülevvel 1451",
+      "note": "Veladet gecesi",
+      "greeting": "Mevlid Kandiliniz mübarek olsun."
+    },
+    {
+      "id": "2030_ramazan",
+      "date": "2030-01-05",
+      "title": "Ramazan Başlangıcı",
+      "hijri": "1 Ramazan 1451",
+      "note": "İlk oruç günü",
+      "greeting": "Hayırlı Ramazanlar dileriz."
+    },
+    {
+      "id": "2030_kadir",
+      "date": "2030-01-30",
+      "title": "Kadir Gecesi",
+      "hijri": "26 Ramazan 1451",
+      "note": "Bin aydan hayırlı gece",
+      "greeting": "Kadir Geceniz mübarek olsun."
+    },
+    {
+      "id": "2030_ramazan_bayrami",
+      "date": "2030-02-04",
+      "title": "Ramazan Bayramı (1. Gün)",
+      "hijri": "1 Şevval 1451",
+      "note": "3 gün (4–6 Şubat 2030)",
+      "greeting": "Ramazan Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2030_kurban_bayrami",
+      "date": "2030-04-13",
+      "title": "Kurban Bayramı (1. Gün)",
+      "hijri": "10 Zilhicce 1451",
+      "note": "4 gün (13–16 Nisan 2030)",
+      "greeting": "Kurban Bayramınız mübarek olsun."
+    },
+    {
+      "id": "2030_mevlid",
+      "date": "2030-07-12",
+      "title": "Mevlid Kandili",
+      "hijri": "11 Rebiülevvel 1452",
+      "note": "Veladet gecesi",
+      "greeting": "Mevlid Kandiliniz mübarek olsun."
+    }
+  ]
+}

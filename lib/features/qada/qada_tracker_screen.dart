@@ -13,7 +13,8 @@ enum QadaPrayerType {
   asr('asr', 'İkindi'),
   maghrib('maghrib', 'Akşam'),
   isha('isha', 'Yatsı'),
-  witr('witr', 'Vitir');
+  witr('witr', 'Vitir'),
+  fasting('fasting', 'Kaza Orucu');
 
   const QadaPrayerType(this.keyName, this.label);
   final String keyName;
@@ -30,6 +31,7 @@ class QadaTrackerState {
       QadaPrayerType.maghrib: 0,
       QadaPrayerType.isha: 0,
       QadaPrayerType.witr: 0,
+      QadaPrayerType.fasting: 0,
     },
     this.isLoaded = false,
   });
@@ -123,6 +125,7 @@ class QadaTrackerController extends Notifier<QadaTrackerState> {
     final Map<QadaPrayerType, int> next =
         Map<QadaPrayerType, int>.from(state.counts);
     for (final QadaPrayerType type in QadaPrayerType.values) {
+      if (type == QadaPrayerType.fasting) continue;
       if (type == QadaPrayerType.witr && !includeWitr) continue;
       next[type] = ((next[type] ?? 0) + totalDays).clamp(0, 999999);
     }

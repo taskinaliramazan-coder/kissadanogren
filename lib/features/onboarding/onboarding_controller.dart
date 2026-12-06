@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../core/constants/turkey_cities.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/location/location_provider.dart';
 import '../../core/notifications/notification_provider.dart';
 import '../../core/security/secure_prefs.dart';
@@ -99,11 +100,15 @@ final locationPermissionHandlerProvider = Provider<LocationPermissionHandler>(
   (ref) => GeolocatorPermissionHandler(),
 );
 
-/// 3 adımlı ilk açılış (onboarding) akışının durum modeli.
+/// 15 saniyelik üyeliksiz 3 adımlı kişiselleştirilmiş karşılama durumu:
+/// Adım 0: Dil (TR · EN · DE · AR) & Tema
+/// Adım 1: "Sana nasıl hitap edelim?" (isteğe bağlı isim, atlanabilir)
+/// Adım 2: Konum (GPS/81 İl) & Bildirim Tercihi
 @immutable
 class OnboardingState {
   const OnboardingState({
     this.currentStep = 0,
+    this.displayName = '',
     this.selectedCity = const TurkeyCity(
       plateCode: 34,
       name: 'İstanbul',
@@ -119,7 +124,8 @@ class OnboardingState {
     this.isSubmitting = false,
   });
 
-  final int currentStep; // 0: Marka & Tema, 1: Şehir / Konum, 2: Bildirimler
+  final int currentStep;
+  final String displayName;
   final TurkeyCity selectedCity;
   final String cityQuery;
   final LocationRequestOutcome locationOutcome;
@@ -131,6 +137,7 @@ class OnboardingState {
 
   OnboardingState copyWith({
     int? currentStep,
+    String? displayName,
     TurkeyCity? selectedCity,
     String? cityQuery,
     LocationRequestOutcome? locationOutcome,
@@ -142,6 +149,7 @@ class OnboardingState {
   }) {
     return OnboardingState(
       currentStep: currentStep ?? this.currentStep,
+      displayName: displayName ?? this.displayName,
       selectedCity: selectedCity ?? this.selectedCity,
       cityQuery: cityQuery ?? this.cityQuery,
       locationOutcome: locationOutcome ?? this.locationOutcome,
@@ -155,14 +163,12 @@ class OnboardingState {
   }
 }
 
-/// 3 adımlı ilk açılış akışı kontrolcüsü.
 class OnboardingController extends Notifier<OnboardingState> {
   @override
   OnboardingState build() => const OnboardingState();
 
   void goToStep(int step) {
-    final int clamped = step.clamp(0, 2);
-    state = state.copyWith(currentStep: clamped);
+    state = state.copyWith(currentStep: step.clamp(0, 2));
   }
 
   void nextStep() {
@@ -175,6 +181,14 @@ class OnboardingController extends Notifier<OnboardingState> {
     if (state.currentStep > 0) {
       state = state.copyWith(currentStep: state.currentStep - 1);
     }
+  }
+
+  void setDisplayName(String value) {
+    state = state.copyWith(displayName: value);
+  }
+
+  void skipDisplayName() {
+    state = state.copyWith(displayName: '', currentStep: 2);
   }
 
   void setCityQuery(String query) {
@@ -218,9 +232,7 @@ class OnboardingController extends Notifier<OnboardingState> {
             longitude: gps.longitude,
           );
         }
-      } catch (_) {
-        // GPS okunamazsa manuel seçili şehir korunur.
-      }
+      } catch (_) {}
     }
 
     if (!ref.mounted) return;
@@ -254,12 +266,14 @@ class OnboardingController extends Notifier<OnboardingState> {
     );
   }
 
-  /// Tüm ilk açılış tercihlerini şifreli depoya (ve DB tercihlerine) yazar, ana kabuğa geçer.
   Future<void> completeOnboarding({bool syncDatabase = true}) async {
     if (state.isSubmitting) return;
     state = state.copyWith(isSubmitting: true);
     try {
       final SecurePrefs prefs = ref.read(securePrefsProvider);
+      await ref
+          .read(userDisplayNameProvider.notifier)
+          .setDisplayName(state.displayName);
       await prefs.setSelectedCity(
         cityName: state.selectedCity.name,
         plateCode: state.selectedCity.plateCode,
@@ -280,9 +294,7 @@ class OnboardingController extends Notifier<OnboardingState> {
             'notifications_enabled',
             state.notificationsEnabled.toString(),
           );
-        } catch (_) {
-          // Test veya kısıtlı ortamlarda şifreli depo kaydı yine de tamamlanır.
-        }
+        } catch (_) {}
       }
 
       await ref
@@ -296,12 +308,12 @@ class OnboardingController extends Notifier<OnboardingState> {
               prayerAlertsEnabled: state.prayerAlertsEnabled,
               dailyContentAlertsEnabled: state.dailyContentAlertsEnabled,
             );
-      } catch (_) {
-        // Kısıtlı test ortamlarında bildirim eşitlemesi sessizce geçer.
-      }
+      } catch (_) {}
       await ref.read(onboardingCompletedProvider.notifier).markCompleted();
     } finally {
-      state = state.copyWith(isSubmitting: false);
+      if (ref.mounted) {
+        state = state.copyWith(isSubmitting: false);
+      }
     }
   }
 }

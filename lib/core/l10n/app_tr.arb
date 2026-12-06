@@ -1,0 +1,16 @@
+{
+  "@@locale": "tr",
+  "appName": "Kıssadan Öğren",
+  "tabVakit": "Vakit",
+  "tabAlarm": "Alarm",
+  "tabDays": "Günler",
+  "tabGames": "Oyun",
+  "tabQibla": "Kıble",
+  "tabTasbih": "Tesbih",
+  "pillQuran": "Kur'an",
+  "pillKissa": "Kıssa",
+  "favoritesTitle": "Favori & Hisse Defterim",
+  "settingsTitle": "Ayarlar",
+  "onboardingNameQuestion": "Sana nasıl hitap edelim?",
+  "charityQuestion": "Bugün sadaka verdin mi? / Birine iyilik yaptın mı?"
+}

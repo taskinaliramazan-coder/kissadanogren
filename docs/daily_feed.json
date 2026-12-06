@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T09:00:00Z",
+  "ayetler": [
+    {
+      "id": "df_ayet_1",
+      "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "title": "Güçlükle Beraber Kolaylık",
+      "body": {
+        "tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık vardır.",
+        "en": "For indeed, with hardship will be ease. Indeed, with hardship will be ease.",
+        "de": "Denn wahrlich, mit der Erschwernis ist Erleichterung. Wahrlich, mit der Erschwernis ist Erleichterung.",
+        "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا"
+      },
+      "source_ref": "İnşirah Suresi, 94:5-6 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_2",
+      "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+      "title": "Kalplerin Huzuru",
+      "body": {
+        "tr": "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
+        "en": "Unquestionably, by the remembrance of Allah hearts are assured.",
+        "de": "Wahrlich, im Gedenken Allahs finden die Herzen Ruhe.",
+        "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
+      },
+      "source_ref": "Ra'd Suresi, 13:28 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_3",
+      "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "title": "Gücünün Yettiği Kadar",
+      "body": {
+        "tr": "Allah kişiye ancak gücünün yeteceği kadar yükler.",
+        "en": "Allah does not charge a soul except with that within its capacity.",
+        "de": "Allah erlegt keiner Seele mehr auf, als sie zu tragen vermag.",
+        "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا"
+      },
+      "source_ref": "Bakara Suresi, 2:286 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_4",
+      "arabic": "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+      "title": "Tevekkülün Dayanağı",
+      "body": {
+        "tr": "Kim Allah'a dayanıp güvenirse, O kendisine yeter.",
+        "en": "And whoever relies upon Allah—then He is sufficient for him.",
+        "de": "Und wer auf Allah vertraut, dem ist Er Genüge.",
+        "ar": "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ"
+      },
+      "source_ref": "Talâk Suresi, 65:3 (Diyanet Meali)"
+    }
+  ],
+  "hadisler": [
+    {
+      "id": "df_hadis_1",
+      "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+      "title": "Ameller Niyetlere Göredir",
+      "body": {
+        "tr": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır.",
+        "en": "Actions are judged by intentions, and every person shall have what they intended.",
+        "de": "Die Taten werden nur nach den Absichten bewertet, und jedem steht zu, was er beabsichtigte.",
+        "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى"
+      },
+      "source_ref": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1; Sahîh-i Müslim, İmâre, 155"
+    },
+    {
+      "id": "df_hadis_2",
+      "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      "title": "Kardeşlik Ölçüsü",
+      "body": {
+        "tr": "Sizden biriniz, kendisi için arzu edip sevdiğini kardeşi için de arzu edip sevmedikçe kâmil anlamda iman etmiş olmaz.",
+        "en": "None of you truly believes until he loves for his brother what he loves for himself.",
+        "de": "Keiner von euch glaubt wahrhaftig, bis er für seinen Bruder wünscht, was er für sich selbst wünscht.",
+        "ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Îmân, 7; Sahîh-i Müslim, Îmân, 71"
+    },
+    {
+      "id": "df_hadis_3",
+      "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+      "title": "Ya Hayır Söyle Ya Sus",
+      "body": {
+        "tr": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun.",
+        "en": "Whoever believes in Allah and the Last Day should speak good or remain silent.",
+        "de": "Wer an Allah und den Jüngsten Tag glaubt, der spreche Gutes oder schweige.",
+        "ar": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Edeb, 31; Sahîh-i Müslim, Îmân, 74"
+    }
+  ],
+  "dualar": [
+    {
+      "id": "df_dua_1",
+      "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      "title": "Dünya ve Ahiret İyiliği Duası",
+      "body": {
+        "tr": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "en": "Our Lord, give us in this world that which is good and in the Hereafter that which is good, and protect us from the punishment of the Fire.",
+        "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.",
+        "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+      },
+      "source_ref": "Bakara Suresi, 2:201"
+    },
+    {
+      "id": "df_dua_2",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+      "title": "Af ve Afiyet Duası",
+      "body": {
+        "tr": "Allah'ım! Senden dünya ve ahirette af ve afiyet dilerim.",
+        "en": "O Allah, I ask You for pardon and well-being in this life and the next.",
+        "de": "O Allah, ich bitte Dich um Vergebung und Wohlergehen im Diesseits und Jenseits.",
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ"
+      },
+      "source_ref": "Ebû Dâvûd, Edeb, 101; İbn Mâce, Dua, 14"
+    },
+    {
+      "id": "df_dua_3",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "title": "Uyku Öncesi Sahih Dua",
+      "body": {
+        "tr": "Allah'ım! Senin adınla ölür (uyur) ve Senin adınla dirilirim (uyanırım).",
+        "en": "In Your Name, O Allah, I die (sleep) and I live (wake).",
+        "de": "In Deinem Namen, o Allah, sterbe (schlafe) ich und lebe (erwache) ich.",
+        "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"
+      },
+      "source_ref": "Sahîh-i Buhârî, Deavât, 7"
+    }
+  ],
+  "mood_guide": [
+    {
+      "id": "huzursuz",
+      "label": {
+        "tr": "Huzursuz",
+        "en": "Restless",
+        "de": "Unruhig",
+        "ar": "قلق"
+      },
+      "verse_arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+      "verse_tr": "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
+      "verse_ref": "Ra'd Suresi, 13:28",
+      "dua_tr": "Allah'ım, kalbime sekînet ve gönlüme ferahlık indir.",
+      "kissa_id": "kissa_04"
+    },
+    {
+      "id": "yorgun",
+      "label": {
+        "tr": "Yorgun",
+        "en": "Weary",
+        "de": "Müde",
+        "ar": "متعب"
+      },
+      "verse_arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "verse_tr": "Allah kişiye ancak gücünün yeteceği kadar yükler.",
+      "verse_ref": "Bakara Suresi, 2:286",
+      "dua_tr": "Rabbimiz! Bize gücümüzün yetmeyeceği yükü yükleme, bizi bağışla ve bize merhamet et. (Bakara, 286)",
+      "kissa_id": "kissa_03"
+    },
+    {
+      "id": "sukurlu",
+      "label": {
+        "tr": "Şükürlü",
+        "en": "Grateful",
+        "de": "Dankbar",
+        "ar": "شاكر"
+      },
+      "verse_arabic": "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+      "verse_tr": "Andolsun, eğer şükrederseniz elbette size nimetimi artırırım.",
+      "verse_ref": "İbrâhîm Suresi, 14:7",
+      "dua_tr": "Allah'ım! Seni anmak, Sana şükretmek ve Sana güzelce kulluk etmek için bana yardım et. (Ebû Dâvûd, Vitir, 26)",
+      "kissa_id": "kissa_06"
+    },
+    {
+      "id": "sabirsiz",
+      "label": {
+        "tr": "Sabırsız",
+        "en": "Impatient",
+        "de": "Ungeduldig",
+        "ar": "متعجل"
+      },
+      "verse_arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+      "verse_tr": "Şüphesiz Allah sabredenlerle beraberdir.",
+      "verse_ref": "Bakara Suresi, 2:153",
+      "dua_tr": "Rabbimiz! Üzerimize sabır yağdır ve ayaklarımızı sabit kıl. (Bakara, 250)",
+      "kissa_id": "kissa_05"
+    },
+    {
+      "id": "kaygili",
+      "label": {
+        "tr": "Kaygılı",
+        "en": "Anxious",
+        "de": "Besorgt",
+        "ar": "مهموم"
+      },
+      "verse_arabic": "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+      "verse_tr": "Kim Allah'a dayanıp güvenirse, O kendisine yeter.",
+      "verse_ref": "Talâk Suresi, 65:3",
+      "dua_tr": "Allah'ım! Kederden, üzüntüden, acizlikten ve tembellikten Sana sığınırım. (Sahîh-i Buhârî, Deavât, 36)",
+      "kissa_id": "kissa_01"
+    },
+    {
+      "id": "umutlu",
+      "label": {
+        "tr": "Umutlu",
+        "en": "Hopeful",
+        "de": "Hoffnungsvoll",
+        "ar": "متفائل"
+      },
+      "verse_arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "verse_tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır.",
+      "verse_ref": "İnşirah Suresi, 94:5",
+      "dua_tr": "Rabbim! Göğsümü genişlet, işimi bana kolaylaştır. (Tâhâ, 25-26)",
+      "kissa_id": "kissa_08"
+    }
+  ],
+  "charity_intentions": [
+    "Bir tebessümle gününü aydınlatmak da sadakadır.",
+    "Bugün bir yakınının hâlini sormak güzel bir iyilik kapısıdır.",
+    "Bir canlıya su veya yiyecek ikram etmek sessiz bir sadakadır.",
+    "İhtiyaç sahibini incitmeden gözetmek kalbe bereket getirir."
+  ]
+}

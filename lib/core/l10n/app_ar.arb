@@ -1,0 +1,16 @@
+{
+  "@@locale": "ar",
+  "appName": "قصّادن أوغرن",
+  "tabVakit": "المواقيت",
+  "tabAlarm": "المنبّه",
+  "tabDays": "الأيام",
+  "tabGames": "تعلّم",
+  "tabQibla": "القبلة",
+  "tabTasbih": "التسبيح",
+  "pillQuran": "القرآن",
+  "pillKissa": "القصص",
+  "favoritesTitle": "المفضلة ودفتر التأمل",
+  "settingsTitle": "الإعدادات",
+  "onboardingNameQuestion": "بماذا تحب أن نناديك؟",
+  "charityQuestion": "هل تصدقت اليوم أو أحسنت إلى أحد؟"
+}

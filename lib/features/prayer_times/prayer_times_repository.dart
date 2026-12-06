@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../../core/constants/turkey_cities.dart';
 import '../../core/database/app_database.dart';
 import '../../core/security/secure_prefs.dart';
+import '../../core/services/prayer_service.dart';
 import 'prayer_times_models.dart';
 
 /// Namaz vakitleri veri deposu hatası.
@@ -224,8 +226,28 @@ class PrayerTimesRepository {
               'Çevrimdışı mod — yerel önbellekteki vakitler gösteriliyor',
         );
       }
-      throw const PrayerTimesRepositoryException(
-        'Namaz vakitleri alınamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.',
+      // İnternet yoksa ve önbellek boşsa doğrudan çevrimdışı Diyanet (method=13) hesabı çalışır.
+      final TurkeyCity resolvedCity = kTurkeyCities.firstWhere(
+        (TurkeyCity c) => c.name == cityName,
+        orElse: () => kTurkeyCities.firstWhere(
+          (TurkeyCity c) => c.plateCode == 34,
+          orElse: () => kTurkeyCities.first,
+        ),
+      );
+      final List<DailyPrayerTimes> calculated =
+          OfflinePrayerService.calculateRange(
+        cityName: cityName,
+        latitude: resolvedCity.latitude,
+        longitude: resolvedCity.longitude,
+        startDate: now,
+        days: cacheWindowDays,
+      );
+      return PrayerTimesBundle(
+        today: calculated.first,
+        upcomingDays: calculated,
+        isFromCache: true,
+        isOfflineFallback: true,
+        statusMessage: 'Çevrimdışı Diyanet astronomik hesabı (30 gün)',
       );
     }
   }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "min_app_version": "1.1.0",
+  "updated_at": "2026-12-06T09:00:00Z",
+  "files": {
+    "config": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "kissalar": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "elifba_curriculum": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "games_data": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "daily_feed": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "religious_days": {
+      "version": 1,
+      "updated_at": "2026-12-06T09:00:00Z"
+    }
+  }
+}

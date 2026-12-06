@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T09:00:00Z",
+  "dinimi_ogreniyorum": [
+    {
+      "id": "iman_sartlari",
+      "title": "İmanın 6 Şartı",
+      "source": "Diyanet İslam İlmihali; Sahîh-i Müslim, Îmân, 1 (Cibrîl Hadisi)",
+      "cards": [
+        "1. Allah'a iman: Kâinatın tek yaratıcısı ve sahibi Yüce Allah'ın varlığına ve birliğine inanmak.",
+        "2. Meleklere iman: Nurdan yaratılmış, Allah'ın emirlerini eksiksiz yerine getiren meleklere inanmak.",
+        "3. Kitaplara iman: Tevrat, Zebur, İncil ve son ilahi kitap Kur'an-ı Kerim'in Allah katından indirildiğine inanmak.",
+        "4. Peygamberlere iman: Hz. Âdem'den son peygamber Hz. Muhammed'e (s.a.v.) tüm peygamberlere inanmak.",
+        "5. Ahiret gününe iman: Ölümden sonra dirilişe, hesap gününe, cennet ve cehenneme inanmak.",
+        "6. Kadere iman: Hayır ve şerrin Allah'ın ilmi ve takdiriyle gerçekleştiğine inanmak."
+      ],
+      "quiz": [
+        {
+          "question": "İmanın şartları kaç tanedir?",
+          "options": [
+            "5",
+            "6",
+            "7"
+          ],
+          "correct_index": 1,
+          "note": "Cibrîl hadisinde bildirildiği üzere imanın 6 şartı vardır."
+        },
+        {
+          "question": "Son ilahi kitap hangisidir?",
+          "options": [
+            "Zebur",
+            "Tevrat",
+            "Kur'an-ı Kerim"
+          ],
+          "correct_index": 2,
+          "note": "Kur'an-ı Kerim Hz. Muhammed'e (s.a.v.) indirilen son ilahi kitaptır."
+        }
+      ]
+    },
+    {
+      "id": "islam_sartlari",
+      "title": "İslam'ın 5 Şartı",
+      "source": "Sahîh-i Buhârî, Îmân, 2; Diyanet Temel Dini Bilgiler",
+      "cards": [
+        "1. Kelime-i Şehadet getirmek: Eşhedü en lâ ilâhe illallah ve eşhedü enne Muhammeden abdühû ve resûlüh.",
+        "2. Namaz kılmak: Akıl baliğ her Müslümanın günde beş vakit namazı eda etmesi.",
+        "3. Zekât vermek: Nisap miktarı mala sahip olanların yılda bir kırkta birini (%2,5) paylaşması.",
+        "4. Oruç tutmak: Ramazan ayında imsaktan akşama kadar niyetle oruç ibadetini yerine getirmek.",
+        "5. Hacca gitmek: Maddi ve sıhhi gücü yetenlerin ömürde bir kez Kâbe'yi ziyaret etmesi."
+      ],
+      "quiz": [
+        {
+          "question": "İslam'ın şartları arasında mal ile yapılan yıllık ibadet hangisidir?",
+          "options": [
+            "Zekât",
+            "Abdest",
+            "Kamet"
+          ],
+          "correct_index": 0,
+          "note": "Zekât nisap miktarı mala sahip olanlara farz olan mali ibadettir."
+        },
+        {
+          "question": "Günde kaç vakit farz namaz vardır?",
+          "options": [
+            "3",
+            "5",
+            "6"
+          ],
+          "correct_index": 1,
+          "note": "Sabah, Öğle, İkindi, Akşam ve Yatsı olmak üzere 5 vakit farz namaz vardır."
+        }
+      ]
+    },
+    {
+      "id": "abdest_gusul",
+      "title": "Abdest, Gusül ve Teyemmüm",
+      "source": "Kur'an-ı Kerim, Mâide, 6; Diyanet İlmihali",
+      "cards": [
+        "Abdestin 4 Farzı: (1) Yüzü yıkamak, (2) Kolları dirseklerle beraber yıkamak, (3) Başın dörtte birini meshetmek, (4) Ayakları topuklarla beraber yıkamak.",
+        "Guslün 3 Farzı: (1) Ağıza bol su verip çalkalamak, (2) Burna su çekip temizlemek, (3) Bütün bedeni kuru yer kalmayacak şekilde yıkamak.",
+        "Teyemmümün 2 Farzı: (1) Niyet etmek, (2) Temiz toprağa iki kez vurup önce yüzü, sonra kolları meshetmek (su bulunmadığında veya kullanılamadığında)."
+      ],
+      "quiz": [
+        {
+          "question": "Abdestin farzları kaç tanedir?",
+          "options": [
+            "3",
+            "4",
+            "6"
+          ],
+          "correct_index": 1,
+          "note": "Mâide Suresi 6. ayete göre abdestin 4 farzı vardır."
+        },
+        {
+          "question": "Su bulunamadığında temiz toprakla yapılan temizlik hangisidir?",
+          "options": [
+            "Teyemmüm",
+            "İstibra",
+            "Teravih"
+          ],
+          "correct_index": 0,
+          "note": "Teyemmüm suyun bulunmadığı veya zarar vereceği durumlarda meşru bir kolaylıktır."
+        }
+      ]
+    },
+    {
+      "id": "oruc_zekat_hac",
+      "title": "Oruç, Zekât ve Hac",
+      "source": "Diyanet İslam İlmihali",
+      "cards": [
+        "Oruç: Niyet ederek imsak vaktinden güneş batıncaya kadar yeme, içme ve orucu bozan davranışlardan uzak durmaktır.",
+        "Zekât Nisabı: 80,18 gram altın veya değerinde nakit/ticaret malının üzerinden 1 kamerî yıl geçince %2,5 (1/40) oranında verilir.",
+        "Fitre (Fıtır Sadakası): Ramazan bayramına kavuşan ve temel ihtiyaçları dışında nisap miktarı mala sahip olan her Müslümanın verdiği vacip sadakadır."
+      ],
+      "quiz": [
+        {
+          "question": "Nakit ve altın zekâtının oranı nedir?",
+          "options": [
+            "%10",
+            "%2,5 (Kırkta bir)",
+            "%20"
+          ],
+          "correct_index": 1,
+          "note": "Altın, gümüş, nakit ve ticaret mallarında zekât oranı %2,5'tir."
+        },
+        {
+          "question": "Diyanet esaslarına göre altın nisap miktarı yaklaşık kaç gramdır?",
+          "options": [
+            "80,18 gram",
+            "25 gram",
+            "150 gram"
+          ],
+          "correct_index": 0,
+          "note": "Diyanet İşleri Başkanlığı altın nisabını 80,18 gram olarak esas alır."
+        }
+      ]
+    },
+    {
+      "id": "islam_ahlaki",
+      "title": "İslam Ahlakı ve Adâb-ı Muaşeret",
+      "source": "Sahîh-i Buhârî, Edeb; Diyanet Temel Dini Bilgiler",
+      "cards": [
+        "Doğruluk (Sıdk): Sözde, işde ve niyette dürüst olmak; emanete riayet etmek.",
+        "Anne-Babaha İyilik: Onlara 'öf' bile dememek, gönüllerini hoş tutmak (İsrâ, 23).",
+        "Komşu ve Misafir Hakkı: Komşuyu rahatsız etmemek, güler yüzlü ve ikram sahibi olmak.",
+        "Selamlaşma ve Nezaket: Karşılaşıldığında selam vermek, söze güzel üslupla başlamak."
+      ],
+      "quiz": [
+        {
+          "question": "Anne-babaya güzel davranış hangi ayette 'öf bile demeyin' uyarısıyla vurgulanır?",
+          "options": [
+            "İsrâ Suresi, 23",
+            "Kevser Suresi, 2",
+            "Nasr Suresi, 1"
+          ],
+          "correct_index": 0,
+          "note": "İsrâ Suresi 23. ayette anne-babaya ihsan ve nezaket emredilir."
+        },
+        {
+          "question": "Sözünde durmak ve emaneti korumak hangi ahlaki kavramla ilgilidir?",
+          "options": [
+            "Sıdk ve Emanet",
+            "İsraf",
+            "Gıybet"
+          ],
+          "correct_index": 0,
+          "note": "Doğruluk ve emanet Peygamberlerin ortak sıfatlarındandır."
+        }
+      ]
+    }
+  ],
+  "ludo_hikmet_questions": [
+    {
+      "question": "Kur'an-ı Kerim'de toplam kaç sure vardır?",
+      "options": [
+        "110",
+        "114",
+        "120"
+      ],
+      "correct_index": 1,
+      "note": "Kur'an-ı Kerim Fâtiha ile başlayıp Nâs ile biten 114 sureden oluşur."
+    },
+    {
+      "question": "Kur'an-ı Kerim'in kalbi olarak anılan sure hangisidir?",
+      "options": [
+        "Yâsîn",
+        "Fîl",
+        "Kureyş"
+      ],
+      "correct_index": 0,
+      "note": "Yâsîn Suresi 36. suredir ve 83 ayetten oluşur."
+    },
+    {
+      "question": "Kıblemiz olan Kâbe-i Muazzama hangi şehirdedir?",
+      "options": [
+        "Medine",
+        "Mekke",
+        "Kudüs"
+      ],
+      "correct_index": 1,
+      "note": "Kâbe, Mekke-i Mükerreme'de Mescid-i Harâm'ın merkezindedir."
+    },
+    {
+      "question": "İlk inen ayetler hangi surenin başındadır?",
+      "options": [
+        "Alak Suresi",
+        "Bakara Suresi",
+        "Mülk Suresi"
+      ],
+      "correct_index": 0,
+      "note": "Hira'da ilk olarak Alak Suresi'nin ilk beş ayeti ('Oku!') nazil olmuştur."
+    },
+    {
+      "question": "Oruç ibadeti Hicri takvimin hangi ayında tutulur?",
+      "options": [
+        "Şaban",
+        "Ramazan",
+        "Receb"
+      ],
+      "correct_index": 1,
+      "note": "Ramazan, Hicri yılın 9. ayıdır."
+    },
+    {
+      "question": "Abdestin farzları kaç tanedir?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 1,
+      "note": "Yüzü yıkamak, kolları dirseklerle yıkamak, başı meshetmek ve ayakları yıkamak."
+    },
+    {
+      "question": "Hicret hangi iki şehir arasında gerçekleşmiştir?",
+      "options": [
+        "Mekke'den Medine'ye",
+        "Şam'dan Bağdat'a",
+        "Medine'den Taif'e"
+      ],
+      "correct_index": 0,
+      "note": "622 yılında Mekke'den Medine'ye yapılan Hicret, Hicri takvimin başlangıcıdır."
+    },
+    {
+      "question": "Bin aydan hayırlı olduğu bildirilen mübarek gece hangisidir?",
+      "options": [
+        "Kadir Gecesi",
+        "Aşure Günü",
+        "Arefe Günü"
+      ],
+      "correct_index": 0,
+      "note": "Kadir Suresi 3. ayette Kadir Gecesi'nin bin aydan hayırlı olduğu bildirilir."
+    }
+  ],
+  "history_chapters": [
+    {
+      "id": "peygamberler_tarihi",
+      "title": "Peygamberler Tarihi",
+      "subtitle": "Hz. Âdem'den Hz. Îsâ'ya vahiy zinciri",
+      "questions": [
+        {
+          "question": "Kâbe'nin temellerini oğlu Hz. İsmâil ile yükselten peygamber kimdir?",
+          "options": [
+            "Hz. İbrâhîm (a.s.)",
+            "Hz. Yûsuf (a.s.)",
+            "Hz. Süleyman (a.s.)"
+          ],
+          "correct_index": 0,
+          "history_note": "Bakara Suresi 127. ayette Hz. İbrâhîm ve Hz. İsmâil'in Kâbe'nin temellerini yükselttiği bildirilir."
+        },
+        {
+          "question": "Tufan imtihanında Allah'ın emriyle gemi inşa eden peygamber kimdir?",
+          "options": [
+            "Hz. Nûh (a.s.)",
+            "Hz. Mûsâ (a.s.)",
+            "Hz. Dâvûd (a.s.)"
+          ],
+          "correct_index": 0,
+          "history_note": "Hz. Nûh (a.s.), uzun tebliğ mücadelesinin ardından ilahi emirle gemiyi inşa etti (Hûd, 37)."
+        },
+        {
+          "question": "Kardeşlerinin kuyuya bıraktığı, ardından Mısır'da adaletle görev üstlenen peygamber kimdir?",
+          "options": [
+            "Hz. Yûsuf (a.s.)",
+            "Hz. Hûd (a.s.)",
+            "Hz. Şuayb (a.s.)"
+          ],
+          "correct_index": 0,
+          "history_note": "Hz. Yûsuf'un (a.s.) sabır ve iffet kıssası Kur'an'da 'Ahsenü'l-Kasas' (en güzel kıssa) olarak anılır."
+        }
+      ]
+    },
+    {
+      "id": "asr_i_saadet",
+      "title": "Asr-ı Saadet",
+      "subtitle": "İlk vahiy, Hicret ve Medine kardeşliği",
+      "questions": [
+        {
+          "question": "Mekke'den Medine'ye Hicret hangi miladi yılda gerçekleşti?",
+          "options": [
+            "610",
+            "622",
+            "630"
+          ],
+          "correct_index": 1,
+          "history_note": "622 yılındaki Hicret, Hz. Ömer döneminde Hicri takvimin başlangıcı kabul edildi."
+        },
+        {
+          "question": "Medine'de Muhacirlerle Ensar arasında kurulan kardeşlik anlaşmasına ne ad verilir?",
+          "options": [
+            "Muâhât",
+            "Hilfü'l-Fudûl",
+            "Hudeybiye"
+          ],
+          "correct_index": 0,
+          "history_note": "Peygamber Efendimiz (s.a.v.) Mescid-i Nebevî'nin inşasıyla birlikte Muâhât (kardeşleştirme) uygulamasını başlattı."
+        },
+        {
+          "question": "İlk vahiy hangi yılda ve nerede nazil oldu?",
+          "options": [
+            "610 yılında Hira Mağarası'nda",
+            "624 yılında Bedir'de",
+            "632 yılında Arafat'ta"
+          ],
+          "correct_index": 0,
+          "history_note": "610 yılı Ramazan ayında Hira'da Cebrâil (a.s.) aracılığıyla Alak Suresi'nin ilk beş ayeti indi."
+        }
+      ]
+    },
+    {
+      "id": "bilim_insanlari",
+      "title": "İslam Bilim İnsanları",
+      "subtitle": "Optik, cebir, tıp ve astronomi öncüleri",
+      "questions": [
+        {
+          "question": "'Kitâbü'l-Menâzır' eseriyle modern optik ve deneysel yönteme öncülük eden âlim kimdir?",
+          "options": [
+            "İbnü'l-Heysem",
+            "İbn Battûta",
+            "Evliyâ Çelebi"
+          ],
+          "correct_index": 0,
+          "history_note": "İbnü'l-Heysem (965–1040), ışığın göze dışarıdan geldiğini deneylerle ispatladı."
+        },
+        {
+          "question": "'El-Cebr ve'l-Mukâbele' eseriyle cebir ilmine adını veren matematikçi kimdir?",
+          "options": [
+            "Hârizmî",
+            "Pîrî Reis",
+            "Mimar Sinan"
+          ],
+          "correct_index": 0,
+          "history_note": "Muhammed b. Mûsâ el-Hârizmî (780–850), cebir ve algoritma kavramlarının öncüsüdür."
+        },
+        {
+          "question": "'El-Kânûn fi't-Tıb' eseri yüzyıllarca tıp fakültelerinde okutulan hekim kimdir?",
+          "options": [
+            "İbn Sînâ",
+            "Fârâbî",
+            "Katip Çelebi"
+          ],
+          "correct_index": 0,
+          "history_note": "İbn Sînâ (980–1037), tıp ve felsefe alanında İslam ve Avrupa bilim tarihini derinden etkiledi."
+        }
+      ]
+    },
+    {
+      "id": "islam_medeniyeti",
+      "title": "İslam Medeniyeti",
+      "subtitle": "Vakıf, kütüphane, şifahane ve mimari zarafet",
+      "questions": [
+        {
+          "question": "Bağdat'ta tercüme ve ilim merkezi olarak kurulan ünlü akademinin adı nedir?",
+          "options": [
+            "Beytülhikme",
+            "Sahn-ı Semân",
+            "Nizâmiye"
+          ],
+          "correct_index": 0,
+          "history_note": "Abbâsîler döneminde gelişen Beytülhikme, matematikten tıbba geniş bir ilim havzası oldu."
+        },
+        {
+          "question": "Edirne'deki Selimiye Camii'ni 'ustalık eserim' diye niteleyen başmimar kimdir?",
+          "options": [
+            "Mimar Sinan",
+            "Sedefkâr Mehmed Ağa",
+            "Mimar Kemaleddin"
+          ],
+          "correct_index": 0,
+          "history_note": "Mimar Sinan (1489–1588), Selimiye Camii'ni 1575 yılında tamamlayarak kubbe mimarisinde zirveye ulaştı."
+        },
+        {
+          "question": "İhtiyaç sahiplerini incitmeden gözetmek için cami avlularına konan taş yapı hangisidir?",
+          "options": [
+            "Sadaka Taşı",
+            "Güneş Saati",
+            "Kuş Köşkü"
+          ],
+          "correct_index": 0,
+          "history_note": "Sadaka taşları Osmanlı vakıf ve mahalle kültüründe gizli infak zarafetinin sembolüdür."
+        }
+      ]
+    }
+  ],
+  "quiz_questions": [
+    {
+      "question": "Kur'an-ı Kerim'in ilk suresi hangisidir?",
+      "options": [
+        "Fâtiha",
+        "Bakara",
+        "İhlâs"
+      ],
+      "correct_index": 0,
+      "note": "Fâtiha Suresi 7 ayettir ve namazın her rekâtında okunur."
+    },
+    {
+      "question": "'Ameller ancak niyetlere göredir' hadisi hangi iki temel eserde yer alır?",
+      "options": [
+        "Buhârî ve Müslim",
+        "Yalnızca yerel anlatı",
+        "Şiir divanı"
+      ],
+      "correct_index": 0,
+      "note": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1 ve Sahîh-i Müslim, İmâre, 155."
+    },
+    {
+      "question": "Namaza başlarken alınan ilk tekbire ne ad verilir?",
+      "options": [
+        "İftitah Tekbiri",
+        "Teşrik Tekbiri",
+        "Kunut"
+      ],
+      "correct_index": 0,
+      "note": "İftitah tekbiri namazın dışından değil, başlangıç şartlarındandır ('Allahu Ekber')."
+    },
+    {
+      "question": "Cuma günleri okunması tavsiye edilen ve Ashâb-ı Kehf kıssasını içeren sure hangisidir?",
+      "options": [
+        "Kehf Suresi",
+        "Tebbet Suresi",
+        "Asr Suresi"
+      ],
+      "correct_index": 0,
+      "note": "Kehf Suresi 18. suredir ve 110 ayetten oluşur."
+    },
+    {
+      "question": "Geceleri yatmadan önce okunması faziletli görülen 30 ayetlik sure hangisidir?",
+      "options": [
+        "Mülk Suresi",
+        "Kevser Suresi",
+        "Fîl Suresi"
+      ],
+      "correct_index": 0,
+      "note": "Mülk Suresi 67. suredir ve 30 ayettir."
+    }
+  ]
+}

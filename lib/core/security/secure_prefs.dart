@@ -97,6 +97,9 @@ abstract final class SecurePrefKeys {
       'ko_notification_vibration_enabled';
   static const String fcmSubscribedTopics = 'ko_fcm_subscribed_topics';
   static const String fontScale = 'ko_font_scale';
+  static const String languageCode = 'ko_language_code';
+  static const String userDisplayName = 'ko_user_display_name';
+  static const String hijriOffsetDays = 'ko_hijri_offset_days';
 }
 
 /// Uygulama başlangıç durumu (şifreli depodan tek seferde yüklenir).
@@ -109,6 +112,9 @@ class BootstrapPrefs {
     this.selectedCityPlate,
     this.notificationsEnabled = true,
     this.fontScaleKey = 'normal',
+    this.languageCode = 'tr',
+    this.userDisplayName = '',
+    this.hijriOffsetDays = 0,
   });
 
   final bool onboardingCompleted;
@@ -117,6 +123,9 @@ class BootstrapPrefs {
   final int? selectedCityPlate;
   final bool notificationsEnabled;
   final String fontScaleKey;
+  final String languageCode;
+  final String userDisplayName;
+  final int hijriOffsetDays;
 }
 
 /// Hassas kullanıcı tercihlerini Keychain/Keystore üzerinde saklayan servis.
@@ -329,6 +338,44 @@ class SecurePrefs {
     await _store.write(key: SecurePrefKeys.fontScale, value: scaleKey);
   }
 
+  Future<String> getLanguageCode() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.languageCode);
+    return switch (raw) {
+      'en' => 'en',
+      'de' => 'de',
+      'ar' => 'ar',
+      _ => 'tr',
+    };
+  }
+
+  Future<void> setLanguageCode(String code) async {
+    await _store.write(key: SecurePrefKeys.languageCode, value: code);
+  }
+
+  Future<String> getUserDisplayName() async {
+    return (await _store.read(key: SecurePrefKeys.userDisplayName))?.trim() ??
+        '';
+  }
+
+  Future<void> setUserDisplayName(String name) async {
+    await _store.write(
+      key: SecurePrefKeys.userDisplayName,
+      value: name.trim(),
+    );
+  }
+
+  Future<int> getHijriOffsetDays() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.hijriOffsetDays);
+    return (int.tryParse(raw ?? '') ?? 0).clamp(-1, 1);
+  }
+
+  Future<void> setHijriOffsetDays(int days) async {
+    await _store.write(
+      key: SecurePrefKeys.hijriOffsetDays,
+      value: days.clamp(-1, 1).toString(),
+    );
+  }
+
   Future<BootstrapPrefs> loadBootstrap() async {
     final bool completed = await isOnboardingCompleted();
     final ThemeMode mode = await getThemeMode();
@@ -336,6 +383,9 @@ class SecurePrefs {
     final int? plate = await getSelectedCityPlate();
     final bool notifications = await areNotificationsEnabled();
     final String fontScale = await getFontScaleKey();
+    final String lang = await getLanguageCode();
+    final String displayName = await getUserDisplayName();
+    final int hijriOffset = await getHijriOffsetDays();
     return BootstrapPrefs(
       onboardingCompleted: completed,
       themeMode: mode,
@@ -343,6 +393,9 @@ class SecurePrefs {
       selectedCityPlate: plate,
       notificationsEnabled: notifications,
       fontScaleKey: fontScale,
+      languageCode: lang,
+      userDisplayName: displayName,
+      hijriOffsetDays: hijriOffset,
     );
   }
 

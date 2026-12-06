@@ -47,12 +47,29 @@ flutter:
     - assets/data/fallback_content.json
     - assets/data/semantic_index.json
     - assets/data/islamic_taboo_cards.json
+    - assets/data/manifest.json
+    - assets/data/config.json
+    - assets/data/kissalar.json
+    - assets/data/elifba_curriculum.json
+    - assets/data/games_data.json
+    - assets/data/daily_feed.json
+    - assets/data/religious_days.json
     - assets/images/messages/
     - assets/audio/kissa/
     - assets/icon/app_logo.png
     - assets/icon/logo_symbol_light.png
     - assets/icon/logo_symbol_dark.png
   fonts:
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-400.ttf
+          weight: 400
+        - asset: assets/fonts/Montserrat-500.ttf
+          weight: 500
+        - asset: assets/fonts/Montserrat-600.ttf
+          weight: 600
+        - asset: assets/fonts/Montserrat-700.ttf
+          weight: 700
     - family: Lora
       fonts:
         - asset: assets/fonts/Lora-400.ttf

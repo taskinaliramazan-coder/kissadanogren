@@ -751,23 +751,26 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Sekme 2: Kur'an-ı Kerim (Sureler)
-        await tester.tap(find.byIcon(Icons.menu_book_outlined));
+        // Üst Hap 1: Kur'an-ı Kerim (Sureler)
+        await tester.tap(find.byKey(const ValueKey<String>('top_pill_quran')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Sekme 3: Okumalar & Hazır Mesajlar
-        await tester.tap(find.byIcon(Icons.auto_stories_outlined));
+        // Üst Hap 2: Kıssadan Öğren
+        await tester.tap(find.byKey(const ValueKey<String>('top_pill_kissa')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Segmented geçiş: Hazır Mesajlar
-        await tester.tap(find.text('Hazır Mesajlar'));
+        // Alt Sekmeler: Günler, Kıble ve Tesbih (360px 1.30x taşma testi)
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_2')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Sekme 4: Vakit & Kıble (+ Zikir)
-        await tester.tap(find.byIcon(Icons.explore_outlined));
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_4')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_5')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 

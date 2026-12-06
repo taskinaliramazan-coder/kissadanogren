@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T09:00:00Z",
+  "source": "Diyanet İşleri Başkanlığı Elif-Ba Müfredatı",
+  "letters": [
+    {
+      "id": "elif",
+      "arabic": "ا",
+      "name": "Elif",
+      "makhraj": "Boğaz boşluğundan ince ve düz okunur.",
+      "initial": "ا",
+      "medial": "ـا",
+      "final": "ـا",
+      "tts_phonetic": "Elif"
+    },
+    {
+      "id": "be",
+      "arabic": "ب",
+      "name": "Be",
+      "makhraj": "İki dudağın hafifçe kapanıp açılmasıyla okunur.",
+      "initial": "بـ",
+      "medial": "ـبـ",
+      "final": "ـب",
+      "tts_phonetic": "Be"
+    },
+    {
+      "id": "te",
+      "arabic": "ت",
+      "name": "Te",
+      "makhraj": "Dil ucu üst ön dişlerin köküne değerek ince okunur.",
+      "initial": "تـ",
+      "medial": "ـتـ",
+      "final": "ـت",
+      "tts_phonetic": "Te"
+    },
+    {
+      "id": "se",
+      "arabic": "ث",
+      "name": "Peltek Se",
+      "makhraj": "Dil ucu üst ön dişlerin ucuna hafifçe değerek peltek okunur.",
+      "initial": "ثـ",
+      "medial": "ـثـ",
+      "final": "ـث",
+      "tts_phonetic": "Peltek Se"
+    },
+    {
+      "id": "cim",
+      "arabic": "ج",
+      "name": "Cim",
+      "makhraj": "Dil ortası üst damağa değdirilerek okunur.",
+      "initial": "جـ",
+      "medial": "ـجـ",
+      "final": "ـج",
+      "tts_phonetic": "Cim"
+    },
+    {
+      "id": "ha_ince",
+      "arabic": "ح",
+      "name": "Ha (Boğaz)",
+      "makhraj": "Boğazın ortasından hırıltısız, nefesli ve temiz çıkar.",
+      "initial": "حـ",
+      "medial": "ـحـ",
+      "final": "ـح",
+      "tts_phonetic": "Ha (Boğaz)"
+    },
+    {
+      "id": "hi",
+      "arabic": "خ",
+      "name": "Hı (Kalın)",
+      "makhraj": "Boğazın ağza yakın üst kısmından kalın ve hafif hırıltılı çıkar.",
+      "initial": "خـ",
+      "medial": "ـخـ",
+      "final": "ـخ",
+      "tts_phonetic": "Hı (Kalın)"
+    },
+    {
+      "id": "dal",
+      "arabic": "د",
+      "name": "Dal",
+      "makhraj": "Dil ucu üst ön dişlerin köküne temas ederek ince okunur.",
+      "initial": "د",
+      "medial": "ـد",
+      "final": "ـد",
+      "tts_phonetic": "Dal"
+    },
+    {
+      "id": "zel",
+      "arabic": "ذ",
+      "name": "Peltek Zel",
+      "makhraj": "Dil ucu üst ön dişlerin ucuna dokunarak peltek okunur.",
+      "initial": "ذ",
+      "medial": "ـذ",
+      "final": "ـذ",
+      "tts_phonetic": "Peltek Zel"
+    },
+    {
+      "id": "ra",
+      "arabic": "ر",
+      "name": "Ra",
+      "makhraj": "Dil ucunun üst diş etine dokunmasıyla (harekesine göre kalın/ince) okunur.",
+      "initial": "ر",
+      "medial": "ـر",
+      "final": "ـر",
+      "tts_phonetic": "Ra"
+    },
+    {
+      "id": "ze",
+      "arabic": "ز",
+      "name": "Ze",
+      "makhraj": "Dil ucu alt ön dişlerin iç yüzüne yaklaşarak keskin okunur.",
+      "initial": "ز",
+      "medial": "ـز",
+      "final": "ـز",
+      "tts_phonetic": "Ze"
+    },
+    {
+      "id": "sin",
+      "arabic": "س",
+      "name": "Sin",
+      "makhraj": "İnce ve keskin 's' sesiyle diş uçlarından çıkar.",
+      "initial": "سـ",
+      "medial": "ـسـ",
+      "final": "ـس",
+      "tts_phonetic": "Sin"
+    },
+    {
+      "id": "sin_noktali",
+      "arabic": "ش",
+      "name": "Şın",
+      "makhraj": "Dil ortasından yayılarak 'ş' sesiyle okunur.",
+      "initial": "شـ",
+      "medial": "ـشـ",
+      "final": "ـش",
+      "tts_phonetic": "Şın"
+    },
+    {
+      "id": "sad",
+      "arabic": "ص",
+      "name": "Sad (Kalın)",
+      "makhraj": "Dil arkası yükselerek kalın ve dolgun 's' olarak okunur.",
+      "initial": "صـ",
+      "medial": "ـصـ",
+      "final": "ـص",
+      "tts_phonetic": "Sad (Kalın)"
+    },
+    {
+      "id": "dad",
+      "arabic": "ض",
+      "name": "Dad (Kalın)",
+      "makhraj": "Dilin yan kenarı üst azı dişlere yaslanarak kalın okunur.",
+      "initial": "ضـ",
+      "medial": "ـضـ",
+      "final": "ـض",
+      "tts_phonetic": "Dad (Kalın)"
+    },
+    {
+      "id": "ti",
+      "arabic": "ط",
+      "name": "Tı (Kalın)",
+      "makhraj": "Dil ucu üst ön diş köküne basarak kalın 't' sesi verir.",
+      "initial": "طـ",
+      "medial": "ـطـ",
+      "final": "ـط",
+      "tts_phonetic": "Tı (Kalın)"
+    },
+    {
+      "id": "zi",
+      "arabic": "ظ",
+      "name": "Zı (Kalın Peltek)",
+      "makhraj": "Dil ucu üst ön diş ucuna değerek kalın peltek okunur.",
+      "initial": "ظـ",
+      "medial": "ـظـ",
+      "final": "ـظ",
+      "tts_phonetic": "Zı (Kalın Peltek)"
+    },
+    {
+      "id": "ayn",
+      "arabic": "ع",
+      "name": "Ayn",
+      "makhraj": "Boğazın ortasından derinden ve tok biçimde çıkar.",
+      "initial": "عـ",
+      "medial": "ـعـ",
+      "final": "ـع",
+      "tts_phonetic": "Ayn"
+    },
+    {
+      "id": "gayn",
+      "arabic": "غ",
+      "name": "Gayn (Kalın)",
+      "makhraj": "Boğazın üst kısmından yumuşak kalın 'ğ' sesiyle okunur.",
+      "initial": "غـ",
+      "medial": "ـغـ",
+      "final": "ـغ",
+      "tts_phonetic": "Gayn (Kalın)"
+    },
+    {
+      "id": "fe",
+      "arabic": "ف",
+      "name": "Fe",
+      "makhraj": "Üst ön dişler alt dudağın iç kısmına değerek okunur.",
+      "initial": "فـ",
+      "medial": "ـفـ",
+      "final": "ـف",
+      "tts_phonetic": "Fe"
+    },
+    {
+      "id": "kaf",
+      "arabic": "ق",
+      "name": "Kaf (Kalın)",
+      "makhraj": "Dil kökü yumuşak damağa dokunarak kalın 'k' okunur.",
+      "initial": "قـ",
+      "medial": "ـقـ",
+      "final": "ـق",
+      "tts_phonetic": "Kaf (Kalın)"
+    },
+    {
+      "id": "kef",
+      "arabic": "ك",
+      "name": "Kef (İnce)",
+      "makhraj": "Dil kökünün biraz önünden ince 'k' sesiyle okunur.",
+      "initial": "كـ",
+      "medial": "ـكـ",
+      "final": "ـك",
+      "tts_phonetic": "Kef (İnce)"
+    },
+    {
+      "id": "lam",
+      "arabic": "ل",
+      "name": "Lam",
+      "makhraj": "Dil ucu üst diş etlerine temas ederek ince okunur.",
+      "initial": "لـ",
+      "medial": "ـلـ",
+      "final": "ـل",
+      "tts_phonetic": "Lam"
+    },
+    {
+      "id": "mim",
+      "arabic": "م",
+      "name": "Mim",
+      "makhraj": "İki dudağın yumuşakça kapanmasıyla okunur.",
+      "initial": "مـ",
+      "medial": "ـمـ",
+      "final": "ـم",
+      "tts_phonetic": "Mim"
+    },
+    {
+      "id": "nun",
+      "arabic": "ن",
+      "name": "Nun",
+      "makhraj": "Dil ucu üst diş etine değerek geniz tınısıyla okunur.",
+      "initial": "نـ",
+      "medial": "ـنـ",
+      "final": "ـن",
+      "tts_phonetic": "Nun"
+    },
+    {
+      "id": "vav",
+      "arabic": "و",
+      "name": "Vav",
+      "makhraj": "Dudaklar ileriye yuvarlatılarak okunur.",
+      "initial": "و",
+      "medial": "ـو",
+      "final": "ـو",
+      "tts_phonetic": "Vav"
+    },
+    {
+      "id": "he",
+      "arabic": "ه",
+      "name": "He",
+      "makhraj": "Boğazın en derininden yumuşak ve ince 'h' sesiyle çıkar.",
+      "initial": "هـ",
+      "medial": "ـهـ",
+      "final": "ـه",
+      "tts_phonetic": "He"
+    },
+    {
+      "id": "ye",
+      "arabic": "ي",
+      "name": "Ye",
+      "makhraj": "Dil ortasından ince ve akıcı 'y' sesiyle okunur.",
+      "initial": "يـ",
+      "medial": "ـيـ",
+      "final": "ـي",
+      "tts_phonetic": "Ye"
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "title": "28 Harfi Tanıma & Mahreç Sesi",
+      "subtitle": "Elif'ten Ye'ye tüm harfleri ses ve şekille kavra",
+      "summary": "Harflerin tek başına yazılışlarını ve Diyanet mahreç tariflerini dinleyerek öğren."
+    },
+    {
+      "level": 2,
+      "title": "Başta, Ortada ve Sonda Yazılışlar",
+      "subtitle": "Harflerin kelime içindeki birleşme biçimleri",
+      "summary": "Kendinden sonrakiyle birleşen ve birleşmeyen (ا د ذ ر ز و) harfleri tanı."
+    },
+    {
+      "level": 3,
+      "title": "Harekeler, Cezm, Şedde, Tenvin ve Med",
+      "subtitle": "Üstün (e/a), Esre (i/ı), Ötre (u/ü) ve temel tecvid",
+      "examples": [
+        {
+          "arabic": "بَ بِ بُ",
+          "reading": "be - bi - bu",
+          "rule": "Harekeler (Üstün, Esre, Ötre)"
+        },
+        {
+          "arabic": "أَبْ",
+          "reading": "eb",
+          "rule": "Cezm (Sükûn): Harfi önceki harekeye bağlar"
+        },
+        {
+          "arabic": "رَبِّ",
+          "reading": "rabbi",
+          "rule": "Şedde: Harfi iki kere vurgulu okutur"
+        },
+        {
+          "arabic": "كِتَابٌ",
+          "reading": "kitâbun",
+          "rule": "Tenvin: İki üstün/esre/ötre (-en/-in/-un)"
+        },
+        {
+          "arabic": "قَالَ",
+          "reading": "kâle",
+          "rule": "Med (Elif): Bir elif miktarı uzatır"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "title": "Hece Birleştirme ve Kısa Surelere Geçiş",
+      "subtitle": "Fâtiha, İhlâs ve Kevser sureleriyle okumaya başla",
+      "examples": [
+        {
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+          "reading": "Bismillâhirrahmânirrahîm",
+          "rule": "Besmele"
+        },
+        {
+          "arabic": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+          "reading": "İnnâ a'taynâkel kevser",
+          "rule": "Kevser Suresi, 1"
+        },
+        {
+          "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ",
+          "reading": "Kul huvallâhu ehad",
+          "rule": "İhlâs Suresi, 1"
+        }
+      ]
+    }
+  ]
+}

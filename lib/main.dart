@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/l10n/app_l10n.dart';
 import 'core/location/location_provider.dart';
 import 'core/notifications/notification_models.dart';
 import 'core/notifications/notification_provider.dart';
@@ -31,6 +32,15 @@ Future<void> main() async {
         initialTextScaleProvider.overrideWithValue(
           AppTextScale.fromStorageKey(bootstrap.fontScaleKey),
         ),
+        initialAppLanguageProvider.overrideWithValue(
+          AppLanguage.fromCode(bootstrap.languageCode),
+        ),
+        initialUserDisplayNameProvider.overrideWithValue(
+          bootstrap.userDisplayName,
+        ),
+        initialHijriOffsetDaysProvider.overrideWithValue(
+          bootstrap.hijriOffsetDays,
+        ),
         initialOnboardingCompletedProvider.overrideWithValue(
           bootstrap.onboardingCompleted,
         ),
@@ -50,8 +60,7 @@ Future<void> main() async {
 }
 
 /// Kıssadan Öğren kök uygulama widget'ı.
-/// ThemeMode değişikliklerine anında tepki verir ve ilk açılış bayrağına göre
-/// 3 adımlı ilk açılış ekranını veya doğrudan 4 sekmeli ana kabuğu açar.
+/// 4 dilli anlık dil/RTL, Açık/Koyu/Sistem tema ve 3 adımlı kişiselleştirilmiş girişi yönetir.
 class KissadanOgrenApp extends ConsumerWidget {
   const KissadanOgrenApp({super.key});
 
@@ -59,14 +68,18 @@ class KissadanOgrenApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeMode themeMode = ref.watch(themeModeProvider);
     final AppTextScale textScale = ref.watch(textScaleProvider);
+    final AppLanguage appLanguage = ref.watch(appLanguageProvider);
     final bool onboardingCompleted = ref.watch(onboardingCompletedProvider);
 
     return MaterialApp(
       title: 'Kıssadan Öğren',
       debugShowCheckedModeBanner: false,
-      locale: const Locale('tr', 'TR'),
+      locale: appLanguage.locale,
       supportedLocales: const <Locale>[
         Locale('tr', 'TR'),
+        Locale('en', 'US'),
+        Locale('de', 'DE'),
+        Locale('ar', 'SA'),
       ],
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
         GlobalMaterialLocalizations.delegate,
@@ -78,11 +91,14 @@ class KissadanOgrenApp extends ConsumerWidget {
       themeMode: themeMode,
       builder: (BuildContext context, Widget? child) {
         final MediaQueryData mediaQuery = MediaQuery.of(context);
-        return MediaQuery(
-          data: mediaQuery.copyWith(
-            textScaler: TextScaler.linear(textScale.factor),
+        return Directionality(
+          textDirection: appLanguage.textDirection,
+          child: MediaQuery(
+            data: mediaQuery.copyWith(
+              textScaler: TextScaler.linear(textScale.factor),
+            ),
+            child: child ?? const SizedBox.shrink(),
           ),
-          child: child ?? const SizedBox.shrink(),
         );
       },
       home: onboardingCompleted

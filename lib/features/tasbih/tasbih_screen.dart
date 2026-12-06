@@ -117,38 +117,23 @@ class TasbihScreen extends ConsumerWidget {
                                     TasbihFeedbackMode>>[
                                   ButtonSegment<TasbihFeedbackMode>(
                                     value: TasbihFeedbackMode.sound,
-                                    label: Text(
-                                      'Sesli',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    icon: Icon(
-                                      Icons.volume_up_outlined,
-                                      size: 17,
+                                    label: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text('Sesli', maxLines: 1),
                                     ),
                                   ),
                                   ButtonSegment<TasbihFeedbackMode>(
                                     value: TasbihFeedbackMode.haptic,
-                                    label: Text(
-                                      'Titreşimli',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    icon: Icon(
-                                      Icons.vibration_rounded,
-                                      size: 17,
+                                    label: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text('Titreşimli', maxLines: 1),
                                     ),
                                   ),
                                   ButtonSegment<TasbihFeedbackMode>(
                                     value: TasbihFeedbackMode.silent,
-                                    label: Text(
-                                      'Sessiz',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    icon: Icon(
-                                      Icons.volume_off_outlined,
-                                      size: 17,
+                                    label: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text('Sessiz', maxLines: 1),
                                     ),
                                   ),
                                 ],

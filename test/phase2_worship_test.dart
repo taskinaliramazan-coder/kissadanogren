@@ -212,9 +212,9 @@ void main() {
       expect(db.schemaVersion, 1);
       final List<String> tables = await db.listUserTableNames();
       expect(tables.length, 6);
-      expect(AppColors.sandCream, const Color(0xFFF3EFE5));
-      expect(AppColors.deepSage, const Color(0xFF275345));
-      expect(AppColors.darkSurface, const Color(0xFF141D1A));
+      expect(AppColors.aharPaper, const Color(0xFFF5F0E6));
+      expect(AppColors.seljukTeal, const Color(0xFF163C40));
+      expect(AppColors.nightGround, const Color(0xFF11191A));
     });
   });
 

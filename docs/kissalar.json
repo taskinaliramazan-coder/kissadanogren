@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T09:00:00Z",
+  "categories": [
+    {
+      "id": "peygamberler",
+      "label": {
+        "tr": "Peygamber Kıssaları",
+        "en": "Stories of the Prophets",
+        "de": "Prophetengeschichten",
+        "ar": "قصص الأنبياء"
+      }
+    },
+    {
+      "id": "asr_i_saadet",
+      "label": {
+        "tr": "Asr-ı Saadet & Sahabe",
+        "en": "Age of Bliss & Companions",
+        "de": "Gefährten des Propheten",
+        "ar": "عصر السعادة والصحابة"
+      }
+    },
+    {
+      "id": "alim_arif",
+      "label": {
+        "tr": "Âlim ve Ariflerden Menkıbeler",
+        "en": "Scholars & Sages",
+        "de": "Gelehrte & Weise",
+        "ar": "سير العلماء والعارفين"
+      }
+    },
+    {
+      "id": "islam_osmanli",
+      "label": {
+        "tr": "İslam ve Osmanlı Tarihinden İbretler",
+        "en": "Islamic & Ottoman History",
+        "de": "Islamische & Osmanische Geschichte",
+        "ar": "عبر من التاريخ الإسلامي"
+      }
+    },
+    {
+      "id": "mesnevi_hikmet",
+      "label": {
+        "tr": "Mesnevi ve Hikmet Öyküleri",
+        "en": "Parables & Wisdom",
+        "de": "Gleichnisse & Weisheit",
+        "ar": "حكايات الحكمة والتمثيل"
+      }
+    },
+    {
+      "id": "bir_dakikalik",
+      "label": {
+        "tr": "1 Dakikalık Kıssalar",
+        "en": "1-Minute Stories",
+        "de": "1-Minuten-Geschichten",
+        "ar": "قصص في دقيقة"
+      }
+    }
+  ],
+  "topics": [
+    "Sabır",
+    "Tevekkül",
+    "Adalet",
+    "Vefa",
+    "Merhamet",
+    "İlim"
+  ],
+  "stories": [
+    {
+      "id": "kissa_01",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Vefa"
+      ],
+      "moods": [
+        "huzursuz",
+        "kaygili"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Aynı Gemideyiz",
+        "en": "We Are on the Same Ship",
+        "de": "Wir sitzen im selben Boot",
+        "ar": "مثَل القائم على حدود الله"
+      },
+      "body": {
+        "tr": "Peygamber Efendimiz (s.a.v.) toplumsal sorumluluğu bir gemi misaliyle anlattı: Bir topluluk kura çekip iki katlı bir gemiye yerleşti. Bir kısmı üst katta, bir kısmı alt kattaydı. Alt kattakiler su almak için üst kata çıkmak zorunda kalıyordu. İçlerinden bazıları, 'Kendi payımızdan bir delik açsak da üst kattakileri rahatsız etmesek' diye düşündü.\n\nEfendimiz (s.a.v.) şöyle buyurdu: Eğer üst kattakiler onları kendi hâllerine bırakırlarsa gemidekilerin tamamı helak olur; ama ellerinden tutup engel olurlarsa hem onlar kurtulur hem de gemideki herkes kurtulur.",
+        "en": "The Prophet (peace be upon him) illustrated shared social responsibility with the parable of a two-deck ship. Those on the lower deck thought of boring a hole in their own share to draw water without bothering those above. If left unchecked, all aboard would perish; if guided kindly, everyone would be saved.",
+        "de": "Der Prophet (Friede sei mit ihm) veranschaulichte gesellschaftliche Verantwortung am Gleichnis eines zweistöckigen Schiffes. Werden Fehler im unteren Deck ignoriert, gehen alle unter; schützt man sich gegenseitig mit Weisheit, werden alle gerettet.",
+        "ar": "ضرب النبي صلى الله عليه وسلم مثلاً للمسؤولية الجماعية بقومٍ استهموا على سفينة، فأصاب بعضهم أعلاها وبعضهم أسفلها، فإن تركوهم وما أرادوا هلكوا جميعاً، وإن أخذوا على أيديهم نجوا ونجوا جميعاً."
+      },
+      "source_ref": "Sahîh-i Buhârî, Şirket, 6",
+      "audio_asset": "assets/audio/kissa/kissa_01.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_01.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Toplumsal yanlışlara 'bana dokunmuyor' diyerek seyirci kalmak ortak geleceği tehlikeye atar.",
+        "Doğruyu uyarmak kırıcılıkla değil, merhamet ve hikmetle elinden tutmakla olur.",
+        "Ortak emaneti korumak her ferdin vicdani sorumluluğudur."
+      ],
+      "quiz": [
+        {
+          "question": "Bu sahih hadiste gemi misali hangi sorumluluğu anlatır?",
+          "options": [
+            "Toplumsal sorumluluk ve hayra yönlendirme",
+            "Yalnızca deniz yolculuğu âdâbı",
+            "Ticaret ortaklığı kuralları"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Üst kattakiler alt kattakilere hikmetle engel olursa ne olur?",
+          "options": [
+            "Sadece üst kattakiler kurtulur",
+            "Gemidekilerin tamamı kurtulur",
+            "Gemi geri döner"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "kissa_02",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Merhamet"
+      ],
+      "moods": [
+        "sabirsiz",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Sağındaki Çocuğun Hakkı",
+        "en": "The Right of the Child on the Right",
+        "de": "Das Recht des Kindes zur Rechten",
+        "ar": "حق الغلام عن يمين النبي"
+      },
+      "body": {
+        "tr": "Bir gün Resûlullah'a (s.a.v.) bir kap içecek getirildi. Ondan içtikten sonra sağ tarafında meclisin en küçüğü olan bir çocuk (İbn Abbâs), sol tarafında ise yaşlı büyükler oturuyordu. Sünnet gereği ikram sağdan başlardı.\n\nEfendimiz (s.a.v.) çocuğun hakkını çiğnemedi; ona dönüp nezaketle, 'Evladım, bunu önce büyüklere vermeme izin verir misin?' diye sordu. Çocuk ise, 'Ey Allah'ın Resûlü! Senden bana düşen payı hiç kimseye tercih edemem' dedi. Bunun üzerine Efendimiz (s.a.v.) kabı önce o çocuğa uzattı.",
+        "en": "When a drink was brought to the Prophet (peace be upon him), a young boy sat to his right and elders to his left. Respecting the boy's right, the Prophet asked his permission first; when the boy chose to keep his turn, the Prophet honored his right and handed him the vessel first.",
+        "de": "Als dem Propheten (Friede sei mit ihm) ein Getränk gereicht wurde, saß rechts ein Junge und links die Älteren. Der Prophet achtete das Recht des Kindes, bat es höflich um Erlaubnis und reichte ihm das Gefäß zuerst, als der Junge auf seinem Recht bestand.",
+        "ar": "أُتي رسول الله صلى الله عليه وسلم بشراب فشرب منه، وعن يمينه غلام وعن يساره الأشياخ، فاستأذن الغلام أن يعطي الأشياخ، فلما أراد الغلام نصيبه تلّه النبي صلى الله عليه وسلم في يده."
+      },
+      "source_ref": "Sahîh-i Buhârî, Müsâkât, 1; Eşribe, 19",
+      "audio_asset": "assets/audio/kissa/kissa_02.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_02.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Adalet yaşa, makama veya güce göre eğilip bükülmez.",
+        "Çocuklara söz hakkı ve saygı göstermek özgüven ve güzel ahlak inşa eder.",
+        "Gerçek nezaket, hak sahibinin rızasını almadan adım atmamaktır."
+      ],
+      "quiz": [
+        {
+          "question": "Peygamber Efendimiz (s.a.v.) kabı büyüklere vermeden önce ne yaptı?",
+          "options": [
+            "Doğrudan büyüklere uzattı",
+            "Sağındaki çocuktan izin istedi",
+            "Meclisi dağıttı"
+          ],
+          "correct_index": 1
+        },
+        {
+          "question": "Bu kıssanın ana ahlaki ilkesi nedir?",
+          "options": [
+            "Hakkın yaşa bakılmaksızın gözetilmesi",
+            "Sadece büyüklere öncelik verilmesi",
+            "İkramın soldan başlaması"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_03",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Sabır",
+        "Tevekkül"
+      ],
+      "moods": [
+        "yorgun",
+        "kaygili",
+        "umutlu"
+      ],
+      "read_minutes": 3,
+      "title": {
+        "tr": "Hz. Eyyûb'un Sabrı ve Duası",
+        "en": "The Patience of Prophet Ayyub",
+        "de": "Die Geduld des Propheten Ayyub",
+        "ar": "صبر نبي الله أيوب ودعاؤه"
+      },
+      "body": {
+        "tr": "Hz. Eyyûb (a.s.), geniş nimetlere sahipken ağır hastalık ve imtihanlarla sınandı. Yıllar süren sıkıntısına rağmen Rabbine isyan etmedi, şükür ve zikirden ayrılmadı. Nihayet edeple şöyle niyaz etti: 'Bana gerçekten zarar dokundu; Sen merhametlilerin en merhametlisisin.' (Enbiyâ, 83)\n\nYüce Allah bu samimi yakarışa karşılık verdi; ona serin bir şifa suyu ihsan etti, ailesini ve bereketini katlayarak geri verdi ve onu Kur'an'da 'ne güzel kul' diye övdü.",
+        "en": "Prophet Ayyub (peace be upon him) endured severe trials with steadfast patience and grace, calling upon his Lord with humility: 'Indeed, adversity has touched me, and You are the Most Merciful of the merciful.' (Quran 21:83). Allah answered him with healing and restored blessings.",
+        "de": "Der Prophet Ayyub (Friede sei mit ihm) trug schwere Prüfungen in stiller Geduld und rief seinen Herrn demütig an (Sure 21:83). Allah erhörte sein Bittgebet und schenkte ihm Heilung und doppelten Segen.",
+        "ar": "ابتُلي نبي الله أيوب عليه السلام فصبر واحتسب، ونادى ربه بأدب: ﴿أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ﴾، فاستجاب الله له وكشف ما به من ضر."
+      },
+      "source_ref": "Kur'an-ı Kerim, Enbiyâ Suresi, 83-84; Sâd Suresi, 41-44",
+      "audio_asset": "assets/audio/kissa/kissa_03.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_03.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Gerçek sabır, şikâyeti insanlara değil edeple yalnızca Allah'a arz etmektir.",
+        "İmtihan uzasa da rahmetten ümit kesilmez.",
+        "Darlıkta korunan edep, ferahlığın en temiz anahtarıdır."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Eyyûb'un (a.s.) Kur'an'da geçen duası hangi surede yer alır?",
+          "options": [
+            "Enbiyâ Suresi, 83",
+            "Kevser Suresi, 1",
+            "Fîl Suresi, 3"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hz. Eyyûb (a.s.) duasında Allah'a hangi sıfatıyla niyaz etmiştir?",
+          "options": [
+            "Merhametlilerin en merhametlisi",
+            "En hızlı hesap gören",
+            "Göklerin mimarı"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_04",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Tevekkül",
+        "Sabır"
+      ],
+      "moods": [
+        "huzursuz",
+        "kaygili"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Sevr Mağarası'nda Tevekkül",
+        "en": "Trust in Allah at Cave Thawr",
+        "de": "Gottvertrauen in der Höhle Thaur",
+        "ar": "التوكل في غار ثور"
+      },
+      "body": {
+        "tr": "Hicret yolculuğunda Peygamber Efendimiz (s.a.v.) ve sadık dostu Hz. Ebû Bekir (r.a.) Sevr Mağarası'na sığındılar. Takipçiler mağaranın ağzına kadar gelince Hz. Ebû Bekir (r.a.), Efendimiz için endişelenip 'Ayaklarının altına baksalar bizi görecekler' dedi.\n\nResûlullah (s.a.v.) tam bir sekînetle şöyle buyurdu: 'Üzülme, çünkü Allah bizimle beraberdir. Ey Ebû Bekir, üçüncüleri Allah olan iki kişi hakkında ne zannedersin?' Yüce Allah üzerlerine huzur (sekînet) indirdi ve onları salimen Medine'ye ulaştırdı.",
+        "en": "During the Hijrah, when pursuers stood at the mouth of Cave Thawr, Abu Bakr (may Allah be pleased with him) feared for the Prophet's safety. The Prophet reassured him: 'Do not grieve; indeed Allah is with us.' (Quran 9:40).",
+        "de": "Während der Hidschra in der Höhle Thaur beruhigte der Prophet seinen Gefährten Abu Bakr mit den Worten: 'Sei nicht traurig; gewiss, Allah ist mit uns.' (Sure 9:40).",
+        "ar": "في طريق الهجرة داخل غار ثور، طمأن النبي صلى الله عليه وسلم صاحبه أبا بكر الصديق قائلاً: ﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾، فأنزل الله سكينته عليه."
+      },
+      "source_ref": "Kur'an-ı Kerim, Tevbe Suresi, 40; Sahîh-i Buhârî, Fezâilü's-Sahâbe, 2",
+      "audio_asset": "assets/audio/kissa/kissa_04.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_04.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Tedbiri eksiksiz alıp sonucu gönül huzuruyla Allah'a bırakmak gerçek tevekküldür.",
+        "Zor zamanda sadık dostluk ve güzel söz kalbe sekînet indirir.",
+        "Allah'ın maiyetini hisseden kalp panikle değil vakarla hareket eder."
+      ],
+      "quiz": [
+        {
+          "question": "'Üzülme, Allah bizimle beraberdir' ayeti hangi surede geçer?",
+          "options": [
+            "Tevbe Suresi, 40",
+            "Bakara Suresi, 2",
+            "İhlâs Suresi, 4"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Sevr Mağarası'nda Peygamber Efendimiz'in (s.a.v.) yanındaki sahabe kimdi?",
+          "options": [
+            "Hz. Ebû Bekir (r.a.)",
+            "Hz. Hâlid b. Velîd (r.a.)",
+            "Hz. Enes b. Mâlik (r.a.)"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_05",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "yorgun",
+        "sabirsiz"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "İmam Buhârî'nin İlim Titizliği",
+        "en": "Imam al-Bukhari's Scholarly Rigor",
+        "de": "Die wissenschaftliche Sorgfalt von Imam al-Buchari",
+        "ar": "دقة الإمام البخاري في طلب الحديث"
+      },
+      "body": {
+        "tr": "Büyük hadis âlimi İmam Buhârî (rh.), Sahîh'ini derlerken yüz binlerce rivayeti sened ve metin bakımından tek tek inceledi. Güvenilirliğinden emin olmadığı bir râviden tek bir hadis bile almadı; bir rivayeti almak için günlerce yolculuk yaptığı hâlde o kişinin hayvanını boş torbayla kandırdığını görünce 'Hayvanı kandıranın rivayetine güvenilmez' diyerek geri döndü.\n\nOn altı yıl süren bu benzersiz titizlik sayesinde ümmete en sahih hadis miraslarından biri kaldı.",
+        "en": "Imam al-Bukhari spent sixteen years rigorously verifying chains and narrators for his Sahih, refusing to record a narration from anyone whose everyday honesty was compromised.",
+        "de": "Imam al-Buchari widmete sechzehn Jahre der sorgfältigen Prüfung von Überlieferungsketten und nahm keinen Bericht von jemandem an, dessen alltägliche Aufrichtigkeit zweifelhaft war.",
+        "ar": "أمضى الإمام البخاري ستة عشر عاماً في تمحيص الأحاديث والتثبت من عدالة الرواة وضبطهم، ليقدم للأمة أصح كتاب بعد كتاب الله."
+      },
+      "source_ref": "TDV İslâm Ansiklopedisi, 'Buhârî' maddesi; İbn Hacer, Hedyü's-Sârî",
+      "audio_asset": "assets/audio/kissa/kissa_05.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_05.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "İlim ve bilgi aktarımında doğruluk, hızdan ve çokluktan önce gelir.",
+        "Küçük görülen günlük dürüstlük, büyük emanetlerin ölçüsüdür.",
+        "Kalıcı eserler aceleyle değil, sabırlı bir emek ve titizlikle doğar."
+      ],
+      "quiz": [
+        {
+          "question": "İmam Buhârî (rh.) Sahîh'ini yaklaşık kaç yılda derlemiştir?",
+          "options": [
+            "16 yıl",
+            "2 yıl",
+            "6 ay"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu menkıbeden çıkarılacak en temel ilke nedir?",
+          "options": [
+            "Bilgide kaynak ve dürüstlük titizliği",
+            "Hızlıca her duyulanı paylaşmak",
+            "Yolculuktan kaçınmak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_06",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Vefa"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Osmanlı'da Sadaka Taşı Zarafeti",
+        "en": "The Grace of Ottoman Charity Stones",
+        "de": "Die Würde der osmanischen Spendensteine",
+        "ar": "حجر الصدقة في الحضارة العثمانية"
+      },
+      "body": {
+        "tr": "Osmanlı şehirlerinde cami avlularının sakin köşelerine oymalı mermerden 'Sadaka Taşları' dikilirdi. İmkânı olanlar kimseye görünmeden gece vakti taşın oyuğuna yardım bırakır; ihtiyacı olanlar da yalnızca o günkü ihtiyacı kadarını alır, kalanını başka bir muhtaç için bırakırdı.\n\nBöylece veren kibre kapılmaz, alan mahcup olmaz; yardımlaşma bir gösteriş değil sessiz bir kardeşlik kültürüne dönüşürdü.",
+        "en": "In Ottoman neighborhoods, carved marble charity stones stood in quiet courtyards. Donors discreetly placed alms at night and those in need took only what sufficed for the day, preserving human dignity on both sides.",
+        "de": "In osmanischen Vierteln standen schlichte Spendensteine in Moscheehöfen. Spender legten ungesehen Gaben hinein, und Bedürftige nahmen nur das Nötigste – zum Schutz der menschlichen Würde.",
+        "ar": "في الحضارة العثمانية كانت توضع أحجار الصدقة في ساحات المساجد، فيضع المحسن صدقته سراً ويأخذ المحتاج قدر حاجته فقط حفظاً لكرامة الإنسان."
+      },
+      "source_ref": "TDV İslâm Ansiklopedisi, 'Sadaka Taşı' maddesi",
+      "audio_asset": "assets/audio/kissa/kissa_06.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_06.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Gerçek infak, iyilik yapılan kişinin onurunu incitmeden yapılandır.",
+        "İhtiyacından fazlasına uzanmamak toplumsal bereketin temelidir.",
+        "Gizli yapılan iyilik kalbi riyadan korur."
+      ],
+      "quiz": [
+        {
+          "question": "Sadaka taşlarının en önemli hikmeti nedir?",
+          "options": [
+            "Verenin ve alanın onurunu gizlilikle korumak",
+            "Yalnızca süsleme yapmak",
+            "Vergi toplamak"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İhtiyaç sahipleri sadaka taşından ne kadar alırdı?",
+          "options": [
+            "Tamamını",
+            "Yalnızca günlük ihtiyacı kadarını",
+            "Hiçbir şey almazdı"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "kissa_07",
+      "category": "mesnevi_hikmet",
+      "classification": "Hikmet ve Temsil",
+      "topics": [
+        "İlim",
+        "Merhamet"
+      ],
+      "moods": [
+        "huzursuz",
+        "sabirsiz"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Karanlıktaki Fil Temsili",
+        "en": "The Parable of the Elephant in the Dark",
+        "de": "Das Gleichnis vom Elefanten im Dunkeln",
+        "ar": "حكاية الفيل في الظلام"
+      },
+      "body": {
+        "tr": "Klasik hikmet edebiyatında Mevlânâ Celâleddîn-i Rûmî'nin Mesnevî'sinde aktardığı temsile göre, karanlık bir ahıra getirilen fili görmek isteyenler elleriyle ona dokunur. Hortumuna dokunan 'bu bir oluktur', kulağına dokunan 'bir yelpazedir', bacağına dokunan ise 'bir sütundur' der.\n\nHer biri dokunduğu parça kadarını hakikat sanır; oysa ellerinde bir mum olsaydı aralarındaki ayrılık ortadan kalkar, bütünün hakikati görünürdü.",
+        "en": "In Rumi's classical literary parable from the Masnavi, people touching an elephant in the dark each mistake the part they feel for the whole. A single candle of wisdom dissolves narrow disputes.",
+        "de": "In Rumis klassischem Gleichnis aus dem Masnawi halten Menschen im Dunkeln jeweils den Teil eines Elefanten für das Ganze. Erst das Licht der Erkenntnis zeigt das Gesamtbild.",
+        "ar": "في حكاية تمثيلية من الأدب الكلاسيكي، يلمس أناسٌ فيلاً في الظلام فيصف كل منهم الجزء الذي لمسه ويظنه الحقيقة كلها، ولو كان بأيديهم نورٌ لزالت الخصومة."
+      },
+      "source_ref": "Hikmet ve Temsil — Mevlânâ, Mesnevî, III. Cilt (Edebî Temsil)",
+      "audio_asset": "assets/audio/kissa/kissa_07.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_07.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Eksik bilgiyle acele hüküm vermek insanları gereksiz tartışmalara sürükler.",
+        "Hakikati kavramak için dinlemeye, araştırmaya ve bütünü görmeye ihtiyaç vardır.",
+        "Bu öykü klasik edebiyattan bir hikmet temsilidir; tefekkür için okunur."
+      ],
+      "quiz": [
+        {
+          "question": "Bu anlatı uygulamamızda hangi sınıflandırmayla sunulur?",
+          "options": [
+            "Hikmet ve Temsil",
+            "Sahih Hadis",
+            "Fıkıh Hükmü"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Temsildeki 'mum' neyi sembolize eder?",
+          "options": [
+            "Bütünü görmeyi sağlayan ilim ve basiret",
+            "Karanlığı artıran perde",
+            "Yalnızca maddi zenginlik"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_08",
+      "category": "bir_dakikalik",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Vefa"
+      ],
+      "moods": [
+        "sukurlu",
+        "yorgun",
+        "umutlu"
+      ],
+      "read_minutes": 1,
+      "title": {
+        "tr": "Yoldaki Dikeni Kaldıran Kul",
+        "en": "Removing a Thorn from the Path",
+        "de": "Einen Dorn vom Weg entfernen",
+        "ar": "إماطة الأذى عن الطريق"
+      },
+      "body": {
+        "tr": "Peygamber Efendimiz (s.a.v.) bir adamın yolda yürürken insanlara eziyet veren dikenli bir dal gördüğünü ve 'Bunu kenara çekeyim de Müslümanlara zarar vermesin' diyerek kaldırdığını, Allah'ın da onun bu samimi amelinden razı olup kendisini bağışladığını haber vermiştir.",
+        "en": "The Prophet (peace be upon him) told of a man who removed a thorny branch from the road so it would not harm passersby, and Allah appreciated his sincere act and forgave him.",
+        "de": "Der Prophet (Friede sei mit ihm) berichtete von einem Mann, der einen Dornenzweig vom Weg räumte, damit niemand verletzt werde – und Allah vergab ihm dafür.",
+        "ar": "أخبر النبي صلى الله عليه وسلم عن رجل وجد غصن شوك على الطريق فأخّره لئلا يؤذي الناس، فشكر الله له فغفر له."
+      },
+      "source_ref": "Sahîh-i Buhârî, Mezâlim, 28; Sahîh-i Müslim, Birr, 127",
+      "audio_asset": "assets/audio/kissa/kissa_08.mp3",
+      "audio_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/kissa/kissa_08.mp3",
+      "video_url": "https://www.youtube.com/@KissadanOgren",
+      "hisseler": [
+        "Hiçbir iyilik küçük değildir; samimi bir dokunuş büyük rahmete vesile olabilir.",
+        "İnsanlara zarar verecek engelleri kaldırmak imanın bir şubesidir.",
+        "Gündelik hayattaki nezaket de ibadet bilinciyle değer kazanır."
+      ],
+      "quiz": [
+        {
+          "question": "Bu hadiste kişinin bağışlanmasına vesile olan amel nedir?",
+          "options": [
+            "İnsanlara zarar veren dikenli dalı yoldan kaldırmak",
+            "Uzun bir nutuk vermek",
+            "Büyük bir saray inşa etmek"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu rivayetin birincil kaynakları nelerdir?",
+          "options": [
+            "Sahîh-i Buhârî ve Sahîh-i Müslim",
+            "Anonim halk hikâyesi",
+            "Sadece sözlü rivayet"
+          ],
+          "correct_index": 0
+        }
+      ]
+    }
+  ]
+}
