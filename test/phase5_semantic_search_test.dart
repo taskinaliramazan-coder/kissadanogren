@@ -76,6 +76,15 @@ class _FakeAudioService implements ContentAudioService {
   }
 
   @override
+  Future<void> pause() async {}
+
+  @override
+  Future<void> resume() async {}
+
+  @override
+  Future<void> setSpeed(double speed) async {}
+
+  @override
   Future<void> stop() async {
     stopCount++;
   }

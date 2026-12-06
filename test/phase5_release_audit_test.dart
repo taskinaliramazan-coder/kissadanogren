@@ -569,17 +569,19 @@ void main() {
         expect(kAllSurahs.last.turkishName, 'Nâs');
 
         await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            builder: (BuildContext context, Widget? child) {
-              return MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  textScaler: const TextScaler.linear(1.30),
-                ),
-                child: child ?? const SizedBox.shrink(),
-              );
-            },
-            home: const Scaffold(body: SurahListScreen()),
+          ProviderScope(
+            child: MaterialApp(
+              theme: AppTheme.lightTheme,
+              builder: (BuildContext context, Widget? child) {
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaler: const TextScaler.linear(1.30),
+                  ),
+                  child: child ?? const SizedBox.shrink(),
+                );
+              },
+              home: const Scaffold(body: SurahListScreen()),
+            ),
           ),
         );
         await tester.pumpAndSettle();

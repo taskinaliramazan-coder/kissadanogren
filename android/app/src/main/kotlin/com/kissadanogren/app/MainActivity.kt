@@ -127,8 +127,29 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
 
+                "pause" -> {
+                    val ok = pauseAudio()
+                    result.success(ok)
+                }
+
+                "resume" -> {
+                    val ok = resumeAudio()
+                    result.success(ok)
+                }
+
+                "setSpeed" -> {
+                    val speed = (call.argument<Double>("speed") ?: 1.0).toFloat()
+                    val ok = setPlaybackSpeed(speed)
+                    result.success(ok)
+                }
+
                 "playPaperTear" -> {
                     playSoftPaperTear()
+                    result.success(true)
+                }
+
+                "playBeadClick" -> {
+                    playSoftBeadClick()
                     result.success(true)
                 }
 
@@ -297,6 +318,97 @@ class MainActivity : FlutterActivity() {
                     track.write(pcm, 0, pcm.size)
                     track.play()
                     Thread.sleep(durationMs.toLong() + 40L)
+                    track.stop()
+                    track.release()
+                } catch (_: Exception) {
+                }
+            }.start()
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun pauseAudio(): Boolean {
+        return try {
+            val p = mediaPlayer
+            if (p != null && p.isPlaying) {
+                p.pause()
+                true
+            } else {
+                false
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun resumeAudio(): Boolean {
+        return try {
+            val p = mediaPlayer
+            if (p != null && !p.isPlaying) {
+                p.start()
+                true
+            } else {
+                false
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun setPlaybackSpeed(speed: Float): Boolean {
+        val safeSpeed = speed.coerceIn(0.75f, 1.5f)
+        return try {
+            tts?.setSpeechRate(safeSpeed)
+            val p = mediaPlayer
+            if (p != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                p.playbackParams = p.playbackParams.setSpeed(safeSpeed)
+            }
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun playSoftBeadClick() {
+        try {
+            val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            if (audioManager != null && audioManager.ringerMode != AudioManager.RINGER_MODE_NORMAL) {
+                return
+            }
+            Thread {
+                try {
+                    val sampleRate = 22050
+                    val durationMs = 34
+                    val numSamples = (sampleRate * durationMs) / 1000
+                    val pcm = ShortArray(numSamples)
+                    for (i in 0 until numSamples) {
+                        val t = i.toDouble() / sampleRate
+                        val env = kotlin.math.exp(-t * 140.0)
+                        val tone = sin(2.0 * PI * 980.0 * t) * 0.65 +
+                            sin(2.0 * PI * 2140.0 * t) * 0.35
+                        val sample = (tone * env * 12000.0).toInt().coerceIn(-32767, 32767)
+                        pcm[i] = sample.toShort()
+                    }
+                    val track = AudioTrack.Builder()
+                        .setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build()
+                        )
+                        .setAudioFormat(
+                            AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build()
+                        )
+                        .setBufferSizeInBytes(pcm.size * 2)
+                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .build()
+                    track.write(pcm, 0, pcm.size)
+                    track.play()
+                    Thread.sleep(durationMs.toLong() + 20L)
                     track.stop()
                     track.release()
                 } catch (_: Exception) {

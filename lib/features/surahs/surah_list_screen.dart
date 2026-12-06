@@ -1,8 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/turkey_cities.dart' show normalizeTurkishQuery;
 import '../../core/theme/app_theme.dart';
+import '../quran/quran_repository.dart';
+import '../quran/surah_reader_screen.dart';
 
 @immutable
 class SurahInfo {
@@ -139,15 +141,15 @@ const List<SurahInfo> kAllSurahs = <SurahInfo>[
   SurahInfo(114, 'Nâs', 'الناس', 6, 'Mekkî'),
 ];
 
-/// Alt menüden doğrudan açılan, aranabilir 114 Kur'an Suresi listesi.
-class SurahListScreen extends StatefulWidget {
+/// Dış yönlendirmesiz 114 Kur'an Suresi listesi, Kaldığım Yerden Devam Et ve 30 Cüz Hatim Takibi.
+class SurahListScreen extends ConsumerStatefulWidget {
   const SurahListScreen({super.key});
 
   @override
-  State<SurahListScreen> createState() => _SurahListScreenState();
+  ConsumerState<SurahListScreen> createState() => _SurahListScreenState();
 }
 
-class _SurahListScreenState extends State<SurahListScreen> {
+class _SurahListScreenState extends ConsumerState<SurahListScreen> {
   String _query = '';
   String _filter = 'all'; // all | Mekkî | Medenî
 
@@ -175,89 +177,20 @@ class _SurahListScreenState extends State<SurahListScreen> {
     }).toList();
   }
 
-  Future<void> _openDiyanetMushaf(SurahInfo surah) async {
-    final Uri uri = Uri.parse(
-      'https://kuran.diyanet.gov.tr/mushaf/kuran-meal-2/${surah.number}',
+  void _openSurahInApp(SurahInfo surah) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SurahReaderScreen(surah: surah),
+      ),
     );
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      // Harici tarayıcı açılamazsa sessizce geçer.
-    }
   }
 
-  void _showSurahSheet(SurahInfo surah) {
-    final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
+  void _openHatimSheet() {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       useSafeArea: true,
-      builder: (BuildContext sheetContext) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.mintGreen.withValues(alpha: 0.22),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '${surah.number}',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: scheme.primary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${surah.turkishName} Suresi',
-                          style: theme.textTheme.titleLarge,
-                        ),
-                        Text(
-                          '${surah.revelationType} • ${surah.verseCount} ayet',
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    surah.arabicName,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontFamily: AppTheme.arabicFontFamily,
-                      fontSize: 26,
-                      color: scheme.primary,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              Text(
-                '${surah.turkishName} Suresi, Mushaf sırasına göre ${surah.number}. suredir; ${surah.revelationType} dönemde inmiştir ve ${surah.verseCount} ayetten oluşur.',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 18),
-              FilledButton.icon(
-                onPressed: () => _openDiyanetMushaf(surah),
-                icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: const Text('Diyanet Mushaf ve Meali Aç'),
-              ),
-            ],
-          ),
-        );
-      },
+      builder: (_) => const _Hatim30JuzSheet(),
     );
   }
 
@@ -265,15 +198,66 @@ class _SurahListScreenState extends State<SurahListScreen> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
+    final QuranProgressState progress = ref.watch(quranProgressProvider);
     final List<SurahInfo> items = _filtered;
+    final SurahInfo? lastSurah = progress.lastSurahNumber != null
+        ? kAllSurahs
+            .where((SurahInfo s) => s.number == progress.lastSurahNumber)
+            .firstOrNull
+        : null;
 
     return Column(
       key: const ValueKey<String>('surah_list_screen'),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
           child: Column(
             children: [
+              // Kaldığım Yerden Devam Et + 30 Cüz Hatim Takibi satırı
+              Row(
+                children: [
+                  if (lastSurah != null)
+                    Expanded(
+                      child: InkWell(
+                        key: const ValueKey<String>('quran_resume_strip'),
+                        onTap: () => _openSurahInApp(lastSurah),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: scheme.primary.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: scheme.outline),
+                          ),
+                          child: Text(
+                            'Devam: ${lastSurah.turkishName} (${progress.lastAyahNumber ?? 1})',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: scheme.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (lastSurah != null) const SizedBox(width: 8),
+                  OutlinedButton.icon(
+                    key: const ValueKey<String>('quran_hatim_button'),
+                    onPressed: _openHatimSheet,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(120, 38),
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                    icon: const Icon(Icons.checklist_rounded, size: 17),
+                    label: Text('Hatim (${progress.completedJuz.length}/30)'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               TextField(
                 key: const ValueKey<String>('surah_search_field'),
                 onChanged: (String v) => setState(() => _query = v),
@@ -283,7 +267,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   prefixIcon: Icon(Icons.search_rounded, size: 20),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,
                 child: Wrap(
@@ -320,7 +304,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               return Card(
                 child: ListTile(
                   key: ValueKey<String>('surah_item_${surah.number}'),
-                  onTap: () => _showSurahSheet(surah),
+                  onTap: () => _openSurahInApp(surah),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 4,
@@ -363,6 +347,115 @@ class _SurahListScreenState extends State<SurahListScreen> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// 30 Cüz Hatim Takibi çekmecesi (Drift UserPreferences kalıcılıklı).
+class _Hatim30JuzSheet extends ConsumerWidget {
+  const _Hatim30JuzSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final QuranProgressState progress = ref.watch(quranProgressProvider);
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    final int done = progress.completedJuz.length;
+
+    return SizedBox(
+      height: 520,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 10, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('30 Cüz Hatim Takibi',
+                          style: theme.textTheme.titleMedium),
+                      Text(
+                        '$done / 30 cüz tamamlandı',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.dawnCopper,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+              ],
+            ),
+          ),
+          LinearProgressIndicator(
+            value: done / 30.0,
+            color: AppColors.dawnCopper,
+            backgroundColor: scheme.surfaceContainerHigh,
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(14),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 5,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 1.1,
+              ),
+              itemCount: 30,
+              itemBuilder: (_, int i) {
+                final int juz = i + 1;
+                final bool checked = progress.completedJuz.contains(juz);
+                return InkWell(
+                  key: ValueKey<String>('hatim_juz_$juz'),
+                  onTap: () =>
+                      ref.read(quranProgressProvider.notifier).toggleJuz(juz),
+                  borderRadius: BorderRadius.circular(12),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 160),
+                    decoration: BoxDecoration(
+                      color: checked
+                          ? scheme.primary
+                          : scheme.surfaceContainerLow,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: checked ? AppColors.matteBrass : scheme.outline,
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '$juz',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color:
+                                checked ? scheme.onPrimary : scheme.onSurface,
+                            fontFeatures: AppTheme.tabularFigures,
+                          ),
+                        ),
+                        Text(
+                          'Cüz',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 9.5,
+                            color: checked
+                                ? AppColors.matteBrassDark
+                                : scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

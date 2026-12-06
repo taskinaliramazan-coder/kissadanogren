@@ -14,6 +14,8 @@
 
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api.aladhan.com</domain>
+        <domain includeSubdomains="true">api.alquran.cloud</domain>
+        <domain includeSubdomains="true">cdn.islamic.network</domain>
         <domain includeSubdomains="true">overpass-api.de</domain>
         <domain includeSubdomains="true">overpass.kumi.systems</domain>
         <domain includeSubdomains="true">tile.openstreetmap.org</domain>

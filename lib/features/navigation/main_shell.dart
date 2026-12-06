@@ -8,10 +8,11 @@ import '../../core/theme/app_theme.dart';
 import '../../core/time/clock_provider.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/custom_icons.dart';
+import '../../core/widgets/persistent_mini_player.dart';
 import '../calendar_leaf/tear_off_calendar_card.dart';
 import '../favorites/favorites_screen.dart';
-import '../home/kissa_home_screen.dart';
 import '../home_vakit/home_vakit_screen.dart';
+import '../kissa/kissa_library_screen.dart';
 import '../mosques/nearby_mosques_view.dart';
 import '../prayer_times/prayer_times_models.dart';
 import '../prayer_times/prayer_times_provider.dart';
@@ -20,7 +21,7 @@ import '../religious_days/religious_days_screen.dart';
 import '../settings/settings_screen.dart';
 import '../surahs/surah_list_screen.dart';
 import '../taboo/taboo_game_screen.dart';
-import '../tasbih/tasbih_screen.dart';
+import '../tasbih/tasbih_hub_screen.dart';
 
 /// Aktif alt sekme indeksini tutan Riverpod Notifier (6 kesin sekme: 0..5).
 class SelectedTabNotifier extends Notifier<int> {
@@ -138,9 +139,8 @@ class _MainShellState extends ConsumerState<MainShell> {
       ),
       const _GamesPreviewTab(key: ValueKey<String>('tab_games')),
       const _QiblaHubTab(key: ValueKey<String>('tab_qibla')),
-      const TasbihScreen(
+      const TasbihHubScreen(
         key: ValueKey<String>('tab_tasbih'),
-        embedded: true,
       ),
     ];
 
@@ -150,14 +150,8 @@ class _MainShellState extends ConsumerState<MainShell> {
         key: ValueKey<String>('top_screen_quran'),
       );
     } else if (topOverlay == 1) {
-      activeBody = KissaHomeScreen(
-        key: const ValueKey<String>('top_screen_kissa'),
-        onOpenWorshipTab: () {
-          ref.read(topOverlayModeProvider.notifier).clear();
-          ref.read(selectedTabProvider.notifier).select(0);
-        },
-        onOpenQuranTab: () =>
-            ref.read(topOverlayModeProvider.notifier).openQuran(),
+      activeBody = const KissaLibraryScreen(
+        key: ValueKey<String>('top_screen_kissa'),
       );
     } else {
       activeBody = bottomPages[currentIndex];
@@ -271,22 +265,28 @@ class _MainShellState extends ConsumerState<MainShell> {
         ),
       ),
       body: activeBody,
-      bottomNavigationBar: _SeljukBottomNavBar(
-        key: const ValueKey<String>('main_bottom_nav'),
-        currentIndex: currentIndex,
-        hasTopOverlay: topOverlay != null,
-        items: <({KoIconType icon, String label})>[
-          (icon: KoIconType.vakit, label: l10n.t('tabVakit')),
-          (icon: KoIconType.alarm, label: l10n.t('tabAlarm')),
-          (icon: KoIconType.days, label: l10n.t('tabDays')),
-          (icon: KoIconType.games, label: l10n.t('tabGames')),
-          (icon: KoIconType.qibla, label: l10n.t('tabQibla')),
-          (icon: KoIconType.tasbih, label: l10n.t('tabTasbih')),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const PersistentMiniPlayer(),
+          _SeljukBottomNavBar(
+            key: const ValueKey<String>('main_bottom_nav'),
+            currentIndex: currentIndex,
+            hasTopOverlay: topOverlay != null,
+            items: <({KoIconType icon, String label})>[
+              (icon: KoIconType.vakit, label: l10n.t('tabVakit')),
+              (icon: KoIconType.alarm, label: l10n.t('tabAlarm')),
+              (icon: KoIconType.days, label: l10n.t('tabDays')),
+              (icon: KoIconType.games, label: l10n.t('tabGames')),
+              (icon: KoIconType.qibla, label: l10n.t('tabQibla')),
+              (icon: KoIconType.tasbih, label: l10n.t('tabTasbih')),
+            ],
+            onTap: (int index) {
+              ref.read(topOverlayModeProvider.notifier).clear();
+              ref.read(selectedTabProvider.notifier).select(index);
+            },
+          ),
         ],
-        onTap: (int index) {
-          ref.read(topOverlayModeProvider.notifier).clear();
-          ref.read(selectedTabProvider.notifier).select(index);
-        },
       ),
     );
   }
