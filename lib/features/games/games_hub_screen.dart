@@ -5,8 +5,8 @@ import '../../core/config/ad_config.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/services/ad_service.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/ornate_headers.dart';
-import '../../core/widgets/pattern_painters.dart';
+import '../../core/widgets/app_ui_components.dart';
+import '../taboo/taboo_game_screen.dart';
 import 'cocuk_oyunlari/kids_corner_screen.dart';
 import 'dinimi_ogreniyorum/dinimi_ogreniyorum_screen.dart';
 import 'elifba/elifba_screen.dart';
@@ -15,7 +15,10 @@ import 'namaz_ogren/namaz_ogren_screen.dart';
 import 'quiz_tabu/quiz_tabu_hub_screen.dart';
 import 'tarih_oyunu/history_journey_screen.dart';
 
-/// 7 Modüllü, Her Kartı Özgün Renk Kimlikli Oyun & Öğrenme Merkezi.
+/// Faz 1 — `Öğren & Oyna` Sekmesi: `[ Akademi | Oyunlar ]`.
+/// - Akademi: Elif-Ba, tekrarsız birleştirilmiş Abdest & Namaz Rehberi, Dinimi Öğreniyorum.
+/// - Oyunlar: Bilgili Kızma Birader, Dini Tarih Yolculuğu, Kıssa Tabu, Bilgi Yarışması,
+///   Minik Kaşifler (her biri bağımsız tam ekran rota).
 class GamesHubScreen extends ConsumerStatefulWidget {
   const GamesHubScreen({super.key});
 
@@ -24,44 +27,48 @@ class GamesHubScreen extends ConsumerStatefulWidget {
 }
 
 class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
-  int _section = 0; // 0: Öğrenme Akademisi, 1: Zekâ & Aile Oyunları
+  int _section = 0; // 0: Akademi, 1: Oyunlar
 
   @override
   Widget build(BuildContext context) {
     final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final Color gamesFg = AppColors.accentGames.foreground(brightness);
 
     return Column(
       key: const ValueKey<String>('games_hub_screen'),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            8,
+            AppTheme.pageHorizontalPadding,
+            8,
+          ),
           child: SizedBox(
             width: double.infinity,
             child: SegmentedButton<int>(
               key: const ValueKey<String>('games_hub_segmented'),
               showSelectedIcon: false,
-              style: SegmentedButton.styleFrom(
-                selectedBackgroundColor: gamesFg,
-                selectedForegroundColor: brightness == Brightness.dark
-                    ? AppColors.nightGround
-                    : AppColors.ivoryCard,
-              ),
               segments: <ButtonSegment<int>>[
                 ButtonSegment<int>(
                   value: 0,
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(l10n.t('academyTab'), maxLines: 1),
+                    child: Text(
+                      l10n.t('academyTab'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
                 ButtonSegment<int>(
                   value: 1,
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(l10n.t('familyGamesTab'), maxLines: 1),
+                    child: Text(
+                      l10n.t('familyGamesTab'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ],
@@ -73,89 +80,99 @@ class _GamesHubScreenState extends ConsumerState<GamesHubScreen> {
         ),
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppTheme.pageHorizontalPadding,
+              8,
+              AppTheme.pageHorizontalPadding,
+              24,
+            ),
             children: [
               if (_section == 0) ...[
-                const SemseBrassHeader(
-                  title: 'Öğrenme Akademisi',
-                  subtitle: 'Önce bilgi kartları, sonra ayrı pekiştirme testleri',
+                AppSectionHeader(
+                  title: l10n.t('academyHeading'),
+                  subtitle: l10n.t('academySubtitle'),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppTheme.cardGap),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_elifba'),
-                  icon: Icons.menu_book_rounded,
+                  icon: Icons.menu_book_outlined,
                   accent: AppColors.accentAlarm,
-                  title: "Elif-Ba & Kur'an'a Geçiş",
-                  subtitle:
-                      '28 harfte gerçek insan telaffuzu, yazılışlar, harekeler ve dinle-seç pratiği',
-                  badge: 'Gerçek Ses',
+                  title: l10n.t('moduleElifbaTitle'),
+                  subtitle: l10n.t('moduleElifbaSubtitle'),
+                  badge: l10n.t('moduleElifbaBadge'),
                   onTap: () => _open(context, const ElifbaScreen()),
                 ),
                 _ModuleCard(
-                  key: const ValueKey<String>('game_card_dinimi'),
-                  icon: Icons.school_rounded,
-                  accent: AppColors.accentDays,
-                  title: 'Dinimi Öğreniyorum',
-                  subtitle:
-                      'Adım adım ilmihal bilgi kartları, ardından ayrı pekiştirme testi',
-                  badge: 'Kart + Test',
-                  onTap: () => _open(context, const DinimiOgreniyorumScreen()),
-                ),
-                _ModuleCard(
-                  key: const ValueKey<String>('game_card_kids'),
-                  icon: Icons.child_care_rounded,
-                  accent: AppColors.accentBlossom,
-                  title: 'Minik Kâşifler (Çocuk Oyunları)',
-                  subtitle:
-                      'Sesli harf hafıza, abdest sıralama yapbozu ve testli kıssa masalları',
-                  badge: '%100 Reklamsız',
-                  onTap: () => _open(context, const KidsCornerScreen()),
-                ),
-                _ModuleCard(
                   key: const ValueKey<String>('game_card_namaz'),
-                  icon: Icons.mosque_rounded,
+                  icon: Icons.mosque_outlined,
                   accent: AppColors.accentQuran,
-                  title: 'Namaz Öğren',
-                  subtitle:
-                      'Abdest, erkek/kadın duruş rehberi, kâri tilavetli sureler ve 2 mini oyun',
-                  badge: '4 Bölüm',
+                  title: l10n.t('moduleAbdestNamazTitle'),
+                  subtitle: l10n.t('moduleAbdestNamazSubtitle'),
+                  badge: l10n.t('moduleAbdestNamazBadge'),
                   onTap: () => _open(context, const NamazOgrenScreen()),
                 ),
-              ] else ...[
-                const SemseBrassHeader(
-                  title: 'Zekâ & Aile Oyunları',
-                  subtitle: 'Çevrimdışı masa, tarih ve bilgi oyunları',
+                _ModuleCard(
+                  key: const ValueKey<String>('game_card_dinimi'),
+                  icon: Icons.school_outlined,
+                  accent: AppColors.accentDays,
+                  title: l10n.t('moduleDinimiTitle'),
+                  subtitle: l10n.t('moduleDinimiSubtitle'),
+                  badge: l10n.t('moduleDinimiBadge'),
+                  onTap: () => _open(context, const DinimiOgreniyorumScreen()),
                 ),
-                const SizedBox(height: 12),
+              ] else ...[
+                AppSectionHeader(
+                  title: l10n.t('gamesHeading'),
+                  subtitle: l10n.t('gamesSubtitle'),
+                ),
+                const SizedBox(height: AppTheme.cardGap),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_ludo'),
-                  icon: Icons.casino_rounded,
+                  icon: Icons.casino_outlined,
                   accent: AppColors.accentKissa,
-                  title: 'Bilgili Kızma Birader',
-                  subtitle:
-                      '1 Oyuncu + 3 Bot veya aynı cihazda 2–4 kişi · 8 Hikmet Karesi',
-                  badge: 'Aile Oyunu',
+                  title: l10n.t('gameLudoTitle'),
+                  subtitle: l10n.t('gameLudoSubtitle'),
+                  badge: l10n.t('gameLudoBadge'),
                   onTap: () => _open(context, const LudoGameScreen()),
                 ),
                 _ModuleCard(
                   key: const ValueKey<String>('game_card_history'),
-                  icon: Icons.history_edu_rounded,
+                  icon: Icons.history_edu_outlined,
                   accent: AppColors.accentGames,
-                  title: 'Dini Tarih Yolculuğu',
-                  subtitle:
-                      'Peygamberler, Asr-ı Saadet, bilim insanları, medeniyet ve kronoloji',
-                  badge: '4 Kademe',
+                  title: l10n.t('gameHistoryTitle'),
+                  subtitle: l10n.t('gameHistorySubtitle'),
+                  badge: l10n.t('gameHistoryBadge'),
                   onTap: () => _open(context, const HistoryJourneyScreen()),
                 ),
                 _ModuleCard(
-                  key: const ValueKey<String>('game_card_quiz_tabu'),
-                  icon: Icons.quiz_rounded,
+                  key: const ValueKey<String>('game_card_taboo'),
+                  icon: Icons.groups_2_outlined,
+                  accent: AppColors.accentAlarm,
+                  title: l10n.t('gameTabooTitle'),
+                  subtitle: l10n.t('gameTabooSubtitle'),
+                  badge: l10n.t('gameTabooBadge'),
+                  onTap: () => _open(context, const TabooGameScreen()),
+                ),
+                _ModuleCard(
+                  key: const ValueKey<String>('game_card_quiz'),
+                  icon: Icons.quiz_outlined,
                   accent: AppColors.accentVakit,
-                  title: 'Kıssa & Bilgi Yarışması / Tabu',
-                  subtitle:
-                      'Günlük serili sahih bilgi yarışması ve 105 kartlı İslami Tabu',
-                  badge: '105 Kart',
-                  onTap: () => _open(context, const QuizTabuHubScreen()),
+                  title: l10n.t('gameQuizTitle'),
+                  subtitle: l10n.t('gameQuizSubtitle'),
+                  badge: l10n.t('gameQuizBadge'),
+                  onTap: () => _open(
+                    context,
+                    const QuizTabuHubScreen(showTabooCard: false),
+                  ),
+                ),
+                _ModuleCard(
+                  key: const ValueKey<String>('game_card_kids'),
+                  icon: Icons.extension_outlined,
+                  accent: AppColors.accentBlossom,
+                  title: l10n.t('gameKidsTitle'),
+                  subtitle: l10n.t('gameKidsSubtitle'),
+                  badge: l10n.t('gameKidsBadge'),
+                  onTap: () => _open(context, const KidsCornerScreen()),
                 ),
               ],
               const SizedBox(height: 8),
@@ -200,70 +217,74 @@ class _ModuleCard extends StatelessWidget {
     final Color tint = accent.tint(brightness);
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 9),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+      padding: const EdgeInsets.only(bottom: AppTheme.cardGap),
+      child: AppStandardCard(
+        padding: const EdgeInsets.all(16),
         onTap: onTap,
-        child: TezhipFrameBox(
-          accentColor: fg,
-          borderRadius: 16,
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: tint,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: fg.withValues(alpha: 0.25)),
-                ),
-                child: Icon(icon, color: fg, size: 24),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: tint,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: fg.withValues(alpha: 0.22)),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontFamily: AppTheme.displayFontFamily,
-                            ),
+              alignment: Alignment.center,
+              child: Icon(icon, color: fg, size: 24),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: tint,
+                          borderRadius:
+                              BorderRadius.circular(AppTheme.chipRadius),
+                        ),
+                        child: Text(
+                          badge,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: fg,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tint,
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                          child: Text(
-                            badge,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: fg,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(subtitle, style: theme.textTheme.bodySmall),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 13.5),
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Icon(Icons.chevron_right_rounded, size: 20, color: fg),
-            ],
-          ),
+            ),
+            const SizedBox(width: 6),
+            Icon(Icons.chevron_right_rounded, size: 20, color: fg),
+          ],
         ),
       ),
     );

@@ -156,34 +156,31 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Sekme A: Öğrenme Akademisi (4 modül)
+        // Sekme A: Akademi (3 tekrarsız modül: Elif-Ba, Abdest & Namaz Rehberi, Dinimi Öğreniyorum)
         expect(find.byKey(const ValueKey<String>('game_card_elifba')),
+            findsOneWidget);
+        expect(find.byKey(const ValueKey<String>('game_card_namaz')),
             findsOneWidget);
         expect(find.byKey(const ValueKey<String>('game_card_dinimi')),
             findsOneWidget);
-        await tester.scrollUntilVisible(
-          find.byKey(const ValueKey<String>('game_card_kids')),
-          150,
-          scrollable: find.byType(Scrollable).first,
-        );
-        expect(find.byKey(const ValueKey<String>('game_card_kids')),
-            findsOneWidget);
-        await tester.scrollUntilVisible(
-          find.byKey(const ValueKey<String>('game_card_namaz')),
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        expect(find.byKey(const ValueKey<String>('game_card_namaz')),
-            findsOneWidget);
 
-        // Sekme B: Zekâ & Aile Oyunları (3 modül)
-        await tester.tap(find.text('Zekâ & Aile Oyunları'));
+        // Sekme B: Oyunlar (5 bağımsız tam ekran rota)
+        await tester.tap(find.text('Oyunlar'));
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey<String>('game_card_ludo')),
             findsOneWidget);
         expect(find.byKey(const ValueKey<String>('game_card_history')),
             findsOneWidget);
-        expect(find.byKey(const ValueKey<String>('game_card_quiz_tabu')),
+        expect(find.byKey(const ValueKey<String>('game_card_taboo')),
+            findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey<String>('game_card_kids')),
+          180,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.byKey(const ValueKey<String>('game_card_quiz')),
+            findsOneWidget);
+        expect(find.byKey(const ValueKey<String>('game_card_kids')),
             findsOneWidget);
         expect(tester.takeException(), isNull);
       },

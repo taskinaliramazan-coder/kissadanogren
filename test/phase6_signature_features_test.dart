@@ -52,10 +52,10 @@ class _StringBundle extends CachingAssetBundle {
 void main() {
   group('Faz 6 — Altın Vurgu, Vakit Atmosferi, FeatureFlags ve Temiz Dil', () {
     test(
-      'Mat pirinç, Fraunces + Plus Jakarta Sans ve tüm vakit atmosferleri WCAG AA sağlar',
+      'Mat pirinç, Newsreader + Plus Jakarta Sans ve tüm vakit atmosferleri WCAG AA sağlar',
       () {
-        expect(AppColors.matteBrass, const Color(0xFFC7A258));
-        expect(AppTheme.displayFontFamily, 'Fraunces');
+        expect(AppColors.matteBrass, const Color(0xFFC69749));
+        expect(AppTheme.displayFontFamily, 'Newsreader');
         expect(AppTheme.bodyFontFamily, 'Plus Jakarta Sans');
 
         for (final Brightness brightness in Brightness.values) {

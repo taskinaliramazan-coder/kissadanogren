@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/audio/audio_player_service.dart';
 import '../../../core/config/ad_config.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/custom_icons.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
 
@@ -330,9 +331,10 @@ class _KidsCornerScreenState extends ConsumerState<KidsCornerScreen> {
                                 ),
                               ],
                             )
-                          : Icon(
-                              Icons.auto_awesome_rounded,
-                              size: 28,
+                          : KoCustomIcon(
+                              key: const ValueKey<String>('memory_card_back_tile'),
+                              type: KoIconType.tileStar,
+                              size: 30,
                               color: blossomFg,
                             ),
                     ),

@@ -235,7 +235,7 @@ class SettingsPlaceholderScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           const Phase1PlaceholderTab(
             embedded: true,
-            icon: Icons.tune_rounded,
+            icon: Icons.settings_rounded,
             title: 'Erişilebilirlik ve Tercihler',
             subtitle:
                 'Yazı boyutu ölçekleme, şehir değiştirme ve vakit bildirim yönetimi Faz 3 ve Faz 4 ile genişletilecektir.',

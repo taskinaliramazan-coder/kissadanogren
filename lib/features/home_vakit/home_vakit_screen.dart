@@ -10,39 +10,38 @@ import '../../core/location/city_picker_sheet.dart';
 import '../../core/services/home_widget_service.dart';
 import '../../core/services/prayer_service.dart';
 import '../../core/services/remote_sync_service.dart';
-import '../../core/sharing/share_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/vakit_atmosphere.dart';
 import '../../core/time/clock_provider.dart';
+import '../../core/widgets/app_ui_components.dart';
 import '../../core/widgets/pattern_painters.dart';
-import '../../core/widgets/share_card_studio.dart';
-import '../favorites/favorites_provider.dart';
+import '../kissa/kissa_library_screen.dart';
 import '../prayer_times/prayer_times_models.dart';
 import '../prayer_times/prayer_times_provider.dart';
-import '../qada/qada_tracker_screen.dart';
 import '../tools/goodness_garden_screen.dart';
 import 'goodness_garden_provider.dart';
 
-/// Görsel açıdan zenginleştirilmiş, vakte duyarlı gökyüzü yaylı Vakit Ana Ekranı:
-/// - Blok 1: Gökyüzü Güneş/Hilal Yaylı, Işıltılı 6 Vakitli Atmosferik Hero Kartı
-/// - Blok 2: Her biri özgün mücevher-pastel tonda 4 Hızlı Kısayol + Hızlı Vakit/Kıble Şeridi
-/// - Blok 3: Renk Kodlu 4 Sekmeli Manevi Deste (Ayet · Hadis · Dua · İnovatif İyilik Çiçeği)
-/// - Bağlamsal Cuma Modu & Gece Rutini
+/// Faz 1 — Vakit Ana Ekranı:
+/// 1. Başrolde Namaz Vakti Hero Kartı (`#132A46` -> `#1B6B68`, radius 24, padding 20,
+///    konum seçici, `intl` yerel tarih, canlı geri sayım, 6 vaktin tamamı ve aktif vakitte
+///    Mat Pirinç `#C69749` vurgusu — tekrarlı kısayol kutuları kaldırıldı).
+/// 2. Bağlamsal Cuma Modu & Gece Rutini (yalnızca ilgili gün/saatte görünür).
+/// 3. "Şu An Nasıl Hissediyorsun?" ruh hâli chip'leri (ayet, dua ve kıssa önerisi).
+/// 4. "Günün Kıssası" kartı.
+/// 5. "İyilik Bahçesi" özet kartı (`GoodnessFlowerWidget` + hızlı onay + bahçeyi aç).
 class HomeVakitScreen extends ConsumerStatefulWidget {
   const HomeVakitScreen({
     super.key,
     required this.onOpenKissa,
     required this.onOpenQuran,
     required this.onOpenTasbih,
-    this.onOpenAlarm,
-    this.onOpenQibla,
+    this.onOpenReflection,
   });
 
   final VoidCallback onOpenKissa;
   final VoidCallback onOpenQuran;
   final VoidCallback onOpenTasbih;
-  final VoidCallback? onOpenAlarm;
-  final VoidCallback? onOpenQibla;
+  final VoidCallback? onOpenReflection;
 
   @override
   ConsumerState<HomeVakitScreen> createState() => _HomeVakitScreenState();
@@ -51,8 +50,12 @@ class HomeVakitScreen extends ConsumerStatefulWidget {
 class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
   late final ValueNotifier<DateTime> _nowNotifier;
   Timer? _timer;
-  int _deckIndex = 0; // 0: Ayet, 1: Hadis, 2: Dua, 3: İyilik Çiçeği
+
+  bool _loadingFeed = false;
+  bool _feedError = false;
   Map<String, dynamic> _dailyFeed = const <String, dynamic>{};
+  List<Map<String, dynamic>> _rawStories = const <Map<String, dynamic>>[];
+  String? _selectedMoodId;
   String _lastWidgetSyncKey = '';
 
   @override
@@ -62,18 +65,40 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) _nowNotifier.value = ref.read(clockProvider)();
     });
-    Future<void>.microtask(_loadFeed);
+    Future<void>.microtask(_loadContent);
   }
 
-  Future<void> _loadFeed() async {
+  Future<void> _loadContent({bool showSpinner = false}) async {
+    if (showSpinner && mounted) {
+      setState(() {
+        _loadingFeed = true;
+        _feedError = false;
+      });
+    }
     try {
-      final Map<String, dynamic> loaded = await ref
-          .read(remoteSyncServiceProvider)
-          .loadModuleJson(RemoteModuleKey.dailyFeed);
-      if (mounted && loaded.isNotEmpty) {
-        setState(() => _dailyFeed = loaded);
-      }
-    } catch (_) {}
+      final RemoteSyncService sync = ref.read(remoteSyncServiceProvider);
+      final Map<String, dynamic> feed =
+          await sync.loadModuleJson(RemoteModuleKey.dailyFeed);
+      final Map<String, dynamic> kissaJson =
+          await sync.loadModuleJson(RemoteModuleKey.kissalar);
+      final List<Map<String, dynamic>> stories =
+          (kissaJson['stories'] as List<dynamic>? ?? const <dynamic>[])
+              .whereType<Map<String, dynamic>>()
+              .toList();
+      if (!mounted) return;
+      setState(() {
+        _dailyFeed = feed;
+        _rawStories = stories;
+        _loadingFeed = false;
+        _feedError = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loadingFeed = false;
+        _feedError = _dailyFeed.isEmpty && _rawStories.isEmpty;
+      });
+    }
   }
 
   @override
@@ -99,96 +124,11 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
     }
   }
 
-  void _openQadaSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => const SizedBox(
-        height: 560,
-        child: QadaTrackerScreen(),
-      ),
-    );
-  }
-
-  void _openMonthlySheet(List<DailyPrayerTimes> days, String cityName) {
-    final ThemeData theme = Theme.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (BuildContext ctx) {
-        return SizedBox(
-          height: 540,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 14, 10, 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '$cityName • 30 Günlük Aylık Vakit',
-                        style: theme.textTheme.titleMedium,
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(ctx).pop(),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(14),
-                  itemCount: days.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (_, int i) {
-                    final DailyPrayerTimes d = days[i];
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 78,
-                            child: Text(
-                              d.dateKey.substring(5),
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontFeatures: AppTheme.tabularFigures,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              '${d.fajr}  ${d.sunrise}  ${d.dhuhr}  ${d.asr}  ${d.maghrib}  ${d.isha}',
-                              textAlign: TextAlign.end,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                fontFeatures: AppTheme.tabularFigures,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   void _openSukunetMode(
     DailyPrayerTimes today,
     NextPrayerInfo nextInfo,
     String cityName,
+    AppL10n l10n,
   ) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -196,71 +136,331 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
           today: today,
           nextInfo: nextInfo,
           cityName: cityName,
+          l10n: l10n,
         ),
       ),
     );
   }
 
-  void _openNightRoutineSheet() {
+  KissaStory? _resolveStoryById(String? id, String langCode) {
+    if (id == null || id.isEmpty || _rawStories.isEmpty) return null;
+    for (final Map<String, dynamic> raw in _rawStories) {
+      if ((raw['id'] ?? '').toString() == id) {
+        return KissaStory.fromJson(raw, langCode);
+      }
+    }
+    return null;
+  }
+
+  KissaStory _pickStoryOfTheDay(DateTime now, String langCode) {
+    if (_rawStories.isNotEmpty) {
+      final int dayOfYear =
+          now.difference(DateTime(now.year, 1, 1)).inDays.abs();
+      final Map<String, dynamic> raw =
+          _rawStories[dayOfYear % _rawStories.length];
+      return KissaStory.fromJson(raw, langCode);
+    }
+    return const KissaStory(
+      id: 'kissa_fallback',
+      category: 'bir_dakikalik',
+      classification: 'Sahih Kaynak',
+      topics: <String>['Sabır', 'Niyet'],
+      moods: <String>['huzursuz'],
+      readMinutes: 2,
+      title: 'Ameller Niyetlere Göredir',
+      body:
+          'İnsanın her adımına değer katan, dışarıdan görünen gösteriş değil kalbinde taşıdığı hâlis niyettir. Samimiyetle atılan küçük bir adım, gönülleri aydınlatan büyük bir hayra dönüşür.',
+      sourceRef: "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1",
+    );
+  }
+
+  List<Map<String, dynamic>> _moodItems() {
+    final Object? raw = _dailyFeed['mood_guide'];
+    if (raw is List && raw.isNotEmpty) {
+      return raw.whereType<Map<String, dynamic>>().toList();
+    }
+    return const <Map<String, dynamic>>[
+      <String, dynamic>{
+        'id': 'huzursuz',
+        'label': <String, String>{
+          'tr': 'Huzursuz',
+          'en': 'Restless',
+          'de': 'Unruhig',
+          'ar': 'قلق',
+        },
+        'verse_arabic': 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+        'verse_tr': "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
+        'verse_ref': "Ra'd Suresi, 13:28",
+        'dua_tr': "Allah'ım, kalbime sekînet ve gönlüme ferahlık indir.",
+        'kissa_id': 'kissa_04',
+      },
+      <String, dynamic>{
+        'id': 'yorgun',
+        'label': <String, String>{
+          'tr': 'Yorgun',
+          'en': 'Weary',
+          'de': 'Müde',
+          'ar': 'متعب',
+        },
+        'verse_arabic': 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+        'verse_tr': 'Allah kişiye ancak gücünün yeteceği kadar yükler.',
+        'verse_ref': 'Bakara Suresi, 2:286',
+        'dua_tr':
+            'Rabbimiz! Bize gücümüzün yetmeyeceği yükü yükleme, bizi bağışla.',
+        'kissa_id': 'kissa_03',
+      },
+      <String, dynamic>{
+        'id': 'sukurlu',
+        'label': <String, String>{
+          'tr': 'Şükürlü',
+          'en': 'Grateful',
+          'de': 'Dankbar',
+          'ar': 'شاكر',
+        },
+        'verse_arabic': 'لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ',
+        'verse_tr': 'Andolsun, eğer şükrederseniz elbette size nimetimi artırırım.',
+        'verse_ref': 'İbrâhîm Suresi, 14:7',
+        'dua_tr':
+            "Allah'ım! Seni anmak ve Sana şükretmek için bana yardım et.",
+        'kissa_id': 'kissa_06',
+      },
+    ];
+  }
+
+  void _openMoodSheet(
+    Map<String, dynamic> mood,
+    AppLanguage lang,
+    AppL10n l10n,
+  ) {
+    final String id = (mood['id'] ?? '').toString();
+    setState(() => _selectedMoodId = id);
+    final String label = RemoteSyncService.pickLocalized(mood['label'], lang.code);
+    final String arabic = (mood['verse_arabic'] ?? '').toString();
+    final String verseText = RemoteSyncService.pickLocalized(
+      mood['verse'] ?? mood['verse_tr'],
+      lang.code,
+    );
+    final String verseRef = (mood['verse_ref'] ?? '').toString();
+    final String duaText = RemoteSyncService.pickLocalized(
+      mood['dua'] ?? mood['dua_tr'],
+      lang.code,
+    );
+    final KissaStory? recommended =
+        _resolveStoryById(mood['kissa_id']?.toString(), lang.code);
+
+    final ThemeData theme = Theme.of(context);
+    final bool isDark = theme.brightness == Brightness.dark;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: false,
+      builder: (BuildContext ctx) {
+        return AppBottomSheetShell(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 24),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? AppColors.aegeanPetrolDark
+                            : AppColors.aegeanPetrol,
+                        borderRadius: BorderRadius.circular(AppTheme.chipRadius),
+                      ),
+                      child: Text(
+                        label,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: isDark
+                              ? AppColors.darkInkText
+                              : AppColors.cardSurface,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      tooltip: l10n.t('close'),
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                if (arabic.isNotEmpty) ...[
+                  Text(
+                    arabic,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: AppTheme.arabicScriptStyle(
+                      fontSize: 25,
+                      height: 1.9,
+                      color: isDark
+                          ? AppColors.darkInkText
+                          : AppColors.lapisPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  '“$verseText”',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (verseRef.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    verseRef,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: isDark
+                          ? AppColors.matteBrassDark
+                          : AppColors.champagneGoldDeep,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? AppColors.darkSoftSurface
+                        : AppColors.lightSoftSurface,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: isDark ? AppColors.darkLine : AppColors.lightLine,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.t('duaLabel'),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: isDark
+                              ? AppColors.darkAccent
+                              : AppColors.aegeanPetrol,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(duaText, style: theme.textTheme.bodyMedium),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                if (recommended != null)
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => KissaReaderScreen(story: recommended),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.auto_stories_outlined, size: 19),
+                    label: Text(
+                      l10n.t('readRecommendedKissa'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  )
+                else
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      widget.onOpenKissa();
+                    },
+                    child: Text(
+                      l10n.t('allStories'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _openNightRoutineSheet(AppL10n l10n) {
     final ThemeData theme = Theme.of(context);
     showModalBottomSheet<void>(
       context: context,
       useSafeArea: true,
+      showDragHandle: false,
       builder: (BuildContext ctx) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        return AppBottomSheetShell(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Gece Rutini', style: theme.textTheme.headlineSmall),
+              Text(l10n.t('nightRoutine'), style: theme.textTheme.headlineSmall),
               const SizedBox(height: 6),
               Text(
-                'Yatsı sonrası kalbi dinginleştiren sünnet ve tefekkür adımları:',
+                l10n.t('nightRoutineDesc'),
                 style: theme.textTheme.bodySmall,
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               ListTile(
-                leading: const Icon(Icons.menu_book_rounded),
-                title: const Text('Mülk Suresi Oku / Dinle'),
-                subtitle: const Text('30 ayet • 15/30 dk uyku zamanlayıcılı'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.menu_book_outlined),
+                title: Text(l10n.t('nightMulkTitle')),
+                subtitle: Text(l10n.t('nightMulkSubtitle')),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   widget.onOpenQuran();
                 },
               ),
               ListTile(
-                leading: const Icon(Icons.auto_stories_rounded),
-                title: const Text('Günün Kıssasını Oku'),
-                subtitle: const Text('Sahih kıssa ve tefekkür notu'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.auto_stories_outlined),
+                title: Text(l10n.t('nightKissaTitle')),
+                subtitle: Text(l10n.t('nightKissaSubtitle')),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   widget.onOpenKissa();
                 },
               ),
               ListTile(
+                contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.grain_rounded),
-                title: const Text("33'lü Gece Tesbihatı"),
-                subtitle: const Text('Sübhanallah · Elhamdülillah · Allahu Ekber'),
+                title: Text(l10n.t('nightTasbihTitle')),
+                subtitle: Text(l10n.t('nightTasbihSubtitle')),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   widget.onOpenTasbih();
                 },
               ),
-              const Divider(height: 18),
+              const Divider(height: 20),
               Text(
                 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
-                style: TextStyle(
-                  fontFamily: AppTheme.arabicFontFamily,
-                  fontSize: 22,
+                style: AppTheme.arabicScriptStyle(
+                  fontSize: 23,
+                  height: 1.85,
                   color: theme.colorScheme.primary,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                "“Allah'ım! Senin adınla uyur ve Senin adınla uyanırım.” (Sahîh-i Buhârî, Deavât, 7)",
+                l10n.t('nightDuaMeal'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.labelMedium,
               ),
@@ -269,48 +469,6 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
         );
       },
     );
-  }
-
-  Map<String, dynamic> _pickDailyDeckItem(String listKey, DateTime now) {
-    final Object? listObj = _dailyFeed[listKey];
-    if (listObj is List && listObj.isNotEmpty) {
-      final int dayOfYear =
-          now.difference(DateTime(now.year, 1, 1)).inDays.abs();
-      final Object? item = listObj[dayOfYear % listObj.length];
-      if (item is Map<String, dynamic>) return item;
-    }
-    return switch (listKey) {
-      'ayetler' => const <String, dynamic>{
-          'id': 'fallback_ayet',
-          'arabic': 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-          'title': 'Güçlükle Beraber Kolaylık',
-          'body': <String, String>{
-            'tr': 'Elbette güçlükle beraber şüphesiz bir kolaylık vardır.',
-          },
-          'source_ref': 'İnşirah Suresi, 94:5-6 (Diyanet Meali)',
-        },
-      'hadisler' => const <String, dynamic>{
-          'id': 'fallback_hadis',
-          'arabic': 'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ',
-          'title': 'Ameller Niyetlere Göredir',
-          'body': <String, String>{
-            'tr':
-                'Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır.',
-          },
-          'source_ref': "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1",
-        },
-      _ => const <String, dynamic>{
-          'id': 'fallback_dua',
-          'arabic':
-              'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
-          'title': 'Dünya ve Ahiret İyiliği Duası',
-          'body': <String, String>{
-            'tr':
-                'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.',
-          },
-          'source_ref': 'Bakara Suresi, 2:201',
-        },
-    };
   }
 
   double _computePrayerArcProgress({
@@ -332,6 +490,46 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
     return (elapsedSeconds / totalSeconds).clamp(0.05, 0.96);
   }
 
+  ({String label, String countdown}) _buildCountdown({
+    required DateTime now,
+    required DailyPrayerTimes today,
+    required DailyPrayerTimes? tomorrow,
+    required NextPrayerInfo nextInfo,
+    required bool isRamadan,
+    required AppL10n l10n,
+  }) {
+    if (isRamadan) {
+      final DateTime fajr = today.dateTimeFor(PrayerName.fajr);
+      final DateTime maghrib = today.dateTimeFor(PrayerName.maghrib);
+      if (now.isAfter(fajr) && now.isBefore(maghrib)) {
+        return (
+          label: l10n.t('iftarCountdown'),
+          countdown: _formatDuration(maghrib.difference(now)),
+        );
+      }
+      final DateTime nextFajr = now.isBefore(fajr)
+          ? fajr
+          : (tomorrow?.dateTimeFor(PrayerName.fajr) ??
+              fajr.add(const Duration(days: 1)));
+      return (
+        label: l10n.t('sahurCountdown'),
+        countdown: _formatDuration(nextFajr.difference(now)),
+      );
+    }
+    return (
+      label: '${l10n.t('nextPrayer')}: ${l10n.prayerName(nextInfo.nextPrayer)}',
+      countdown: nextInfo.formattedRemaining,
+    );
+  }
+
+  String _formatDuration(Duration d) {
+    final Duration safe = d.isNegative ? Duration.zero : d;
+    final String hh = safe.inHours.toString().padLeft(2, '0');
+    final String mm = (safe.inMinutes % 60).toString().padLeft(2, '0');
+    final String ss = (safe.inSeconds % 60).toString().padLeft(2, '0');
+    return '$hh:$mm:$ss';
+  }
+
   IconData _prayerIcon(PrayerName p) => switch (p) {
         PrayerName.fajr => Icons.nights_stay_outlined,
         PrayerName.sunrise => Icons.wb_twilight_rounded,
@@ -348,11 +546,11 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
     final GoodnessGardenState garden = ref.watch(goodnessGardenProvider);
     final AppLanguage lang = ref.watch(appLanguageProvider);
     final AppL10n l10n = AppL10n(lang);
+    final String displayName = ref.watch(userDisplayNameProvider);
     final int hijriOffset = ref.watch(hijriOffsetDaysProvider);
     final RemoteAppConfig? remoteConfig =
         ref.watch(remoteConfigProvider).asData?.value;
     final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
     final Brightness brightness = theme.brightness;
     final bool isDark = brightness == Brightness.dark;
 
@@ -392,6 +590,7 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
             hijriDate: hijri.formattedTurkish(),
           );
         }
+
         final bool isRamadan =
             hijri.isRamadan || (remoteConfig?.ramadanModeOverride ?? false);
         final bool isFriday = now.weekday == DateTime.friday;
@@ -401,6 +600,8 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
           prayer: nextInfo.currentPrayer,
           brightness: brightness,
         );
+        final Color brassHighlight =
+            isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
         final double arcProgress = _computePrayerArcProgress(
           now: now,
           today: today,
@@ -418,69 +619,70 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
           l10n: l10n,
         );
 
+        final String gregorianLabel = formatLocalizedDate(
+          context,
+          now,
+          pattern: 'd MMMM, EEE',
+        );
+        final List<Map<String, dynamic>> moods = _moodItems();
+        final KissaStory storyOfDay = _pickStoryOfTheDay(now, lang.code);
         final String todayKey = formatDateKey(now);
         final bool doneCharityToday = garden.isCompletedOn(todayKey);
 
-        final List<ModuleAccent> deckAccents = const <ModuleAccent>[
-          AppColors.accentQuran,
-          AppColors.accentKissa,
-          AppColors.accentDays,
-          AppColors.accentBlossom,
-        ];
-        final ModuleAccent activeDeckAccent = deckAccents[_deckIndex];
-        final Color activeDeckFg = activeDeckAccent.foreground(brightness);
-
         return SingleChildScrollView(
           key: const ValueKey<String>('home_vakit_screen'),
-          padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            8,
+            AppTheme.pageHorizontalPadding,
+            24,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ── BLOK 1: Gökyüzü Yaylı & Zenginleştirilmiş Vakit Hero Kartı ──
+              // ── 1. NAMAZ VAKTİ HERO KARTI (radius 24, padding 20, #132A46 -> #1B6B68) ──
               Container(
                 key: const ValueKey<String>('vakit_hero_card'),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
                     colors: atmosphere.gradientColors,
                   ),
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(AppTheme.heroRadius),
                   border: Border.all(
-                    color: atmosphere.accentColor.withValues(alpha: 0.42),
-                    width: 1.1,
+                    color: brassHighlight.withValues(alpha: 0.36),
+                    width: 1,
                   ),
-                  boxShadow: AppShadows.softCard(brightness),
+                  boxShadow: AppShadows.heroCard(brightness),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(21),
+                  borderRadius: BorderRadius.circular(AppTheme.heroRadius - 1),
                   child: Stack(
                     children: [
-                      // Selçuklu köşe girih deseni
                       Positioned.fill(
                         child: IgnorePointer(
                           child: CustomPaint(
                             painter: CornerGirihPainter(
                               color: atmosphere.accentColor,
-                              opacity: 0.10,
+                              opacity: 0.08,
                               showBottomLeft: true,
                             ),
                           ),
                         ),
                       ),
-                      // Yumuşak atmosferik ışık küresi (sağ üst)
-                      Positioned(
-                        top: -36,
-                        right: -28,
+                      PositionedDirectional(
+                        top: -40,
+                        end: -30,
                         child: IgnorePointer(
                           child: Container(
-                            width: 140,
-                            height: 140,
+                            width: 150,
+                            height: 150,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: RadialGradient(
                                 colors: <Color>[
-                                  atmosphere.accentColor.withValues(alpha: 0.24),
+                                  atmosphere.accentColor.withValues(alpha: 0.22),
                                   atmosphere.accentColor.withValues(alpha: 0.0),
                                 ],
                               ),
@@ -489,45 +691,122 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
+                        padding: const EdgeInsets.all(20),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // Üst satır: Şehir hapı + Hicri tarih + Sükûnet Modu (1.30x dar ekranda taşmasız)
+                            // Üst satır: Şehir seçici + Tarih + Sükûnet Modu
                             Row(
                               children: [
                                 Flexible(
+                                  flex: 4,
+                                  child: Material(
+                                    color: atmosphere.foregroundColor
+                                        .withValues(alpha: 0.14),
+                                    borderRadius: BorderRadius.circular(
+                                      AppTheme.chipRadius,
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: InkWell(
+                                      key: const ValueKey<String>(
+                                        'vakit_city_button',
+                                      ),
+                                      onTap: () =>
+                                          _openCityPicker(prayerState.city),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 6,
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              Icons.location_on_outlined,
+                                              size: 14,
+                                              color: atmosphere.accentColor,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                prayerState.city.name,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: theme
+                                                    .textTheme.labelSmall
+                                                    ?.copyWith(
+                                                  color: atmosphere
+                                                      .foregroundColor,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 2),
+                                            Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              size: 14,
+                                              color: atmosphere
+                                                  .mutedForegroundColor,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  flex: 4,
+                                  child: Text(
+                                    gregorianLabel,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: atmosphere.mutedForegroundColor,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Flexible(
                                   flex: 3,
-                                  child: InkWell(
-                                    key: const ValueKey<String>(
-                                        'vakit_city_button'),
-                                    onTap: () =>
-                                        _openCityPicker(prayerState.city),
-                                    borderRadius: BorderRadius.circular(99),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 4,
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Material(
+                                      color: atmosphere.foregroundColor
+                                          .withValues(alpha: 0.12),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          AppTheme.chipRadius,
+                                        ),
+                                        side: BorderSide(
+                                          color: atmosphere.accentColor
+                                              .withValues(alpha: 0.55),
+                                          width: 0.9,
+                                        ),
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: atmosphere.foregroundColor
-                                            .withValues(alpha: 0.14),
-                                        borderRadius: BorderRadius.circular(99),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.location_on_rounded,
-                                            size: 13,
-                                            color: atmosphere.accentColor,
+                                      clipBehavior: Clip.antiAlias,
+                                      child: InkWell(
+                                        key: const ValueKey<String>(
+                                          'vakit_sukunet_button',
+                                        ),
+                                        onTap: () => _openSukunetMode(
+                                          today,
+                                          nextInfo,
+                                          prayerState.city.name,
+                                          l10n,
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 6,
                                           ),
-                                          const SizedBox(width: 3),
-                                          Flexible(
+                                          child: FittedBox(
+                                            fit: BoxFit.scaleDown,
                                             child: Text(
-                                              prayerState.city.name,
+                                              l10n.t('sukunetMode'),
                                               maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
                                               style: theme.textTheme.labelSmall
                                                   ?.copyWith(
                                                 color:
@@ -536,61 +815,6 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                               ),
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  flex: 4,
-                                  child: Text(
-                                    hijri.formattedTurkish(),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: atmosphere.accentColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Flexible(
-                                  flex: 3,
-                                  child: InkWell(
-                                    key: const ValueKey<String>(
-                                        'vakit_sukunet_button'),
-                                    onTap: () => _openSukunetMode(
-                                      today,
-                                      nextInfo,
-                                      prayerState.city.name,
-                                    ),
-                                    borderRadius: BorderRadius.circular(99),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: atmosphere.foregroundColor
-                                            .withValues(alpha: 0.12),
-                                        borderRadius: BorderRadius.circular(99),
-                                        border: Border.all(
-                                          color: atmosphere.accentColor
-                                              .withValues(alpha: 0.55),
-                                          width: 0.9,
-                                        ),
-                                      ),
-                                      child: FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          l10n.t('sukunetMode'),
-                                          maxLines: 1,
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                            color: atmosphere.foregroundColor,
-                                            fontWeight: FontWeight.w700,
-                                          ),
                                         ),
                                       ),
                                     ),
@@ -598,9 +822,9 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 14),
 
-                            // Orta blok: Geri sayım + Gökyüzü Güneş/Hilal İlerleme Yayı
+                            // Orta blok: Geri sayım + Gökyüzü yayı
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -610,29 +834,17 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 3,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: atmosphere.accentColor
-                                              .withValues(alpha: 0.18),
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        child: Text(
-                                          '${atmosphere.label} • ${today.timeFor(nextInfo.nextPrayer)}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.labelSmall
-                                              ?.copyWith(
-                                            color: atmosphere.accentColor,
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                                      Text(
+                                        hijri.formattedTurkish(),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                          color: atmosphere.accentColor,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
-                                      const SizedBox(height: 5),
+                                      const SizedBox(height: 6),
                                       Text(
                                         heroCountdown.label,
                                         maxLines: 1,
@@ -643,20 +855,22 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                               atmosphere.mutedForegroundColor,
                                         ),
                                       ),
-                                      const SizedBox(height: 1),
+                                      const SizedBox(height: 2),
                                       FittedBox(
                                         fit: BoxFit.scaleDown,
-                                        alignment: Alignment.centerLeft,
+                                        alignment:
+                                            AlignmentDirectional.centerStart,
                                         child: Text(
                                           heroCountdown.countdown,
                                           key: const ValueKey<String>(
-                                              'vakit_hero_countdown'),
+                                            'vakit_hero_countdown',
+                                          ),
                                           style: theme.textTheme.displaySmall
                                               ?.copyWith(
                                             fontFamily: AppTheme.bodyFontFamily,
-                                            fontSize: 30,
+                                            fontSize: 36,
                                             fontWeight: FontWeight.w800,
-                                            letterSpacing: -0.6,
+                                            letterSpacing: -0.8,
                                             color: atmosphere.foregroundColor,
                                             fontFeatures:
                                                 AppTheme.tabularFigures,
@@ -666,11 +880,10 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                     ],
                                   ),
                                 ),
-                                const SizedBox(width: 8),
-                                // Canlı Güneş / Hilal Gökyüzü Yayı
+                                const SizedBox(width: 10),
                                 SizedBox(
-                                  width: 86,
-                                  height: 54,
+                                  width: 90,
+                                  height: 58,
                                   child: CustomPaint(
                                     painter: _CelestialArcPainter(
                                       progress: arcProgress,
@@ -683,84 +896,115 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 16),
 
-                            // Alt şerit: İkonlu 6 vakit cam şeridi
+                            // Alt şerit: 6 vaktin tamamı (aktif vakitte Mat Pirinç vurgusu)
                             Container(
-                              padding: const EdgeInsets.all(5),
+                              padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(14),
+                                color: Colors.black.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(16),
                               ),
                               child: Row(
                                 children: [
                                   for (final PrayerName p
                                       in PrayerName.values) ...[
                                     Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 6,
-                                          horizontal: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: p == nextInfo.nextPrayer
-                                              ? atmosphere.accentColor
-                                                  .withValues(alpha: 0.26)
-                                              : Colors.transparent,
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          border: p == nextInfo.nextPrayer
-                                              ? Border.all(
-                                                  color: atmosphere.accentColor,
-                                                  width: 1,
-                                                )
-                                              : null,
-                                        ),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(
-                                              _prayerIcon(p),
-                                              size: 13,
-                                              color: p == nextInfo.nextPrayer
-                                                  ? atmosphere.accentColor
-                                                  : atmosphere
-                                                      .mutedForegroundColor
-                                                      .withValues(alpha: 0.78),
+                                      child: Builder(
+                                        builder: (BuildContext context) {
+                                          final bool isCurrent =
+                                              p == nextInfo.currentPrayer;
+                                          final bool isNext =
+                                              p == nextInfo.nextPrayer;
+                                          return Container(
+                                            key: ValueKey<String>(
+                                              'hero_prayer_${p.name}',
                                             ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              p.turkishLabel,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: theme.textTheme.labelSmall
-                                                  ?.copyWith(
-                                                fontSize: 9.5,
-                                                color: p == nextInfo.nextPrayer
-                                                    ? atmosphere.accentColor
-                                                    : atmosphere
-                                                        .mutedForegroundColor,
-                                              ),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 7,
+                                              horizontal: 2,
                                             ),
-                                            const SizedBox(height: 1),
-                                            FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Text(
-                                                today.timeFor(p),
-                                                style: theme
-                                                    .textTheme.labelSmall
-                                                    ?.copyWith(
-                                                  fontSize: 11.5,
-                                                  fontWeight: FontWeight.w800,
-                                                  color: atmosphere
-                                                      .foregroundColor,
-                                                  fontFeatures:
-                                                      AppTheme.tabularFigures,
+                                            decoration: BoxDecoration(
+                                              color: isCurrent
+                                                  ? brassHighlight.withValues(
+                                                      alpha: 0.28,
+                                                    )
+                                                  : Colors.transparent,
+                                              borderRadius:
+                                                  BorderRadius.circular(11),
+                                              border: isCurrent
+                                                  ? Border.all(
+                                                      color: brassHighlight,
+                                                      width: 1.2,
+                                                    )
+                                                  : (isNext
+                                                      ? Border.all(
+                                                          color: atmosphere
+                                                              .foregroundColor
+                                                              .withValues(
+                                                                alpha: 0.26,
+                                                              ),
+                                                          width: 0.8,
+                                                        )
+                                                      : null),
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  _prayerIcon(p),
+                                                  size: 13,
+                                                  color: isCurrent
+                                                      ? atmosphere.accentColor
+                                                      : atmosphere
+                                                          .mutedForegroundColor
+                                                          .withValues(
+                                                            alpha: 0.82,
+                                                          ),
                                                 ),
-                                              ),
+                                                const SizedBox(height: 3),
+                                                FittedBox(
+                                                  fit: BoxFit.scaleDown,
+                                                  child: Text(
+                                                    l10n.prayerName(p),
+                                                    maxLines: 1,
+                                                    style: theme
+                                                        .textTheme.labelSmall
+                                                        ?.copyWith(
+                                                      fontSize: 9.5,
+                                                      fontWeight: isCurrent
+                                                          ? FontWeight.w800
+                                                          : FontWeight.w600,
+                                                      color: isCurrent
+                                                          ? atmosphere
+                                                              .accentColor
+                                                          : atmosphere
+                                                              .mutedForegroundColor,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 2),
+                                                FittedBox(
+                                                  fit: BoxFit.scaleDown,
+                                                  child: Text(
+                                                    today.timeFor(p),
+                                                    style: theme
+                                                        .textTheme.labelSmall
+                                                        ?.copyWith(
+                                                      fontSize: 11.5,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                      color: atmosphere
+                                                          .foregroundColor,
+                                                      fontFeatures: AppTheme
+                                                          .tabularFigures,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
+                                          );
+                                        },
                                       ),
                                     ),
                                     if (p != PrayerName.isha)
@@ -776,608 +1020,411 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
 
-              // ── BAĞLAMSAL CUMA MODU (yalnızca Cuma günü görünür) ──
+              // ── BAĞLAMSAL CUMA MODU (yalnızca Cuma) ──
               if (isFriday) ...[
-                Container(
+                const SizedBox(height: AppTheme.cardGap),
+                AppStandardCard(
                   key: const ValueKey<String>('vakit_friday_mode_strip'),
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 9,
+                    horizontal: 14,
+                    vertical: 11,
                   ),
-                  decoration: BoxDecoration(
-                    color: AppColors.accentTasbih.tint(brightness),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: AppColors.accentTasbih
-                          .foreground(brightness)
-                          .withValues(alpha: 0.42),
-                    ),
-                  ),
+                  backgroundColor: AppColors.accentTasbih.tint(brightness),
+                  borderColor: AppColors.accentTasbih
+                      .foreground(brightness)
+                      .withValues(alpha: 0.35),
+                  onTap: widget.onOpenQuran,
                   child: Row(
                     children: [
                       Icon(
-                        Icons.mosque_rounded,
-                        size: 18,
+                        Icons.mosque_outlined,
+                        size: 20,
                         color: AppColors.accentTasbih.foreground(brightness),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
-                          'Cuma Modu • Salavat: ${garden.fridaySalawatDate == todayKey ? garden.fridaySalawatCount : 0}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: scheme.onSurface,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.t('fridayMode'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: AppColors.accentTasbih
+                                    .foreground(brightness),
+                              ),
+                            ),
+                            Text(
+                              l10n.t('fridayKehfHint'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
                         ),
                       ),
-                      TextButton(
-                        onPressed: widget.onOpenQuran,
-                        style: TextButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                      const SizedBox(width: 8),
+                      Text(
+                        l10n.t('fridayOpenKehf'),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.accentTasbih.foreground(brightness),
+                          fontWeight: FontWeight.w700,
                         ),
-                        child: const Text('Kehf'),
-                      ),
-                      TextButton(
-                        onPressed: () => ref
-                            .read(goodnessGardenProvider.notifier)
-                            .incrementFridaySalawat(),
-                        style: TextButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                        ),
-                        child: const Text('+Salavat'),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 7),
               ],
 
-              // ── BLOK 2: Özgün Renkli 4 Hızlı Kısayol ──
-              Row(
-                key: const ValueKey<String>('vakit_shortcuts_row'),
-                children: [
-                  Expanded(
-                    child: _QuickShortcutChip(
-                      key: const ValueKey<String>('shortcut_kissa'),
-                      icon: Icons.auto_stories_rounded,
-                      label: l10n.t('shortcutKissa'),
-                      accent: AppColors.accentKissa,
-                      onTap: widget.onOpenKissa,
-                    ),
+              // ── BAĞLAMSAL GECE RUTİNİ (20:00 – 04:00) ──
+              if (isNightRoutineTime) ...[
+                const SizedBox(height: AppTheme.cardGap),
+                AppStandardCard(
+                  key: const ValueKey<String>('vakit_night_routine_button'),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 11,
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _QuickShortcutChip(
-                      key: const ValueKey<String>('shortcut_quran'),
-                      icon: Icons.menu_book_rounded,
-                      label: l10n.t('shortcutQuran'),
-                      accent: AppColors.accentQuran,
-                      onTap: widget.onOpenQuran,
-                    ),
+                  backgroundColor: AppColors.accentVakit.tint(brightness),
+                  borderColor: AppColors.accentVakit
+                      .foreground(brightness)
+                      .withValues(alpha: 0.25),
+                  onTap: () => _openNightRoutineSheet(l10n),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.bedtime_outlined,
+                        size: 20,
+                        color: AppColors.accentVakit.foreground(brightness),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.t('nightRoutine'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: AppColors.accentVakit
+                                    .foreground(brightness),
+                              ),
+                            ),
+                            Text(
+                              l10n.t('nightRoutineHint'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 20,
+                        color: AppColors.accentVakit.foreground(brightness),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _QuickShortcutChip(
-                      key: const ValueKey<String>('shortcut_qada'),
-                      icon: Icons.fact_check_rounded,
-                      label: l10n.t('shortcutQada'),
-                      accent: AppColors.accentDays,
-                      onTap: _openQadaSheet,
-                    ),
+                ),
+              ],
+
+              const SizedBox(height: AppTheme.sectionGap),
+
+              // ── 2. "ŞU AN NASIL HİSSEDİYORSUN?" CHIP'LERİ ──
+              AppSectionHeader(
+                key: const ValueKey<String>('vakit_mood_section'),
+                title: l10n.t('howDoYouFeel'),
+                subtitle: l10n.t('howDoYouFeelHint'),
+              ),
+              const SizedBox(height: AppTheme.cardGap),
+              if (_loadingFeed && _dailyFeed.isEmpty)
+                const AppLoadingState(compact: true)
+              else if (_feedError)
+                AppErrorRetryState(
+                  onRetry: () => _loadContent(showSpinner: true),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final Map<String, dynamic> mood in moods)
+                      AppPillChip(
+                        key: ValueKey<String>('vakit_mood_${mood['id']}'),
+                        label: RemoteSyncService.pickLocalized(
+                          mood['label'],
+                          lang.code,
+                        ),
+                        selected: _selectedMoodId == mood['id']?.toString(),
+                        onTap: () => _openMoodSheet(mood, lang, l10n),
+                      ),
+                  ],
+                ),
+
+              const SizedBox(height: AppTheme.sectionGap),
+
+              // ── 3. "GÜNÜN KISSASI" KARTI ──
+              AppSectionHeader(
+                title: l10n.t('storyOfTheDay'),
+                trailing: TextButton(
+                  onPressed: widget.onOpenKissa,
+                  child: Text(
+                    l10n.t('allStories'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _QuickShortcutChip(
-                      key: const ValueKey<String>('shortcut_monthly'),
-                      icon: Icons.calendar_month_rounded,
-                      label: l10n.t('shortcutMonthly'),
-                      accent: AppColors.accentAlarm,
-                      onTap: () =>
-                          _openMonthlySheet(upcoming, prayerState.city.name),
-                    ),
-                  ),
-                ],
+                ),
               ),
               const SizedBox(height: 8),
-
-              // ── BLOK 3: Renk Kodlu 4 Sekmeli Manevi Deste (Ayet · Hadis · Dua · İyilik Çiçeği) ──
-              TezhipFrameBox(
-                key: const ValueKey<String>('vakit_spiritual_deck'),
-                accentColor: activeDeckFg,
-                padding: const EdgeInsets.fromLTRB(11, 9, 11, 10),
+              AppStandardCard(
+                key: const ValueKey<String>('vakit_daily_kissa_card'),
+                padding: const EdgeInsets.all(18),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => KissaReaderScreen(story: storyOfDay),
+                    ),
+                  );
+                },
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        for (final (int idx, String label, ModuleAccent acc)
-                            in <(int, String, ModuleAccent)>[
-                          (0, l10n.t('deckAyet'), AppColors.accentQuran),
-                          (1, l10n.t('deckHadis'), AppColors.accentKissa),
-                          (2, l10n.t('deckDua'), AppColors.accentDays),
-                          (3, l10n.t('deckCharity'), AppColors.accentBlossom),
-                        ]) ...[
-                          Expanded(
-                            child: InkWell(
-                              key: ValueKey<String>('deck_tab_$idx'),
-                              onTap: () => setState(() => _deckIndex = idx),
-                              borderRadius: BorderRadius.circular(11),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 170),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8),
-                                decoration: BoxDecoration(
-                                  color: _deckIndex == idx
-                                      ? acc.foreground(brightness)
-                                      : acc.tint(brightness).withValues(
-                                            alpha: isDark ? 0.55 : 0.75,
-                                          ),
-                                  borderRadius: BorderRadius.circular(11),
-                                ),
-                                child: Text(
-                                  label,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: _deckIndex == idx
-                                        ? (isDark
-                                            ? AppColors.nightGround
-                                            : AppColors.ivoryCard)
-                                        : acc.foreground(brightness),
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.accentKissa.tint(brightness),
+                            borderRadius: BorderRadius.circular(
+                              AppTheme.chipRadius,
                             ),
                           ),
-                          if (idx < 3) const SizedBox(width: 5),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    if (_deckIndex < 3)
-                      _buildQuoteDeckBody(
-                        context: context,
-                        item: _pickDailyDeckItem(
-                          switch (_deckIndex) {
-                            0 => 'ayetler',
-                            1 => 'hadisler',
-                            _ => 'dualar',
-                          },
-                          now,
-                        ),
-                        categoryLabel: switch (_deckIndex) {
-                          0 => l10n.t('deckAyet'),
-                          1 => l10n.t('deckHadis'),
-                          _ => l10n.t('deckDua'),
-                        },
-                        favType: switch (_deckIndex) {
-                          0 => FavoriteItemType.ayet,
-                          1 => FavoriteItemType.hadis,
-                          _ => FavoriteItemType.soz,
-                        },
-                        accent: activeDeckAccent,
-                        langCode: lang.code,
-                      )
-                    else
-                      _buildGoodnessFlowerTab(
-                        context: context,
-                        l10n: l10n,
-                        garden: garden,
-                        doneToday: doneCharityToday,
-                      ),
-                  ],
-                ),
-              ),
-
-              // ── BLOK 4: İki Hızlı İbadet Kartı (Ezan Alarmı + Kıble & Camiler) ──
-              if (widget.onOpenAlarm != null || widget.onOpenQibla != null) ...[
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    if (widget.onOpenAlarm != null)
-                      Expanded(
-                        child: _CompanionMiniCard(
-                          icon: Icons.notifications_active_rounded,
-                          title: 'Ezan & Hatırlatıcı',
-                          subtitle: 'Gerçek ezan seçimi',
-                          accent: AppColors.accentAlarm,
-                          onTap: widget.onOpenAlarm!,
-                        ),
-                      ),
-                    if (widget.onOpenAlarm != null &&
-                        widget.onOpenQibla != null)
-                      const SizedBox(width: 8),
-                    if (widget.onOpenQibla != null)
-                      Expanded(
-                        child: _CompanionMiniCard(
-                          icon: Icons.explore_rounded,
-                          title: 'Kıble & Camiler',
-                          subtitle: 'Pusula ve harita',
-                          accent: AppColors.accentQibla,
-                          onTap: widget.onOpenQibla!,
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-
-              // ── BAĞLAMSAL GECE RUTİNİ (Yatsı sonrası) ──
-              if (isNightRoutineTime) ...[
-                const SizedBox(height: 10),
-                InkWell(
-                  key: const ValueKey<String>('vakit_night_routine_button'),
-                  onTap: _openNightRoutineSheet,
-                  borderRadius: BorderRadius.circular(14),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 11,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.accentDays.tint(brightness),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: AppColors.accentDays
-                            .foreground(brightness)
-                            .withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.bedtime_rounded,
-                          size: 19,
-                          color: AppColors.accentDays.foreground(brightness),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
                           child: Text(
-                            '${l10n.t('nightRoutine')} • Mülk Suresi, 33\'lü Tesbihat & Uyku Duası',
+                            storyOfDay.classification,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: scheme.onSurface,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color:
+                                  AppColors.accentKissa.foreground(brightness),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 18,
-                          color: AppColors.accentDays.foreground(brightness),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${storyOfDay.readMinutes} ${l10n.t('minuteReadSuffix')}',
+                            textAlign: TextAlign.end,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall,
+                          ),
                         ),
                       ],
                     ),
+                    const SizedBox(height: 12),
+                    Text(
+                      storyOfDay.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      storyOfDay.body,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            storyOfDay.sourceRef,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: isDark
+                                  ? AppColors.darkAccent
+                                  : AppColors.aegeanPetrol,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        FilledButton(
+                          key: const ValueKey<String>('vakit_read_kissa_btn'),
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    KissaReaderScreen(story: storyOfDay),
+                              ),
+                            );
+                          },
+                          style: FilledButton.styleFrom(
+                            backgroundColor: isDark
+                                ? AppColors.aegeanPetrolDark
+                                : AppColors.lapisPrimary,
+                            foregroundColor: isDark
+                                ? AppColors.darkInkText
+                                : AppColors.cardSurface,
+                            minimumSize: const Size(0, 48),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
+                          ),
+                          child: Text(
+                            l10n.t('storyOfTheDayCta'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: AppTheme.sectionGap),
+
+              // ── 4. "İYİLİK BAHÇESİ" ÖZET KARTI ──
+              AppSectionHeader(
+                title: l10n.goodnessGardenTitle(displayName),
+                trailing: TextButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const GoodnessGardenScreen(),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    l10n.t('openGarden'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(height: 8),
+              AppStandardCard(
+                key: const ValueKey<String>('vakit_goodness_card'),
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 78,
+                          height: 78,
+                          child: GoodnessFlowerWidget(
+                            stage: garden.currentStage,
+                            petalsFilled: garden.petalsInCurrentCycle,
+                            size: 74,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                doneCharityToday
+                                    ? l10n.t('charityDoneToday')
+                                    : l10n.t('charityQuestion'),
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${l10n.t('totalDeedsLabel')}: ${garden.totalDeeds}',
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: isDark
+                                      ? AppColors.darkAccent
+                                      : AppColors.aegeanPetrol,
+                                  fontFeatures: AppTheme.tabularFigures,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton.icon(
+                            key: const ValueKey<String>(
+                              'charity_confirm_button',
+                            ),
+                            onPressed: doneCharityToday
+                                ? null
+                                : () => ref
+                                    .read(goodnessGardenProvider.notifier)
+                                    .markTodayDone(),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: isDark
+                                  ? AppColors.aegeanPetrolDark
+                                  : AppColors.aegeanPetrol,
+                              foregroundColor: AppColors.cardSurface,
+                            ),
+                            icon: Icon(
+                              doneCharityToday
+                                  ? Icons.check_circle_rounded
+                                  : Icons.volunteer_activism_outlined,
+                              size: 18,
+                            ),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                doneCharityToday
+                                    ? l10n.t('saved')
+                                    : l10n.t('charityConfirm'),
+                                maxLines: 1,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        OutlinedButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const GoodnessGardenScreen(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            l10n.t('openGarden'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         );
       },
     );
   }
-
-  ({String label, String countdown}) _buildCountdown({
-    required DateTime now,
-    required DailyPrayerTimes today,
-    required DailyPrayerTimes? tomorrow,
-    required NextPrayerInfo nextInfo,
-    required bool isRamadan,
-    required AppL10n l10n,
-  }) {
-    if (isRamadan) {
-      final DateTime maghrib = today.dateTimeFor(PrayerName.maghrib);
-      final DateTime fajrToday = today.dateTimeFor(PrayerName.fajr);
-      if (now.isBefore(fajrToday)) {
-        return (
-          label: l10n.t('sahurCountdown'),
-          countdown: _fmtDuration(fajrToday.difference(now)),
-        );
-      }
-      if (now.isBefore(maghrib)) {
-        return (
-          label: l10n.t('iftarCountdown'),
-          countdown: _fmtDuration(maghrib.difference(now)),
-        );
-      }
-      final DateTime? fajrTomorrow = tomorrow?.dateTimeFor(PrayerName.fajr);
-      if (fajrTomorrow != null) {
-        return (
-          label: l10n.t('sahurCountdown'),
-          countdown: _fmtDuration(fajrTomorrow.difference(now)),
-        );
-      }
-    }
-    return (
-      label: '${nextInfo.nextPrayer.turkishLabel} • ${l10n.t('nextPrayer')}',
-      countdown: nextInfo.formattedRemaining,
-    );
-  }
-
-  String _fmtDuration(Duration d) {
-    final Duration safe = d.isNegative ? Duration.zero : d;
-    final int h = safe.inHours;
-    final int m = safe.inMinutes.remainder(60);
-    final int s = safe.inSeconds.remainder(60);
-    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-  }
-
-  Widget _buildQuoteDeckBody({
-    required BuildContext context,
-    required Map<String, dynamic> item,
-    required String categoryLabel,
-    required FavoriteItemType favType,
-    required ModuleAccent accent,
-    required String langCode,
-  }) {
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final Color accentFg = accent.foreground(brightness);
-    final Color accentTint = accent.tint(brightness);
-    final String id = (item['id'] ?? 'deck_item').toString();
-    final String arabic = (item['arabic'] ?? '').toString();
-    final String title = (item['title'] ?? categoryLabel).toString();
-    final String body = RemoteSyncService.pickLocalized(item['body'], langCode);
-    final String sourceRef = (item['source_ref'] ?? '').toString();
-    final bool isFav =
-        ref.watch(favoritesControllerProvider).contains(id, favType);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (arabic.isNotEmpty) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: accentTint.withValues(alpha: 0.45),
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Text(
-              arabic,
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: AppTheme.arabicFontFamily,
-                fontSize: 19.5,
-                height: 1.48,
-                color: accentFg,
-              ),
-            ),
-          ),
-          const SizedBox(height: 5),
-        ],
-        Text(
-          body,
-          textAlign: TextAlign.center,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontFamily: AppTheme.displayFontFamily,
-            fontSize: 15.5,
-            height: 1.48,
-          ),
-        ),
-        const SizedBox(height: 5),
-        Text(
-          sourceRef,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.labelSmall?.copyWith(color: accentFg),
-        ),
-        const SizedBox(height: 6),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 6,
-          children: [
-            _SmallDeckAction(
-              icon: Icons.copy_rounded,
-              label: 'Kopyala',
-              accentFg: accentFg,
-              accentTint: accentTint,
-              onTap: () async {
-                await ref.read(contentShareServiceProvider).copyText(
-                      '$arabic\n$body\n$sourceRef',
-                    );
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(content: Text('Panoya kopyalandı')),
-                  );
-              },
-            ),
-            _SmallDeckAction(
-              icon: isFav
-                  ? Icons.bookmark_rounded
-                  : Icons.bookmark_outline_rounded,
-              label: isFav ? 'Kayıtlı' : 'Kaydet',
-              accentFg: accentFg,
-              accentTint: accentTint,
-              onTap: () => ref
-                  .read(favoritesControllerProvider.notifier)
-                  .toggleFavorite(
-                    itemId: id,
-                    itemType: favType,
-                    title: title,
-                    body: body,
-                    sourceRef: sourceRef,
-                  ),
-            ),
-            _SmallDeckAction(
-              key: const ValueKey<String>('deck_open_png_studio'),
-              icon: Icons.image_outlined,
-              label: 'Kart',
-              accentFg: accentFg,
-              accentTint: accentTint,
-              onTap: () => ShareCardStudioSheet.open(
-                context,
-                categoryLabel: categoryLabel,
-                title: title,
-                body: body,
-                sourceRef: sourceRef,
-                arabicText: arabic,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildGoodnessFlowerTab({
-    required BuildContext context,
-    required AppL10n l10n,
-    required GoodnessGardenState garden,
-    required bool doneToday,
-  }) {
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final Color blossomFg = AppColors.accentBlossom.foreground(brightness);
-    final Color blossomTint = AppColors.accentBlossom.tint(brightness);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            GoodnessFlowerWidget(
-              stage: garden.currentStage,
-              size: 74,
-              petalsFilled: garden.petalsInCurrentCycle,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    doneToday
-                        ? l10n.t('charityDoneToday')
-                        : l10n.t('charityQuestion'),
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontFamily: AppTheme.displayFontFamily,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${garden.currentStage.label} • ${garden.petalsInCurrentCycle}/4 yaprak • ${garden.bloomedFlowersCount} çiçek',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: blossomFg,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      if (!doneToday)
-                        FilledButton.tonal(
-                          key: const ValueKey<String>('charity_confirm_button'),
-                          onPressed: () => ref
-                              .read(goodnessGardenProvider.notifier)
-                              .markTodayDone(note: 'Bugün bir iyilik yaptım'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: blossomFg,
-                            foregroundColor: AppColors.ivoryCard,
-                            minimumSize: const Size(100, 36),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 4,
-                            ),
-                          ),
-                          child: Text(l10n.t('charityConfirm')),
-                        ),
-                      OutlinedButton.icon(
-                        onPressed: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const GoodnessGardenScreen(),
-                          ),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: blossomFg,
-                          side: BorderSide(
-                            color: blossomFg.withValues(alpha: 0.4),
-                          ),
-                          minimumSize: const Size(86, 36),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                        ),
-                        icon: const Icon(Icons.local_florist_rounded, size: 15),
-                        label: const Text('Bahçem'),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        if (!doneToday) ...[
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-            decoration: BoxDecoration(
-              color: blossomTint.withValues(alpha: 0.55),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              children: [
-                for (final String quick in kQuickGoodnessDeeds.take(3))
-                  InkWell(
-                    onTap: () => ref
-                        .read(goodnessGardenProvider.notifier)
-                        .markTodayDone(note: quick),
-                    borderRadius: BorderRadius.circular(99),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(99),
-                        border: Border.all(
-                          color: blossomFg.withValues(alpha: 0.28),
-                        ),
-                      ),
-                      child: Text(
-                        '+ $quick',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: blossomFg,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
 
-/// Vakitler arası gökyüzü güneş/hilal ilerleme yayı çizicisi.
+/// Hero kart içindeki Güneş / Hilal ilerleme yayı.
 class _CelestialArcPainter extends CustomPainter {
   const _CelestialArcPainter({
     required this.progress,
@@ -1393,74 +1440,56 @@ class _CelestialArcPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double w = size.width;
-    final double h = size.height;
-    final double baseY = h * 0.82;
-    final double r = math.min(w * 0.42, h * 0.66);
-    final Offset center = Offset(w * 0.5, baseY);
-
-    // Ufuk çizgisi
-    canvas.drawLine(
-      Offset(w * 0.08, baseY),
-      Offset(w * 0.92, baseY),
-      Paint()
-        ..color = trackColor
-        ..strokeWidth = 1.0
-        ..strokeCap = StrokeCap.round,
-    );
-
-    // Arka yay
+    final double r = math.min(size.width * 0.44, size.height * 0.80);
+    final Offset center = Offset(size.width / 2, size.height - 6);
     final Rect arcRect = Rect.fromCircle(center: center, radius: r);
-    canvas.drawArc(
-      arcRect,
-      math.pi,
-      math.pi,
-      false,
-      Paint()
-        ..color = trackColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2
-        ..strokeCap = StrokeCap.round,
+
+    final Paint horizon = Paint()
+      ..color = trackColor.withValues(alpha: 0.45)
+      ..strokeWidth = 1.0;
+    canvas.drawLine(
+      Offset(center.dx - r - 6, center.dy),
+      Offset(center.dx + r + 6, center.dy),
+      horizon,
     );
 
-    // İlerleyen altın yay
-    canvas.drawArc(
-      arcRect,
-      math.pi,
-      math.pi * progress,
-      false,
-      Paint()
-        ..color = arcColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.8
-        ..strokeCap = StrokeCap.round,
-    );
+    final Paint track = Paint()
+      ..color = trackColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(arcRect, math.pi, math.pi, false, track);
 
-    // Güneş / Hilal konumu
+    final Paint active = Paint()
+      ..color = arcColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(arcRect, math.pi, math.pi * progress, false, active);
+
     final double angle = math.pi + math.pi * progress;
     final Offset orb = Offset(
       center.dx + math.cos(angle) * r,
       center.dy + math.sin(angle) * r,
     );
 
-    // Yumuşak hale
     canvas.drawCircle(
       orb,
       11,
-      Paint()..color = arcColor.withValues(alpha: 0.25),
+      Paint()..color = arcColor.withValues(alpha: 0.24),
     );
     canvas.drawCircle(orb, 6.0, Paint()..color = arcColor);
     if (isNight) {
       canvas.drawCircle(
         Offset(orb.dx + 2.4, orb.dy - 1.2),
         4.6,
-        Paint()..color = const Color(0xFF163C40),
+        Paint()..color = AppColors.lapisPrimary,
       );
     } else {
       canvas.drawCircle(
         orb,
         2.5,
-        Paint()..color = Colors.white.withValues(alpha: 0.85),
+        Paint()..color = Colors.white.withValues(alpha: 0.90),
       );
     }
   }
@@ -1472,202 +1501,19 @@ class _CelestialArcPainter extends CustomPainter {
       oldDelegate.arcColor != arcColor;
 }
 
-class _QuickShortcutChip extends StatelessWidget {
-  const _QuickShortcutChip({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.accent,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final ModuleAccent accent;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
-    final Brightness brightness = theme.brightness;
-    final Color fg = accent.foreground(brightness);
-    final Color tint = accent.tint(brightness);
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
-        decoration: BoxDecoration(
-          color: scheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: fg.withValues(alpha: 0.22)),
-          boxShadow: AppShadows.softCard(brightness),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: tint,
-                borderRadius: BorderRadius.circular(9),
-              ),
-              child: Icon(icon, size: 17, color: fg),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: scheme.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CompanionMiniCard extends StatelessWidget {
-  const _CompanionMiniCard({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.accent,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final ModuleAccent accent;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final Color fg = accent.foreground(brightness);
-    final Color tint = accent.tint(brightness);
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
-        decoration: BoxDecoration(
-          color: tint.withValues(alpha: 0.65),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: fg.withValues(alpha: 0.24)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(icon, size: 18, color: fg),
-            ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: fg,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SmallDeckAction extends StatelessWidget {
-  const _SmallDeckAction({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.accentFg,
-    required this.accentTint,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color accentFg;
-  final Color accentTint;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-        decoration: BoxDecoration(
-          color: accentTint,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 15, color: accentFg),
-            const SizedBox(width: 5),
-            Text(
-              label,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: accentFg,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Tek dokunuşluk Sükûnet Modu — Yalnızca saat, sıradaki vakit ve huzurlu odak alanı (reklamsız).
+/// Tek dokunuşluk Sükûnet Modu — Reklamsız, dingin odak ekranı.
 class _SukunetModeScreen extends StatelessWidget {
   const _SukunetModeScreen({
     required this.today,
     required this.nextInfo,
     required this.cityName,
+    required this.l10n,
   });
 
   final DailyPrayerTimes today;
   final NextPrayerInfo nextInfo;
   final String cityName;
+  final AppL10n l10n;
 
   @override
   Widget build(BuildContext context) {
@@ -1677,46 +1523,48 @@ class _SukunetModeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: AppColors.nightGround,
         foregroundColor: AppColors.darkInkText,
-        title: const Text('Sükûnet Modu'),
+        title: Text(l10n.t('sukunetModeTitle')),
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                cityName,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: AppColors.matteBrassDark,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  cityName,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: AppColors.matteBrassDark,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                nextInfo.nextPrayer.turkishLabel,
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: AppColors.darkInkText,
+                const SizedBox(height: 10),
+                Text(
+                  l10n.prayerName(nextInfo.nextPrayer),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: AppColors.darkInkText,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                nextInfo.formattedRemaining,
-                style: theme.textTheme.displaySmall?.copyWith(
-                  fontSize: 48,
-                  fontFamily: AppTheme.bodyFontFamily,
-                  color: AppColors.darkInkText,
-                  fontFeatures: AppTheme.tabularFigures,
+                const SizedBox(height: 8),
+                Text(
+                  nextInfo.formattedRemaining,
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    fontSize: 48,
+                    fontFamily: AppTheme.bodyFontFamily,
+                    color: AppColors.darkInkText,
+                    fontFeatures: AppTheme.tabularFigures,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Vakit saati: ${today.timeFor(nextInfo.nextPrayer)}',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.darkMutedText,
-                  fontFeatures: AppTheme.tabularFigures,
+                const SizedBox(height: 12),
+                Text(
+                  '${l10n.t('prayerTimeAt')}: ${today.timeFor(nextInfo.nextPrayer)}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.darkMutedText,
+                    fontFeatures: AppTheme.tabularFigures,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

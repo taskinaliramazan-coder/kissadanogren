@@ -9,28 +9,25 @@ import '../../core/time/clock_provider.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/custom_icons.dart';
 import '../../core/widgets/persistent_mini_player.dart';
-import '../alarm/alarm_hub_screen.dart';
-import '../calendar_leaf/tear_off_calendar_card.dart';
+import '../explore/explore_hub_screen.dart';
 import '../favorites/favorites_screen.dart';
 import '../games/games_hub_screen.dart';
 import '../home_vakit/home_vakit_screen.dart';
-import '../kissa/kissa_library_screen.dart';
-import '../mosques/nearby_mosques_view.dart';
 import '../prayer_times/prayer_times_models.dart';
 import '../prayer_times/prayer_times_provider.dart';
-import '../qibla/qibla_compass_view.dart';
 import '../religious_days/religious_days_screen.dart';
 import '../settings/settings_screen.dart';
-import '../surahs/surah_list_screen.dart';
 import '../tasbih/tasbih_hub_screen.dart';
+import 'worship_hub_screen.dart';
 
-/// Aktif alt sekme indeksini tutan Riverpod Notifier (6 kesin sekme: 0..5).
+/// Aktif alt sekme indeksini tutan Riverpod Notifier (4 kesin sekme: 0..3).
+/// 0: Vakit · 1: Keşfet · 2: Öğren & Oyna · 3: İbadet
 class SelectedTabNotifier extends Notifier<int> {
   @override
   int build() => 0;
 
   void select(int index) {
-    state = index.clamp(0, 5);
+    state = index.clamp(0, 3);
   }
 }
 
@@ -38,25 +35,10 @@ final selectedTabProvider = NotifierProvider<SelectedTabNotifier, int>(
   SelectedTabNotifier.new,
 );
 
-/// Üst ikili geçiş hapı durumu (null = alt sekme aktif, 0 = Kur'an, 1 = Kıssa).
-class TopOverlayModeNotifier extends Notifier<int?> {
-  @override
-  int? build() => null;
-
-  void openQuran() => state = 0;
-  void openKissa() => state = 1;
-  void clear() => state = null;
-}
-
-final topOverlayModeProvider = NotifierProvider<TopOverlayModeNotifier, int?>(
-  TopOverlayModeNotifier.new,
-);
-
-/// Kıssadan Öğren — Zenginleştirilmiş ve Nizami Navigasyon İskeleti:
-/// - Üst Başlık: Zarif çerçeveli marka sembolü, Fraunces marka adı, vakte duyarlı canlı selamlama,
-///   sağda renkli yumuşak ikon rozetleriyle Favoriler ve Ayarlar.
-/// - Üst Hızlı Kartlar: Zümrüt tonlu `Kur'an` ve Safran-Amber tonlu `Kıssa` seçici.
-/// - Yüzen Çoklu-Vurgu Alt Menü: Her sekmenin kendi uyumlu mücevher-pastel renginde aktif kapsülü.
+/// Kıssadan Öğren — Faz 1: 4 Sekmeli `IndexedStack` Navigasyon İskeleti.
+/// - Üstteki eski sabit "Kur'an | Kıssa" barı kaldırılmıştır.
+/// - AppBar sağ üstte yalnızca `Favoriler` ve `Ayarlar` (dişli çark ikonu) bulunur.
+/// - Alt menü 4 sekmeden oluşur: `Vakit`, `Keşfet`, `Öğren & Oyna`, `İbadet`.
 class MainShell extends ConsumerStatefulWidget {
   const MainShell({super.key});
 
@@ -87,6 +69,22 @@ class _MainShellState extends ConsumerState<MainShell> {
     return null;
   }
 
+  void _openExploreSubTab(int subTabIndex) {
+    ref.read(exploreSubTabProvider.notifier).select(subTabIndex);
+    ref.read(selectedTabProvider.notifier).select(1);
+  }
+
+  void _openTasbihPage(AppL10n l10n) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(l10n.t('worshipTasbihTitle'))),
+          body: const SafeArea(child: TasbihHubScreen()),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen<NotificationCenterState>(
@@ -94,7 +92,6 @@ class _MainShellState extends ConsumerState<MainShell> {
       (_, _) {},
     );
     final int currentIndex = ref.watch(selectedTabProvider);
-    final int? topOverlay = ref.watch(topOverlayModeProvider);
     final AppLanguage lang = ref.watch(appLanguageProvider);
     final AppL10n l10n = AppL10n(lang);
     final String displayName = ref.watch(userDisplayNameProvider);
@@ -119,71 +116,28 @@ class _MainShellState extends ConsumerState<MainShell> {
 
     final ThemeData theme = Theme.of(context);
     final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
     final Color favFg = AppColors.accentKissa.foreground(brightness);
     final Color favBg = AppColors.accentKissa.tint(brightness);
     final Color setFg = AppColors.accentVakit.foreground(brightness);
     final Color setBg = AppColors.accentVakit.tint(brightness);
 
-    final List<Widget> bottomPages = <Widget>[
-      HomeVakitScreen(
-        key: const ValueKey<String>('tab_vakit'),
-        onOpenKissa: () => ref.read(topOverlayModeProvider.notifier).openKissa(),
-        onOpenQuran: () => ref.read(topOverlayModeProvider.notifier).openQuran(),
-        onOpenTasbih: () {
-          ref.read(topOverlayModeProvider.notifier).clear();
-          ref.read(selectedTabProvider.notifier).select(5);
-        },
-        onOpenAlarm: () {
-          ref.read(topOverlayModeProvider.notifier).clear();
-          ref.read(selectedTabProvider.notifier).select(1);
-        },
-        onOpenQibla: () {
-          ref.read(topOverlayModeProvider.notifier).clear();
-          ref.read(selectedTabProvider.notifier).select(4);
-        },
-      ),
-      const AlarmHubScreen(key: ValueKey<String>('tab_alarm')),
-      _DaysHubTab(
-        key: const ValueKey<String>('tab_days'),
-        todayPrayer: todayPrayer,
-        cityName: prayerState.city.name,
-      ),
-      const GamesHubScreen(key: ValueKey<String>('tab_games')),
-      const _QiblaHubTab(key: ValueKey<String>('tab_qibla')),
-      const TasbihHubScreen(
-        key: ValueKey<String>('tab_tasbih'),
-      ),
-    ];
-
-    Widget activeBody;
-    if (topOverlay == 0) {
-      activeBody = const SurahListScreen(
-        key: ValueKey<String>('top_screen_quran'),
-      );
-    } else if (topOverlay == 1) {
-      activeBody = const KissaLibraryScreen(
-        key: ValueKey<String>('top_screen_kissa'),
-      );
-    } else {
-      activeBody = bottomPages[currentIndex];
-    }
-
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 58,
-        titleSpacing: 14,
+        toolbarHeight: 60,
+        titleSpacing: AppTheme.pageHorizontalPadding,
         title: Row(
           children: [
             Container(
               width: 38,
               height: 38,
               decoration: BoxDecoration(
-                color: AppColors.accentVakit.tint(brightness),
+                color: isDark
+                    ? AppColors.darkSoftSurface
+                    : AppColors.lightSoftSurface,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppColors.accentVakit
-                      .foreground(brightness)
-                      .withValues(alpha: 0.20),
+                  color: isDark ? AppColors.darkLine : AppColors.lightLine,
                 ),
               ),
               alignment: Alignment.center,
@@ -199,10 +153,10 @@ class _MainShellState extends ConsumerState<MainShell> {
                     l10n.t('appName'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontFamily: AppTheme.displayFontFamily,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontSize: 17.5,
                       fontWeight: FontWeight.w700,
-                      height: 1.12,
+                      height: 1.15,
                     ),
                   ),
                   const SizedBox(height: 1),
@@ -212,7 +166,9 @@ class _MainShellState extends ConsumerState<MainShell> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: AppColors.accentAlarm.foreground(brightness),
+                      color: isDark
+                          ? AppColors.darkAccent
+                          : AppColors.aegeanPetrol,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -222,10 +178,10 @@ class _MainShellState extends ConsumerState<MainShell> {
           ],
         ),
         actions: <Widget>[
-          _HeaderAccentAction(
+          _HeaderIconAction(
             key: const ValueKey<String>('quick_action_favorites'),
             tooltip: l10n.t('favoritesTitle'),
-            icon: Icons.bookmark_rounded,
+            iconType: KoIconType.favorites,
             foreground: favFg,
             background: favBg,
             onTap: () {
@@ -236,11 +192,11 @@ class _MainShellState extends ConsumerState<MainShell> {
               );
             },
           ),
-          const SizedBox(width: 6),
-          _HeaderAccentAction(
+          const SizedBox(width: 8),
+          _HeaderIconAction(
             key: const ValueKey<String>('quick_action_settings'),
             tooltip: l10n.t('settingsTitle'),
-            icon: Icons.tune_rounded,
+            iconType: KoIconType.settings,
             foreground: setFg,
             background: setBg,
             onTap: () {
@@ -251,61 +207,36 @@ class _MainShellState extends ConsumerState<MainShell> {
               );
             },
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppTheme.pageHorizontalPadding),
         ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _TopQuickPill(
-                    key: const ValueKey<String>('top_pill_quran'),
-                    icon: KoIconType.quran,
-                    label: l10n.t('pillQuran'),
-                    accent: AppColors.accentQuran,
-                    active: topOverlay == 0,
-                    onTap: () {
-                      if (topOverlay == 0) {
-                        ref.read(topOverlayModeProvider.notifier).clear();
-                      } else {
-                        ref.read(topOverlayModeProvider.notifier).openQuran();
-                      }
-                    },
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _TopQuickPill(
-                    key: const ValueKey<String>('top_pill_kissa'),
-                    icon: KoIconType.kissa,
-                    label: l10n.t('pillKissa'),
-                    accent: AppColors.accentKissa,
-                    active: topOverlay == 1,
-                    onTap: () {
-                      if (topOverlay == 1) {
-                        ref.read(topOverlayModeProvider.notifier).clear();
-                      } else {
-                        ref.read(topOverlayModeProvider.notifier).openKissa();
-                      }
-                    },
-                  ),
-                ),
-              ],
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: IndexedStack(
+          key: const ValueKey<String>('main_indexed_stack'),
+          index: currentIndex,
+          children: <Widget>[
+            HomeVakitScreen(
+              key: const ValueKey<String>('tab_vakit'),
+              onOpenKissa: () => _openExploreSubTab(0),
+              onOpenQuran: () => _openExploreSubTab(1),
+              onOpenReflection: () => _openExploreSubTab(2),
+              onOpenTasbih: () => _openTasbihPage(l10n),
             ),
-          ),
+            const ExploreHubScreen(key: ValueKey<String>('tab_explore')),
+            const GamesHubScreen(key: ValueKey<String>('tab_games')),
+            const WorshipHubScreen(key: ValueKey<String>('tab_worship')),
+          ],
         ),
       ),
-      body: activeBody,
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const PersistentMiniPlayer(),
-          _SeljukBottomNavBar(
+          _IznikBottomNavBar(
             key: const ValueKey<String>('main_bottom_nav'),
             currentIndex: currentIndex,
-            hasTopOverlay: topOverlay != null,
             items: <({KoIconType icon, String label, ModuleAccent accent})>[
               (
                 icon: KoIconType.vakit,
@@ -313,33 +244,22 @@ class _MainShellState extends ConsumerState<MainShell> {
                 accent: AppColors.accentVakit,
               ),
               (
-                icon: KoIconType.alarm,
-                label: l10n.t('tabAlarm'),
-                accent: AppColors.accentAlarm,
+                icon: KoIconType.explore,
+                label: l10n.t('tabExplore'),
+                accent: AppColors.accentQuran,
               ),
               (
-                icon: KoIconType.days,
-                label: l10n.t('tabDays'),
-                accent: AppColors.accentDays,
-              ),
-              (
-                icon: KoIconType.games,
-                label: l10n.t('tabGames'),
+                icon: KoIconType.learnPlay,
+                label: l10n.t('tabLearnPlay'),
                 accent: AppColors.accentGames,
               ),
               (
-                icon: KoIconType.qibla,
-                label: l10n.t('tabQibla'),
+                icon: KoIconType.worship,
+                label: l10n.t('tabWorship'),
                 accent: AppColors.accentQibla,
-              ),
-              (
-                icon: KoIconType.tasbih,
-                label: l10n.t('tabTasbih'),
-                accent: AppColors.accentTasbih,
               ),
             ],
             onTap: (int index) {
-              ref.read(topOverlayModeProvider.notifier).clear();
               ref.read(selectedTabProvider.notifier).select(index);
             },
           ),
@@ -349,18 +269,18 @@ class _MainShellState extends ConsumerState<MainShell> {
   }
 }
 
-class _HeaderAccentAction extends StatelessWidget {
-  const _HeaderAccentAction({
+class _HeaderIconAction extends StatelessWidget {
+  const _HeaderIconAction({
     super.key,
     required this.tooltip,
-    required this.icon,
+    required this.iconType,
     required this.foreground,
     required this.background,
     required this.onTap,
   });
 
   final String tooltip;
-  final IconData icon;
+  final KoIconType iconType;
   final Color foreground;
   final Color background;
   final VoidCallback onTap;
@@ -372,19 +292,25 @@ class _HeaderAccentAction extends StatelessWidget {
       child: Material(
         color: background,
         borderRadius: BorderRadius.circular(12),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Container(
-            width: 38,
-            height: 38,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: foreground.withValues(alpha: 0.22),
+                color: foreground.withValues(alpha: 0.20),
               ),
             ),
-            child: Icon(icon, size: 19, color: foreground),
+            alignment: Alignment.center,
+            child: KoCustomIcon(
+              type: iconType,
+              size: 20,
+              color: foreground,
+            ),
           ),
         ),
       ),
@@ -392,19 +318,16 @@ class _HeaderAccentAction extends StatelessWidget {
   }
 }
 
-/// Yüzen çoklu-vurgulu alt menü — her sekmenin kendi uyumlu mücevher-pastel kapsülü,
-/// yumuşak katmanlı gölge ve 360px + 1.30x yazı boyutunda sıfır taşma garantisi.
-class _SeljukBottomNavBar extends StatelessWidget {
-  const _SeljukBottomNavBar({
+/// 4 sekmeli, RTL ve büyük sistem yazı boyutuna (1.30x / DE) dayanıklı alt navigasyon barı.
+class _IznikBottomNavBar extends StatelessWidget {
+  const _IznikBottomNavBar({
     super.key,
     required this.currentIndex,
-    required this.hasTopOverlay,
     required this.items,
     required this.onTap,
   });
 
   final int currentIndex;
-  final bool hasTopOverlay;
   final List<({KoIconType icon, String label, ModuleAccent accent})> items;
   final ValueChanged<int> onTap;
 
@@ -413,82 +336,96 @@ class _SeljukBottomNavBar extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
     final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 10),
         child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          height: 66,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
+            color: isDark ? AppColors.nightCard : AppColors.cardSurface,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: scheme.outline, width: 1),
+            border: Border.all(
+              color: isDark ? AppColors.darkLine : AppColors.lightLine,
+              width: 1,
+            ),
             boxShadow: AppShadows.floatingNav(brightness),
           ),
           child: Row(
             children: List<Widget>.generate(items.length, (int i) {
               final ({KoIconType icon, String label, ModuleAccent accent}) item =
                   items[i];
-              final bool active = !hasTopOverlay && currentIndex == i;
-              final Color accentFg = item.accent.foreground(brightness);
-              final Color accentBg = item.accent.tint(brightness);
+              final bool active = currentIndex == i;
+              final Color activeBg = isDark
+                  ? AppColors.darkSoftSurface
+                  : item.accent.tint(brightness);
+              final Color activeFg = isDark
+                  ? AppColors.darkAccent
+                  : item.accent.foreground(brightness);
 
               return Expanded(
-                child: InkWell(
-                  key: ValueKey<String>('bottom_nav_item_$i'),
-                  onTap: () => onTap(i),
+                child: Material(
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(16),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    curve: Curves.easeOutCubic,
-                    margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 2,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: active ? accentBg : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: active
-                            ? accentFg.withValues(alpha: 0.28)
-                            : Colors.transparent,
-                        width: 1,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: ValueKey<String>('bottom_nav_item_$i'),
+                    onTap: () => onTap(i),
+                    borderRadius: BorderRadius.circular(16),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 5,
                       ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        KoCustomIcon(
-                          type: item.icon,
-                          size: 20,
-                          active: active,
+                      decoration: BoxDecoration(
+                        color: active ? activeBg : Colors.transparent,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
                           color: active
-                              ? accentFg
-                              : scheme.onSurfaceVariant.withValues(alpha: 0.85),
+                              ? activeFg.withValues(alpha: 0.24)
+                              : Colors.transparent,
+                          width: 1,
                         ),
-                        const SizedBox(height: 3),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 1),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              item.label,
-                              maxLines: 1,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                fontSize: 10.5,
-                                fontWeight:
-                                    active ? FontWeight.w800 : FontWeight.w600,
-                                color: active
-                                    ? accentFg
-                                    : scheme.onSurfaceVariant,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          KoCustomIcon(
+                            type: item.icon,
+                            size: 21,
+                            active: active,
+                            color: active
+                                ? activeFg
+                                : scheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(height: 3),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                item.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  fontSize: 11,
+                                  fontWeight: active
+                                      ? FontWeight.w700
+                                      : FontWeight.w600,
+                                  color: active
+                                      ? activeFg
+                                      : scheme.onSurfaceVariant,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -497,203 +434,6 @@ class _SeljukBottomNavBar extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _TopQuickPill extends StatelessWidget {
-  const _TopQuickPill({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.accent,
-    required this.active,
-    required this.onTap,
-  });
-
-  final KoIconType icon;
-  final String label;
-  final ModuleAccent accent;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final bool isDark = brightness == Brightness.dark;
-    final Color fg = accent.foreground(brightness);
-    final Color tint = accent.tint(brightness);
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            color: active ? fg : tint,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: active ? fg : fg.withValues(alpha: isDark ? 0.35 : 0.24),
-              width: active ? 1.2 : 1,
-            ),
-            boxShadow: active ? AppShadows.softCard(brightness) : null,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 26,
-                height: 26,
-                decoration: BoxDecoration(
-                  color: active
-                      ? Colors.white.withValues(alpha: 0.18)
-                      : fg.withValues(alpha: 0.13),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                alignment: Alignment.center,
-                child: KoCustomIcon(
-                  type: icon,
-                  size: 16,
-                  active: false,
-                  color: active
-                      ? (isDark ? AppColors.nightGround : AppColors.ivoryCard)
-                      : fg,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: active
-                        ? (isDark ? AppColors.nightGround : AppColors.ivoryCard)
-                        : fg,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DaysHubTab extends StatefulWidget {
-  const _DaysHubTab({
-    super.key,
-    required this.todayPrayer,
-    required this.cityName,
-  });
-
-  final DailyPrayerTimes? todayPrayer;
-  final String cityName;
-
-  @override
-  State<_DaysHubTab> createState() => _DaysHubTabState();
-}
-
-class _DaysHubTabState extends State<_DaysHubTab> {
-  int _section = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
-          child: SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<int>(
-              showSelectedIcon: false,
-              segments: const <ButtonSegment<int>>[
-                ButtonSegment<int>(
-                  value: 0,
-                  label: Text('Yaprak Takvim',
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-                ButtonSegment<int>(
-                  value: 1,
-                  label: Text('Dini Günler',
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-              ],
-              selected: <int>{_section},
-              onSelectionChanged: (Set<int> s) =>
-                  setState(() => _section = s.first),
-            ),
-          ),
-        ),
-        Expanded(
-          child: _section == 0
-              ? ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                  children: [
-                    TearOffCalendarCard(
-                      todayPrayer: widget.todayPrayer,
-                      cityName: widget.cityName,
-                    ),
-                  ],
-                )
-              : const ReligiousDaysScreen(embedded: true),
-        ),
-      ],
-    );
-  }
-}
-
-class _QiblaHubTab extends StatefulWidget {
-  const _QiblaHubTab({super.key});
-
-  @override
-  State<_QiblaHubTab> createState() => _QiblaHubTabState();
-}
-
-class _QiblaHubTabState extends State<_QiblaHubTab> {
-  int _section = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
-          child: SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<int>(
-              showSelectedIcon: false,
-              segments: const <ButtonSegment<int>>[
-                ButtonSegment<int>(
-                  value: 0,
-                  label: Text('Kıble Pusulası',
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-                ButtonSegment<int>(
-                  value: 1,
-                  label: Text('Yakın Camiler',
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-              ],
-              selected: <int>{_section},
-              onSelectionChanged: (Set<int> s) =>
-                  setState(() => _section = s.first),
-            ),
-          ),
-        ),
-        Expanded(
-          child: _section == 0
-              ? const QiblaCompassView()
-              : const NearbyMosquesView(),
-        ),
-      ],
     );
   }
 }

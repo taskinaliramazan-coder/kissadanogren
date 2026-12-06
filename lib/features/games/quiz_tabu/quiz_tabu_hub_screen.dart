@@ -57,9 +57,11 @@ const List<_QuizQuestion> _kFallbackQuiz = <_QuizQuestion>[
   ),
 ];
 
-/// Şartname Bölüm 5.4 — Kıssa & Bilgi Yarışması + 105 Kartlı İslami Tabu.
+/// Kıssa & Bilgi Yarışması (opsiyonel Tabu giriş kartı ile).
 class QuizTabuHubScreen extends ConsumerStatefulWidget {
-  const QuizTabuHubScreen({super.key});
+  const QuizTabuHubScreen({super.key, this.showTabooCard = true});
+
+  final bool showTabooCard;
 
   @override
   ConsumerState<QuizTabuHubScreen> createState() => _QuizTabuHubScreenState();
@@ -160,46 +162,51 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
     final _QuizQuestion q = _questions[_index % _questions.length];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Bilgi Yarışması & Tabu')),
-      body: ListView(
-        key: const ValueKey<String>('quiz_tabu_hub_screen'),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-        children: [
-          // 105 Kartlı İslami Tabu Hızlı Giriş Kartı
-          TezhipFrameBox(
-            child: ListTile(
-              key: const ValueKey<String>('launch_islamic_taboo_tile'),
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                backgroundColor: copper.withValues(alpha: 0.16),
-                child: Icon(Icons.groups_2_rounded, color: copper),
-              ),
-              title: Text(
-                'Kıssa Tabu (105 Kart)',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontFamily: AppTheme.displayFontFamily,
-                ),
-              ),
-              subtitle: const Text(
-                'Ailece oynanan çevrimdışı İslami kelime ve kavram oyunu',
-              ),
-              trailing: FilledButton.tonal(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const TabooGameScreen(),
+      appBar: AppBar(
+        title: Text(
+          widget.showTabooCard ? 'Bilgi Yarışması & Tabu' : 'Bilgi Yarışması',
+        ),
+      ),
+      body: SafeArea(
+        child: ListView(
+          key: const ValueKey<String>('quiz_tabu_hub_screen'),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+          children: [
+            if (widget.showTabooCard) ...[
+              // 105 Kartlı İslami Tabu Hızlı Giriş Kartı
+              TezhipFrameBox(
+                child: ListTile(
+                  key: const ValueKey<String>('launch_islamic_taboo_tile'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: CircleAvatar(
+                    backgroundColor: copper.withValues(alpha: 0.16),
+                    child: Icon(Icons.groups_2_rounded, color: copper),
+                  ),
+                  title: Text(
+                    'Kıssa Tabu (105 Kart)',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  subtitle: const Text(
+                    'Ailece oynanan çevrimdışı İslami kelime ve kavram oyunu',
+                  ),
+                  trailing: FilledButton.tonal(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const TabooGameScreen(),
+                      ),
+                    ),
+                    child: const Text('Oyna'),
                   ),
                 ),
-                child: const Text('Oyna'),
               ),
-            ),
-          ),
-          const SizedBox(height: 16),
+              const SizedBox(height: 16),
+            ],
 
-          // Hızlı Kıssa & Bilgi Yarışması
-          SemseBrassHeader(
-            title: 'Kıssa & Bilgi Yarışması',
-            subtitle: 'Günlük Seri: $_dailyStreak · Yıldız Puanı: $_stars ★',
-          ),
+            // Hızlı Kıssa & Bilgi Yarışması
+            SemseBrassHeader(
+              title: 'Kıssa & Bilgi Yarışması',
+              subtitle: 'Günlük Seri: $_dailyStreak · Puan: $_stars',
+            ),
           const SizedBox(height: 10),
 
           if (_roundFinished)
@@ -245,12 +252,20 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        Text(
-                          '$_stars ★',
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: copper,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '$_stars',
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: copper,
+                                fontWeight: FontWeight.w700,
+                                fontFeatures: AppTheme.tabularFigures,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Icon(Icons.star_rounded, size: 16, color: copper),
+                          ],
                         ),
                       ],
                     ),
@@ -268,7 +283,7 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                         child: OutlinedButton(
                           key: ValueKey<String>('quiz_opt_$oi'),
                           style: OutlinedButton.styleFrom(
-                            alignment: Alignment.centerLeft,
+                            alignment: AlignmentDirectional.centerStart,
                             backgroundColor: _selectedOption == oi
                                 ? (oi == q.correctIndex ? scheme.primary : copper)
                                     .withValues(alpha: 0.14)
@@ -323,7 +338,8 @@ class _QuizTabuHubScreenState extends ConsumerState<QuizTabuHubScreen> {
                 ),
               ),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }

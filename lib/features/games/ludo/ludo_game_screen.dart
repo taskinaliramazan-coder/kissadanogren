@@ -385,13 +385,26 @@ class _LudoGameScreenState extends ConsumerState<LudoGameScreen> {
                     backgroundColor: _playerColors[i],
                     radius: 8,
                   ),
-                  label: Text(
-                    '${_playerName(i)}: ${_positions[i]}/$_trackLength${_shieldActive[i] ? ' 🛡' : ''}',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: _currentTurn == i
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                    ),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${_playerName(i)}: ${_positions[i]}/$_trackLength',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: _currentTurn == i
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                      if (_shieldActive[i]) ...[
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.shield_outlined,
+                          size: 14,
+                          color: _playerColors[i],
+                        ),
+                      ],
+                    ],
                   ),
                 ),
             ],

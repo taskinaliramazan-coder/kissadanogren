@@ -1,5 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/app_l10n.dart';
+import '../../core/theme/app_theme.dart';
 import '../mosques/nearby_mosques_view.dart';
 import 'qibla_compass_view.dart';
 
@@ -9,36 +12,58 @@ enum _QiblaMosquesSection {
 }
 
 /// Kıble Pusulası ve OpenStreetMap Yakındaki Camiler haritasını tek sekmede sunan ekran.
-class QiblaMosquesTab extends StatefulWidget {
+class QiblaMosquesTab extends ConsumerStatefulWidget {
   const QiblaMosquesTab({super.key});
 
   @override
-  State<QiblaMosquesTab> createState() => _QiblaMosquesTabState();
+  ConsumerState<QiblaMosquesTab> createState() => _QiblaMosquesTabState();
 }
 
-class _QiblaMosquesTabState extends State<QiblaMosquesTab> {
+class _QiblaMosquesTabState extends ConsumerState<QiblaMosquesTab> {
   _QiblaMosquesSection _section = _QiblaMosquesSection.qibla;
 
   @override
   Widget build(BuildContext context) {
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
+
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            10,
+            AppTheme.pageHorizontalPadding,
+            6,
+          ),
           child: SizedBox(
             width: double.infinity,
             child: SegmentedButton<_QiblaMosquesSection>(
               key: const ValueKey<String>('qibla_mosques_segmented'),
-              segments: const <ButtonSegment<_QiblaMosquesSection>>[
+              showSelectedIcon: false,
+              segments: <ButtonSegment<_QiblaMosquesSection>>[
                 ButtonSegment<_QiblaMosquesSection>(
                   value: _QiblaMosquesSection.qibla,
-                  label: Text('Kıble Pusulası'),
-                  icon: Icon(Icons.explore_outlined),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      l10n.t('qiblaCompassTab'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  icon: const Icon(Icons.explore_outlined, size: 18),
                 ),
                 ButtonSegment<_QiblaMosquesSection>(
                   value: _QiblaMosquesSection.mosques,
-                  label: Text('Yakındaki Camiler'),
-                  icon: Icon(Icons.mosque_outlined),
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      l10n.t('nearbyMosquesTab'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  icon: const Icon(Icons.mosque_outlined, size: 18),
                 ),
               ],
               selected: <_QiblaMosquesSection>{_section},

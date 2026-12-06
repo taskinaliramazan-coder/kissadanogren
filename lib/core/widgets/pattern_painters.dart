@@ -123,18 +123,11 @@ class TezhipFrameBox extends StatelessWidget {
           width: 1,
         ),
         boxShadow: isDark
-            ? const <BoxShadow>[
-                BoxShadow(
-                  color: Color(0x22060D0F),
-                  blurRadius: 12,
-                  offset: Offset(0, 4),
-                ),
-              ]
+            ? const <BoxShadow>[]
             : const <BoxShadow>[
                 BoxShadow(
-                  color: Color(0x0D163C40),
+                  color: Color(0x0D132A46),
                   blurRadius: 16,
-                  spreadRadius: -2,
                   offset: Offset(0, 6),
                 ),
               ],

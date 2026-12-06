@@ -214,17 +214,29 @@ void main() {
             findsOneWidget);
         expect(find.textContaining('Ali'), findsWidgets);
 
-        // 4. sekme: Yeşeren Sadaka & İyilik Çiçeği
-        await tester.tap(find.byKey(const ValueKey<String>('deck_tab_3')));
+        // Vakit ekranı: Ruh hâli chip'leri, Günün Kıssası ve İyilik Bahçesi özet kartı
+        expect(find.byKey(const ValueKey<String>('vakit_mood_section')),
+            findsOneWidget);
+        expect(find.byKey(const ValueKey<String>('vakit_daily_kissa_card')),
+            findsOneWidget);
+        final Finder goodnessCard =
+            find.byKey(const ValueKey<String>('vakit_goodness_card'));
+        await tester.ensureVisible(goodnessCard);
         await tester.pumpAndSettle();
         expect(find.byType(GoodnessFlowerWidget), findsOneWidget);
-        await tester
-            .tap(find.byKey(const ValueKey<String>('charity_confirm_button')));
+        final Finder confirmBtn =
+            find.byKey(const ValueKey<String>('charity_confirm_button'));
+        await tester.ensureVisible(confirmBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(confirmBtn);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // 1. sekmeye dön ve PNG Paylaşım Stüdyosunu aç
-        await tester.tap(find.byKey(const ValueKey<String>('deck_tab_0')));
+        // Keşfet -> Tefekkür & Hâl sekmesine geç ve PNG Paylaşım Stüdyosunu aç
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
+        await tester.pumpAndSettle();
+        await tester
+            .tap(find.byKey(const ValueKey<String>('explore_tab_reflection')));
         await tester.pumpAndSettle();
         final Finder pngStudioBtn =
             find.byKey(const ValueKey<String>('deck_open_png_studio'));

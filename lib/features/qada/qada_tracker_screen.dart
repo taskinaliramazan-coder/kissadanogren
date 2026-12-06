@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_ui_components.dart';
 
 enum QadaPrayerType {
   fajr('fajr', 'Sabah'),
@@ -84,9 +86,7 @@ class QadaTrackerController extends Notifier<QadaTrackerState> {
           return;
         }
       }
-    } catch (_) {
-      // Kısıtlı ortamda bellek içi varsayılanlarla devam edilir.
-    }
+    } catch (_) {}
     if (ref.mounted) {
       state = state.copyWith(isLoaded: true);
     }
@@ -101,9 +101,7 @@ class QadaTrackerController extends Notifier<QadaTrackerState> {
           type.keyName: nextCounts[type] ?? 0,
       };
       await db.upsertPreference(_prefKey, jsonEncode(payload));
-    } catch (_) {
-      // Test ortamında sessizce geçer.
-    }
+    } catch (_) {}
   }
 
   Future<void> adjust(QadaPrayerType type, int delta) {
@@ -145,7 +143,10 @@ final qadaTrackerProvider =
   QadaTrackerController.new,
 );
 
-/// Kaza Namazları Hesaplayıcısı ve Takip Ekranı.
+/// Tam sayfa `Kaza Namazı Takibi` ekranı (`Scaffold`):
+/// - Kompakt üst özet (İznik Lapis -> Ege Petrolü gradyan)
+/// - İlk ekranda 6 vakit sayacı doğrudan görünür (Sabah · Öğle · İkindi · Akşam · Yatsı · Vitir)
+/// - Kaza Orucu ve Toplu Kaza Hesaplayıcı hemen altında düzenli kartlarda yer alır.
 class QadaTrackerScreen extends ConsumerStatefulWidget {
   const QadaTrackerScreen({super.key});
 
@@ -167,7 +168,7 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
     super.dispose();
   }
 
-  Future<void> _applyCalculation() async {
+  Future<void> _applyCalculation(AppL10n l10n) async {
     final int years = int.tryParse(_yearsCtrl.text.trim()) ?? 0;
     final int months = int.tryParse(_monthsCtrl.text.trim()) ?? 0;
     final int days = int.tryParse(_daysCtrl.text.trim()) ?? 0;
@@ -176,9 +177,7 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(
-            content: Text('Hesaplama için en az 1 gün, ay veya yıl girin.'),
-          ),
+          SnackBar(content: Text(l10n.t('qadaInvalidInput'))),
         );
       return;
     }
@@ -195,9 +194,7 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text('$totalDays günlük kaza namazı vakitlere eklendi.'),
-        ),
+        SnackBar(content: Text(l10n.qadaAddedMessage(totalDays))),
       );
   }
 
@@ -206,95 +203,167 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
     final QadaTrackerState state = ref.watch(qadaTrackerProvider);
     final QadaTrackerController controller =
         ref.read(qadaTrackerProvider.notifier);
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
+    final bool isDark = theme.brightness == Brightness.dark;
+
+    const List<QadaPrayerType> sixPrayers = <QadaPrayerType>[
+      QadaPrayerType.fajr,
+      QadaPrayerType.dhuhr,
+      QadaPrayerType.asr,
+      QadaPrayerType.maghrib,
+      QadaPrayerType.isha,
+      QadaPrayerType.witr,
+    ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kaza Namazları'),
+        title: Text(
+          l10n.t('worshipQadaTitle'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           if (state.totalRemaining > 0)
             IconButton(
-              tooltip: 'Sayaçları Sıfırla',
+              tooltip: l10n.t('qadaResetTooltip'),
               onPressed: controller.resetAll,
               icon: const Icon(Icons.restart_alt_rounded),
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-        children: [
-          // Özet Kartı
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: theme.brightness == Brightness.dark
-                  ? AppColors.darkCard
-                  : AppColors.deepSage,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: theme.brightness == Brightness.dark
-                    ? AppColors.darkBorder
-                    : AppColors.sage,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            10,
+            AppTheme.pageHorizontalPadding,
+            24,
+          ),
+          children: [
+            // Kompakt Üst Özet
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: isDark
+                      ? const <Color>[Color(0xFF132236), Color(0xFF1A434B)]
+                      : const <Color>[
+                          AppColors.lapisPrimary,
+                          AppColors.aegeanPetrol,
+                        ],
+                ),
+                borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                border: Border.all(
+                  color: (isDark
+                          ? AppColors.matteBrassDark
+                          : AppColors.matteBrass)
+                      .withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.t('qadaTotalLabel'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: Colors.white.withValues(alpha: 0.84),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.t('qadaLocalNote'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: Colors.white.withValues(alpha: 0.70),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${state.totalRemaining} ${l10n.t('qadaUnitLabel')}',
+                      key: const ValueKey<String>('qada_total_text'),
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontFamily: AppTheme.bodyFontFamily,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        fontFeatures: AppTheme.tabularFigures,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Toplam Kalan Kaza',
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: AppColors.sandCream.withValues(alpha: 0.85),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '${state.totalRemaining} Vakit',
-                        key: const ValueKey<String>('qada_total_text'),
-                        style: theme.textTheme.displaySmall?.copyWith(
-                          color: AppColors.lightCream,
-                          fontFeatures: const <FontFeature>[
-                            FontFeature.tabularFigures(),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Tüm kayıtlar yalnızca cihazınızda saklanır.',
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: AppColors.sandCream.withValues(alpha: 0.78),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(
-                  Icons.event_repeat_rounded,
-                  size: 38,
-                  color: AppColors.mintGreen,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: AppTheme.cardGap),
 
-          // Süreye Göre Kaza Hesaplayıcısı
-          Card(
-            child: Padding(
+            // 6 Vakit Kaza Sayacı (ilk ekranda doğrudan görünür)
+            AppStandardCard(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                children: [
+                  for (int i = 0; i < sixPrayers.length; i++) ...[
+                    _QadaCounterRow(
+                      type: sixPrayers[i],
+                      label: l10n.qadaTypeLabel(sixPrayers[i].keyName),
+                      count: state.countFor(sixPrayers[i]),
+                      decTooltip: l10n.t('qadaDecTooltip'),
+                      incTooltip: l10n.t('qadaIncTooltip'),
+                      accentColor: scheme.primary,
+                      onDecrement: () => controller.adjust(sixPrayers[i], -1),
+                      onIncrement: () => controller.adjust(sixPrayers[i], 1),
+                    ),
+                    if (i < sixPrayers.length - 1) const Divider(height: 1),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: AppTheme.cardGap),
+
+            // Kaza Orucu satırı
+            AppStandardCard(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: _QadaCounterRow(
+                type: QadaPrayerType.fasting,
+                label: l10n.qadaTypeLabel(QadaPrayerType.fasting.keyName),
+                count: state.countFor(QadaPrayerType.fasting),
+                decTooltip: l10n.t('qadaDecTooltip'),
+                incTooltip: l10n.t('qadaIncTooltip'),
+                accentColor: isDark
+                    ? AppColors.matteBrassDark
+                    : AppColors.champagneGoldDeep,
+                onDecrement: () =>
+                    controller.adjust(QadaPrayerType.fasting, -1),
+                onIncrement: () => controller.adjust(QadaPrayerType.fasting, 1),
+              ),
+            ),
+            const SizedBox(height: AppTheme.sectionGap),
+
+            // Toplu Kaza Hesaplayıcı
+            AppStandardCard(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Kaza Hesaplayıcı',
+                    l10n.t('qadaCalculatorTitle'),
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Yıl, ay veya gün girerek kılınmamış vakitleri topluca ekleyebilirsiniz.',
+                    l10n.t('qadaCalculatorHint'),
                     style: theme.textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
@@ -305,9 +374,9 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
                           key: const ValueKey<String>('qada_years_field'),
                           controller: _yearsCtrl,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
-                            labelText: 'Yıl',
+                            labelText: l10n.t('qadaYears'),
                           ),
                         ),
                       ),
@@ -317,9 +386,9 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
                           key: const ValueKey<String>('qada_months_field'),
                           controller: _monthsCtrl,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
-                            labelText: 'Ay',
+                            labelText: l10n.t('qadaMonths'),
                           ),
                         ),
                       ),
@@ -329,9 +398,9 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
                           key: const ValueKey<String>('qada_days_field'),
                           controller: _daysCtrl,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
-                            labelText: 'Gün',
+                            labelText: l10n.t('qadaDays'),
                           ),
                         ),
                       ),
@@ -345,87 +414,98 @@ class _QadaTrackerScreenState extends ConsumerState<QadaTrackerScreen> {
                     onChanged: (bool? v) =>
                         setState(() => _includeWitr = v ?? true),
                     title: Text(
-                      'Vitir namazını dâhil et',
+                      l10n.t('qadaIncludeWitr'),
                       style: theme.textTheme.bodyMedium,
                     ),
                   ),
+                  const SizedBox(height: 4),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
                       key: const ValueKey<String>('qada_calculate_button'),
-                      onPressed: _applyCalculation,
+                      onPressed: () => _applyCalculation(l10n),
                       icon: const Icon(Icons.calculate_outlined, size: 19),
-                      label: const Text('Hesapla ve Ekle'),
+                      label: Text(
+                        l10n.t('qadaCalculateBtn'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-          // Vakit Bazlı Takip Kartları
-          Card(
-            child: Column(
-              children: [
-                for (int i = 0; i < QadaPrayerType.values.length; i++) ...[
-                  Builder(
-                    builder: (BuildContext context) {
-                      final QadaPrayerType type = QadaPrayerType.values[i];
-                      final int count = state.countFor(type);
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                type.label,
-                                style: theme.textTheme.titleSmall,
-                              ),
-                            ),
-                            IconButton.outlined(
-                              key: ValueKey<String>('qada_dec_${type.keyName}'),
-                              tooltip: '1 Kaza Kıldım',
-                              onPressed: count > 0
-                                  ? () => controller.adjust(type, -1)
-                                  : null,
-                              icon: const Icon(Icons.remove_rounded, size: 18),
-                            ),
-                            SizedBox(
-                              width: 56,
-                              child: Text(
-                                '$count',
-                                key: ValueKey<String>(
-                                  'qada_count_${type.keyName}',
-                                ),
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: scheme.primary,
-                                  fontFeatures: const <FontFeature>[
-                                    FontFeature.tabularFigures(),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            IconButton.outlined(
-                              key: ValueKey<String>('qada_inc_${type.keyName}'),
-                              tooltip: '1 Kaza Ekle',
-                              onPressed: () => controller.adjust(type, 1),
-                              icon: const Icon(Icons.add_rounded, size: 18),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  if (i < QadaPrayerType.values.length - 1)
-                    const Divider(height: 1),
-                ],
-              ],
+class _QadaCounterRow extends StatelessWidget {
+  const _QadaCounterRow({
+    required this.type,
+    required this.label,
+    required this.count,
+    required this.decTooltip,
+    required this.incTooltip,
+    required this.accentColor,
+    required this.onDecrement,
+    required this.onIncrement,
+  });
+
+  final QadaPrayerType type;
+  final String label;
+  final int count;
+  final String decTooltip;
+  final String incTooltip;
+  final Color accentColor;
+  final VoidCallback onDecrement;
+  final VoidCallback onIncrement;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall,
             ),
+          ),
+          IconButton.outlined(
+            key: ValueKey<String>('qada_dec_${type.keyName}'),
+            tooltip: decTooltip,
+            visualDensity: VisualDensity.compact,
+            onPressed: count > 0 ? onDecrement : null,
+            icon: const Icon(Icons.remove_rounded, size: 18),
+          ),
+          SizedBox(
+            width: 58,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '$count',
+                key: ValueKey<String>('qada_count_${type.keyName}'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: accentColor,
+                  fontFeatures: AppTheme.tabularFigures,
+                ),
+              ),
+            ),
+          ),
+          IconButton.outlined(
+            key: ValueKey<String>('qada_inc_${type.keyName}'),
+            tooltip: incTooltip,
+            visualDensity: VisualDensity.compact,
+            onPressed: onIncrement,
+            icon: const Icon(Icons.add_rounded, size: 18),
           ),
         ],
       ),

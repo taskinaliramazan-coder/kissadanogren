@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_player_service.dart';
+import '../../../core/l10n/app_l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
@@ -147,9 +148,12 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
         isDark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
     final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
 
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Namaz Öğren')),
-      body: ListView(
+      appBar: AppBar(title: Text(l10n.t('moduleAbdestNamazTitle'))),
+      body: SafeArea(
+        child: ListView(
         key: const ValueKey<String>('namaz_ogren_screen'),
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
         children: [
@@ -501,6 +505,7 @@ class _NamazOgrenScreenState extends ConsumerState<NamazOgrenScreen> {
             ),
           ],
         ],
+        ),
       ),
     );
   }

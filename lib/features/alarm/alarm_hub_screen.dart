@@ -117,7 +117,7 @@ enum SmartReminderKind {
     'Kandil ve Dini Gün Sabahları',
     '08:30',
     'days',
-    Icons.auto_awesome_rounded,
+    Icons.wb_twilight_rounded,
   );
 
   const SmartReminderKind(

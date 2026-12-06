@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  intl: ^0.20.2
   material_ui: ^1.1.0
   cupertino_ui: ^1.1.0
   cupertino_icons: ^1.0.8
@@ -64,6 +65,32 @@ flutter:
     - assets/icon/logo_symbol_light.png
     - assets/icon/logo_symbol_dark.png
   fonts:
+    - family: Newsreader
+      fonts:
+        - asset: assets/fonts/Newsreader-400.ttf
+          weight: 400
+        - asset: assets/fonts/Newsreader-400Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Newsreader-500.ttf
+          weight: 500
+        - asset: assets/fonts/Newsreader-600.ttf
+          weight: 600
+        - asset: assets/fonts/Newsreader-700.ttf
+          weight: 700
+        - asset: assets/fonts/Newsreader-700Italic.ttf
+          weight: 700
+          style: italic
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-400.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-500.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-600.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-700.ttf
+          weight: 700
     - family: Fraunces
       fonts:
         - asset: assets/fonts/Fraunces-400.ttf

@@ -225,7 +225,7 @@ class SpiritualStreakCard extends ConsumerWidget {
                 ),
                 alignment: Alignment.center,
                 child: Icon(
-                  Icons.auto_awesome_outlined,
+                  Icons.workspace_premium_outlined,
                   size: 18,
                   color: isDark
                       ? AppColors.champagneGoldLight

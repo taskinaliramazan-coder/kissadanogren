@@ -46,9 +46,7 @@ class SemseBrassHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontFamily: AppTheme.displayFontFamily,
-                ),
+                style: theme.textTheme.titleLarge,
               ),
               if (subtitle != null && subtitle!.isNotEmpty) ...[
                 const SizedBox(height: 2),
@@ -117,9 +115,7 @@ class ArchCrownedHeader extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontFamily: AppTheme.displayFontFamily,
-          ),
+          style: theme.textTheme.headlineSmall,
         ),
         if (caption != null && caption!.isNotEmpty) ...[
           const SizedBox(height: 3),

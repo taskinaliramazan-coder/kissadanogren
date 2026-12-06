@@ -751,26 +751,28 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Üst Hap 1: Kur'an-ı Kerim (Sureler)
-        await tester.tap(find.byKey(const ValueKey<String>('top_pill_quran')));
+        // Eski sabit üst Kur'an | Kıssa barı kaldırılmıştır
+        expect(find.byKey(const ValueKey<String>('top_pill_quran')), findsNothing);
+        expect(find.byKey(const ValueKey<String>('top_pill_kissa')), findsNothing);
+
+        // 4 Alt Sekme: Keşfet (Kıssalar | Kur'an-ı Kerim | Tefekkür & Hâl), Öğren & Oyna, İbadet (360px 1.30x taşma testi)
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Üst Hap 2: Kıssadan Öğren
-        await tester.tap(find.byKey(const ValueKey<String>('top_pill_kissa')));
+        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_quran')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Alt Sekmeler: Günler, Kıble ve Tesbih (360px 1.30x taşma testi)
+        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_reflection')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
         await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_2')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_4')));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-
-        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_5')));
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_3')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 

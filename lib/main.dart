@@ -17,6 +17,7 @@ import 'features/onboarding/onboarding_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ensureIntlDateFormattingInitialized();
 
   final KeyValueSecureStore secureStore = FlutterKeyValueSecureStore();
   final SecurePrefs securePrefs = SecurePrefs(secureStore);
@@ -86,8 +87,8 @@ class KissadanOgrenApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.buildLightTheme(isArabicUi: appLanguage.isRtl),
+      darkTheme: AppTheme.buildDarkTheme(isArabicUi: appLanguage.isRtl),
       themeMode: themeMode,
       builder: (BuildContext context, Widget? child) {
         final MediaQueryData mediaQuery = MediaQuery.of(context);

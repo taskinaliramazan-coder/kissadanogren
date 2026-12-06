@@ -92,8 +92,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Üst haptan Kur'an ekranını aç
-        await tester.tap(find.byKey(const ValueKey<String>('top_pill_quran')));
+        // Keşfet -> Kur'an-ı Kerim alt sekmesini aç
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_quran')));
         await tester.pumpAndSettle();
 
         // 30 Cüz Hatim Takibini açıp 1. cüzü işaretle
