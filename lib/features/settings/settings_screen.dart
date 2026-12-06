@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config/app_constants.dart';
 import '../../core/constants/turkey_cities.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/l10n/app_l10n.dart';
 import '../../core/location/city_picker_sheet.dart';
 import '../../core/location/location_provider.dart';
 import '../../core/notifications/notification_models.dart';
@@ -20,6 +22,7 @@ import '../favorites/favorites_provider.dart';
 import '../prayer_times/prayer_times_models.dart';
 import '../prayer_times/prayer_times_provider.dart';
 import '../tasbih/tasbih_controller.dart';
+import '../tools/backup_service.dart';
 
 /// Ayarlar ekranı harici bağlantı ve sistem ayarları başlatıcısı (testte mocklanabilir).
 abstract interface class SettingsExternalLauncher {
@@ -153,6 +156,92 @@ class SettingsScreen extends ConsumerWidget {
           ),
         );
     }
+  }
+
+  Future<void> _openBackupDialog(BuildContext context, WidgetRef ref) async {
+    final TextEditingController importCtrl = TextEditingController();
+    await showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('JSON Yedekleme & Geri Yükleme'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Hatim, Elif-Ba, İyilik Bahçesi, Kaza ve Tefekkür Notlarınızı JSON olarak panoya kopyalayabilir veya yapıştırıp geri yükleyebilirsiniz.',
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () async {
+                    final String json = await ref
+                        .read(localBackupServiceProvider)
+                        .exportBackupJson();
+                    await Clipboard.setData(ClipboardData(text: json));
+                    if (!dialogContext.mounted) return;
+                    Navigator.of(dialogContext).pop();
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        const SnackBar(
+                          content: Text('JSON yedeğiniz panoya kopyalandı'),
+                        ),
+                      );
+                  },
+                  icon: const Icon(Icons.copy_all_rounded, size: 18),
+                  label: const Text('JSON Yedeği Dışa Aktar'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: importCtrl,
+                  maxLines: 3,
+                  decoration: const InputDecoration(
+                    hintText: 'Geri yüklenecek JSON yedeğini yapıştırın...',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Kapat'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                try {
+                  final int count = await ref
+                      .read(localBackupServiceProvider)
+                      .importBackupJson(importCtrl.text);
+                  if (!dialogContext.mounted) return;
+                  Navigator.of(dialogContext).pop();
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(content: Text('$count kayıt geri yüklendi')),
+                    );
+                } catch (_) {
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      const SnackBar(
+                        content: Text('Geçerli bir Kıssadan Öğren JSON yedeği girin'),
+                      ),
+                    );
+                }
+              },
+              child: const Text('İçe Aktar'),
+            ),
+          ],
+        );
+      },
+    );
+    importCtrl.dispose();
   }
 
   Future<void> _confirmAndResetLocalData(
@@ -373,6 +462,20 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 16),
+
+          // 2.5) 4 Dil (TR·EN·DE·AR), Hitap İsmi & Hicri ±1 Gün (Anlık Değişim)
+          _ProfileLanguageHijriCard(
+            currentLang: ref.watch(appLanguageProvider),
+            displayName: ref.watch(userDisplayNameProvider),
+            hijriOffset: ref.watch(hijriOffsetDaysProvider),
+            onSelectLanguage: (AppLanguage l) =>
+                ref.read(appLanguageProvider.notifier).setLanguage(l),
+            onChangeName: (String name) =>
+                ref.read(userDisplayNameProvider.notifier).setDisplayName(name),
+            onChangeHijriOffset: (int offset) =>
+                ref.read(hijriOffsetDaysProvider.notifier).setOffset(offset),
           ),
           const SizedBox(height: 16),
 
@@ -627,11 +730,54 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => showLicensePage(
                     context: context,
-                    applicationName: 'Kıssadan Öğren',
-                    applicationVersion: '1.0.0+1',
+                    applicationName: AppConstants.brandName,
+                    applicationVersion: AppConstants.appVersion,
                     applicationLegalese:
-                        'Ücretsiz, reklamsız ve gizlilik odaklı İslami yaşam uygulaması.',
+                        'Ücretsiz, gizlilik odaklı ve sahih kaynaklı İslami yaşam uygulaması.',
                   ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  key: const ValueKey<String>('settings_backup_export_tile'),
+                  leading: Icon(
+                    Icons.backup_outlined,
+                    color: scheme.primary,
+                  ),
+                  title: Text(
+                    'İlerlemeyi JSON Yedekle / Geri Yükle',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  subtitle: Text(
+                    'Hatim, Elif-Ba, İyilik Bahçesi, kaza ve notlarınızı aktarın.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _openBackupDialog(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  key: const ValueKey<String>('settings_community_tile'),
+                  leading: Icon(
+                    Icons.play_circle_outline_rounded,
+                    color: AppColors.dawnCopper,
+                  ),
+                  title: Text(
+                    'YouTube & Instagram • Kıssadan Öğren',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  subtitle: Text(
+                    'Haftalık yeni kıssa videoları ve topluluk paylaşımları',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () async {
+                    try {
+                      await launchUrl(
+                        Uri.parse(AppConstants.youtubeChannelUrl),
+                        mode: LaunchMode.externalApplication,
+                      );
+                    } catch (_) {}
+                  },
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -1063,6 +1209,163 @@ class _InfoRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ProfileLanguageHijriCard extends StatelessWidget {
+  const _ProfileLanguageHijriCard({
+    required this.currentLang,
+    required this.displayName,
+    required this.hijriOffset,
+    required this.onSelectLanguage,
+    required this.onChangeName,
+    required this.onChangeHijriOffset,
+  });
+
+  final AppLanguage currentLang;
+  final String displayName;
+  final int hijriOffset;
+  final ValueChanged<AppLanguage> onSelectLanguage;
+  final ValueChanged<String> onChangeName;
+  final ValueChanged<int> onChangeHijriOffset;
+
+  Future<void> _editDisplayName(BuildContext context) async {
+    final TextEditingController ctrl = TextEditingController(text: displayName);
+    final String? result = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text('Hitap İsmi'),
+          content: TextField(
+            key: const ValueKey<String>('settings_display_name_field'),
+            controller: ctrl,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            decoration: const InputDecoration(
+              labelText: 'İsteğe bağlı (yalnızca cihazınızda saklanır)',
+              hintText: 'Örn. Ali, Fatma',
+              prefixIcon: Icon(Icons.person_outline_rounded, size: 19),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(null),
+              child: const Text('Vazgeç'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(''),
+              child: const Text('Temizle'),
+            ),
+            FilledButton(
+              onPressed: () =>
+                  Navigator.of(dialogContext).pop(ctrl.text.trim()),
+              child: const Text('Kaydet'),
+            ),
+          ],
+        );
+      },
+    );
+    ctrl.dispose();
+    if (result != null) {
+      onChangeName(result);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Dil, Hitap İsmi ve Hicri Takvim',
+                style: theme.textTheme.titleMedium),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                for (final AppLanguage lang in AppLanguage.values)
+                  ChoiceChip(
+                    key: ValueKey<String>('settings_lang_${lang.code}'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text('${lang.shortCode} · ${lang.nativeLabel}'),
+                    selected: currentLang == lang,
+                    onSelected: (_) => onSelectLanguage(lang),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            InkWell(
+              key: const ValueKey<String>('settings_display_name_tile'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _editDisplayName(context),
+              child: Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHigh,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: scheme.outline),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.person_outline_rounded,
+                        size: 19, color: scheme.primary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Hitap İsmi',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                          Text(
+                            displayName.trim().isEmpty
+                                ? 'Belirtilmedi (isteğe bağlı, yalnızca cihazda)'
+                                : displayName.trim(),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.edit_outlined, size: 18, color: scheme.primary),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('Hicri Ayar:', style: theme.textTheme.labelLarge),
+                for (final int off in const <int>[-1, 0, 1])
+                  ChoiceChip(
+                    key: ValueKey<String>('settings_hijri_$off'),
+                    visualDensity: VisualDensity.compact,
+                    label: Text(
+                      off == 0 ? '0 gün' : (off > 0 ? '+1 gün' : '-1 gün'),
+                    ),
+                    selected: hijriOffset == off,
+                    onSelected: (_) => onChangeHijriOffset(off),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

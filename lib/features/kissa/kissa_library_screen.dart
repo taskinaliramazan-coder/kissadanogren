@@ -250,10 +250,12 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
     try {
       final String lang = ref.read(appLanguageProvider).code;
       final RemoteSyncService sync = ref.read(remoteSyncServiceProvider);
-      final Map<String, dynamic> kData =
-          await sync.loadModuleJson(RemoteModuleKey.kissalar);
-      final Map<String, dynamic> dData =
-          await sync.loadModuleJson(RemoteModuleKey.dailyFeed);
+      final List<Map<String, dynamic>> modules = await Future.wait<Map<String, dynamic>>([
+        sync.loadModuleJson(RemoteModuleKey.kissalar),
+        sync.loadModuleJson(RemoteModuleKey.dailyFeed),
+      ]);
+      final Map<String, dynamic> kData = modules[0];
+      final Map<String, dynamic> dData = modules[1];
       if (!mounted) return;
 
       final List<({String id, String label})> cats =

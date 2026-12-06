@@ -670,6 +670,7 @@ void main() {
           ProviderScope(
             key: const ValueKey<String>('scope_religious_days'),
             overrides: [
+              appDatabaseProvider.overrideWithValue(db),
               clockProvider.overrideWithValue(() => DateTime(2026, 12, 3)),
             ],
             child: MaterialApp(

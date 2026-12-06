@@ -463,25 +463,26 @@ class _QiblaDialPainter extends CustomPainter {
       height: rugH,
     );
 
-    // Seccade gövdesi
+    // Seccade gövdesi — Selçuklu Çini Petrolü + Mat Pirinç mihrap bordürü + Fecir Bakırı püsküller
     final RRect rugRRect =
         RRect.fromRectAndRadius(rugRect, const Radius.circular(12));
     final Paint rugFill = Paint()
       ..color = isAligned
-          ? primaryColor
-          : primaryColor.withValues(alpha: 0.16)
+          ? AppColors.seljukTeal
+          : AppColors.seljukTeal.withValues(alpha: 0.22)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(rugRRect, rugFill);
 
     final Paint rugBorder = Paint()
-      ..color = primaryColor
+      ..color = isAligned ? AppColors.matteBrass : primaryColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = isAligned ? 2.4 : 1.8;
+      ..strokeWidth = isAligned ? 2.6 : 1.8;
     canvas.drawRRect(rugRRect, rugBorder);
 
-    // Üst ve alt ince seccade püskülleri
+    // Üst ve alt ince Fecir Bakırı seccade püskülleri
     final Paint fringePaint = Paint()
-      ..color = primaryColor.withValues(alpha: isAligned ? 0.95 : 0.65)
+      ..color = (isAligned ? AppColors.matteBrass : AppColors.dawnCopper)
+          .withValues(alpha: 0.85)
       ..strokeWidth = 1.6
       ..strokeCap = StrokeCap.round;
     const int fringeCount = 7;
@@ -501,7 +502,7 @@ class _QiblaDialPainter extends CustomPainter {
       );
     }
 
-    // Seccade içi zarif mihrap kemeri (Kâbe yönünü işaret eder)
+    // Seccade içi Mat Pirinç mihrap kemeri (Kâbe yönünü işaret eder)
     final double innerPad = 8.0;
     final double mihrabTop = rugRect.top + 12;
     final double mihrabMidY = rugRect.top + rugRect.height * 0.36;
@@ -518,28 +519,10 @@ class _QiblaDialPainter extends CustomPainter {
       ..close();
 
     final Paint mihrabPaint = Paint()
-      ..color = isAligned ? AppColors.lightCream : primaryColor
+      ..color = isAligned ? AppColors.matteBrassDark : AppColors.matteBrass
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6;
     canvas.drawPath(mihrabPath, mihrabPaint);
-
-    // Mihrabın tepe noktasında zarif Kâbe & Kıble ucu simgesi
-    final Rect kaabaRect = Rect.fromCenter(
-      center: Offset(0, mihrabTop + 20),
-      width: 14,
-      height: 14,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(kaabaRect, const Radius.circular(3)),
-      Paint()..color = isAligned ? AppColors.lightCream : primaryColor,
-    );
-    canvas.drawLine(
-      Offset(kaabaRect.left + 2, kaabaRect.top + 4),
-      Offset(kaabaRect.right - 2, kaabaRect.top + 4),
-      Paint()
-        ..color = isAligned ? AppColors.deepSage : AppColors.mintGreen
-        ..strokeWidth = 2.0,
-    );
 
     // Mihrap üstü yön oku (Kıble ucunu netleştirir)
     final Path arrowTip = Path()
@@ -547,22 +530,32 @@ class _QiblaDialPainter extends CustomPainter {
       ..lineTo(7, -(radius - 49))
       ..lineTo(-7, -(radius - 49))
       ..close();
-    canvas.drawPath(arrowTip, Paint()..color = primaryColor);
+    canvas.drawPath(
+      arrowTip,
+      Paint()..color = isAligned ? AppColors.matteBrass : AppColors.dawnCopper,
+    );
 
     canvas.restore();
 
     canvas.restore();
 
-    // Sabit üst referans çizgisi (telefonun üst ucu)
-    final Paint topPointerPaint = Paint()
-      ..color = primaryColor
-      ..style = PaintingStyle.fill;
-    final Path topPointer = Path()
-      ..moveTo(center.dx, center.dy - radius - 6)
-      ..lineTo(center.dx - 7, center.dy - radius + 5)
-      ..lineTo(center.dx + 7, center.dy - radius + 5)
-      ..close();
-    canvas.drawPath(topPointer, topPointerPaint);
+    // Usturlab kadranı üstünde sabit minimal Kâbe simgesi (±3° hizalanınca mihrap ucu Kâbe'ye kilitlenir)
+    final Rect topKaaba = Rect.fromCenter(
+      center: Offset(center.dx, center.dy - radius - 1),
+      width: 16,
+      height: 16,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(topKaaba, const Radius.circular(3.5)),
+      Paint()..color = isAligned ? AppColors.seljukTeal : AppColors.inkText,
+    );
+    canvas.drawLine(
+      Offset(topKaaba.left + 2, topKaaba.top + 5),
+      Offset(topKaaba.right - 2, topKaaba.top + 5),
+      Paint()
+        ..color = AppColors.matteBrass
+        ..strokeWidth = 2.0,
+    );
   }
 
   @override

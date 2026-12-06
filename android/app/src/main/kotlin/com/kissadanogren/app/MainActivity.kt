@@ -23,6 +23,7 @@ import kotlin.random.Random
 class MainActivity : FlutterActivity() {
     private val shareChannelName = "com.kissadanogren/share"
     private val audioChannelName = "com.kissadanogren/audio"
+    private val widgetChannelName = "com.kissadanogren/home_widget"
 
     private var mediaPlayer: MediaPlayer? = null
     private var tts: TextToSpeech? = null
@@ -156,6 +157,27 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        // 3) Android Ana Ekran Vakit Widget Güncelleme Kanalı
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, widgetChannelName)
+            .setMethodCallHandler { call, result ->
+                if (call.method == "updateWidget") {
+                    val cityName = call.argument<String>("cityName") ?: "İstanbul"
+                    val nextPrayerName = call.argument<String>("nextPrayerName") ?: "Sıradaki Vakit"
+                    val nextPrayerTime = call.argument<String>("nextPrayerTime") ?: "--:--"
+                    val hijriDate = call.argument<String>("hijriDate") ?: "Kıssadan Öğren"
+                    PrayerHomeWidgetProvider.saveAndRefresh(
+                        this,
+                        cityName,
+                        nextPrayerName,
+                        nextPrayerTime,
+                        hijriDate
+                    )
+                    result.success(true)
+                } else {
+                    result.notImplemented()
+                }
+            }
     }
 
     private fun notifyPlaybackCompleted() {

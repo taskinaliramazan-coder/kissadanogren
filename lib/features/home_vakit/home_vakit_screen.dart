@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/turkey_cities.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/location/city_picker_sheet.dart';
+import '../../core/services/home_widget_service.dart';
 import '../../core/services/prayer_service.dart';
 import '../../core/services/remote_sync_service.dart';
 import '../../core/sharing/share_service.dart';
@@ -46,6 +47,7 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
   Timer? _timer;
   int _deckIndex = 0; // 0: Ayet, 1: Hadis, 2: Dua, 3: İyilik Çiçeği
   Map<String, dynamic> _dailyFeed = const <String, dynamic>{};
+  String _lastWidgetSyncKey = '';
 
   @override
   void initState() {
@@ -346,6 +348,17 @@ class _HomeVakitScreenState extends ConsumerState<HomeVakitScreen> {
           now,
           offsetDays: hijriOffset,
         );
+        final String widgetSyncKey =
+            '${prayerState.city.name}|${nextInfo.nextPrayer.name}|${today.timeFor(nextInfo.nextPrayer)}|${hijri.day}';
+        if (_lastWidgetSyncKey != widgetSyncKey) {
+          _lastWidgetSyncKey = widgetSyncKey;
+          HomeWidgetService.updatePrayerWidget(
+            cityName: prayerState.city.name,
+            nextPrayerName: nextInfo.nextPrayer.turkishLabel,
+            nextPrayerTime: today.timeFor(nextInfo.nextPrayer),
+            hijriDate: hijri.formattedTurkish(),
+          );
+        }
         final bool isRamadan =
             hijri.isRamadan || (remoteConfig?.ramadanModeOverride ?? false);
         final bool isFriday = now.weekday == DateTime.friday;

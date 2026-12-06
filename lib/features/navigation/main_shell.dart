@@ -9,6 +9,7 @@ import '../../core/time/clock_provider.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/custom_icons.dart';
 import '../../core/widgets/persistent_mini_player.dart';
+import '../alarm/alarm_hub_screen.dart';
 import '../calendar_leaf/tear_off_calendar_card.dart';
 import '../favorites/favorites_screen.dart';
 import '../home_vakit/home_vakit_screen.dart';
@@ -131,7 +132,7 @@ class _MainShellState extends ConsumerState<MainShell> {
           ref.read(selectedTabProvider.notifier).select(5);
         },
       ),
-      const _AlarmPreviewTab(key: ValueKey<String>('tab_alarm')),
+      const AlarmHubScreen(key: ValueKey<String>('tab_alarm')),
       _DaysHubTab(
         key: const ValueKey<String>('tab_days'),
         todayPrayer: todayPrayer,
@@ -499,7 +500,7 @@ class _DaysHubTabState extends State<_DaysHubTab> {
                     ),
                   ],
                 )
-              : const ReligiousDaysScreen(),
+              : const ReligiousDaysScreen(embedded: true),
         ),
       ],
     );
@@ -548,34 +549,6 @@ class _QiblaHubTabState extends State<_QiblaHubTab> {
           child: _section == 0
               ? const QiblaCompassView()
               : const NearbyMosquesView(),
-        ),
-      ],
-    );
-  }
-}
-
-class _AlarmPreviewTab extends ConsumerWidget {
-  const _AlarmPreviewTab({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final NotificationCenterState state = ref.watch(notificationCenterProvider);
-    final ThemeData theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Card(
-          child: SwitchListTile(
-            title: Text('Ezan & Vakit Alarmları', style: theme.textTheme.titleSmall),
-            subtitle: Text(
-              '${state.scheduledCount} planlı bildirim',
-              style: theme.textTheme.labelMedium,
-            ),
-            value: state.preferences.masterEnabled,
-            onChanged: (bool v) => ref
-                .read(notificationCenterProvider.notifier)
-                .setMasterEnabled(v),
-          ),
         ),
       ],
     );

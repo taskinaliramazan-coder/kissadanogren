@@ -105,9 +105,7 @@ class RemoteSyncService {
   /// Belirli bir modülün JSON haritasını (yerel önbellek → gömülü asset sırasıyla) çökmeden döndürür.
   Future<Map<String, dynamic>> loadModuleJson(RemoteModuleKey module) async {
     try {
-      final String? cached = await _db
-          .getPreference(module.cachePrefKey)
-          .timeout(const Duration(milliseconds: 300), onTimeout: () => null);
+      final String? cached = await _db.getPreference(module.cachePrefKey);
       if (cached != null && cached.trim().isNotEmpty) {
         final Object? decoded = jsonDecode(cached);
         if (decoded is Map<String, dynamic>) {
@@ -119,9 +117,8 @@ class RemoteSyncService {
     }
 
     try {
-      final String rawAsset = await _bundle
-          .loadString(module.assetPath)
-          .timeout(const Duration(milliseconds: 600));
+      final String rawAsset =
+          await _bundle.loadString(module.assetPath, cache: false);
       final Object? decoded = jsonDecode(rawAsset);
       if (decoded is Map<String, dynamic>) {
         return decoded;

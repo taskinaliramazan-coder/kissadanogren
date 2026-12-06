@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/app_l10n.dart';
 import '../../core/sharing/share_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../tools/goodness_garden_screen.dart';
+import '../tools/zakat_calculator_screen.dart';
 import 'favorites_provider.dart';
 
 /// Çevrimdışı Favorilerim Arşivi ekranı (Drift `favorites` tablosu).
@@ -81,6 +84,75 @@ class FavoritesScreen extends ConsumerWidget {
         key: const ValueKey<String>('favorites_list'),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         children: [
+          // Defterim & Araçlar: İyilik Bahçesi + Zekât & Fitre Hesaplayıcı
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  child: InkWell(
+                    key: const ValueKey<String>('defterim_garden_card'),
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const GoodnessGardenScreen(),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.local_florist_outlined,
+                              size: 20, color: AppColors.dawnCopper),
+                          const SizedBox(height: 6),
+                          Text(
+                            AppL10n.of(ref).goodnessGardenTitle(
+                              ref.watch(userDisplayNameProvider),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Card(
+                  child: InkWell(
+                    key: const ValueKey<String>('defterim_zakat_card'),
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ZakatCalculatorScreen(),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.calculate_outlined,
+                              size: 20, color: scheme.primary),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Zekât & Fitre',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
           Wrap(
             spacing: 8,
             runSpacing: 8,
