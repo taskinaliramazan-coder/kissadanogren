@@ -54,8 +54,8 @@ void main() {
     test(
       'Mat pirinç, Newsreader + Plus Jakarta Sans ve tüm vakit atmosferleri WCAG AA sağlar',
       () {
-        expect(AppColors.matteBrass, const Color(0xFFC69749));
-        expect(AppTheme.displayFontFamily, 'Newsreader');
+        expect(AppColors.matteBrass, const Color(0xFF4F948A));
+        expect(AppTheme.displayFontFamily, 'Plus Jakarta Sans');
         expect(AppTheme.bodyFontFamily, 'Plus Jakarta Sans');
 
         for (final Brightness brightness in Brightness.values) {
@@ -203,7 +203,7 @@ void main() {
           await tester.pumpAndSettle();
         }
         expect(find.text('Pas (0)'), findsOneWidget);
-        final OutlinedButton passBtn = tester.widget<OutlinedButton>(
+        final ButtonStyleButton passBtn = tester.widget<ButtonStyleButton>(
           find.byKey(const ValueKey<String>('taboo_btn_pass')),
         );
         expect(passBtn.onPressed, isNull);

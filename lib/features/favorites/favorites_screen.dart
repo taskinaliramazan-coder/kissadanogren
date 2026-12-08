@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/sharing/share_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_ui_components.dart';
 import '../tools/goodness_garden_screen.dart';
 import '../tools/zakat_calculator_screen.dart';
 import 'favorites_provider.dart';
@@ -18,20 +19,18 @@ class FavoritesScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     FavoriteItem item,
+    AppL10n l10n,
   ) async {
     await ref.read(contentShareServiceProvider).copyText(item.formattedShareText);
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(duration: Duration(seconds: 2), content: Text('Favori içerik panoya kopyalandı')),
-      );
+    showAppSnackBar(context, l10n.t('libCopyDoneToast'), isSuccess: true);
   }
 
   Future<void> _shareFavorite(
     BuildContext context,
     WidgetRef ref,
     FavoriteItem item,
+    AppL10n l10n,
   ) async {
     final ShareOutcome outcome =
         await ref.read(contentShareServiceProvider).shareText(
@@ -40,13 +39,7 @@ class FavoritesScreen extends ConsumerWidget {
             );
     if (!context.mounted) return;
     if (outcome == ShareOutcome.copiedFallback) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(duration: Duration(seconds: 2), 
-            content: Text('Paylaşım menüsü bulunamadı, içerik panoya kopyalandı'),
-          ),
-        );
+      showAppSnackBar(context, l10n.t('libShareFallbackToast'));
     }
   }
 
@@ -54,31 +47,28 @@ class FavoritesScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     FavoriteItem item,
+    AppL10n l10n,
   ) async {
     await ref.read(favoritesControllerProvider.notifier).removeFavorite(
           itemId: item.itemId,
           itemType: item.itemType,
         );
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(duration: const Duration(seconds: 2), 
-          content: Text('“${item.title}” favorilerden çıkarıldı'),
-        ),
-      );
+    showAppSnackBar(context, l10n.t('ilmihalRemovedToast'));
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final FavoritesState state = ref.watch(favoritesControllerProvider);
+    final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
     final ColorScheme scheme = theme.colorScheme;
+    final AppColorTokens tokens = AppColorTokens.of(context);
     final List<FavoriteItem> visible = state.filteredItems;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Favorilerim Arşivi'),
+        title: Text(l10n.t('libBookmarksTitle')),
       ),
       body: ListView(
         key: const ValueKey<String>('favorites_list'),
@@ -102,11 +92,14 @@ class FavoritesScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.local_florist_outlined,
-                              size: 20, color: AppColors.dawnCopper),
+                          Icon(
+                            Icons.local_florist_outlined,
+                            size: 20,
+                            color: tokens.accentStart,
+                          ),
                           const SizedBox(height: 6),
                           Text(
-                            AppL10n.of(ref).goodnessGardenTitle(
+                            l10n.goodnessGardenTitle(
                               ref.watch(userDisplayNameProvider),
                             ),
                             maxLines: 1,
@@ -135,11 +128,14 @@ class FavoritesScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.calculate_outlined,
-                              size: 20, color: scheme.primary),
+                          Icon(
+                            Icons.calculate_outlined,
+                            size: 20,
+                            color: tokens.accentEnd,
+                          ),
                           const SizedBox(height: 6),
                           Text(
-                            'Zekât & Fitre',
+                            l10n.t('worshipZakatTitle'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelLarge,
@@ -153,32 +149,38 @@ class FavoritesScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              ChoiceChip(
-                key: const ValueKey<String>('favorites_filter_all'),
-                label: Text('Tümü (${state.items.length})'),
-                selected: state.selectedFilter == null,
-                onSelected: (_) => ref
-                    .read(favoritesControllerProvider.notifier)
-                    .selectFilter(null),
-              ),
-              for (final FavoriteItemType type in FavoriteItemType.values)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
                 ChoiceChip(
-                  key: ValueKey<String>(
-                    'favorites_filter_${type.storageKey}',
-                  ),
+                  key: const ValueKey<String>('favorites_filter_all'),
                   label: Text(
-                    '${type.label} (${state.items.where((FavoriteItem e) => e.itemType == type).length})',
+                    '${l10n.t('exploreFilterAll')} (${state.items.length})',
                   ),
-                  selected: state.selectedFilter == type,
+                  selected: state.selectedFilter == null,
                   onSelected: (_) => ref
                       .read(favoritesControllerProvider.notifier)
-                      .selectFilter(type),
+                      .selectFilter(null),
                 ),
-            ],
+                for (final FavoriteItemType type in FavoriteItemType.values)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 8),
+                    child: ChoiceChip(
+                      key: ValueKey<String>(
+                        'favorites_filter_${type.storageKey}',
+                      ),
+                      label: Text(
+                        '${type.label} (${state.items.where((FavoriteItem e) => e.itemType == type).length})',
+                      ),
+                      selected: state.selectedFilter == type,
+                      onSelected: (_) => ref
+                          .read(favoritesControllerProvider.notifier)
+                          .selectFilter(type),
+                    ),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           if (state.isLoading && state.items.isEmpty)
@@ -186,7 +188,7 @@ class FavoritesScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(
-                  'Favorileriniz yükleniyor...',
+                  l10n.t('loading'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
@@ -202,7 +204,7 @@ class FavoritesScreen extends ConsumerWidget {
                       width: 56,
                       height: 56,
                       decoration: BoxDecoration(
-                        color: AppColors.mintGreen.withValues(alpha: 0.22),
+                        color: tokens.accentStart.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Icon(
@@ -214,14 +216,14 @@ class FavoritesScreen extends ConsumerWidget {
                     const SizedBox(height: 14),
                     Text(
                       state.items.isEmpty
-                          ? 'Henüz favori kaydınız yok'
-                          : 'Bu kategoride favori bulunamadı',
+                          ? l10n.t('libBookmarksEmpty')
+                          : l10n.t('libBookmarksEmptyCategory'),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.titleMedium,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Günlük İçerikler ve Hazır Mesajlar sekmelerindeki kartları yer imi butonuyla buraya çevrimdışı olarak kaydedebilirsiniz.',
+                      l10n.t('libBookmarksHint'),
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall,
                     ),
@@ -234,9 +236,9 @@ class FavoritesScreen extends ConsumerWidget {
               _FavoriteArchiveCard(
                 key: ValueKey<String>('favorite_card_${visible[i].compositeKey}'),
                 item: visible[i],
-                onCopy: () => _copyFavorite(context, ref, visible[i]),
-                onShare: () => _shareFavorite(context, ref, visible[i]),
-                onRemove: () => _removeFavorite(context, ref, visible[i]),
+                onCopy: () => _copyFavorite(context, ref, visible[i], l10n),
+                onShare: () => _shareFavorite(context, ref, visible[i], l10n),
+                onRemove: () => _removeFavorite(context, ref, visible[i], l10n),
               ),
               if (i < visible.length - 1) const SizedBox(height: 14),
             ],

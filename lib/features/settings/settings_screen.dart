@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/audio/narration_audio_service.dart';
 import '../../core/config/app_constants.dart';
 import '../../core/constants/turkey_cities.dart';
 import '../../core/database/app_database.dart';
@@ -14,14 +15,18 @@ import '../../core/notifications/notification_models.dart';
 import '../../core/notifications/notification_provider.dart';
 import '../../core/notifications/spark_fcm_service.dart';
 import '../../core/security/secure_prefs.dart';
+import '../../core/services/prayer_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_provider.dart';
+import '../admin/admin_audit_screen.dart';
 import '../daily_content/daily_content_provider.dart';
 import '../favorites/favorites_provider.dart';
+import '../home_vakit/vakit_appearance_sheet.dart';
 import '../prayer_times/prayer_times_models.dart';
 import '../prayer_times/prayer_times_provider.dart';
 import '../tasbih/tasbih_controller.dart';
 import '../tools/backup_service.dart';
+import '../widgets_studio/widget_studio_screen.dart';
 
 /// Ayarlar ekranı harici bağlantı ve sistem ayarları başlatıcısı (testte mocklanabilir).
 abstract interface class SettingsExternalLauncher {
@@ -291,6 +296,13 @@ class SettingsScreen extends ConsumerWidget {
       // Test ortamında DB override edilmemişse sessizce geçer.
     }
     try {
+      await ref
+          .read(narrationAudioControllerProvider.notifier)
+          .clearDownloadedCache();
+    } catch (_) {
+      // Kısıtlı ortamda sessizce devam eder.
+    }
+    try {
       final SecurePrefs prefs = ref.read(securePrefsProvider);
       await prefs.clearAll();
       await prefs.setOnboardingCompleted(true);
@@ -470,6 +482,32 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
+          // 2b) 5 Göz Yormayan Renk Teması
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.t('themePaletteTitle'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l10n.t('themePaletteSubtitle'),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  const ThemePalettePickerGrid(
+                    keyPrefix: 'settings_palette_',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+
           // 2.5) 4 Dil (TR·EN·DE·AR), Hitap İsmi & Hicri ±1 Gün (Anlık Değişim)
           _ProfileLanguageHijriCard(
             currentLang: ref.watch(appLanguageProvider),
@@ -481,6 +519,61 @@ class SettingsScreen extends ConsumerWidget {
                 ref.read(userDisplayNameProvider.notifier).setDisplayName(name),
             onChangeHijriOffset: (int offset) =>
                 ref.read(hijriOffsetDaysProvider.notifier).setOffset(offset),
+          ),
+          const SizedBox(height: 16),
+
+          // 2b) Ana Ekran Widget Stüdyosu (4'lü Android Widget Paketi)
+          Card(
+            child: InkWell(
+              key: const ValueKey<String>('settings_widget_studio_tile'),
+              borderRadius: BorderRadius.circular(18),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WidgetStudioScreen(),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.sagePrimary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      alignment: Alignment.center,
+                      child: const Icon(
+                        Icons.widgets_outlined,
+                        color: AppColors.sagePrimary,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.t('widgetStudioTitle'),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            l10n.t('widgetStudioSubtitle'),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Icon(Icons.chevron_right_rounded),
+                  ],
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 16),
 
@@ -619,6 +712,30 @@ class SettingsScreen extends ConsumerWidget {
             onToggleTopic: (SparkFcmTopic topic) => ref
                 .read(notificationCenterProvider.notifier)
                 .toggleFcmTopic(topic),
+          ),
+          const SizedBox(height: 16),
+
+          // 5b) Android 14+ Bildirim & Ezan Sağlığı
+          _NotificationHealthCard(
+            key: const ValueKey<String>('settings_notification_health_card'),
+            l10n: l10n,
+            permissionGranted: notifState.permissionGranted,
+            hasScheduledAlarms: notifState.scheduledCount > 0,
+            masterEnabled: notifState.preferences.masterEnabled,
+            onOpenSystemSettings: () => ref
+                .read(settingsExternalLauncherProvider)
+                .openSystemSettings(),
+          ),
+          const SizedBox(height: 16),
+
+          // 5c) Namaz Vakti Hesaplama Yöntemi (Türkiye varsayılanı: Diyanet)
+          _PrayerMethodCard(
+            key: const ValueKey<String>('settings_prayer_method_card'),
+            l10n: l10n,
+            selected: ref.watch(prayerCalculationMethodProvider),
+            onSelected: (PrayerCalculationMethod m) => ref
+                .read(prayerCalculationMethodProvider.notifier)
+                .setMethod(m),
           ),
           const SizedBox(height: 16),
 
@@ -786,6 +903,51 @@ class SettingsScreen extends ConsumerWidget {
                   },
                 ),
                 const Divider(height: 1),
+                Consumer(
+                  builder: (BuildContext ctx, WidgetRef tileRef, _) {
+                    final NarrationPlaybackState narr =
+                        tileRef.watch(narrationAudioControllerProvider);
+                    final String mbLabel =
+                        NarrationAudioService.formatMegabytes(narr.cachedBytes);
+                    return ListTile(
+                      key: const ValueKey<String>(
+                        'settings_clear_narration_cache_tile',
+                      ),
+                      leading: Icon(
+                        Icons.cleaning_services_outlined,
+                        color: scheme.primary,
+                      ),
+                      title: Text(
+                        '${l10n.t('narrationClearCacheTitle')} ($mbLabel MB)',
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                      subtitle: Text(
+                        narr.cachedBytes > 0
+                            ? '${l10n.t('narrationStorageSectionTitle')} · ${narr.cachedItemIds.length}'
+                            : l10n.t('narrationClearCacheEmpty'),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () async {
+                        final int hadBytes = narr.cachedBytes;
+                        await tileRef
+                            .read(narrationAudioControllerProvider.notifier)
+                            .clearDownloadedCache();
+                        if (!ctx.mounted) return;
+                        ScaffoldMessenger.of(ctx).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              hadBytes > 0
+                                  ? l10n.t('narrationClearCacheDone')
+                                  : l10n.t('narrationClearCacheEmpty'),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+                const Divider(height: 1),
                 ListTile(
                   key: const ValueKey<String>('settings_reset_local_data_tile'),
                   leading: Icon(
@@ -808,7 +970,62 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 14),
+          const _SettingsVersionFooter(),
         ],
+      ),
+    );
+  }
+}
+
+class _SettingsVersionFooter extends StatefulWidget {
+  const _SettingsVersionFooter();
+
+  @override
+  State<_SettingsVersionFooter> createState() => _SettingsVersionFooterState();
+}
+
+class _SettingsVersionFooterState extends State<_SettingsVersionFooter> {
+  static const int _requiredTaps = 7;
+  int _tapCount = 0;
+  DateTime? _lastTap;
+
+  void _onTapVersion() {
+    final DateTime now = DateTime.now();
+    if (_lastTap == null || now.difference(_lastTap!).inSeconds > 4) {
+      _tapCount = 1;
+    } else {
+      _tapCount++;
+    }
+    _lastTap = now;
+    if (_tapCount >= _requiredTaps) {
+      _tapCount = 0;
+      _lastTap = null;
+      AdminAuditScreen.promptAndOpen(context);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool isDark = theme.brightness == Brightness.dark;
+    return Center(
+      child: GestureDetector(
+        key: const ValueKey<String>('settings_version_tap_target'),
+        behavior: HitTestBehavior.opaque,
+        onTap: _onTapVersion,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Text(
+            '${AppConstants.brandName} · v${AppConstants.appVersion}',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: isDark
+                  ? AppColors.darkMutedText
+                  : AppColors.lightMutedText,
+              fontFeatures: AppTheme.tabularFigures,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -1370,6 +1587,216 @@ class _ProfileLanguageHijriCard extends StatelessWidget {
                     onSelected: (_) => onChangeHijriOffset(off),
                   ),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NotificationHealthCard extends StatelessWidget {
+  const _NotificationHealthCard({
+    super.key,
+    required this.l10n,
+    required this.permissionGranted,
+    required this.hasScheduledAlarms,
+    required this.masterEnabled,
+    required this.onOpenSystemSettings,
+  });
+
+  final AppL10n l10n;
+  final bool permissionGranted;
+  final bool hasScheduledAlarms;
+  final bool masterEnabled;
+  final VoidCallback onOpenSystemSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool exactReady = permissionGranted && (!masterEnabled || hasScheduledAlarms);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(
+                  Icons.health_and_safety_outlined,
+                  size: 20,
+                  color: AppColors.sagePrimary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.t('settingsHealthTitle'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l10n.t('settingsHealthDesc'),
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            _HealthRow(
+              label: l10n.t('settingsHealthNotif'),
+              ok: permissionGranted,
+              statusText: permissionGranted
+                  ? l10n.t('settingsHealthReady')
+                  : l10n.t('settingsHealthCheck'),
+            ),
+            const SizedBox(height: 8),
+            _HealthRow(
+              label: l10n.t('settingsHealthExactAlarm'),
+              ok: exactReady,
+              statusText: exactReady
+                  ? l10n.t('settingsHealthReady')
+                  : l10n.t('settingsHealthCheck'),
+            ),
+            const SizedBox(height: 8),
+            _HealthRow(
+              label: l10n.t('settingsHealthBattery'),
+              ok: true,
+              statusText: l10n.t('settingsHealthRecommend'),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.tonalIcon(
+                key: const ValueKey<String>('settings_health_open_sys_btn'),
+                onPressed: onOpenSystemSettings,
+                icon: const Icon(Icons.settings_outlined, size: 18),
+                label: Text(l10n.t('settingsHealthOpenBtn')),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HealthRow extends StatelessWidget {
+  const _HealthRow({
+    required this.label,
+    required this.ok,
+    required this.statusText,
+  });
+
+  final String label;
+  final bool ok;
+  final String statusText;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Color tint = ok ? AppColors.sagePrimary : AppColors.slateBluePrimary;
+    return Row(
+      children: [
+        Icon(
+          ok ? Icons.check_circle_rounded : Icons.info_outline_rounded,
+          size: 17,
+          color: tint,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 132),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+            decoration: BoxDecoration(
+              color: tint.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(99),
+            ),
+            child: Text(
+              statusText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: tint,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PrayerMethodCard extends StatelessWidget {
+  const _PrayerMethodCard({
+    super.key,
+    required this.l10n,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final AppL10n l10n;
+  final PrayerCalculationMethod selected;
+  final ValueChanged<PrayerCalculationMethod> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.t('settingsPrayerMethodTitle'),
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.t('settingsPrayerMethodSub'),
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 10),
+            LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                return Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    for (final PrayerCalculationMethod m
+                        in PrayerCalculationMethod.values)
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: constraints.maxWidth,
+                        ),
+                        child: ChoiceChip(
+                          key: ValueKey<String>('settings_method_${m.code}'),
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            m.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          selected: selected == m,
+                          onSelected: (_) => onSelected(m),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ],
         ),

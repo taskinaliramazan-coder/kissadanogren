@@ -38,28 +38,23 @@ class _StubDeviceLocationService extends DeviceLocationService {
 
 void main() {
   group('Faz 1 — Pastel Tema Tokenları, WCAG AA Kontrast ve Tipografi', () {
-    test('Resmi İznik Lapis & Ege Petrolü renk tokenları birebir eşleşir ve neon yeşil içermez', () {
-      expect(AppColors.lapisPrimary, const Color(0xFF132A46));
-      expect(AppColors.aegeanPetrol, const Color(0xFF1B6B68));
-      expect(AppColors.matteBrass, const Color(0xFFC69749));
-      expect(AppColors.marbleScaffold, const Color(0xFFF5F7F6));
-      expect(AppColors.cardSurface, const Color(0xFFFFFFFF));
-      expect(AppColors.lightSoftSurface, const Color(0xFFEAF0EF));
-      expect(AppColors.lightLine, const Color(0xFFDCE5E4));
-      expect(AppColors.inkText, const Color(0xFF102033));
-      expect(AppColors.lightMutedText, const Color(0xFF556677));
+    test('Mat Adaçayı & Sisli Gece Mavisi renk tokenları birebir eşleşir, sarı/altın ve neon yeşil içermez', () {
+      expect(AppColors.nightGround, const Color(0xFF0D1317));
+      expect(AppColors.darkMistSage, const Color(0xFF1D3534));
+      expect(AppColors.darkMistBlue, const Color(0xFF1A2B38));
+      expect(AppColors.nightCard, const Color(0xFF151E24));
+      expect(AppColors.sagePrimary, const Color(0xFF4F948A));
+      expect(AppColors.slateBluePrimary, const Color(0xFF3E698C));
+      expect(AppColors.darkInkText, const Color(0xFFECEEEB));
+      expect(AppColors.darkMutedText, const Color(0xFF96A5A9));
+
+      expect(AppColors.marbleScaffold, const Color(0xFFF2F4F2));
+      expect(AppColors.lightMistMint, const Color(0xFFDCEBE7));
+      expect(AppColors.lightMistBlue, const Color(0xFFDCE6F0));
+      expect(AppColors.cardSurface, const Color(0xFFFAFBFA));
+      expect(AppColors.inkText, const Color(0xFF1E2A2E));
       expect(AppColors.success, const Color(0xFF1E875F));
       expect(AppColors.error, const Color(0xFFC94040));
-      expect(AppColors.sepiaPaper, const Color(0xFFEFE5D1));
-
-      expect(AppColors.nightGround, const Color(0xFF0B1522));
-      expect(AppColors.nightCard, const Color(0xFF132236));
-      expect(AppColors.darkSoftSurface, const Color(0xFF1A2E47));
-      expect(AppColors.aegeanPetrolDark, const Color(0xFF2A8C87));
-      expect(AppColors.matteBrassDark, const Color(0xFFD4A95B));
-      expect(AppColors.darkLine, const Color(0xFF1F3550));
-      expect(AppColors.darkInkText, const Color(0xFFF1F5F8));
-      expect(AppColors.darkMutedText, const Color(0xFF9AB0C4));
 
       for (final Color color in AppColors.corePalette) {
         expect(
@@ -122,12 +117,12 @@ void main() {
       );
     });
 
-    test('Tipografi Newsreader + Plus Jakarta Sans + IBM Plex Sans Arabic + Amiri ve minimum 15sp gövde kuralına uyar',
+    test('Tipografi %100 tırnaksız (Plus Jakarta Sans + IBM Plex Sans Arabic) ve minimum 15sp gövde kuralına uyar',
         () {
-      expect(AppTheme.displayFontFamily, 'Newsreader');
+      expect(AppTheme.displayFontFamily, 'Plus Jakarta Sans');
       expect(AppTheme.bodyFontFamily, 'Plus Jakarta Sans');
       expect(AppTheme.arabicUiFontFamily, 'IBM Plex Sans Arabic');
-      expect(AppTheme.arabicFontFamily, 'Amiri');
+      expect(AppTheme.arabicFontFamily, 'IBM Plex Sans Arabic');
       expect(
         AppTheme.buildLightTheme(isArabicUi: true).textTheme.bodyLarge?.fontFamily,
         'IBM Plex Sans Arabic',
@@ -139,7 +134,7 @@ void main() {
       ]) {
         expect(
           theme.textTheme.headlineMedium?.fontFamily,
-          AppTheme.displayFontFamily,
+          AppTheme.bodyFontFamily,
         );
         expect(theme.textTheme.bodyLarge?.fontFamily, AppTheme.bodyFontFamily);
         expect(
@@ -349,10 +344,10 @@ void main() {
     });
   });
 
-  group('Faz 1 — 3 Adımlı İlk Açılış, Anlık Tema, Kalıcılık ve 4 Sekmeli Kabuk',
+  group('Faz 1 — Tek Cam Kurulum Kartı, Anlık Tema, Kalıcılık ve 5 Sekmeli Yüzen Kabuk',
       () {
     testWidgets(
-      '3 adımlı ilk açılış tamamlanır, bayrak şifreli depoya yazılır ve yeniden başlatmada doğrudan ana kabuğa açılır',
+      'Tek cam kurulum ekranı tamamlanır, bayrak şifreli depoya yazılır ve yeniden başlatmada doğrudan ana kabuğa açılır',
       (WidgetTester tester) async {
         final InMemorySecureStore secureStore = InMemorySecureStore();
         final AppDatabase db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -376,10 +371,13 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Adım 1: Marka tanıtımı & anlık Aydınlık/Karanlık tema geçişi
+        // Tek çerçevesiz cam kurulum kartı & anlık Aydınlık/Karanlık tema geçişi
         expect(find.byType(OnboardingScreen), findsOneWidget);
-        expect(find.text('1 / 3'), findsOneWidget);
-        expect(find.text('Hoş Geldiniz'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('onboarding_setup_card')),
+          findsOneWidget,
+        );
+        expect(find.text('Huzurlu bir başlangıç.'), findsOneWidget);
 
         await tester.tap(find.byKey(const ValueKey<String>('theme_option_dark')));
         await tester.pumpAndSettle();
@@ -392,22 +390,12 @@ void main() {
           ThemeMode.dark,
         );
 
-        // Adım 2'ye geç: Kişiselleştirilmiş isim
-        await tester
-            .tap(find.byKey(const ValueKey<String>('onboarding_next_button')));
-        await tester.pumpAndSettle();
-        expect(find.text('2 / 3'), findsOneWidget);
+        // İsteğe bağlı isim girişi
         await tester.enterText(
           find.byKey(const ValueKey<String>('onboarding_name_field')),
           'Ali',
         );
         await tester.pumpAndSettle();
-
-        // Adım 3'e geç: Konum (81 İl + GPS) & Bildirimler
-        await tester
-            .tap(find.byKey(const ValueKey<String>('onboarding_next_button')));
-        await tester.pumpAndSettle();
-        expect(find.text('3 / 3'), findsOneWidget);
 
         // İsteğe bağlı konum izni butonu çalışır
         await tester.tap(
@@ -416,7 +404,11 @@ void main() {
         await tester.pumpAndSettle();
         expect(fakeLocation.callCount, 1);
 
-        // 81 il içinde Ankara arayıp seç
+        // 81 il seçicisini aç ve Ankara'yı seç
+        await tester.tap(
+          find.byKey(const ValueKey<String>('onboarding_city_selector')),
+        );
+        await tester.pumpAndSettle();
         await tester.enterText(
           find.byKey(const ValueKey<String>('city_search_field')),
           'Ankara',
@@ -424,11 +416,13 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey<String>('city_item_6')));
         await tester.pumpAndSettle();
-        expect(find.text('06 Ankara'), findsOneWidget);
+        expect(find.text('Ankara'), findsOneWidget);
 
-        await tester.tap(
-          find.byKey(const ValueKey<String>('onboarding_complete_button')),
-        );
+        final Finder startBtn =
+            find.byKey(const ValueKey<String>('onboarding_complete_button'));
+        await tester.ensureVisible(startBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(startBtn);
         await tester.pumpAndSettle();
 
         // Ana kabuğa geçildi ve şifreli depoya kalıcı yazıldı
@@ -459,7 +453,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Doğrudan 4 sekmeli ana kabuğa açılır ve Karanlık tema korunur
+        // Doğrudan 5 sekmeli ana kabuğa açılır ve Karanlık tema korunur
         expect(find.byType(MainShell), findsOneWidget);
         expect(find.byType(OnboardingScreen), findsNothing);
         final MaterialApp restartedApp =
@@ -469,7 +463,7 @@ void main() {
     );
 
     testWidgets(
-      '4 alt sekme (IndexedStack), üst bar temizliği ve 2 üst hızlı erişim butonu sorunsuz çalışır',
+      '5 sekmeli yüzen alt menü (Kıble merkezde) ve üst cam aksiyonlar sorunsuz çalışır',
       (WidgetTester tester) async {
         final InMemorySecureStore secureStore = InMemorySecureStore();
 
@@ -485,7 +479,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // 4 alt sekmenin varlığı (Vakit, Keşfet, Öğren & Oyna, İbadet)
+        // 5 alt sekmenin varlığı (Vakit, Keşfet, Kıble, Oyunlar, İbadet)
         expect(
           find.byKey(const ValueKey<String>('main_bottom_nav')),
           findsOneWidget,
@@ -494,64 +488,69 @@ void main() {
           find.byKey(const ValueKey<String>('main_indexed_stack')),
           findsOneWidget,
         );
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
           expect(
             find.byKey(ValueKey<String>('bottom_nav_item_$i')),
             findsOneWidget,
           );
         }
-        expect(
-          find.byKey(const ValueKey<String>('bottom_nav_item_4')),
-          findsNothing,
-        );
-        // Eski sabit üst Kur'an | Kıssa barı kaldırılmıştır
-        expect(find.byKey(const ValueKey<String>('top_pill_quran')), findsNothing);
-        expect(find.byKey(const ValueKey<String>('top_pill_kissa')), findsNothing);
 
         expect(
           find.byKey(const ValueKey<String>('tab_vakit')),
           findsOneWidget,
         );
 
-        // Keşfet -> Kıssalar / Kur'an-ı Kerim / Tefekkür & Hâl
+        // Keşfet -> Günün Kıssası Hero + 2×2 Bento (`Tefekkür & Hâl` açılır)
         await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('explore_hub_screen')),
           findsOneWidget,
         );
-        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_quran')));
+        expect(
+          find.byKey(const ValueKey<String>('explore_daily_story_hero')),
+          findsOneWidget,
+        );
+        final Finder reflectionCard =
+            find.byKey(const ValueKey<String>('explore_bento_reflection'));
+        await tester.ensureVisible(reflectionCard);
+        await tester.pumpAndSettle();
+        await tester.tap(reflectionCard);
         await tester.pumpAndSettle();
         expect(
-          find.byKey(const ValueKey<String>('explore_view_quran')),
+          find.byKey(const ValueKey<String>('explore_view_reflection')),
+          findsOneWidget,
+        );
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+
+        // Kıble (Merkez sekme)
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_2')));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('qibla_mosques_segmented')),
           findsOneWidget,
         );
 
-        // Öğren & Oyna
-        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_2')));
+        // Oyunlar
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_3')));
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('games_hub_screen')),
           findsOneWidget,
         );
 
-        // İbadet (2 sütunlu GridView)
-        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_3')));
+        // İbadet
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_4')));
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('worship_hub_screen')),
           findsOneWidget,
         );
 
-        // Üst hızlı erişim 1: Favoriler
-        await tester
-            .tap(find.byKey(const ValueKey<String>('quick_action_favorites')));
+        // Vakit sekmesine dön ve üst cam Ayarlar butonuyla anlık tema geçişi yap
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_0')));
         await tester.pumpAndSettle();
-        expect(find.text('Favorilerim Arşivi'), findsOneWidget);
-        await tester.tap(find.byType(BackButton));
-        await tester.pumpAndSettle();
-
-        // Üst hızlı erişim 2: Ayarlar ve anlık tema geçişi
         await tester
             .tap(find.byKey(const ValueKey<String>('quick_action_settings')));
         await tester.pumpAndSettle();

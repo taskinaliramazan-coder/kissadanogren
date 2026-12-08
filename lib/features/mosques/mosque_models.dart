@@ -59,6 +59,10 @@ class Mosque {
     return '${(distanceMeters / 1000).toStringAsFixed(1)} km';
   }
 
+  /// Ortalama yürüyüş hızına (~80 m/dk) göre tahmini yürüme süresi (dakika).
+  int get estimatedWalkingMinutes =>
+      (distanceMeters / 80.0).ceil().clamp(1, 99);
+
   /// Ücretsiz sistem harita uygulamaları için standart `geo:` yol tarifi URI'si.
   Uri buildGeoDirectionsUri() {
     final String latStr = latitude.toStringAsFixed(6);

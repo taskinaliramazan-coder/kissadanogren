@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <!-- Endulus Elhamra Geometrik Kafesi (Nasrid Alhambra Interlocking Lattice, Seamless 120x120) -->
+  <g stroke="#4F948A" stroke-width="1.15" stroke-linejoin="round" opacity="0.92">
+    <path d="M60,8 L74,22 L74,46 L98,46 L112,60 L98,74 L74,74 L74,98 L60,112 L46,98 L46,74 L22,74 L8,60 L22,46 L46,46 L46,22 Z"/>
+    <polygon points="60,26 70,36 84,36 84,50 94,60 84,70 84,84 70,84 60,94 50,84 36,84 36,70 26,60 36,50 36,36 50,36"/>
+    <polygon points="60,42 72.7,47.3 78,60 72.7,72.7 60,78 47.3,72.7 42,60 47.3,47.3"/>
+  </g>
+  <g stroke="#3E698C" stroke-width="0.95" stroke-linejoin="round" opacity="0.85">
+    <path d="M0,14 L14,14 L14,0 M106,0 L106,14 L120,14 M0,106 L14,106 L14,120 M106,120 L106,106 L120,106"/>
+    <path d="M14,14 L36,36 M106,14 L84,36 M14,106 L36,84 M106,106 L84,84"/>
+    <path d="M0,46 L22,46 M0,74 L22,74 M98,46 L120,46 M98,74 L120,74"/>
+    <path d="M46,0 L46,22 M74,0 L74,22 M46,98 L46,120 M74,98 L74,120"/>
+    <circle cx="60" cy="60" r="6"/>
+  </g>
+</svg>

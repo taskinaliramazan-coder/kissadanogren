@@ -19,6 +19,11 @@ abstract final class NotificationChannelIds {
   static const String announcementsName = 'Günlük İçerik ve Duyurular';
   static const String announcementsDescription =
       'Ücretsiz Firebase Spark konu duyuruları ve günlük manevi içerikler.';
+
+  static const String newReleases = 'kissadan_yeni_icerikler_v1';
+  static const String newReleasesName = 'Yeni Video & Reels';
+  static const String newReleasesDescription =
+      'Kıssadan Öğren YouTube ve Instagram yeni yayın bildirimleri.';
 }
 
 /// Platform yerel bildirim motoru soyutlaması (gerçek cihaz + test ortamı).
@@ -56,10 +61,12 @@ class FlutterLocalNotificationsGateway implements LocalNotificationGateway {
   FlutterLocalNotificationsGateway({
     FlutterLocalNotificationsPlugin? plugin,
     this.defaultTimeZoneName = 'Europe/Istanbul',
+    this.onNotificationTap,
   }) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final FlutterLocalNotificationsPlugin _plugin;
   final String defaultTimeZoneName;
+  final void Function(String payload)? onNotificationTap;
   bool _initialized = false;
   bool _timeZonesReady = false;
 
@@ -129,7 +136,24 @@ class FlutterLocalNotificationsGateway implements LocalNotificationGateway {
     );
 
     try {
-      await _plugin.initialize(settings: settings);
+      await _plugin.initialize(
+        settings: settings,
+        onDidReceiveNotificationResponse: (NotificationResponse response) {
+          final String? payload = response.payload;
+          if (payload != null && payload.trim().isNotEmpty) {
+            onNotificationTap?.call(payload);
+          }
+        },
+      );
+      final NotificationAppLaunchDetails? launchDetails =
+          await _plugin.getNotificationAppLaunchDetails();
+      final String? initialPayload =
+          launchDetails?.notificationResponse?.payload;
+      if ((launchDetails?.didNotificationLaunchApp ?? false) &&
+          initialPayload != null &&
+          initialPayload.trim().isNotEmpty) {
+        onNotificationTap?.call(initialPayload);
+      }
       final AndroidFlutterLocalNotificationsPlugin? androidPlugin =
           _plugin.resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>();
@@ -147,6 +171,14 @@ class FlutterLocalNotificationsGateway implements LocalNotificationGateway {
           NotificationChannelIds.announcementsName,
           description: NotificationChannelIds.announcementsDescription,
           importance: Importance.defaultImportance,
+        ),
+      );
+      await androidPlugin?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          NotificationChannelIds.newReleases,
+          NotificationChannelIds.newReleasesName,
+          description: NotificationChannelIds.newReleasesDescription,
+          importance: Importance.high,
         ),
       );
     } catch (_) {

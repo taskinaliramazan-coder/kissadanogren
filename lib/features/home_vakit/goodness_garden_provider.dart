@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,8 +11,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/time/clock_provider.dart';
 import '../prayer_times/prayer_times_models.dart' show formatDateKey;
 
-/// İyilik Bahçesi 4 görsel büyüme aşaması:
-/// Tohum -> Filiz -> Yapraklı Fidan -> Çiçek Açan Ağaç.
+/// Geriye dönük uyumluluk için 4 aşamalı özet durum (eski test ve rozet kontratı).
 enum FlowerGrowthStage {
   seed('Tohum', 0),
   sprout('Filiz', 1),
@@ -42,7 +40,84 @@ enum FlowerGrowthStage {
   }
 }
 
-/// Günlük hızlı iyilik niyet önerileri (tek dokunuşla bahçeyi sular).
+/// 7 Evreli Yavaş Büyüyen 3D Zeytin Ağacı modeli (`stage_1.webp` .. `stage_7.webp`).
+/// 1. Tohum (1–3) → 2. Çimlenme (4–7) → 3. Filiz (8–12) → 4. Fidan (13–18) →
+/// 5. Genç Ağaç (19–25) → 6. Çiçeklenme (26–32) → 7. Meyveli Zeytin Ağacı (33–40+).
+enum OliveGrowthStage {
+  seed(1, 0, 3, 'gardenOlive1', 'assets/images/garden/stage_1.webp'),
+  germination(2, 4, 7, 'gardenOlive2', 'assets/images/garden/stage_2.webp'),
+  sprout(3, 8, 12, 'gardenOlive3', 'assets/images/garden/stage_3.webp'),
+  sapling(4, 13, 18, 'gardenOlive4', 'assets/images/garden/stage_4.webp'),
+  youngTree(5, 19, 25, 'gardenOlive5', 'assets/images/garden/stage_5.webp'),
+  blossom(6, 26, 32, 'gardenOlive6', 'assets/images/garden/stage_6.webp'),
+  fruiting(7, 33, 40, 'gardenOlive7', 'assets/images/garden/stage_7.webp');
+
+  const OliveGrowthStage(
+    this.stageNumber,
+    this.minPoints,
+    this.maxPoints,
+    this.l10nKey,
+    this.assetPath,
+  );
+
+  final int stageNumber;
+  final int minPoints;
+  final int maxPoints;
+  final String l10nKey;
+  final String assetPath;
+
+  String localizedLabel(AppL10n l10n) => l10n.t(l10nKey);
+
+  static OliveGrowthStage fromPoints(int points) {
+    if (points >= 33) return OliveGrowthStage.fruiting;
+    if (points >= 26) return OliveGrowthStage.blossom;
+    if (points >= 19) return OliveGrowthStage.youngTree;
+    if (points >= 13) return OliveGrowthStage.sapling;
+    if (points >= 8) return OliveGrowthStage.sprout;
+    if (points >= 4) return OliveGrowthStage.germination;
+    return OliveGrowthStage.seed;
+  }
+
+  /// Eski 4'lü evreden karşılık gelen 3D zeytin ağacı görselini verir.
+  static OliveGrowthStage fromLegacyStage(FlowerGrowthStage legacy) {
+    return switch (legacy) {
+      FlowerGrowthStage.seed => OliveGrowthStage.seed,
+      FlowerGrowthStage.sprout => OliveGrowthStage.sprout,
+      FlowerGrowthStage.bud => OliveGrowthStage.sapling,
+      FlowerGrowthStage.bloom => OliveGrowthStage.fruiting,
+    };
+  }
+}
+
+/// Kullanıcının meyveye ulaşıp bahçe koleksiyonuna kaydettiği zeytin ağacı.
+@immutable
+class HarvestedOliveTree {
+  const HarvestedOliveTree({
+    required this.id,
+    required this.completedDate,
+    required this.pointsSpent,
+  });
+
+  final String id;
+  final String completedDate;
+  final int pointsSpent;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+        'id': id,
+        'date': completedDate,
+        'points': pointsSpent,
+      };
+
+  factory HarvestedOliveTree.fromJson(Map<String, dynamic> json) {
+    return HarvestedOliveTree(
+      id: (json['id'] ?? '').toString(),
+      completedDate: (json['date'] ?? '').toString(),
+      pointsSpent: (json['points'] as num?)?.toInt() ?? 40,
+    );
+  }
+}
+
+/// Günlük hızlı iyilik niyet önerileri (tek dokunuşla zeytin ağacını sular).
 const List<String> kQuickGoodnessDeeds = <String>[
   'Tebessüm ettim',
   'Gönülden dua ettim',
@@ -52,12 +127,141 @@ const List<String> kQuickGoodnessDeeds = <String>[
   'Bir gönül aldım',
 ];
 
+/// 5 kategorili hızlı iyilik niyetleri (gerçek dokunulabilir hap butonlar).
+@immutable
+class GoodnessDeedCategory {
+  const GoodnessDeedCategory({
+    required this.id,
+    required this.l10nKey,
+    required this.icon,
+    required this.deeds,
+  });
+
+  final String id;
+  final String l10nKey;
+  final IconData icon;
+  final List<String> deeds;
+}
+
+const List<GoodnessDeedCategory> kCategorizedGoodnessDeeds =
+    <GoodnessDeedCategory>[
+  GoodnessDeedCategory(
+    id: 'family',
+    l10nKey: 'gardenCatFamily',
+    icon: Icons.family_restroom_rounded,
+    deeds: <String>[
+      'Anne veya babamın halini sordum',
+      'Bir büyüğümü arayıp duasını aldım',
+      'Aile sofrasında tatlı söz söyledim',
+      'Akrabamla sıla-i rahim kurdum',
+    ],
+  ),
+  GoodnessDeedCategory(
+    id: 'neighbor',
+    l10nKey: 'gardenCatNeighbor',
+    icon: Icons.handshake_outlined,
+    deeds: <String>[
+      'Komşuma veya arkadaşıma ikramda bulundum',
+      'Güler yüzle selam verip gönül aldım',
+      'İhtiyaç sahibine sessizce destek oldum',
+      'Kırgın bir gönlü yumuşak sözle onardım',
+    ],
+  ),
+  GoodnessDeedCategory(
+    id: 'worship',
+    l10nKey: 'gardenCatWorship',
+    icon: Icons.mosque_outlined,
+    deeds: <String>[
+      'Namazımı vaktinde ve huşu ile kıldım',
+      'Bir sayfa Kur’an-ı Kerim okudum',
+      'Gönülden salavat ve istiğfar getirdim',
+      'Sevdiklerim için gıyabında dua ettim',
+    ],
+  ),
+  GoodnessDeedCategory(
+    id: 'nature',
+    l10nKey: 'gardenCatNature',
+    icon: Icons.eco_outlined,
+    deeds: <String>[
+      'Kuşlara veya sokak canlarına su bıraktım',
+      'İsraftan kaçınıp nimete şükrettim',
+      'Yoldaki rahatsız edici bir engeli kaldırdım',
+      'Bir bitkiyi sulayıp toprağa emek verdim',
+    ],
+  ),
+  GoodnessDeedCategory(
+    id: 'self',
+    l10nKey: 'gardenCatSelf',
+    icon: Icons.self_improvement_rounded,
+    deeds: <String>[
+      'Öfkemi tutup yumuşak karşılık verdim',
+      'Gıybet ve boş sözden dilimi korudum',
+      'Günün sonunda kısa bir nefis muhasebesi yaptım',
+      'Faydalı bir ilim okuyup not aldım',
+    ],
+  ),
+];
+
+/// 7 zeytin büyüme evresi için sahih kaynaklı hadis/hikmet sözü.
+@immutable
+class OliveStageWisdom {
+  const OliveStageWisdom({
+    required this.quote,
+    required this.source,
+  });
+
+  final String quote;
+  final String source;
+}
+
+const Map<OliveGrowthStage, OliveStageWisdom> kOliveStageWisdomMap =
+    <OliveGrowthStage, OliveStageWisdom>{
+  OliveGrowthStage.seed: OliveStageWisdom(
+    quote:
+        'Ameller ancak niyetlere göredir; herkes için sadece niyet ettiği şey vardır.',
+    source: 'Sahîh-i Buhârî, Bed’ü’l-vahy, 1',
+  ),
+  OliveGrowthStage.germination: OliveStageWisdom(
+    quote:
+        'Allah’a en sevimli amel, az da olsa devamlı yapılan ameldir.',
+    source: 'Sahîh-i Buhârî, Rikâk, 18; Müslim, Müsâfirîn, 218',
+  ),
+  OliveGrowthStage.sprout: OliveStageWisdom(
+    quote:
+        'Kardeşine gülümsemen sadakadır; güzel söz söylemek de sadakadır.',
+    source: 'Sünen-i Tirmizî, Birr, 36; Sahîh-i Buhârî, Edeb, 34',
+  ),
+  OliveGrowthStage.sapling: OliveStageWisdom(
+    quote:
+        'Bir Müslüman bir ağaç diker veya ekin eker de ondan kuş, insan yahut hayvan yerse bu onun için sadaka olur.',
+    source: 'Sahîh-i Buhârî, Hars ve’l-Müzâraa, 1',
+  ),
+  OliveGrowthStage.youngTree: OliveStageWisdom(
+    quote:
+        'Merhamet edenlere Rahmân da merhamet eder. Yeryüzündekilere merhamet edin ki göktekiler de size merhamet etsin.',
+    source: 'Sünen-i Tirmizî, Birr, 16; Ebû Dâvûd, Edeb, 58',
+  ),
+  OliveGrowthStage.blossom: OliveStageWisdom(
+    quote:
+        'İyiliğin karşılığı iyilikten başka bir şey midir?',
+    source: 'Rahmân Suresi, 55:60',
+  ),
+  OliveGrowthStage.fruiting: OliveStageWisdom(
+    quote:
+        'Müminin hâli ne hoştur! Her işi kendisi için hayırdır; bollukta şükreder, darlıkta sabreder.',
+    source: 'Sahîh-i Müslim, Zühd, 64',
+  ),
+};
+
 @immutable
 class GoodnessGardenState {
   const GoodnessGardenState({
     this.completedDates = const <String>[],
     this.notesByDate = const <String, String>{},
+    this.deedsByDate = const <String, List<String>>{},
     this.waterDrops = 0,
+    this.harvestedPointsOffset = 0,
+    this.harvestedTrees = const <HarvestedOliveTree>[],
     this.rewardedEventKeys = const <String>[],
     this.recentRewards = const <String>[],
     this.fridaySalawatCount = 0,
@@ -67,18 +271,57 @@ class GoodnessGardenState {
 
   final List<String> completedDates;
   final Map<String, String> notesByDate;
+  final Map<String, List<String>> deedsByDate;
   final int waterDrops;
+  final int harvestedPointsOffset;
+  final List<HarvestedOliveTree> harvestedTrees;
   final List<String> rewardedEventKeys;
   final List<String> recentRewards;
   final int fridaySalawatCount;
   final String fridaySalawatDate;
   final bool isLoaded;
 
+  /// Belirli bir gündeki en güncel (anlık) iyilik niyetini döndürür.
+  String? activeIntentionOn(String dateKey) {
+    final List<String>? list = deedsByDate[dateKey];
+    if (list != null && list.isNotEmpty) {
+      final String last = list.first.trim();
+      if (last.isNotEmpty) return last;
+    }
+    final String? single = notesByDate[dateKey]?.trim();
+    if (single != null && single.isNotEmpty) return single;
+    return null;
+  }
+
+  /// Belirli bir günde kaydedilen tüm niyetlerin listesi (en yeni en başta).
+  List<String> intentionsOn(String dateKey) {
+    final List<String>? list = deedsByDate[dateKey];
+    if (list != null && list.isNotEmpty) return list;
+    final String? single = notesByDate[dateKey]?.trim();
+    if (single != null && single.isNotEmpty) return <String>[single];
+    return const <String>[];
+  }
+
   int get totalDeeds => completedDates.length;
 
   /// Günlük iyilikler + modüllerden kazanılan su damlalarının toplam büyüme puanı.
   int get totalGrowthPoints => totalDeeds + waterDrops;
 
+  /// Aktif yetiştirilen zeytin ağacındaki puan (hasat edildikçe sıfırlanır).
+  int get activeTreePoints =>
+      (totalGrowthPoints - harvestedPointsOffset).clamp(0, 999999);
+
+  /// 7 evreli yavaş büyüyen 3D zeytin ağacı evresi.
+  OliveGrowthStage get oliveStage =>
+      OliveGrowthStage.fromPoints(activeTreePoints);
+
+  /// Meyveli evreye (33+) ulaşıldığında bahçeye kaydedilip yeni fidan dikilebilir.
+  bool get canHarvestTree => oliveStage == OliveGrowthStage.fruiting;
+
+  /// Aktif ağacın 40 puanlık hedefe göre ilerleme oranı (`0.0..1.0`).
+  double get oliveProgress => (activeTreePoints / 40.0).clamp(0.0, 1.0);
+
+  /// Geriye dönük 4'lü çiçek sayacı (eski bileşenler için korunur).
   int get bloomedFlowersCount => totalGrowthPoints ~/ 4;
 
   int get petalsInCurrentCycle => totalGrowthPoints == 0
@@ -90,10 +333,43 @@ class GoodnessGardenState {
 
   bool isCompletedOn(String dateKey) => completedDates.contains(dateKey);
 
+  /// Son 7 günde kesintisiz (veya bugünden geriye) iyilik serisi gün sayısı.
+  int streakDays(DateTime now) {
+    if (completedDates.isEmpty) return 0;
+    final Set<String> doneSet = completedDates.toSet();
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    int streak = 0;
+    DateTime cursor = doneSet.contains(formatDateKey(today))
+        ? today
+        : today.subtract(const Duration(days: 1));
+    while (doneSet.contains(formatDateKey(cursor))) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
+  /// Son 7 günlük pencerede iyilik kaydedilen gün sayısı (0..7).
+  int completedInLast7Days(DateTime now) {
+    if (completedDates.isEmpty) return 0;
+    final Set<String> doneSet = completedDates.toSet();
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    int count = 0;
+    for (int i = 0; i < 7; i++) {
+      if (doneSet.contains(formatDateKey(today.subtract(Duration(days: i))))) {
+        count++;
+      }
+    }
+    return count;
+  }
+
   GoodnessGardenState copyWith({
     List<String>? completedDates,
     Map<String, String>? notesByDate,
+    Map<String, List<String>>? deedsByDate,
     int? waterDrops,
+    int? harvestedPointsOffset,
+    List<HarvestedOliveTree>? harvestedTrees,
     List<String>? rewardedEventKeys,
     List<String>? recentRewards,
     int? fridaySalawatCount,
@@ -103,7 +379,11 @@ class GoodnessGardenState {
     return GoodnessGardenState(
       completedDates: completedDates ?? this.completedDates,
       notesByDate: notesByDate ?? this.notesByDate,
+      deedsByDate: deedsByDate ?? this.deedsByDate,
       waterDrops: waterDrops ?? this.waterDrops,
+      harvestedPointsOffset:
+          harvestedPointsOffset ?? this.harvestedPointsOffset,
+      harvestedTrees: harvestedTrees ?? this.harvestedTrees,
       rewardedEventKeys: rewardedEventKeys ?? this.rewardedEventKeys,
       recentRewards: recentRewards ?? this.recentRewards,
       fridaySalawatCount: fridaySalawatCount ?? this.fridaySalawatCount,
@@ -151,11 +431,43 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
               (decoded['recent_rewards'] as List<dynamic>? ?? const <dynamic>[])
                   .map((Object? e) => e.toString())
                   .toList();
+          final List<HarvestedOliveTree> trees =
+              (decoded['harvested_trees'] as List<dynamic>? ??
+                      const <dynamic>[])
+                  .whereType<Map<String, dynamic>>()
+                  .map(HarvestedOliveTree.fromJson)
+                  .toList();
+          final Map<String, List<String>> deedsByDate = <String, List<String>>{};
+          final Object? deedsObj = decoded['deeds_by_date'];
+          if (deedsObj is Map) {
+            deedsObj.forEach((Object? k, Object? v) {
+              if (k != null && v is List) {
+                final List<String> clean = v
+                    .map((Object? e) => e.toString().trim())
+                    .where((String s) => s.isNotEmpty)
+                    .toList();
+                if (clean.isNotEmpty) {
+                  deedsByDate[k.toString()] = clean;
+                }
+              }
+            });
+          }
+          notes.forEach((String k, String v) {
+            final String clean = v.trim();
+            if (clean.isNotEmpty && !deedsByDate.containsKey(k)) {
+              deedsByDate[k] = <String>[clean];
+            }
+          });
           state = GoodnessGardenState(
             completedDates: dates,
             notesByDate: notes,
+            deedsByDate: deedsByDate,
             waterDrops: ((decoded['water_drops'] as num?)?.toInt() ?? 0)
                 .clamp(0, 999999),
+            harvestedPointsOffset:
+                ((decoded['harvested_offset'] as num?)?.toInt() ?? 0)
+                    .clamp(0, 999999),
+            harvestedTrees: trees,
             rewardedEventKeys: rewarded,
             recentRewards: recent,
             fridaySalawatCount:
@@ -180,7 +492,11 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
         jsonEncode(<String, Object?>{
           'dates': next.completedDates,
           'notes': next.notesByDate,
+          'deeds_by_date': next.deedsByDate,
           'water_drops': next.waterDrops,
+          'harvested_offset': next.harvestedPointsOffset,
+          'harvested_trees':
+              next.harvestedTrees.map((HarvestedOliveTree t) => t.toJson()).toList(),
           'rewarded_keys': next.rewardedEventKeys,
           'recent_rewards': next.recentRewards,
           'friday_salawat': next.fridaySalawatCount,
@@ -190,8 +506,7 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
     } catch (_) {}
   }
 
-  /// Kıssa, Akademi veya Oyun tamamlandığında İyilik Bahçesi'ne otomatik su damlası ekler.
-  /// `uniqueKey` verilirse aynı ders/kıssa tekrar tekrar puan vermez; gerçekten eklendiyse `true` döner.
+  /// Kıssa, Akademi veya Oyun tamamlandığında İyilik Bahçesi'ne su damlası ekler.
   Future<bool> awardWaterDrop({
     int drops = 1,
     required String reason,
@@ -222,6 +537,7 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
     return true;
   }
 
+  /// Yeni bir iyilik kaydeder ve aktif zeytin ağacını 1 damla sular.
   Future<void> markTodayDone({String? note}) async {
     await _hydrationFuture;
     if (!ref.mounted) return;
@@ -233,18 +549,60 @@ class GoodnessGardenController extends Notifier<GoodnessGardenState> {
     }
     final Map<String, String> nextNotes =
         Map<String, String>.from(state.notesByDate);
-    if (note != null && note.trim().isNotEmpty) {
-      nextNotes[todayKey] = note.trim();
+    final Map<String, List<String>> nextDeedsByDate =
+        <String, List<String>>{
+      for (final MapEntry<String, List<String>> e in state.deedsByDate.entries)
+        e.key: List<String>.from(e.value),
+    };
+    final String cleanNote = note?.trim() ?? '';
+    if (cleanNote.isNotEmpty) {
+      nextNotes[todayKey] = cleanNote;
+      final List<String> dayList = nextDeedsByDate[todayKey] ?? <String>[];
+      dayList.remove(cleanNote);
+      dayList.insert(0, cleanNote);
+      nextDeedsByDate[todayKey] = dayList.take(12).toList();
     }
+    final List<String> nextRecent = cleanNote.isEmpty
+        ? state.recentRewards
+        : <String>['+1 · $cleanNote', ...state.recentRewards].take(8).toList();
     PlatformContentAudioService.playSuccessChimeSound();
     await _persist(
       state.copyWith(
         completedDates: nextDates,
         notesByDate: nextNotes,
-        waterDrops: isNewToday ? state.waterDrops + 1 : state.waterDrops,
+        deedsByDate: nextDeedsByDate,
+        waterDrops: (state.waterDrops + 1).clamp(0, 999999),
+        recentRewards: nextRecent,
         isLoaded: true,
       ),
     );
+  }
+
+  /// Meyveli evreye (7. evre) ulaşan zeytin ağacını koleksiyona ekler ve yeni fidan diker.
+  Future<bool> harvestAndPlantNew() async {
+    await _hydrationFuture;
+    if (!ref.mounted) return false;
+    if (!state.canHarvestTree) return false;
+    final String todayKey = formatDateKey(ref.read(clockProvider)());
+    final int spent = state.activeTreePoints;
+    final HarvestedOliveTree entry = HarvestedOliveTree(
+      id: 'olive_${state.harvestedTrees.length + 1}_${todayKey.replaceAll('-', '')}',
+      completedDate: todayKey,
+      pointsSpent: spent,
+    );
+    PlatformContentAudioService.playSuccessChimeSound();
+    await _persist(
+      state.copyWith(
+        harvestedPointsOffset: state.totalGrowthPoints,
+        harvestedTrees: <HarvestedOliveTree>[entry, ...state.harvestedTrees],
+        recentRewards: <String>[
+          'Zeytin #${state.harvestedTrees.length + 1} bahçeye eklendi',
+          ...state.recentRewards,
+        ].take(8).toList(),
+        isLoaded: true,
+      ),
+    );
+    return true;
   }
 
   Future<void> incrementFridaySalawat() async {
@@ -266,334 +624,97 @@ final goodnessGardenProvider =
   GoodnessGardenController.new,
 );
 
-/// 4 Aşamalı Botanik İyilik Ağacı / Çiçeği çizicisi:
-/// `seed` (Tohum) -> `sprout` (Filiz) -> `bud` (Yapraklı Fidan) -> `bloom` (Çiçek Açan Ağaç).
+/// 7 Aşamalı Şeffaf 3D Zeytin Ağacı bileşeni (`stage_1.webp` .. `stage_7.webp`).
+/// Eski 2D CustomPainter çiziminin yerini alır; yumuşak crossfade ve nefes ölçeği uygular.
 class GoodnessFlowerWidget extends StatelessWidget {
   const GoodnessFlowerWidget({
     super.key,
-    required this.stage,
-    this.size = 86,
+    this.stage,
+    this.oliveStage,
+    this.size = 128,
     this.petalsFilled = 0,
+    this.breathScale = 1.0,
+    this.shimmerOpacity = 0.0,
   });
 
-  final FlowerGrowthStage stage;
+  final FlowerGrowthStage? stage;
+  final OliveGrowthStage? oliveStage;
   final double size;
   final int petalsFilled;
+  final double breathScale;
+  final double shimmerOpacity;
+
+  OliveGrowthStage get _resolvedStage {
+    if (oliveStage != null) return oliveStage!;
+    if (stage != null) return OliveGrowthStage.fromLegacyStage(stage!);
+    return OliveGrowthStage.seed;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final Brightness brightness = Theme.of(context).brightness;
-    final bool isDark = brightness == Brightness.dark;
-    final double targetProgress = switch (stage) {
-      FlowerGrowthStage.seed => 0.22,
-      FlowerGrowthStage.sprout => 0.48,
-      FlowerGrowthStage.bud => 0.76,
-      FlowerGrowthStage.bloom => 1.0,
-    };
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final OliveGrowthStage resolved = _resolvedStage;
 
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0.0, end: targetProgress),
-      duration: const Duration(milliseconds: 480),
-      curve: Curves.easeOutCubic,
-      builder: (BuildContext context, double progress, _) {
-        return SizedBox(
-          width: size,
-          height: size,
-          child: CustomPaint(
-            painter: _BotanicalGardenTreePainter(
-              stage: stage,
-              progress: progress.clamp(0.0, 1.0),
-              petalsFilled: petalsFilled,
-              trunkColor: isDark
-                  ? const Color(0xFF9C7B56)
-                  : const Color(0xFF6B4F35),
-              foliageDark: isDark
-                  ? AppColors.aegeanPetrolDark
-                  : AppColors.aegeanPetrol,
-              foliageLight: isDark
-                  ? AppColors.successDark
-                  : AppColors.success,
-              blossomColor: AppColors.accentBlossom.foreground(brightness),
-              goldColor:
-                  isDark ? AppColors.matteBrassDark : AppColors.matteBrass,
-              auraColor: AppColors.accentQuran.tint(brightness),
-              isDark: isDark,
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          // Yumuşak adaçayı ortam ışığı ve saksı gölgesi
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  center: const Alignment(0, 0.25),
+                  radius: 0.62,
+                  colors: <Color>[
+                    AppColors.sagePrimary.withValues(
+                      alpha: (isDark ? 0.22 : 0.16) + shimmerOpacity * 0.24,
+                    ),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
             ),
           ),
-        );
-      },
+          // Saksı altı yumuşak temas gölgesi
+          Positioned(
+            bottom: size * 0.04,
+            child: Container(
+              width: size * 0.46,
+              height: size * 0.09,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(99),
+                color: Colors.black.withValues(alpha: isDark ? 0.34 : 0.12),
+              ),
+            ),
+          ),
+          // 3D şeffaf WebP zeytin ağacı (yumuşak crossfade + nefes/parıltı)
+          Transform.scale(
+            scale: breathScale,
+            alignment: Alignment.bottomCenter,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 420),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              child: Image.asset(
+                resolved.assetPath,
+                key: ValueKey<String>(resolved.assetPath),
+                width: size,
+                height: size,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Icon(
+                  Icons.park_rounded,
+                  size: size * 0.55,
+                  color: AppColors.sagePrimary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
-  }
-}
-
-class _BotanicalGardenTreePainter extends CustomPainter {
-  const _BotanicalGardenTreePainter({
-    required this.stage,
-    required this.progress,
-    required this.petalsFilled,
-    required this.trunkColor,
-    required this.foliageDark,
-    required this.foliageLight,
-    required this.blossomColor,
-    required this.goldColor,
-    required this.auraColor,
-    required this.isDark,
-  });
-
-  final FlowerGrowthStage stage;
-  final double progress;
-  final int petalsFilled;
-  final Color trunkColor;
-  final Color foliageDark;
-  final Color foliageLight;
-  final Color blossomColor;
-  final Color goldColor;
-  final Color auraColor;
-  final bool isDark;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double w = size.width;
-    final double h = size.height;
-    final Offset center = Offset(w * 0.5, h * 0.48);
-
-    // 1) Dairesel madalyon ve ince pirinç çerçeve
-    canvas.drawCircle(
-      center,
-      w * 0.47,
-      Paint()
-        ..shader = RadialGradient(
-          colors: <Color>[
-            goldColor.withValues(alpha: isDark ? 0.18 : 0.22),
-            auraColor.withValues(alpha: isDark ? 0.35 : 0.78),
-            auraColor.withValues(alpha: 0.0),
-          ],
-          stops: const <double>[0.0, 0.65, 1.0],
-        ).createShader(Rect.fromCircle(center: center, radius: w * 0.47)),
-    );
-    canvas.drawCircle(
-      center,
-      w * 0.44,
-      Paint()
-        ..color = goldColor.withValues(alpha: 0.42)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.1,
-    );
-
-    // 2) Toprak tepesi
-    final double groundY = h * 0.84;
-    final Path mound = Path()
-      ..moveTo(w * 0.19, groundY)
-      ..quadraticBezierTo(w * 0.50, h * 0.72, w * 0.81, groundY)
-      ..close();
-    canvas.drawPath(
-      mound,
-      Paint()
-        ..color = isDark ? const Color(0xFF3A2D24) : const Color(0xFF7D6249),
-    );
-
-    final double soilTopY = h * 0.77;
-
-    if (stage == FlowerGrowthStage.seed) {
-      // TOHUM: Toprakta altın ışıklı tohum + küçük su damlası
-      final double s = 0.7 + 0.3 * (progress / 0.22).clamp(0.0, 1.0);
-      final Rect seedRect = Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.72),
-        width: w * 0.18 * s,
-        height: h * 0.14 * s,
-      );
-      canvas.drawOval(seedRect, Paint()..color = goldColor);
-      canvas.drawOval(
-        seedRect,
-        Paint()
-          ..color = trunkColor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4,
-      );
-      _drawWaterDrop(canvas, Offset(w * 0.50, h * 0.47), w * 0.085);
-      return;
-    }
-
-    if (stage == FlowerGrowthStage.sprout) {
-      // FİLİZ: Narin kavisli gövde + 2 taze yaprak
-      final double t = (progress / 0.48).clamp(0.0, 1.0);
-      final double topY = soilTopY - h * 0.30 * t;
-      final Path stem = Path()
-        ..moveTo(w * 0.50, soilTopY + 2)
-        ..quadraticBezierTo(w * 0.47, (soilTopY + topY) / 2, w * 0.50, topY);
-      canvas.drawPath(
-        stem,
-        Paint()
-          ..color = foliageDark
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = w * 0.042
-          ..strokeCap = StrokeCap.round,
-      );
-      _drawLeaf(
-        canvas,
-        Offset(w * 0.50, topY + 2),
-        w * 0.20 * t,
-        -math.pi * 0.78,
-        foliageLight,
-      );
-      _drawLeaf(
-        canvas,
-        Offset(w * 0.50, topY + 2),
-        w * 0.20 * t,
-        -math.pi * 0.22,
-        foliageDark,
-      );
-      return;
-    }
-
-    if (stage == FlowerGrowthStage.bud) {
-      // YAPRAKLI FİDAN: Genç gövde, iki yan dal, 5 yaprak + açmaya hazır tomurcuklar
-      final double t = (progress / 0.76).clamp(0.0, 1.0);
-      final double topY = soilTopY - h * 0.44 * t;
-      final Paint trunkPaint = Paint()
-        ..color = trunkColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.056
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(Offset(w * 0.50, soilTopY + 3), Offset(w * 0.50, topY + h * 0.08), trunkPaint);
-
-      final Paint branchPaint = Paint()
-        ..color = trunkColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.032
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(
-        Offset(w * 0.50, h * 0.56),
-        Offset(w * 0.34, h * 0.45),
-        branchPaint,
-      );
-      canvas.drawLine(
-        Offset(w * 0.50, h * 0.52),
-        Offset(w * 0.66, h * 0.42),
-        branchPaint,
-      );
-
-      _drawLeaf(canvas, Offset(w * 0.34, h * 0.45), w * 0.19 * t, -math.pi * 0.85, foliageLight);
-      _drawLeaf(canvas, Offset(w * 0.36, h * 0.47), w * 0.14 * t, -math.pi * 0.45, foliageDark);
-      _drawLeaf(canvas, Offset(w * 0.66, h * 0.42), w * 0.19 * t, -math.pi * 0.15, foliageLight);
-      _drawLeaf(canvas, Offset(w * 0.64, h * 0.44), w * 0.14 * t, -math.pi * 0.55, foliageDark);
-      _drawLeaf(canvas, Offset(w * 0.50, topY + h * 0.08), w * 0.21 * t, -math.pi * 0.5, foliageDark);
-
-      // Küçük pembe/altın tomurcuklar
-      if (petalsFilled >= 3) {
-        canvas.drawCircle(Offset(w * 0.50, topY + h * 0.02), w * 0.045 * t, Paint()..color = blossomColor);
-        canvas.drawCircle(Offset(w * 0.34, h * 0.41), w * 0.032 * t, Paint()..color = goldColor);
-      }
-      return;
-    }
-
-    // ÇİÇEK AÇAN AĞAÇ: Güçlü gövde, dallar, dolgun petrol-zümrüt taç ve 5 Selçuklu çiçeği
-    final double t = progress.clamp(0.2, 1.0);
-    final Path trunk = Path()
-      ..moveTo(w * 0.44, soilTopY + 4)
-      ..quadraticBezierTo(w * 0.47, h * 0.62, w * 0.47, h * 0.48)
-      ..lineTo(w * 0.53, h * 0.48)
-      ..quadraticBezierTo(w * 0.53, h * 0.62, w * 0.56, soilTopY + 4)
-      ..close();
-    canvas.drawPath(trunk, Paint()..color = trunkColor);
-
-    // Katmanlı ağaç tacı
-    final List<(Offset, double, Color)> puffs = <(Offset, double, Color)>[
-      (Offset(w * 0.35, h * 0.43), w * 0.17 * t, foliageDark),
-      (Offset(w * 0.65, h * 0.43), w * 0.17 * t, foliageDark),
-      (Offset(w * 0.42, h * 0.30), w * 0.18 * t, foliageLight),
-      (Offset(w * 0.58, h * 0.30), w * 0.18 * t, foliageLight),
-      (Offset(w * 0.50, h * 0.38), w * 0.22 * t, foliageDark.withValues(alpha: 0.92)),
-      (Offset(w * 0.50, h * 0.26), w * 0.16 * t, foliageLight),
-    ];
-    for (final (Offset c, double r, Color col) in puffs) {
-      canvas.drawCircle(c, r, Paint()..color = col);
-    }
-
-    // Açmış çiçekler (Mat Pirinç kalpli 5 taçlı çiçekler)
-    final List<Offset> flowers = <Offset>[
-      Offset(w * 0.50, h * 0.25),
-      Offset(w * 0.34, h * 0.39),
-      Offset(w * 0.66, h * 0.39),
-      Offset(w * 0.42, h * 0.46),
-      Offset(w * 0.58, h * 0.46),
-    ];
-    for (final Offset fc in flowers) {
-      _drawBlossom(canvas, fc, w * 0.058 * t);
-    }
-  }
-
-  void _drawWaterDrop(Canvas canvas, Offset center, double r) {
-    final Path drop = Path()
-      ..moveTo(center.dx, center.dy - r * 1.4)
-      ..quadraticBezierTo(
-        center.dx + r * 1.1,
-        center.dy + r * 0.1,
-        center.dx,
-        center.dy + r,
-      )
-      ..quadraticBezierTo(
-        center.dx - r * 1.1,
-        center.dy + r * 0.1,
-        center.dx,
-        center.dy - r * 1.4,
-      )
-      ..close();
-    canvas.drawPath(
-      drop,
-      Paint()..color = foliageDark.withValues(alpha: 0.85),
-    );
-    canvas.drawCircle(
-      Offset(center.dx - r * 0.22, center.dy + r * 0.15),
-      r * 0.22,
-      Paint()..color = Colors.white.withValues(alpha: 0.72),
-    );
-  }
-
-  void _drawLeaf(
-    Canvas canvas,
-    Offset base,
-    double length,
-    double angle,
-    Color color,
-  ) {
-    canvas.save();
-    canvas.translate(base.dx, base.dy);
-    canvas.rotate(angle);
-    final Path leaf = Path()
-      ..moveTo(0, 0)
-      ..quadraticBezierTo(length * 0.5, -length * 0.42, length, 0)
-      ..quadraticBezierTo(length * 0.5, length * 0.42, 0, 0)
-      ..close();
-    canvas.drawPath(leaf, Paint()..color = color);
-    canvas.drawLine(
-      Offset.zero,
-      Offset(length * 0.82, 0),
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.30)
-        ..strokeWidth = 0.8,
-    );
-    canvas.restore();
-  }
-
-  void _drawBlossom(Canvas canvas, Offset center, double r) {
-    final Paint petalPaint = Paint()..color = blossomColor;
-    for (int i = 0; i < 5; i++) {
-      final double a = (i * 2 * math.pi) / 5 - math.pi / 2;
-      final Offset p = Offset(
-        center.dx + math.cos(a) * r * 0.68,
-        center.dy + math.sin(a) * r * 0.68,
-      );
-      canvas.drawCircle(p, r * 0.52, petalPaint);
-    }
-    canvas.drawCircle(center, r * 0.44, Paint()..color = goldColor);
-  }
-
-  @override
-  bool shouldRepaint(covariant _BotanicalGardenTreePainter oldDelegate) {
-    return oldDelegate.stage != stage ||
-        oldDelegate.progress != progress ||
-        oldDelegate.petalsFilled != petalsFilled ||
-        oldDelegate.isDark != isDark;
   }
 }

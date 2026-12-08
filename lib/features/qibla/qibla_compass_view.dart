@@ -8,14 +8,15 @@ import '../../core/l10n/app_l10n.dart';
 import '../../core/location/city_picker_sheet.dart';
 import '../../core/location/location_provider.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_svg_icons.dart';
 import '../../core/widgets/app_ui_components.dart';
-import 'qibla_calculator.dart';
+import '../../core/widgets/safe_3d_asset.dart';
 import 'qibla_provider.dart';
 
-/// Modern, minimalist, pürüzsüz dönen Kıble Pusulası.
-/// - En kısa açı yoluyla sarsıntısız dönüş (`359° ↔ 0°` ters dönmez)
-/// - `±3°` hizalanmada `HapticFeedback.mediumImpact()` (`QiblaController`) +
-///   Ege Petrol (`#1B6B68`) & Mat Pirinç (`#C69749`) çift onay halkası.
+/// Referans görseldeki modern, derece çizgili buzlu cam Kıble Pusulası:
+/// - Kadran tam merkezinde mihrap kemerli ve püsküllü SVG Seccade (`assets/icons/seccade.svg`)
+/// - Üst 12 yönünde Kâbe simgesi; `±5°` hizalanmada adaçayı parıltısı + `✓ Kıbleye Hizalandı` rozeti + `HapticFeedback.mediumImpact()`
+/// - Alt kısımda kalın tabular açı (`163.5° Güney`) ve Kâbe'ye mesafe (`1.905 km`).
 class QiblaCompassView extends ConsumerStatefulWidget {
   const QiblaCompassView({super.key});
 
@@ -65,315 +66,516 @@ class _QiblaCompassViewState extends ConsumerState<QiblaCompassView> {
         ref.read(qiblaControllerProvider.notifier);
     final AppL10n l10n = AppL10n(ref.watch(appLanguageProvider));
     final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
-    final bool isDark = theme.brightness == Brightness.dark;
+    final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
 
     final double rawHeading =
         state.sensorAvailable ? (state.deviceHeadingDegrees ?? 0.0) : 0.0;
     _updateSmoothHeading(rawHeading);
 
     final double bearing = state.qiblaBearingDegrees;
-    final String cardinal = QiblaCalculator.cardinalDirectionTr(bearing);
+    final String cardinalWord = l10n.cardinalWord(bearing);
+    final String formattedDistance =
+        l10n.formatGroupedInt(state.distanceToKaabaKm.round());
     final String turnHint = _buildTurnHint(state, l10n);
-    final Color petrol =
-        isDark ? AppColors.aegeanPetrolDark : AppColors.aegeanPetrol;
-    final Color brass =
-        isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
 
-    return ListView(
-      key: const ValueKey<String>('qibla_compass_view'),
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppTheme.pageHorizontalPadding,
-        12,
-        AppTheme.pageHorizontalPadding,
-        28,
-      ),
-      children: [
-        // Konum ve GPS kartı
-        AppStandardCard(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: AppColors.accentQibla.tint(theme.brightness),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  state.isGpsCoordinate
-                      ? Icons.gps_fixed_rounded
-                      : Icons.location_city_outlined,
-                  color: AppColors.accentQibla.foreground(theme.brightness),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double dialSize =
+            math.min(282.0, constraints.maxWidth - 44).clamp(218.0, 282.0);
+        final double rugWidth = (dialSize * 0.275).clamp(58.0, 78.0);
+        final double rugHeight = rugWidth * 1.5;
+
+        return ListView(
+          key: const ValueKey<String>('qibla_compass_view'),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppTheme.pageHorizontalPadding,
+            6,
+            AppTheme.pageHorizontalPadding,
+            112,
+          ),
+          children: [
+            if (state.locationAlertMessage != null) ...[
+              AppStandardCard(
+                key: const ValueKey<String>('qibla_location_alert_card'),
+                padding: const EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      state.locationLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.location_off_rounded,
+                          color: isDark
+                              ? AppColors.sageHighlight
+                              : AppColors.sagePrimary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            state.locationAlertMessage!,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text(
-                      '${l10n.t('qiblaDistancePrefix')}: ${state.distanceToKaabaKm.round()} km • $cardinal',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontFeatures: AppTheme.tabularFigures,
-                      ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          key: const ValueKey<String>(
+                            'qibla_open_settings_button',
+                          ),
+                          onPressed: controller.openDeviceSettings,
+                          icon: const Icon(Icons.settings_outlined, size: 17),
+                          label: Text(l10n.t('mosquesOpenSettings')),
+                        ),
+                        OutlinedButton.icon(
+                          key: const ValueKey<String>(
+                            'qibla_alert_manual_city_button',
+                          ),
+                          onPressed: _openManualCityPicker,
+                          icon: const Icon(
+                            Icons.location_city_rounded,
+                            size: 17,
+                          ),
+                          label: Text(l10n.t('qiblaManualCityBtn')),
+                        ),
+                        FilledButton.icon(
+                          key: const ValueKey<String>('qibla_retry_gps_button'),
+                          onPressed: controller.refreshFromGps,
+                          icon: const Icon(Icons.refresh_rounded, size: 17),
+                          label: Text(l10n.t('retry')),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              OutlinedButton(
-                key: const ValueKey<String>('qibla_gps_refresh_button'),
-                onPressed: state.isRefreshingLocation
-                    ? null
-                    : controller.refreshFromGps,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(52, 42),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                ),
-                child: state.isRefreshingLocation
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('GPS'),
-              ),
+              const SizedBox(height: 12),
             ],
-          ),
-        ),
-        const SizedBox(height: 14),
 
-        if (state.locationAlertMessage != null) ...[
-          AppStandardCard(
-            key: const ValueKey<String>('qibla_location_alert_card'),
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.location_off_rounded, color: petrol),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        state.locationAlertMessage!,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      key: const ValueKey<String>(
-                        'qibla_open_settings_button',
-                      ),
-                      onPressed: controller.openDeviceSettings,
-                      icon: const Icon(Icons.settings_outlined, size: 18),
-                      label: Text(l10n.t('mosquesOpenSettings')),
-                    ),
-                    OutlinedButton.icon(
-                      key: const ValueKey<String>(
-                        'qibla_alert_manual_city_button',
-                      ),
-                      onPressed: _openManualCityPicker,
-                      icon: const Icon(Icons.location_city_rounded, size: 18),
-                      label: const Text('Manuel Şehir Seç'),
-                    ),
-                    FilledButton.icon(
-                      key: const ValueKey<String>('qibla_retry_gps_button'),
-                      onPressed: controller.refreshFromGps,
-                      icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: Text(l10n.t('retry')),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-        ],
-
-        // Hizalanma durum kapsülü (±3° kilitlendiğinde Ege Petrol + Mat Pirinç halka)
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-          decoration: BoxDecoration(
-            color: state.isAligned
-                ? petrol
-                : (isDark ? AppColors.nightCard : AppColors.cardSurface),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: state.isAligned ? brass : scheme.outline,
-              width: state.isAligned ? 1.8 : 1,
-            ),
-            boxShadow: state.isAligned
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: petrol.withValues(alpha: 0.25),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : AppShadows.softCard(theme.brightness),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                state.isAligned
-                    ? Icons.check_circle_rounded
-                    : Icons.explore_outlined,
-                color: state.isAligned ? brass : petrol,
-                size: 20,
-              ),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  turnHint,
-                  key: const ValueKey<String>('qibla_alignment_status'),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: state.isAligned ? Colors.white : scheme.onSurface,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-
-        // Modern Minimalist Pürüzsüz Dönen Pusula Kadranı
-        AppStandardCard(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          borderColor: state.isAligned ? petrol : null,
-          child: Column(
-            children: [
-              TweenAnimationBuilder<double>(
+            // 1) Cam Pusula Kadranı + Üst 12 Yönü Kâbe + Merkezde Mihrap Kemerli SVG Seccade
+            Center(
+              child: TweenAnimationBuilder<double>(
                 tween: Tween<double>(end: _unwrappedHeading),
                 duration: const Duration(milliseconds: 180),
                 curve: Curves.easeOutCubic,
                 builder: (BuildContext context, double smoothHeading, _) {
+                  final double effectiveHeading =
+                      state.sensorAvailable ? smoothHeading : 0.0;
+                  final double compassAngle =
+                      -effectiveHeading * math.pi / 180.0;
+                  final double rugRotationRad = state.sensorAvailable
+                      ? (bearing - effectiveHeading) * math.pi / 180.0
+                      : 0.0;
+                  final List<String> cardinalLabels = <String>[
+                    l10n.t('qiblaCardinalN'),
+                    l10n.t('qiblaCardinalE'),
+                    l10n.t('qiblaCardinalS'),
+                    l10n.t('qiblaCardinalW'),
+                  ];
+                  final double dialRadius = dialSize / 2 - 4;
+
                   return SizedBox(
-                    width: 276,
-                    height: 276,
-                    child: CustomPaint(
-                      key: const ValueKey<String>('qibla_compass_dial'),
-                      painter: _ModernQiblaDialPainter(
-                        headingDegrees:
-                            state.sensorAvailable ? smoothHeading : 0.0,
-                        qiblaBearingDegrees: bearing,
-                        isAligned: state.isAligned,
-                        isDark: isDark,
-                        petrolColor: petrol,
-                        brassColor: brass,
-                        lapisColor: isDark
-                            ? AppColors.darkInkText
-                            : AppColors.lapisPrimary,
-                        surfaceColor: isDark
-                            ? AppColors.darkSoftSurface
-                            : AppColors.lightSoftSurface,
-                        cardColor: isDark
-                            ? AppColors.nightCard
-                            : AppColors.cardSurface,
-                        borderColor: scheme.outline,
-                        mutedColor: scheme.onSurfaceVariant,
-                        cardinalLabels: <String>[
-                          l10n.t('qiblaCardinalN'),
-                          l10n.t('qiblaCardinalE'),
-                          l10n.t('qiblaCardinalS'),
-                          l10n.t('qiblaCardinalW'),
-                        ],
-                      ),
+                    width: dialSize,
+                    height: dialSize,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // Derece çizgili buzlu cam kadran
+                        Positioned.fill(
+                          child: CustomPaint(
+                            key: const ValueKey<String>('qibla_compass_dial'),
+                            painter: _GlassCompassDialPainter(
+                              headingDegrees: effectiveHeading,
+                              isAligned: state.isAligned,
+                              isDark: isDark,
+                            ),
+                          ),
+                        ),
+
+                        // Blender 3D iğnesiz kadran halkası (60 FPS sensörle birlikte döner)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Transform.rotate(
+                              angle: compassAngle,
+                              child: Opacity(
+                                opacity: isDark ? 0.86 : 0.74,
+                                child: Safe3DAsset(
+                                  key: const ValueKey<String>(
+                                    'qibla_3d_dial_ring',
+                                  ),
+                                  assetPath: Safe3DAsset.qiblaDial,
+                                  width: dialSize,
+                                  height: dialSize,
+                                  fit: BoxFit.contain,
+                                  excludeFromSemantics: true,
+                                  fallbackBuilder: (_) =>
+                                      const SizedBox.shrink(),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        // Dönen kadranla birlikte hareket eden, her açıda dik kalan K / D / G / B yön harfleri
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Transform.rotate(
+                              angle: compassAngle,
+                              child: Stack(
+                                children: [
+                                  for (int i = 0; i < 4; i++)
+                                    Builder(
+                                      builder: (BuildContext ctx) {
+                                        const List<double> angles = <double>[
+                                          0,
+                                          90,
+                                          180,
+                                          270,
+                                        ];
+                                        final double rad =
+                                            (angles[i] - 90) * math.pi / 180.0;
+                                        final double labelR =
+                                            dialRadius - (i == 0 ? 46 : 34);
+                                        final double cx = dialSize / 2 +
+                                            math.cos(rad) * labelR;
+                                        final double cy = dialSize / 2 +
+                                            math.sin(rad) * labelR;
+                                        final Color letterColor = i == 0
+                                            ? (state.isAligned
+                                                ? AppColors.sageHighlight
+                                                : (isDark
+                                                    ? AppColors.mistWhite
+                                                    : AppColors.inkText))
+                                            : (isDark
+                                                    ? AppColors.mistWhite
+                                                    : AppColors.inkText)
+                                                .withValues(alpha: 0.80);
+                                        return Positioned(
+                                          left: cx - 14,
+                                          top: cy - 14,
+                                          width: 28,
+                                          height: 28,
+                                          child: Center(
+                                            child: Transform.rotate(
+                                              key: ValueKey<String>(
+                                                'qibla_cardinal_$i',
+                                              ),
+                                              angle: -compassAngle,
+                                              child: Text(
+                                                cardinalLabels[i],
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  fontFamily:
+                                                      AppTheme.bodyFontFamily,
+                                                  fontSize: 13.5,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: letterColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        // Üst 12 yönü Kâbe simgesi (±5° hizalanmada adaçayı parıltısı)
+                        Positioned(
+                          top: 8,
+                          child: AnimatedContainer(
+                            key: const ValueKey<String>('qibla_kaaba_medallion'),
+                            duration: const Duration(milliseconds: 260),
+                            curve: Curves.easeOutCubic,
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: state.isAligned
+                                  ? AppColors.sagePrimary
+                                      .withValues(alpha: 0.34)
+                                  : (isDark
+                                      ? AppColors.darkSoftSurface
+                                          .withValues(alpha: 0.90)
+                                      : AppColors.cardSurface
+                                          .withValues(alpha: 0.94)),
+                              boxShadow: state.isAligned
+                                  ? <BoxShadow>[
+                                      BoxShadow(
+                                        color: AppColors.sageHighlight
+                                            .withValues(alpha: 0.65),
+                                        blurRadius: 20,
+                                        spreadRadius: 4,
+                                      ),
+                                    ]
+                                  : AppShadows.softCard(brightness),
+                            ),
+                            alignment: Alignment.center,
+                            child: const AppSvgIcon(
+                              AppSvgIconName.kaaba,
+                              size: 24,
+                            ),
+                          ),
+                        ),
+
+                        // Tam merkezde mihrap kemerli ve püsküllü SVG Seccade
+                        Container(
+                          key: const ValueKey<String>('qibla_prayer_rug_card'),
+                          alignment: Alignment.center,
+                          child: AnimatedScale(
+                            scale: state.isAligned ? 1.05 : 1.0,
+                            duration: const Duration(milliseconds: 240),
+                            curve: Curves.easeOutCubic,
+                            child: Transform.rotate(
+                              angle: rugRotationRad,
+                              child: AppSeccadeSvg(
+                                key: const ValueKey<String>(
+                                  'qibla_prayer_rug_painter',
+                                ),
+                                width: rugWidth,
+                                height: rugHeight,
+                                aligned: state.isAligned,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 },
               ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: _AngleStatTile(
-                      label: l10n.t('qiblaBearingLabel'),
-                      value: '${bearing.toStringAsFixed(1)}°',
-                      accentColor: petrol,
-                      valueKey: const ValueKey<String>('qibla_bearing_value'),
-                    ),
-                  ),
-                  Container(width: 1, height: 36, color: scheme.outline),
-                  Expanded(
-                    child: _AngleStatTile(
-                      label: l10n.t('qiblaHeadingLabel'),
-                      value: state.sensorAvailable
-                          ? '${rawHeading.toStringAsFixed(0)}°'
-                          : l10n.t('qiblaNoSensor'),
-                      accentColor: state.isAligned ? brass : scheme.onSurface,
-                      valueKey: const ValueKey<String>('qibla_heading_value'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
+            ),
 
-        // Kalibrasyon rehberi
-        AppStandardCard(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.info_outline_rounded, color: petrol, size: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      state.sensorAvailable
-                          ? l10n.t('qiblaCalibrationTip')
-                          : 'Cihazınızda manyetometre (pusula) sensörü algılanmadı. Kadran gerçek kuzeye göre ${bearing.toStringAsFixed(1)}° ($cardinal) Kıble açısını göstermektedir.',
-                      style: theme.textTheme.bodySmall,
+            const SizedBox(height: 18),
+
+            // 2) Kalın Tabular Açı + Yön (`163.5° Güney`)
+            Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '${bearing.toStringAsFixed(1)}° $cardinalWord',
+                  key: const ValueKey<String>('qibla_bearing_value'),
+                  maxLines: 1,
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: AppTheme.tabularFigures,
+                    letterSpacing: -0.4,
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            // 3) Hizalanma Rozeti (`✓ Kıbleye Hizalandı` / dönüş yönlendirmesi / sensör bilgisi)
+            Center(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  gradient: state.isAligned
+                      ? const LinearGradient(
+                          begin: AlignmentDirectional.topStart,
+                          end: AlignmentDirectional.bottomEnd,
+                          colors: AppColors.primaryGradient,
+                        )
+                      : null,
+                  color: state.isAligned
+                      ? null
+                      : (isDark
+                          ? AppColors.darkSoftSurface.withValues(alpha: 0.85)
+                          : AppColors.lightSoftSurface),
+                  borderRadius: BorderRadius.circular(99),
+                  boxShadow: state.isAligned
+                      ? <BoxShadow>[
+                          BoxShadow(
+                            color: AppColors.sagePrimary
+                                .withValues(alpha: isDark ? 0.34 : 0.24),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      state.isAligned
+                          ? Icons.check_rounded
+                          : (state.sensorAvailable
+                              ? Icons.explore_outlined
+                              : Icons.sensors_off_rounded),
+                      size: 17,
+                      color: state.isAligned
+                          ? AppColors.cardSurface
+                          : (isDark
+                              ? AppColors.sageHighlight
+                              : AppColors.sagePrimary),
+                    ),
+                    const SizedBox(width: 7),
+                    Flexible(
+                      child: Text(
+                        turnHint,
+                        key: const ValueKey<String>('qibla_alignment_status'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: state.isAligned
+                              ? AppColors.cardSurface
+                              : (isDark
+                                  ? AppColors.darkInkText
+                                  : AppColors.inkText),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            // 4) Kâbe'ye Mesafe (`Kâbe'ye mesafe: 1.905 km`)
+            Center(
+              child: Text(
+                '${l10n.t('qiblaDistanceToKaaba')}: $formattedDistance km',
+                key: const ValueKey<String>('qibla_distance_label'),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: isDark
+                      ? AppColors.darkMutedText
+                      : AppColors.lightMutedText,
+                  fontFeatures: AppTheme.tabularFigures,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // 5) Kompakt GPS yenileme & sensörsüz cihazlar için manuel şehir aksiyonu
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 8,
+              children: [
+                AppTactileScale(
+                  key: const ValueKey<String>('qibla_gps_refresh_button'),
+                  borderRadius: 99,
+                  onTap: state.isRefreshingLocation
+                      ? null
+                      : controller.refreshFromGps,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? AppColors.nightCard
+                          : AppColors.cardSurface,
+                      borderRadius: BorderRadius.circular(99),
+                      boxShadow: AppShadows.softCard(brightness),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (state.isRefreshingLocation)
+                          const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        else
+                          Icon(
+                            state.isGpsCoordinate
+                                ? Icons.gps_fixed_rounded
+                                : Icons.my_location_rounded,
+                            size: 15,
+                            color: isDark
+                                ? AppColors.sageHighlight
+                                : AppColors.sagePrimary,
+                          ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'GPS',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-              if (!state.sensorAvailable) ...[
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  key: const ValueKey<String>('qibla_manual_city_button'),
-                  onPressed: _openManualCityPicker,
-                  icon: const Icon(Icons.location_city_rounded, size: 18),
-                  label: const Text('Manuel Şehir Seç'),
                 ),
+                if (!state.sensorAvailable)
+                  AppTactileScale(
+                    key: const ValueKey<String>('qibla_manual_city_button'),
+                    borderRadius: 99,
+                    onTap: _openManualCityPicker,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? AppColors.nightCard
+                            : AppColors.cardSurface,
+                        borderRadius: BorderRadius.circular(99),
+                        boxShadow: AppShadows.softCard(brightness),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.location_city_rounded,
+                            size: 15,
+                            color: isDark
+                                ? AppColors.sageHighlight
+                                : AppColors.sagePrimary,
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              l10n.t('qiblaManualCityBtn'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
-            ],
-          ),
-        ),
-      ],
+            ),
+          ],
+        );
+      },
     );
   }
 
   String _buildTurnHint(QiblaState state, AppL10n l10n) {
     if (!state.sensorAvailable || state.angleDeltaDegrees == null) {
-      return '${l10n.t('qiblaBearingLabel')}: ${state.qiblaBearingDegrees.toStringAsFixed(1)}° (${QiblaCalculator.cardinalDirectionTr(state.qiblaBearingDegrees)})';
+      return l10n.t('qiblaNoSensor');
     }
     if (state.isAligned) {
       return l10n.t('qiblaAligned');
@@ -389,286 +591,149 @@ class _QiblaCompassViewState extends ConsumerState<QiblaCompassView> {
   }
 }
 
-class _AngleStatTile extends StatelessWidget {
-  const _AngleStatTile({
-    required this.label,
-    required this.value,
-    required this.accentColor,
-    this.valueKey,
-  });
-
-  final String label;
-  final String value;
-  final Color accentColor;
-  final Key? valueKey;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    return Column(
-      children: [
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: theme.textTheme.labelMedium,
-        ),
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            key: valueKey,
-            maxLines: 1,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontFamily: AppTheme.bodyFontFamily,
-              fontWeight: FontWeight.w800,
-              color: accentColor,
-              fontFeatures: AppTheme.tabularFigures,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Minimalist, zarif, kaba telefon çizimi içermeyen modern pusula kadranı.
-class _ModernQiblaDialPainter extends CustomPainter {
-  const _ModernQiblaDialPainter({
+/// Derece çizgili, ince haç kılavuzlu buzlu cam pusula kadranı.
+class _GlassCompassDialPainter extends CustomPainter {
+  const _GlassCompassDialPainter({
     required this.headingDegrees,
-    required this.qiblaBearingDegrees,
     required this.isAligned,
     required this.isDark,
-    required this.petrolColor,
-    required this.brassColor,
-    required this.lapisColor,
-    required this.surfaceColor,
-    required this.cardColor,
-    required this.borderColor,
-    required this.mutedColor,
-    required this.cardinalLabels,
   });
 
   final double headingDegrees;
-  final double qiblaBearingDegrees;
   final bool isAligned;
   final bool isDark;
-  final Color petrolColor;
-  final Color brassColor;
-  final Color lapisColor;
-  final Color surfaceColor;
-  final Color cardColor;
-  final Color borderColor;
-  final Color mutedColor;
-  final List<String> cardinalLabels;
 
   @override
   void paint(Canvas canvas, Size size) {
     final Offset center = Offset(size.width / 2, size.height / 2);
-    final double radius = math.min(size.width, size.height) / 2 - 14;
+    final double radius = math.min(size.width, size.height) / 2 - 4;
+    final Rect circleRect = Rect.fromCircle(center: center, radius: radius);
 
-    // 1) ±3° hizalanmada petrol yeşili / mat pirinç dış onay halesi
-    if (isAligned) {
-      canvas.drawCircle(
-        center,
-        radius + 9,
-        Paint()
-          ..shader = RadialGradient(
-            colors: <Color>[
-              petrolColor.withValues(alpha: 0.24),
-              brassColor.withValues(alpha: 0.16),
-              Colors.transparent,
-            ],
-            stops: const <double>[0.65, 0.88, 1.0],
-          ).createShader(Rect.fromCircle(center: center, radius: radius + 12)),
-      );
-      canvas.drawCircle(
-        center,
-        radius + 5,
-        Paint()
-          ..color = brassColor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.0,
-      );
-    }
-
-    // 2) Temiz dairesel kadran yüzeyi + iç mimari halka
+    // 1) Dairesel cam zemin (radial derinlik + hizalanmada adaçayı ışığı)
     canvas.drawCircle(
       center,
       radius,
       Paint()
-        ..color = isAligned
-            ? petrolColor.withValues(alpha: isDark ? 0.22 : 0.08)
-            : surfaceColor.withValues(alpha: isDark ? 0.65 : 0.72),
+        ..shader = RadialGradient(
+          colors: isDark
+              ? <Color>[
+                  isAligned
+                      ? const Color(0xFF213C3C)
+                      : const Color(0xFF17262C),
+                  const Color(0xFF121C22),
+                  const Color(0xFF1C2930),
+                ]
+              : <Color>[
+                  isAligned
+                      ? const Color(0xFFE1F0EC)
+                      : const Color(0xFFFAFBFA),
+                  const Color(0xFFEFF3F1),
+                  const Color(0xFFE2EAE8),
+                ],
+          stops: const <double>[0.0, 0.72, 1.0],
+        ).createShader(circleRect),
     );
+
+    // Dış yumuşak cam halkası
     canvas.drawCircle(
       center,
       radius,
       Paint()
-        ..color = isAligned ? petrolColor : borderColor
+        ..color = (isAligned
+                ? AppColors.sageHighlight
+                : (isDark ? AppColors.mistWhite : AppColors.slateBluePrimary))
+            .withValues(alpha: isAligned ? 0.55 : (isDark ? 0.22 : 0.16))
         ..style = PaintingStyle.stroke
-        ..strokeWidth = isAligned ? 3.2 : 1.4,
-    );
-    canvas.drawCircle(
-      center,
-      radius * 0.66,
-      Paint()
-        ..color = (isAligned ? brassColor : borderColor).withValues(alpha: 0.55)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.9,
+        ..strokeWidth = isAligned ? 2.0 : 1.2,
     );
 
-    // 3) Üstte sabit yön üçgeni (cihazın baktığı yön)
-    final Path topPointer = Path()
-      ..moveTo(center.dx, center.dy - radius - 11)
-      ..lineTo(center.dx - 6.5, center.dy - radius - 2)
-      ..lineTo(center.dx + 6.5, center.dy - radius - 2)
-      ..close();
-    canvas.drawPath(
-      topPointer,
-      Paint()..color = isAligned ? brassColor : petrolColor,
+    // 2) Yatay ve dikey solan kılavuz eksen çizgileri
+    final Paint hCrossPaint = Paint()
+      ..shader = LinearGradient(
+        colors: <Color>[
+          Colors.transparent,
+          (isDark ? AppColors.sageHighlight : AppColors.sagePrimary)
+              .withValues(alpha: isAligned ? 0.42 : 0.22),
+          Colors.transparent,
+        ],
+      ).createShader(
+        Rect.fromLTRB(
+          center.dx - radius * 0.72,
+          center.dy - 1,
+          center.dx + radius * 0.72,
+          center.dy + 1,
+        ),
+      )
+      ..strokeWidth = 1.0;
+    canvas.drawLine(
+      Offset(center.dx - radius * 0.72, center.dy),
+      Offset(center.dx + radius * 0.72, center.dy),
+      hCrossPaint,
     );
 
-    // 4) Dönen kadran (-headingDegrees)
+    final Paint vCrossPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[
+          Colors.transparent,
+          (isDark ? AppColors.sageHighlight : AppColors.sagePrimary)
+              .withValues(alpha: isAligned ? 0.42 : 0.22),
+          Colors.transparent,
+        ],
+      ).createShader(
+        Rect.fromLTRB(
+          center.dx - 1,
+          center.dy - radius * 0.72,
+          center.dx + 1,
+          center.dy + radius * 0.72,
+        ),
+      )
+      ..strokeWidth = 1.0;
+    canvas.drawLine(
+      Offset(center.dx, center.dy - radius * 0.72),
+      Offset(center.dx, center.dy + radius * 0.72),
+      vCrossPaint,
+    );
+
+    // 3) Dönen derece çizgileri ve K / D / G / B yön harfleri
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.rotate(-headingDegrees * math.pi / 180.0);
 
-    // 72 hassas derece çentiği (5° aralık)
+    final Color majorTickColor =
+        isDark ? AppColors.mistWhite : AppColors.inkText;
+    final Color minorTickColor =
+        isDark ? AppColors.darkMutedText : AppColors.lightMutedText;
+
     for (int deg = 0; deg < 360; deg += 5) {
       final bool isCardinal = deg % 90 == 0;
       final bool isMajor = deg % 30 == 0;
       final double rad = (deg - 90) * math.pi / 180.0;
-      final double inner = radius - (isCardinal ? 14 : (isMajor ? 10 : 5));
-      final double outer = radius - 2.5;
+      final double outer = radius - 10;
+      final double inner =
+          outer - (isCardinal ? 13 : (isMajor ? 9 : 4.8));
       canvas.drawLine(
         Offset(math.cos(rad) * inner, math.sin(rad) * inner),
         Offset(math.cos(rad) * outer, math.sin(rad) * outer),
         Paint()
           ..color = isCardinal
-              ? (deg == 0 ? brassColor : lapisColor)
+              ? majorTickColor.withValues(alpha: 0.75)
               : (isMajor
-                  ? lapisColor.withValues(alpha: 0.55)
-                  : mutedColor.withValues(alpha: 0.35))
-          ..strokeWidth = isCardinal ? 2.2 : (isMajor ? 1.3 : 0.9)
+                  ? majorTickColor.withValues(alpha: 0.42)
+                  : minorTickColor.withValues(alpha: 0.28))
+          ..strokeWidth = isCardinal ? 1.8 : (isMajor ? 1.2 : 0.85)
           ..strokeCap = StrokeCap.round,
       );
     }
 
-    // Ana yön harfleri (aktif dile göre)
-    const List<double> cardinalAngles = <double>[0, 90, 180, 270];
-    for (int i = 0; i < 4; i++) {
-      final double rad = (cardinalAngles[i] - 90) * math.pi / 180.0;
-      final double rLabel = radius - 28;
-      final TextPainter tp = TextPainter(
-        text: TextSpan(
-          text: cardinalLabels[i],
-          style: TextStyle(
-            fontFamily: AppTheme.bodyFontFamily,
-            fontSize: i == 0 ? 14 : 12.5,
-            fontWeight: i == 0 ? FontWeight.w800 : FontWeight.w600,
-            color: i == 0 ? brassColor : mutedColor,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(
-        canvas,
-        Offset(
-          math.cos(rad) * rLabel - tp.width / 2,
-          math.sin(rad) * rLabel - tp.height / 2,
-        ),
-      );
-    }
-
-    // 5) Zarif minimalist Kıble ibresi (kadranda qiblaBearingDegrees yönünde)
-    canvas.save();
-    canvas.rotate(qiblaBearingDegrees * math.pi / 180.0);
-
-    // Kuzey/Kıble ön uç (ince elmas ibre — petrol + pirinç vurgusu)
-    final double tipY = -(radius * 0.62);
-    final double tailY = radius * 0.42;
-    final Path frontLeft = Path()
-      ..moveTo(0, tipY)
-      ..lineTo(-9, 0)
-      ..lineTo(0, 0)
-      ..close();
-    final Path frontRight = Path()
-      ..moveTo(0, tipY)
-      ..lineTo(9, 0)
-      ..lineTo(0, 0)
-      ..close();
-    canvas.drawPath(frontLeft, Paint()..color = petrolColor);
-    canvas.drawPath(frontRight, Paint()..color = brassColor);
-
-    // Arka kuyruk (denge kolu)
-    final Path tail = Path()
-      ..moveTo(0, tailY)
-      ..lineTo(-6, 0)
-      ..lineTo(6, 0)
-      ..close();
-    canvas.drawPath(
-      tail,
-      Paint()..color = mutedColor.withValues(alpha: 0.30),
-    );
-
-    // Kâbe yön rozeti (kıble çemberi üzerinde)
-    final Offset kaabaCenter = Offset(0, -(radius - 2));
-    canvas.drawCircle(
-      kaabaCenter,
-      11.5,
-      Paint()..color = isAligned ? petrolColor : cardColor,
-    );
-    canvas.drawCircle(
-      kaabaCenter,
-      11.5,
-      Paint()
-        ..color = isAligned ? brassColor : petrolColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6,
-    );
-    final Rect kaabaBox =
-        Rect.fromCenter(center: kaabaCenter, width: 10.5, height: 10.5);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(kaabaBox, const Radius.circular(2.2)),
-      Paint()..color = isAligned ? Colors.white : AppColors.lapisPrimary,
-    );
-    canvas.drawLine(
-      Offset(kaabaBox.left + 1.5, kaabaBox.top + 3.5),
-      Offset(kaabaBox.right - 1.5, kaabaBox.top + 3.5),
-      Paint()
-        ..color = brassColor
-        ..strokeWidth = 1.6,
-    );
-
     canvas.restore();
-    canvas.restore();
-
-    // 6) Merkez pirinç pivot halkası
-    canvas.drawCircle(center, 8.5, Paint()..color = cardColor);
-    canvas.drawCircle(
-      center,
-      8.5,
-      Paint()
-        ..color = isAligned ? petrolColor : brassColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2,
-    );
-    canvas.drawCircle(
-      center,
-      3.5,
-      Paint()..color = isAligned ? brassColor : petrolColor,
-    );
   }
 
   @override
-  bool shouldRepaint(covariant _ModernQiblaDialPainter oldDelegate) {
+  bool shouldRepaint(covariant _GlassCompassDialPainter oldDelegate) {
     return oldDelegate.headingDegrees != headingDegrees ||
-        oldDelegate.qiblaBearingDegrees != qiblaBearingDegrees ||
         oldDelegate.isAligned != isAligned ||
-        oldDelegate.isDark != isDark ||
-        oldDelegate.petrolColor != petrolColor;
+        oldDelegate.isDark != isDark;
   }
 }

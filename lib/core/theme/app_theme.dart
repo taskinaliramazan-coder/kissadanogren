@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
+import 'app_color_tokens.dart';
 import 'app_colors.dart';
 
+export 'app_color_tokens.dart';
 export 'app_colors.dart';
 
 /// WCAG 2.1 kontrast ve parlak/neon yeşil denetim yardımcıları.
@@ -35,38 +37,23 @@ abstract final class AppContrast {
     return contrastRatio(foreground, background) >= 4.5;
   }
 
-  /// Parlak veya neon yeşil tespiti (yüksek doygunluklu yeşil yasaktır;
-  /// nötr kırık beyaz/mermer yüzeyler `#F5F7F6` gibi düşük doygunluklu tonlar yeşil sayılmaz).
+  /// Parlak veya neon yeşil tespiti (yüksek doygunluklu yeşil yasaktır).
   static bool isBrightOrNeonGreen(Color color) {
     final HSLColor hsl = HSLColor.fromColor(color);
     final bool isGreenHue = hsl.hue >= 80 && hsl.hue <= 170;
     return isGreenHue &&
         (hsl.saturation > 0.50 ||
-            (hsl.lightness > 0.75 && hsl.saturation > 0.25));
+            (hsl.lightness > 0.75 && hsl.saturation > 0.38));
   }
 }
 
-/// İznik Lapis & Ege Petrolü — Yumuşak gölge standartları.
-/// Light mod kart gölgesi: blurRadius 16, offset (0, 6), opaklık 0.05.
+/// 0px Çerçeve Kuralı için yüzey derinliği ve yumuşak gölge standartları.
 abstract final class AppShadows {
   static List<BoxShadow> softCard(Brightness brightness) {
     if (brightness == Brightness.dark) {
-      return const <BoxShadow>[];
-    }
-    return <BoxShadow>[
-      BoxShadow(
-        color: AppColors.lapisPrimary.withValues(alpha: 0.05),
-        blurRadius: 16,
-        offset: const Offset(0, 6),
-      ),
-    ];
-  }
-
-  static List<BoxShadow> heroCard(Brightness brightness) {
-    if (brightness == Brightness.dark) {
       return const <BoxShadow>[
         BoxShadow(
-          color: Color(0x36050B14),
+          color: Color(0x4204080B),
           blurRadius: 20,
           offset: Offset(0, 8),
         ),
@@ -74,9 +61,41 @@ abstract final class AppShadows {
     }
     return <BoxShadow>[
       BoxShadow(
-        color: AppColors.lapisPrimary.withValues(alpha: 0.14),
-        blurRadius: 22,
-        offset: const Offset(0, 8),
+        color: const Color(0xFF1E2A2E).withValues(alpha: 0.065),
+        blurRadius: 20,
+        offset: const Offset(0, 7),
+      ),
+      BoxShadow(
+        color: AppColors.slateBluePrimary.withValues(alpha: 0.03),
+        blurRadius: 6,
+        offset: const Offset(0, 2),
+      ),
+    ];
+  }
+
+  static List<BoxShadow> elevatedCard(Brightness brightness) =>
+      heroCard(brightness);
+
+  static List<BoxShadow> heroCard(Brightness brightness) {
+    if (brightness == Brightness.dark) {
+      return const <BoxShadow>[
+        BoxShadow(
+          color: Color(0x5E030609),
+          blurRadius: 28,
+          offset: Offset(0, 12),
+        ),
+      ];
+    }
+    return <BoxShadow>[
+      BoxShadow(
+        color: const Color(0xFF1E2A2E).withValues(alpha: 0.085),
+        blurRadius: 26,
+        offset: const Offset(0, 10),
+      ),
+      BoxShadow(
+        color: AppColors.sagePrimary.withValues(alpha: 0.05),
+        blurRadius: 10,
+        offset: const Offset(0, 3),
       ),
     ];
   }
@@ -85,37 +104,42 @@ abstract final class AppShadows {
     if (brightness == Brightness.dark) {
       return const <BoxShadow>[
         BoxShadow(
-          color: Color(0x45040A12),
-          blurRadius: 20,
-          offset: Offset(0, 6),
+          color: Color(0x6B03070A),
+          blurRadius: 26,
+          offset: Offset(0, 10),
         ),
       ];
     }
     return <BoxShadow>[
       BoxShadow(
-        color: AppColors.lapisPrimary.withValues(alpha: 0.07),
-        blurRadius: 18,
-        offset: const Offset(0, 6),
+        color: const Color(0xFF1E2A2E).withValues(alpha: 0.11),
+        blurRadius: 26,
+        offset: const Offset(0, 10),
+      ),
+      BoxShadow(
+        color: AppColors.slateBluePrimary.withValues(alpha: 0.05),
+        blurRadius: 8,
+        offset: const Offset(0, 2),
       ),
     ];
   }
 }
 
-/// Kıssadan Öğren — İznik Lapis & Ege Petrolü Tipografi ve Tema Fabrikası.
-/// - TR / EN / DE editoryal / kıssa / meal başlıkları: `Newsreader`
-/// - Arayüz / sayaç / buton / oyunlar: `Plus Jakarta Sans` (sayaçlarda `tabularFigures`)
-/// - AR arayüz metinleri: `IBM Plex Sans Arabic`
-/// - Arapça ayet / dua / Elif-Ba: `Amiri` (satır yüksekliği >= 1.8)
+/// Kıssadan Öğren — Merkezi Tasarım Kilidi (`AppTheme`):
+/// - %100 geometrik tırnaksız (sans-serif) tipografi: `Plus Jakarta Sans`
+/// - AR arayüz & Arapça metin: `IBM Plex Sans Arabic` (tırnaksız, hareke dostu, height >= 1.8)
+/// - 0px kart kenarlığı ilkesi: ayrım yalnızca yüzey tonu ve yumuşak gölgeyle yapılır
+/// - Geri sayım, vakit saatleri ve pusula derecelerinde `FontFeature.tabularFigures()`
 abstract final class AppTheme {
-  static const String displayFontFamily = 'Newsreader';
+  static const String displayFontFamily = 'Plus Jakarta Sans';
   static const String bodyFontFamily = 'Plus Jakarta Sans';
   static const String arabicUiFontFamily = 'IBM Plex Sans Arabic';
-  static const String arabicFontFamily = 'Amiri';
+  static const String arabicFontFamily = 'IBM Plex Sans Arabic';
 
   /// Sayfa ve bileşen boşluk standartları.
   static const double pageHorizontalPadding = 16.0;
-  static const double sectionGap = 20.0;
-  static const double sectionGapLarge = 24.0;
+  static const double sectionGap = 18.0;
+  static const double sectionGapLarge = 22.0;
   static const double cardGap = 12.0;
   static const double cardRadius = 18.0;
   static const double heroRadius = 24.0;
@@ -123,15 +147,15 @@ abstract final class AppTheme {
   static const double buttonRadius = 14.0;
   static const double sheetRadius = 24.0;
 
-  /// Titremeyen sabit genişlikli sayaç/saat rakamları için FontFeature listesi.
+  /// Titremeyen sabit genişlikli sayaç/saat/derece rakamları için FontFeature listesi.
   static const List<FontFeature> tabularFigures = <FontFeature>[
     FontFeature.tabularFigures(),
   ];
 
-  /// Arapça ayet / dua / Elif-Ba için hareke-dostu `Amiri` metin stili (height >= 1.8).
+  /// Arapça ayet / dua / Elif-Ba metin stili (tırnaksız, hareke dostu, height >= 1.8).
   static TextStyle arabicScriptStyle({
     double fontSize = 24,
-    FontWeight fontWeight = FontWeight.w400,
+    FontWeight fontWeight = FontWeight.w500,
     double height = 1.9,
     Color? color,
   }) {
@@ -144,75 +168,73 @@ abstract final class AppTheme {
     );
   }
 
-  /// Gövde metinlerinde minimum 15sp kuralını koruyan dile duyarlı tipografi ölçeği.
+  /// Gövde metinlerinde minimum 15sp kuralını koruyan %100 tırnaksız tipografi ölçeği.
   static TextTheme _buildTextTheme({
     required Color primaryText,
     required Color mutedText,
     required bool isArabicUi,
   }) {
-    final String displayFamily =
-        isArabicUi ? arabicUiFontFamily : displayFontFamily;
     final String uiFamily = isArabicUi ? arabicUiFontFamily : bodyFontFamily;
 
     return TextTheme(
       displaySmall: TextStyle(
-        fontFamily: displayFamily,
+        fontFamily: uiFamily,
         fontSize: 28,
-        fontWeight: FontWeight.w600,
-        height: isArabicUi ? 1.32 : 1.20,
-        letterSpacing: isArabicUi ? 0 : -0.35,
+        fontWeight: FontWeight.w700,
+        height: isArabicUi ? 1.32 : 1.18,
+        letterSpacing: isArabicUi ? 0 : -0.45,
         color: primaryText,
       ),
       headlineMedium: TextStyle(
-        fontFamily: displayFamily,
+        fontFamily: uiFamily,
         fontSize: 23,
-        fontWeight: FontWeight.w600,
-        height: isArabicUi ? 1.34 : 1.24,
-        letterSpacing: isArabicUi ? 0 : -0.25,
+        fontWeight: FontWeight.w700,
+        height: isArabicUi ? 1.34 : 1.22,
+        letterSpacing: isArabicUi ? 0 : -0.35,
         color: primaryText,
       ),
       headlineSmall: TextStyle(
-        fontFamily: displayFamily,
+        fontFamily: uiFamily,
         fontSize: 20,
-        fontWeight: FontWeight.w600,
-        height: isArabicUi ? 1.36 : 1.28,
-        letterSpacing: isArabicUi ? 0 : -0.15,
+        fontWeight: FontWeight.w700,
+        height: isArabicUi ? 1.36 : 1.26,
+        letterSpacing: isArabicUi ? 0 : -0.2,
         color: primaryText,
       ),
       titleLarge: TextStyle(
-        fontFamily: displayFamily,
-        fontSize: 18.5,
-        fontWeight: FontWeight.w600,
-        height: isArabicUi ? 1.36 : 1.30,
-        letterSpacing: isArabicUi ? 0 : -0.1,
+        fontFamily: uiFamily,
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+        height: isArabicUi ? 1.36 : 1.28,
+        letterSpacing: isArabicUi ? 0 : -0.15,
         color: primaryText,
       ),
       titleMedium: TextStyle(
         fontFamily: uiFamily,
         fontSize: 16,
         fontWeight: FontWeight.w700,
-        height: 1.36,
+        height: 1.34,
         color: primaryText,
       ),
       titleSmall: TextStyle(
         fontFamily: uiFamily,
         fontSize: 15,
         fontWeight: FontWeight.w700,
-        height: 1.36,
+        height: 1.34,
         color: primaryText,
       ),
       bodyLarge: TextStyle(
         fontFamily: uiFamily,
         fontSize: 16,
         fontWeight: FontWeight.w400,
-        height: isArabicUi ? 1.65 : 1.56,
+        height: isArabicUi ? 1.65 : 1.54,
         color: primaryText,
       ),
       bodyMedium: TextStyle(
         fontFamily: uiFamily,
         fontSize: 15,
         fontWeight: FontWeight.w400,
-        height: isArabicUi ? 1.60 : 1.50,
+        height: isArabicUi ? 1.60 : 1.48,
         color: primaryText,
       ),
       bodySmall: TextStyle(
@@ -226,21 +248,21 @@ abstract final class AppTheme {
         fontFamily: uiFamily,
         fontSize: 14,
         fontWeight: FontWeight.w700,
-        height: 1.30,
+        height: 1.28,
         color: primaryText,
       ),
       labelMedium: TextStyle(
         fontFamily: uiFamily,
         fontSize: 12.5,
         fontWeight: FontWeight.w600,
-        height: 1.30,
+        height: 1.28,
         color: mutedText,
       ),
       labelSmall: TextStyle(
         fontFamily: uiFamily,
         fontSize: 11.5,
         fontWeight: FontWeight.w600,
-        height: 1.25,
+        height: 1.24,
         color: mutedText,
       ),
     );
@@ -249,43 +271,46 @@ abstract final class AppTheme {
   static ThemeData get lightTheme => buildLightTheme();
   static ThemeData get darkTheme => buildDarkTheme();
 
-  /// Açık Mod — İznik Lapis (`#132A46`), Ege Petrolü (`#1B6B68`), Mat Pirinç (`#C69749`),
-  /// Kırık Mermer (`#F5F7F6`) zemin ve `#FFFFFF` kartlar.
-  static ThemeData buildLightTheme({bool isArabicUi = false}) {
-    const ColorScheme colorScheme = ColorScheme(
+  /// Aydınlık Mod — 5 seçilebilir paletten üretilen çerçevesiz yüzeyler (`ThemeExtension<AppColorTokens>`).
+  static ThemeData buildLightTheme({
+    bool isArabicUi = false,
+    AppThemePalette palette = AppThemePalette.sageSlate,
+  }) {
+    final AppColorTokens tokens = palette.lightTokens;
+    final ColorScheme colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: AppColors.lapisPrimary,
-      onPrimary: AppColors.cardSurface,
-      primaryContainer: Color(0xFFDDE6F0),
-      onPrimaryContainer: AppColors.lapisPrimary,
-      secondary: AppColors.aegeanPetrol,
-      onSecondary: AppColors.cardSurface,
-      secondaryContainer: Color(0xFFDCECEB),
-      onSecondaryContainer: Color(0xFF0E4543),
-      tertiary: AppColors.matteBrass,
-      onTertiary: AppColors.inkText,
+      primary: tokens.accentEnd,
+      onPrimary: tokens.onAccent,
+      primaryContainer: tokens.mistEnd,
+      onPrimaryContainer: tokens.textPrimary,
+      secondary: tokens.accentStart,
+      onSecondary: tokens.onAccent,
+      secondaryContainer: tokens.mistStart,
+      onSecondaryContainer: tokens.textPrimary,
+      tertiary: tokens.accentStart,
+      onTertiary: tokens.onAccent,
       error: AppColors.error,
-      onError: AppColors.cardSurface,
-      surface: AppColors.marbleScaffold,
-      onSurface: AppColors.inkText,
-      surfaceContainerLowest: AppColors.cardSurface,
-      surfaceContainerLow: AppColors.cardSurface,
-      surfaceContainer: AppColors.marbleScaffold,
-      surfaceContainerHigh: AppColors.lightSoftSurface,
+      onError: tokens.onAccent,
+      surface: tokens.bg,
+      onSurface: tokens.textPrimary,
+      surfaceContainerLowest: tokens.surface,
+      surfaceContainerLow: tokens.surface,
+      surfaceContainer: tokens.bg,
+      surfaceContainerHigh: tokens.surfaceElevated,
       surfaceContainerHighest: AppColors.lightLine,
-      onSurfaceVariant: AppColors.lightMutedText,
+      onSurfaceVariant: tokens.textSecondary,
       outline: AppColors.lightLine,
-      outlineVariant: AppColors.lightSoftSurface,
-      shadow: Color(0x0D132A46),
-      scrim: Color(0x520B1522),
+      outlineVariant: tokens.surfaceElevated,
+      shadow: const Color(0x121E2A2E),
+      scrim: const Color(0x520D1317),
       inverseSurface: AppColors.nightGround,
       onInverseSurface: AppColors.darkInkText,
-      inversePrimary: AppColors.matteBrassDark,
+      inversePrimary: tokens.accentStart,
     );
 
     final TextTheme textTheme = _buildTextTheme(
-      primaryText: AppColors.inkText,
-      mutedText: AppColors.lightMutedText,
+      primaryText: tokens.textPrimary,
+      mutedText: tokens.textSecondary,
       isArabicUi: isArabicUi,
     );
 
@@ -293,54 +318,56 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.marbleScaffold,
+      extensions: <ThemeExtension<dynamic>>[tokens],
+      scaffoldBackgroundColor: tokens.bg,
       fontFamily: isArabicUi ? arabicUiFontFamily : bodyFontFamily,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.marbleScaffold,
-        foregroundColor: AppColors.inkText,
+        backgroundColor: Colors.transparent,
+        foregroundColor: tokens.textPrimary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
-        iconTheme: const IconThemeData(color: AppColors.lapisPrimary),
+        iconTheme: IconThemeData(color: tokens.textPrimary),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.cardSurface,
+        color: tokens.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(cardRadius),
-          side: const BorderSide(color: AppColors.lightLine, width: 1),
+          side: BorderSide.none,
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.lightSoftSurface,
-        selectedColor: AppColors.aegeanPetrol,
-        disabledColor: AppColors.lightSoftSurface,
-        checkmarkColor: AppColors.cardSurface,
-        side: const BorderSide(color: AppColors.lightLine, width: 1),
+        backgroundColor: tokens.surfaceElevated,
+        selectedColor: tokens.accentEnd,
+        disabledColor: tokens.surfaceElevated,
+        checkmarkColor: tokens.onAccent,
+        side: BorderSide.none,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         labelPadding: const EdgeInsets.symmetric(horizontal: 2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(chipRadius),
         ),
-        labelStyle: textTheme.labelMedium?.copyWith(color: AppColors.inkText),
+        labelStyle: textTheme.labelMedium?.copyWith(color: tokens.textPrimary),
         secondaryLabelStyle: textTheme.labelMedium?.copyWith(
-          color: AppColors.cardSurface,
+          color: tokens.onAccent,
           fontWeight: FontWeight.w700,
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
-          backgroundColor: AppColors.lightSoftSurface,
-          selectedBackgroundColor: AppColors.aegeanPetrol,
-          selectedForegroundColor: AppColors.cardSurface,
-          foregroundColor: AppColors.inkText,
+          backgroundColor: tokens.surfaceElevated,
+          selectedBackgroundColor: tokens.accentEnd,
+          selectedForegroundColor: tokens.onAccent,
+          foregroundColor: tokens.textPrimary,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
           minimumSize: const Size(0, 44),
-          side: const BorderSide(color: AppColors.lightLine, width: 1),
+          side: BorderSide.none,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -348,33 +375,33 @@ abstract final class AppTheme {
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: AppColors.cardSurface,
-        selectedItemColor: AppColors.aegeanPetrol,
-        unselectedItemColor: AppColors.lightMutedText,
+        backgroundColor: tokens.surface,
+        selectedItemColor: tokens.accentEnd,
+        unselectedItemColor: tokens.textSecondary,
         selectedLabelStyle: textTheme.labelSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          color: AppColors.aegeanPetrol,
+          color: tokens.accentEnd,
         ),
         unselectedLabelStyle: textTheme.labelSmall?.copyWith(
-          color: AppColors.lightMutedText,
+          color: tokens.textSecondary,
         ),
         type: BottomNavigationBarType.fixed,
         elevation: 0,
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.cardSurface,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         dragHandleColor: AppColors.lightLine,
-        dragHandleSize: Size(36, 4),
-        shape: RoundedRectangleBorder(
+        dragHandleSize: const Size(36, 4),
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(sheetRadius)),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.lapisPrimary,
-          foregroundColor: AppColors.cardSurface,
+          backgroundColor: tokens.accentEnd,
+          foregroundColor: tokens.onAccent,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(
@@ -385,10 +412,11 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.lapisPrimary,
+          foregroundColor: tokens.textPrimary,
+          backgroundColor: tokens.surfaceElevated,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          side: const BorderSide(color: AppColors.lightLine, width: 1.2),
+          side: BorderSide.none,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
@@ -397,9 +425,9 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.cardSurface,
+        fillColor: tokens.surfaceElevated,
         hintStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.lightMutedText,
+          color: tokens.textSecondary,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
@@ -407,27 +435,27 @@ abstract final class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.lightLine),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.lightLine),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.aegeanPetrol, width: 1.5),
+          borderSide: BorderSide(color: tokens.accentStart, width: 1.2),
         ),
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.lightLine,
-        thickness: 1,
+        thickness: 0.8,
         space: 1,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.lapisPrimary,
+        backgroundColor: tokens.textPrimary,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.cardSurface,
+          color: tokens.surface,
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
@@ -440,57 +468,60 @@ abstract final class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.cardSurface;
+            return tokens.onAccent;
           }
-          return AppColors.lightMutedText;
+          return tokens.textSecondary;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.aegeanPetrol;
+            return tokens.accentStart;
           }
-          return AppColors.lightSoftSurface;
+          return tokens.surfaceElevated;
         }),
       ),
     );
   }
 
-  /// Koyu Mod — `#0B1522` zemin, `#132236` kart, `#1A2E47` yumuşak yüzey,
-  /// `#2A8C87` petrol vurgu, `#D4A95B` mat pirinç ve `#1F3550` ince kenarlık.
-  static ThemeData buildDarkTheme({bool isArabicUi = false}) {
-    const ColorScheme colorScheme = ColorScheme(
+  /// Karanlık Mod — 5 seçilebilir paletten üretilen sakin mat yüzeyler (`ThemeExtension<AppColorTokens>`).
+  static ThemeData buildDarkTheme({
+    bool isArabicUi = false,
+    AppThemePalette palette = AppThemePalette.sageSlate,
+  }) {
+    final AppColorTokens tokens = palette.darkTokens;
+    final ColorScheme colorScheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: AppColors.darkAccent,
-      onPrimary: AppColors.nightGround,
-      primaryContainer: AppColors.aegeanPetrolDark,
-      onPrimaryContainer: AppColors.darkInkText,
-      secondary: AppColors.aegeanPetrolDark,
-      onSecondary: AppColors.darkInkText,
-      secondaryContainer: AppColors.darkSoftSurface,
-      onSecondaryContainer: AppColors.darkInkText,
-      tertiary: AppColors.matteBrassDark,
-      onTertiary: AppColors.nightGround,
+      primary: tokens.accentStart,
+      onPrimary: tokens.onAccent,
+      primaryContainer: tokens.mistStart,
+      onPrimaryContainer: tokens.textPrimary,
+      secondary: tokens.accentEnd,
+      onSecondary: tokens.onAccent,
+      secondaryContainer: tokens.surfaceElevated,
+      onSecondaryContainer: tokens.textPrimary,
+      tertiary: tokens.accentEnd,
+      onTertiary: tokens.onAccent,
       error: AppColors.darkError,
-      onError: AppColors.nightGround,
-      surface: AppColors.nightGround,
-      onSurface: AppColors.darkInkText,
-      surfaceContainerLowest: AppColors.nightGround,
-      surfaceContainerLow: AppColors.nightCard,
-      surfaceContainer: AppColors.nightCard,
-      surfaceContainerHigh: AppColors.darkSoftSurface,
-      surfaceContainerHighest: Color(0xFF223A58),
-      onSurfaceVariant: AppColors.darkMutedText,
+      onError: tokens.bg,
+      surface: tokens.bg,
+      onSurface: tokens.textPrimary,
+      surfaceContainerLowest: tokens.bg,
+      surfaceContainerLow: tokens.surface,
+      surfaceContainer: tokens.surface,
+      surfaceContainerHigh: tokens.surfaceElevated,
+      surfaceContainerHighest: const Color(0xFF23323C),
+      onSurfaceVariant: tokens.textSecondary,
       outline: AppColors.darkLine,
-      outlineVariant: AppColors.darkSoftSurface,
-      shadow: Color(0x38000000),
-      scrim: Color(0x7A000000),
+      outlineVariant: tokens.surfaceElevated,
+      shadow: const Color(0x52000000),
+      scrim: const Color(0x80000000),
       inverseSurface: AppColors.marbleScaffold,
       onInverseSurface: AppColors.inkText,
-      inversePrimary: AppColors.lapisPrimary,
+      inversePrimary: tokens.accentEnd,
     );
 
     final TextTheme textTheme = _buildTextTheme(
-      primaryText: AppColors.darkInkText,
-      mutedText: AppColors.darkMutedText,
+      primaryText: tokens.textPrimary,
+      mutedText: tokens.textSecondary,
       isArabicUi: isArabicUi,
     );
 
@@ -498,55 +529,56 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.nightGround,
+      extensions: <ThemeExtension<dynamic>>[tokens],
+      scaffoldBackgroundColor: tokens.bg,
       fontFamily: isArabicUi ? arabicUiFontFamily : bodyFontFamily,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.nightGround,
-        foregroundColor: AppColors.darkInkText,
+        backgroundColor: Colors.transparent,
+        foregroundColor: tokens.textPrimary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
-        iconTheme: const IconThemeData(color: AppColors.darkInkText),
+        iconTheme: IconThemeData(color: tokens.textPrimary),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.nightCard,
+        color: tokens.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(cardRadius),
-          side: const BorderSide(color: AppColors.darkLine, width: 1),
+          side: BorderSide.none,
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.darkSoftSurface,
-        selectedColor: AppColors.aegeanPetrolDark,
-        disabledColor: AppColors.darkSoftSurface,
-        checkmarkColor: AppColors.darkInkText,
-        side: const BorderSide(color: AppColors.darkLine, width: 1),
+        backgroundColor: tokens.surfaceElevated,
+        selectedColor: tokens.accentStart,
+        disabledColor: tokens.surfaceElevated,
+        checkmarkColor: tokens.onAccent,
+        side: BorderSide.none,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         labelPadding: const EdgeInsets.symmetric(horizontal: 2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(chipRadius),
         ),
-        labelStyle:
-            textTheme.labelMedium?.copyWith(color: AppColors.darkInkText),
+        labelStyle: textTheme.labelMedium?.copyWith(color: tokens.textPrimary),
         secondaryLabelStyle: textTheme.labelMedium?.copyWith(
-          color: AppColors.darkInkText,
+          color: tokens.onAccent,
           fontWeight: FontWeight.w700,
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
-          backgroundColor: AppColors.darkSoftSurface,
-          selectedBackgroundColor: AppColors.aegeanPetrolDark,
-          selectedForegroundColor: AppColors.darkInkText,
-          foregroundColor: AppColors.darkMutedText,
+          backgroundColor: tokens.surfaceElevated,
+          selectedBackgroundColor: tokens.accentStart,
+          selectedForegroundColor: tokens.onAccent,
+          foregroundColor: tokens.textSecondary,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
           minimumSize: const Size(0, 44),
-          side: const BorderSide(color: AppColors.darkLine, width: 1),
+          side: BorderSide.none,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
@@ -554,33 +586,33 @@ abstract final class AppTheme {
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: AppColors.nightCard,
-        selectedItemColor: AppColors.darkAccent,
-        unselectedItemColor: AppColors.darkMutedText,
+        backgroundColor: tokens.surface,
+        selectedItemColor: tokens.accentStart,
+        unselectedItemColor: tokens.textSecondary,
         selectedLabelStyle: textTheme.labelSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          color: AppColors.darkAccent,
+          color: tokens.accentStart,
         ),
         unselectedLabelStyle: textTheme.labelSmall?.copyWith(
-          color: AppColors.darkMutedText,
+          color: tokens.textSecondary,
         ),
         type: BottomNavigationBarType.fixed,
         elevation: 0,
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.nightCard,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         dragHandleColor: AppColors.darkLine,
-        dragHandleSize: Size(36, 4),
-        shape: RoundedRectangleBorder(
+        dragHandleSize: const Size(36, 4),
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(sheetRadius)),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.aegeanPetrolDark,
-          foregroundColor: AppColors.nightGround,
+          backgroundColor: tokens.accentStart,
+          foregroundColor: tokens.onAccent,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           shape: RoundedRectangleBorder(
@@ -591,10 +623,11 @@ abstract final class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.darkInkText,
+          foregroundColor: tokens.textPrimary,
+          backgroundColor: tokens.surfaceElevated,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          side: const BorderSide(color: AppColors.darkLine, width: 1.2),
+          side: BorderSide.none,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(buttonRadius),
           ),
@@ -603,9 +636,9 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.nightCard,
+        fillColor: tokens.surfaceElevated,
         hintStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.darkMutedText,
+          color: tokens.textSecondary,
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
@@ -613,49 +646,48 @@ abstract final class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.darkLine),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.darkLine),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
-          borderSide: const BorderSide(color: AppColors.darkAccent, width: 1.5),
+          borderSide: BorderSide(color: tokens.accentStart, width: 1.2),
         ),
       ),
       dividerTheme: const DividerThemeData(
         color: AppColors.darkLine,
-        thickness: 1,
+        thickness: 0.8,
         space: 1,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.darkSoftSurface,
+        backgroundColor: tokens.surfaceElevated,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
-          color: AppColors.darkInkText,
+          color: tokens.textPrimary,
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: AppColors.darkLine),
         ),
-        elevation: 4,
+        elevation: 6,
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.nightGround;
+            return tokens.onAccent;
           }
-          return AppColors.darkInkText;
+          return tokens.textPrimary;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.darkAccent;
+            return tokens.accentStart;
           }
-          return AppColors.darkSoftSurface;
+          return tokens.surfaceElevated;
         }),
       ),
     );

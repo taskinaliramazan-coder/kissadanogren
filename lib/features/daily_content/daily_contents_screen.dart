@@ -8,6 +8,7 @@ import '../../core/sharing/share_service.dart';
 import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_logo.dart';
+import '../../core/widgets/share_card_studio.dart';
 import '../favorites/favorites_provider.dart';
 import '../streak/spiritual_streak_provider.dart';
 import 'content_models.dart';
@@ -861,6 +862,22 @@ class _CollageDailyContentCardState extends State<_CollageDailyContentCard> {
                   visualDensity: VisualDensity.compact,
                   onPressed: widget.onCopy,
                   icon: const Icon(Icons.copy_rounded, size: 19),
+                ),
+                QuickShareIconButton(
+                  key: ValueKey<String>(
+                    'daily_quick_share_icon_${item.contentId}',
+                  ),
+                  size: 32,
+                  iconSize: 16,
+                  compact: true,
+                  payload: QuickSharePayload(
+                    categoryLabel: item.type.label,
+                    title: item.title,
+                    body: item.body,
+                    sourceRef: item.sourceRef,
+                    customShareText: item.formattedShareText,
+                    subject: '${item.type.label} — ${item.title}',
+                  ),
                 ),
                 IconButton(
                   key: ValueKey<String>('daily_share_${item.contentId}'),

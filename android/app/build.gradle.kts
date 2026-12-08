@@ -80,3 +80,9 @@ dependencies {
 flutter {
     source = "../.."
 }
+
+// google-services.json mevcutsa Firebase Gradle eklentisini koşullu uygula;
+// dosya yoksa yerel/CI Android derlemesi asla kırılmaz.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}

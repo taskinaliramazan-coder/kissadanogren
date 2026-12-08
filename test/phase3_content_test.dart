@@ -557,12 +557,16 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Favorilerim Arşivi'), findsOneWidget);
+        expect(find.text('Kaydedilenler'), findsOneWidget);
         expect(find.text('Güçlükle Beraber Kolaylık'), findsOneWidget);
         expect(find.text('Huzur ve Bereket Cuması'), findsOneWidget);
 
         // Mesaj filtresi
-        await tester.tap(find.byKey(const ValueKey<String>('favorites_filter_mesaj')));
+        final Finder mesajFilter =
+            find.byKey(const ValueKey<String>('favorites_filter_mesaj'));
+        await tester.ensureVisible(mesajFilter);
+        await tester.pumpAndSettle();
+        await tester.tap(mesajFilter);
         await tester.pumpAndSettle();
         expect(find.text('Huzur ve Bereket Cuması'), findsOneWidget);
         expect(find.text('Güçlükle Beraber Kolaylık'), findsNothing);
@@ -755,18 +759,24 @@ void main() {
         expect(find.byKey(const ValueKey<String>('top_pill_quran')), findsNothing);
         expect(find.byKey(const ValueKey<String>('top_pill_kissa')), findsNothing);
 
-        // 4 Alt Sekme: Keşfet (Kıssalar | Kur'an-ı Kerim | Tefekkür & Hâl), Öğren & Oyna, İbadet (360px 1.30x taşma testi)
+        // 5 Alt Sekme: Keşfet (filtre + Tefekkür & Hâl), Kıble, Oyunlar, İbadet (360px 1.30x taşma testi)
         await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_quran')));
+        await tester.tap(find.byKey(const ValueKey<String>('explore_filter_peace')));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_reflection')));
+        final Finder reflectionTile =
+            find.byKey(const ValueKey<String>('explore_bento_reflection'));
+        await tester.ensureVisible(reflectionTile);
+        await tester.pumpAndSettle();
+        await tester.tap(reflectionTile);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
 
         await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_2')));
         await tester.pumpAndSettle();

@@ -141,9 +141,18 @@ const List<SurahInfo> kAllSurahs = <SurahInfo>[
   SurahInfo(114, 'Nâs', 'الناس', 6, 'Mekkî'),
 ];
 
+/// Takma ad: şartnamedeki `KuranScreen` doğrudan bu ekrana işaret eder.
+typedef KuranScreen = SurahListScreen;
+
 /// Dış yönlendirmesiz 114 Kur'an Suresi listesi, Kaldığım Yerden Devam Et ve 30 Cüz Hatim Takibi.
 class SurahListScreen extends ConsumerStatefulWidget {
   const SurahListScreen({super.key});
+
+  /// Kur'an-ı Kerim ekranı: reklam gösterimi teknik olarak kalıcı kilitlidir.
+  static const bool allowAds = false;
+
+  /// Arapça Mushaf metni kaynak atfı (CC BY 3.0).
+  static const String quranTextAttribution = 'Tanzil Uthmani (tanzil.net)';
 
   @override
   ConsumerState<SurahListScreen> createState() => _SurahListScreenState();
@@ -344,6 +353,16 @@ class _SurahListScreenState extends ConsumerState<SurahListScreen> {
                 ),
               );
             },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Text(
+            'Mushaf metni: ${SurahListScreen.quranTextAttribution}',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
           ),
         ),
       ],

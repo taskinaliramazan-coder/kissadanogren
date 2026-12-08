@@ -1,0 +1,367 @@
+{
+  "schema_version": 2,
+  "module": "hadis_40",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "items": [
+    {
+      "id": "hadis_01",
+      "number": 1,
+      "title": "Ameller Niyetlere Göredir",
+      "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+      "body": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır. Kimin hicreti Allah'a ve Resûlüne ise hicreti Allah'a ve Resûlünedir.",
+      "commentary": "İmam Nevevî'nin derlemesinin açılış hadisidir. Gündelik sıradan bir davranışı dahi ibadete dönüştüren temel ölçü kalpteki samimi niyettir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1; Sahîh-i Müslim, İmâre, 155"
+    },
+    {
+      "id": "hadis_02",
+      "number": 2,
+      "title": "İman, İslâm ve İhsan (Cibrîl Hadisi)",
+      "arabic": "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ",
+      "body": "Cebrâil (a.s.) insan suretinde gelip imanı, İslâm'ı ve ihsanı sordu. Efendimiz (s.a.v.) ihsanı şöyle tanımladı: Allah'ı görüyormuşsun gibi O'na ibadet etmendir; sen O'nu görmesen de O seni görmektedir.",
+      "commentary": "Dinin inanç (iman), amel (İslâm) ve iç derinlik (ihsan) olmak üzere üç ana sütununu bir bütün hâlinde ortaya koyar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Îmân, 1; Sahîh-i Buhârî, Îmân, 37"
+    },
+    {
+      "id": "hadis_03",
+      "number": 3,
+      "title": "İslâm'ın Beş Temel Esası",
+      "arabic": "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ",
+      "body": "İslâm beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in O'nun elçisi olduğuna şehadet etmek, namazı dosdoğru kılmak, zekâtı vermek, Kâbe'yi haccetmek ve Ramazan orucunu tutmak.",
+      "commentary": "İnanç, bedenî ibadet ve malî dayanışmayı bir araya getirerek Müslümanın hayat omurgasını inşa eder. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Îmân, 2; Sahîh-i Müslim, Îmân, 21"
+    },
+    {
+      "id": "hadis_04",
+      "number": 4,
+      "title": "İnsanın Yaratılış Evreleri ve İstikamet",
+      "arabic": "إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا...",
+      "body": "Her birinizin yaratılışı anne karnında kırkar günlük evrelerden geçer; ardından ruh üflenir ve rızkı, eceli, ameli yazılır. Kul, ömrünü hayır ve sebatla tamamlamaya gayret etmelidir.",
+      "commentary": "İnsan hayatının ilâhî bir hikmetle yaratıldığını ve kulun son nefese kadar istikamet ile tevbe bilincini koruması gerektiğini hatırlatır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Halk, 6; Sahîh-i Müslim, Kader, 1"
+    },
+    {
+      "id": "hadis_05",
+      "number": 5,
+      "title": "Dinde Aslı Olmayan Bid'atlerden Sakınmak",
+      "arabic": "مَنْ أَحْدَثَ فِي أَمْرِنَا هٰذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ",
+      "body": "Kim bizim bu dinimizde ondan olmayan yeni bir şey icat ederse, o reddedilmiştir.",
+      "commentary": "İbadetlerin Kur'an ve sahih Sünnet ölçüsüne uygun, duru ve hurafelerden uzak yaşanmasını teminat altına alır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Sulh, 5; Sahîh-i Müslim, Akdiye, 17"
+    },
+    {
+      "id": "hadis_06",
+      "number": 6,
+      "title": "Helâl, Haram, Şüpheliler ve Kalbin Selâmeti",
+      "arabic": "إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ... أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ",
+      "body": "Şüphesiz helâl apaçıktır, haram da apaçıktır; ikisi arasında şüpheli şeyler vardır. Şüphelilerden sakınan dinini ve onurunu korur. Dikkat edin, bedende bir et parçası vardır; o iyi olursa bütün beden iyi olur, o işte kalptir.",
+      "commentary": "Hem helâl-haram titizliğini hem de insan davranışlarının asıl merkezi olan kalp temizliğini birlikte öğretir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Îmân, 39; Sahîh-i Müslim, Müsâkât, 107"
+    },
+    {
+      "id": "hadis_07",
+      "number": 7,
+      "title": "Din Samimiyettir",
+      "arabic": "الدِّينُ النَّصِيحَةُ",
+      "body": "Din samimiyettir (içtenlik ve hayırhahlıktır). 'Kime karşı ey Allah'ın Resûlü?' denilince: Allah'a, Kitabına, Resûlüne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı, buyurdu.",
+      "commentary": "Nasihat burada yalnız öğüt vermek değil; hilesiz, gösterişsiz, dürüst ve iyiliksever bir bağlılık anlamına gelir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Îmân, 95"
+    },
+    {
+      "id": "hadis_08",
+      "number": 8,
+      "title": "Can ve Mal Masuniyeti",
+      "arabic": "أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلٰهَ إِلَّا اللَّهُ... فَإِذَا فَعَلُوا ذٰلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ",
+      "body": "İslâm'ı kabul edip namaz kılan ve zekât veren kimselerin canları ve malları güvence altına alınır; kalplerinin gerçek hesabını ise yalnızca Allah görür.",
+      "commentary": "İnsanların dış görünüşüne ve beyanına göre güven esasıyla muamele etmeyi, niyet okuma ve töhmetten kaçınmayı öğretir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Îmân, 17; Sahîh-i Müslim, Îmân, 36"
+    },
+    {
+      "id": "hadis_09",
+      "number": 9,
+      "title": "Güç Yettiği Kadar Sorumluluk ve Aşırılıktan Kaçınmak",
+      "arabic": "مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ",
+      "body": "Size yasakladığım şeylerden kaçının; emrettiğim şeyleri ise gücünüz yettiği ölçüde yerine getirin.",
+      "commentary": "İslâm'da ibadet ve sorumluluklarda kolaylık ve denge ilkesini vurgular; gereksiz zorlaştırmalara karşı uyarır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, İ'tisâm, 2; Sahîh-i Müslim, Hac, 412"
+    },
+    {
+      "id": "hadis_10",
+      "number": 10,
+      "title": "Helâl Lokma ve Duanın Kabulü",
+      "arabic": "إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا",
+      "body": "Şüphesiz Allah temizdir ve ancak temiz olanı kabul eder. Allah peygamberlerine emrettiğini müminlere de emrederek helâl ve temiz rızıktan yemelerini, salih amel işlemelerini buyurmuştur.",
+      "commentary": "Kazancın helâl ve şeffaf olması, hem yapılan hayırların hem de edilen duaların kabulünde belirleyici bir ahlâk ölçüsüdür. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Zekât, 65"
+    },
+    {
+      "id": "hadis_11",
+      "number": 11,
+      "title": "Şüpheli Olanı Bırakıp Açık Doğruya Yönelmek",
+      "arabic": "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ",
+      "body": "Sana şüphe veren şeyi bırak, şüphe vermeyen berrak doğruya yönel.",
+      "commentary": "Vicdanı huzursuz eden gri alanlardan uzak durup kesin ve temiz olanı seçmek kalbe ferahlık kazandırır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60; Sünen-i Nesâî, Eşribe, 50"
+    },
+    {
+      "id": "hadis_12",
+      "number": 12,
+      "title": "Faydasız İşleri Terk Etmek",
+      "arabic": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+      "body": "Kişinin kendisini ilgilendirmeyen boş ve faydasız şeyleri terk etmesi, Müslümanlığının güzelliğindendir.",
+      "commentary": "Zamanı, dikkati ve sözü dedikodudan ve boş uğraşlardan koruyarak anlamlı hedeflere yöneltmenin özlü kuralıdır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Tirmizî, Zühd, 11; İbn Mâce, Fiten, 12"
+    },
+    {
+      "id": "hadis_13",
+      "number": 13,
+      "title": "Kardeşlik ve Empati Ölçüsü",
+      "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      "body": "Sizden biriniz kendisi için arzu edip sevdiği hayrı din kardeşi için de istemedikçe kâmil anlamda iman etmiş olmaz.",
+      "commentary": "Bencillik ve hasedi aşarak başkasının iyiliğinden sevinç duyabilmek, olgun imanın en açık meyvesidir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Îmân, 7; Sahîh-i Müslim, Îmân, 71"
+    },
+    {
+      "id": "hadis_14",
+      "number": 14,
+      "title": "İnsan Hayatının Dokunulmazlığı",
+      "arabic": "لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ يَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنِّي رَسُولُ اللَّهِ إِلَّا بِإِحْدَى ثَلَاثٍ...",
+      "body": "Allah'tan başka ilah olmadığına ve Muhammed'in elçisi olduğuna şehadet eden bir Müslümanın canı dokunulmazdır; hukuk dışı hiçbir saldırı meşru görülemez.",
+      "commentary": "İslâm hukukunda can güvenliğinin esas olduğunu ve yargı yetkisinin şahıslara değil meşru adalet kurumlarına ait bulunduğunu ortaya koyar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Diyât, 6; Sahîh-i Müslim, Kasâme, 25"
+    },
+    {
+      "id": "hadis_15",
+      "number": 15,
+      "title": "Güzel Söz, Komşu ve Misafir Hukuku",
+      "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ",
+      "body": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun; komşusuna ikramda bulunsun ve misafirini güzelce ağırlasın.",
+      "commentary": "İmanın toplumsal hayattaki üç sıcak göstergesini birleştirir: dil terbiyesi, komşu nezaketi ve misafirperverlik. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Edeb, 31; Sahîh-i Müslim, Îmân, 74"
+    },
+    {
+      "id": "hadis_16",
+      "number": 16,
+      "title": "Öfkeye Hâkim Olmak",
+      "arabic": "لَا تَغْضَبْ",
+      "body": "Bir sahabî 'Bana nasihat et' deyince Peygamberimiz (s.a.v.) 'Öfkelenme!' buyurdu. Adam isteğini birkaç kez tekrarladı; Efendimiz (s.a.v.) her seferinde yine 'Öfkelenme!' buyurdu.",
+      "commentary": "Öfke anında sükûneti korumak, ömür boyu sürecek pişmanlıkları ve kalp kırıklıklarını önleyen en güçlü irade eğitimidir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Edeb, 76"
+    },
+    {
+      "id": "hadis_17",
+      "number": 17,
+      "title": "Her İşte İhsan ve Merhamet",
+      "arabic": "إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ",
+      "body": "Şüphesiz Allah her şeyde ihsanı (işi en güzel ve merhametle yapmayı) farz kılmıştır; bir canlıya muamele ederken dahi eziyetten kaçınıp incelik gösterin.",
+      "commentary": "Sadece insanlara değil tüm canlılara ve yapılan her mesleğe özen, zarafet ve merhametle yaklaşmayı emreder. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Sayd, 57"
+    },
+    {
+      "id": "hadis_18",
+      "number": 18,
+      "title": "Takva, Kötülüğü İyilikle Silmek ve Güzel Ahlâk",
+      "arabic": "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+      "body": "Nerede olursan ol Allah'tan sakın; bir kötülük yaptığında hemen ardından onu silecek bir iyilik yap ve insanlara güzel ahlâkla davran.",
+      "commentary": "Kullukta sorumluluk (takva), hata sonrası toparlanma (tevbe ve iyilik) ve toplumsal nezaketi tek bir reçetede toplar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Tirmizî, Birr, 55; Ahmed b. Hanbel, el-Müsned, V, 153"
+    },
+    {
+      "id": "hadis_19",
+      "number": 19,
+      "title": "Allah'ı Koru ki O da Seni Korusun (Gençlere Nasihat)",
+      "arabic": "احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ",
+      "body": "Ey delikanlı! Allah'ın sınırlarını koru ki O da seni korusun. Allah'ı gözet ki O'nu hep yanında bulasın. Bir şey isteyeceğin zaman Allah'tan iste, yardım dileyeceğin zaman yalnız Allah'tan dile.",
+      "commentary": "Genç yaşta Abdullah bin Abbâs'a verilen bu unutulmaz öğüt, insana özgüven, tevhid bilinci ve derin bir tevekkül kazandırır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 59"
+    },
+    {
+      "id": "hadis_20",
+      "number": 20,
+      "title": "Hayâ Duygusu",
+      "arabic": "إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى: إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ",
+      "body": "İnsanların ilk peygamberlik öğretilerinden beri bildikleri sözlerden biri şudur: Utanmadıktan sonra dilediğini yap!",
+      "commentary": "Hayâ (edep ve ar duygusu), insanı çirkin söz ve davranışlardan alıkoyan en zarif iç denetim mekanizmasıdır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Enbiyâ, 54; Edeb, 78"
+    },
+    {
+      "id": "hadis_21",
+      "number": 21,
+      "title": "İman ve Dosdoğru İstikamet",
+      "arabic": "قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ",
+      "body": "Süfyân bin Abdullah 'Bana İslâm hakkında öyle özlü bir söz söyle ki senden başka kimseye sormaya ihtiyacım kalmasın' dedi. Efendimiz (s.a.v.): 'Allah'a iman ettim de, sonra da dosdoğru ol!' buyurdu.",
+      "commentary": "İnanç ile hayat tutarlılığını iki kelimede özetler: gönülden iman etmek ve ömür boyu doğruluk çizgisinde sebat göstermek. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Îmân, 62"
+    },
+    {
+      "id": "hadis_22",
+      "number": 22,
+      "title": "Cennete Götüren Sade Kulluk Yolu",
+      "arabic": "أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ، وَصُمْتُ رَمَضَانَ، وَأَحْلَلْتُ الْحَلَالَ، وَحَرَّمْتُ الْحَرَامَ، أَأَدْخُلُ الْجَنَّةَ؟ قَالَ: نَعَمْ",
+      "body": "Bir sahabî 'Farz namazları kılsam, Ramazan orucunu tutsam, helâli helâl ve haramı haram bilsem cennete girer miyim?' diye sordu. Peygamberimiz (s.a.v.) 'Evet' buyurdu.",
+      "commentary": "Dinin esasını karmaşıklaştırmadan temel farzlara sadakat ve helâl-haram bilinciyle yaşanabileceğini müjdeler. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Îmân, 15"
+    },
+    {
+      "id": "hadis_23",
+      "number": 23,
+      "title": "Temizlik, Zikir, Sabır ve Kur'an Nurudur",
+      "arabic": "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ... وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ",
+      "body": "Temizlik imanın yarısıdır; Elhamdülillah mizanı doldurur. Namaz nur, sadaka delil, sabır ışık, Kur'an ise senin lehine veya aleyhine bir şahittir.",
+      "commentary": "Maddî ve manevî arınmayı, şükrü, infakı ve Kur'an ile hayat kurmayı eşsiz bir metafor zenginliğiyle anlatır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Tahâret, 1"
+    },
+    {
+      "id": "hadis_24",
+      "number": 24,
+      "title": "Zulüm Haramdır ve Allah'ın Rahmeti Geniştir (Kudsî Hadis)",
+      "arabic": "يَا عِبَادِي إِنِّي حَرَّمْتُ الظُّلْمَ عَلَى نَفْسِي وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا فَلَا تَظَالَمُوا",
+      "body": "Ey kullarım! Ben zulmü kendime haram kıldım ve sizin aranızda da haram kıldım; öyleyse birbirinize zulmetmeyin. Hidayet, rızık ve bağışlanma dileyen herkese kapım açıktır.",
+      "commentary": "Adaletin evrensel kural olduğunu ve kulun her ihtiyacında doğrudan Rabbine yönelerek ümit bulabileceğini bildirir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Birr, 55"
+    },
+    {
+      "id": "hadis_25",
+      "number": 25,
+      "title": "Her Zikir ve İyilik Bir Sadakadır",
+      "arabic": "إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً...",
+      "body": "Zenginlerin çok sadaka verip sevapta öne geçtiğini düşünen yoksul sahabilere Efendimiz (s.a.v.) şöyle müjdeledi: Her Sübhânallah, her Allâhu Ekber, her Elhamdülillah, iyiliği tavsiye etmek ve kötülükten sakındırmak birer sadakadır.",
+      "commentary": "İyilik ve sadakanın yalnız parayla sınırlı olmadığını, her insanın gönlü ve diliyle infak edebileceğini gösterir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Zekât, 53"
+    },
+    {
+      "id": "hadis_26",
+      "number": 26,
+      "title": "Her Gün Her Eklem İçin İyilik Sadakası",
+      "arabic": "كُلُّ سُلَامَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ...",
+      "body": "Güneşin doğduğu her gün insanın her bir eklemi için bir sadaka gerekir: İki kişinin arasını adaletle bulmak, birine bineğinde veya eşyasında yardım etmek, güzel söz söylemek, namaza yürümek ve yoldaki engeli kaldırmak sadakadır.",
+      "commentary": "Sağlıklı bir bedenin şükrünü günlük somut iyiliklere ve toplumsal faydaya bağlar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Sulh, 11; Sahîh-i Müslim, Zekât, 56"
+    },
+    {
+      "id": "hadis_27",
+      "number": 27,
+      "title": "İyilik Güzel Ahlâktır, Günah Kalbi Tırmalar",
+      "arabic": "الْبِرُّ حُسْنُ الْخُلُقِ، وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ",
+      "body": "İyilik güzel ahlâktır. Günah ise içini tırmalayan ve insanların bilmesinden hoşlanmadığın şeydir.",
+      "commentary": "Dürüst bir vicdanın, iyilik ile yanlışı ayırt etmede ne kadar berrak bir iç pusula olduğunu anlatır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Birr, 14–15; Ahmed b. Hanbel, el-Müsned, IV, 227"
+    },
+    {
+      "id": "hadis_28",
+      "number": 28,
+      "title": "Takva, Sünnete Sarılmak ve Birlik",
+      "arabic": "أُوصِيكُمْ بِتَقْوَى اللَّهِ وَالسَّمْعِ وَالطَّاعَةِ... فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ",
+      "body": "Size Allah'a karşı takvalı olmanızı ve meşru düzeni gözetmenizi tavsiye ederim. Benden sonra ayrılıklar gördüğünüzde benim sünnetime ve doğru yol üzere olan Hulefâ-yi Râşidîn'in yoluna sıkıca sarılın.",
+      "commentary": "Fikir ayrılıklarının arttığı dönemlerde temel nebevî ilkelere ve hikmete bağlı kalmanın önemini vurgular. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Ebû Dâvûd, Sünnet, 5; Sünen-i Tirmizî, İlim, 16"
+    },
+    {
+      "id": "hadis_29",
+      "number": 29,
+      "title": "Hayır Kapıları ve Dilin Muhafazası",
+      "arabic": "أَلَا أَدُلُّكَ عَلَى أَبْوَابِ الْخَيْرِ: الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ... أَمْسِكْ عَلَيْكَ هٰذَا",
+      "body": "Muâz bin Cebel'e hayır kapılarını anlatan Efendimiz (s.a.v.) orucun kalkan olduğunu, sadakanın hataları söndürdüğünü bildirdi; sonunda dilini tutarak: 'İşte bütün bunların başı şunu (dilini) korumandır' buyurdu.",
+      "commentary": "Büyük ibadetlerin bereketini korumanın yolunun, dili gıybetten ve kırıcı sözden muhafaza etmekten geçtiğini öğretir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i Tirmizî, Îmân, 8; İbn Mâce, Fiten, 12"
+    },
+    {
+      "id": "hadis_30",
+      "number": 30,
+      "title": "Allah'ın Sınırları ve Rahmetten Doğan Müsamaha",
+      "arabic": "إِنَّ اللَّهَ فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا، وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا، وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا، وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا",
+      "body": "Allah bazı şeyleri farz kıldı, onları zayi etmeyin; sınırlar koydu, onları aşmayın; bazı şeyleri haram kıldı, onları çiğnemeyin; bazı konularda ise unuttuğu için değil size merhametinden dolayı sükût etti, onları kurcalamayın.",
+      "commentary": "Dinin açık emirlerine riayet etmeyi, hüküm bildirilmeyen geniş alanlarda ise gereksiz zorluk çıkarmamayı öğretir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Dârekutnî, es-Sünen, IV, 184; Nevevî, el-Erbaûn, no. 30 (Hasen)"
+    },
+    {
+      "id": "hadis_31",
+      "number": 31,
+      "title": "Gerçek Zühd ve İnsanların Sevgisi",
+      "arabic": "ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّكَ النَّاسُ",
+      "body": "Dünya tutkusuna kapılma ki Allah seni sevsin; insanların elindekine göz dikme ki insanlar seni sevsin.",
+      "commentary": "Zühd, dünyayı terk edip çalışmamak değil; mal ve makam hırsını kalbin efendisi hâline getirmemektir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i İbn Mâce, Zühd, 1; Hâkim, el-Müstedrek, IV, 313"
+    },
+    {
+      "id": "hadis_32",
+      "number": 32,
+      "title": "Zarar Vermek ve Zarara Zararla Karşılık Vermek Yoktur",
+      "arabic": "لَا ضَرَرَ وَلَا ضِرَارَ",
+      "body": "İslâm'da ne doğrudan zarar vermek vardır, ne de zarara zarar ile karşılık vermek vardır.",
+      "commentary": "İslâm hukukunun (Mecelle'nin de temel kuralı olan) en kuşatıcı evrensel ilkelerinden biridir; komşuluk, ticaret ve çevre ahlâkını korur. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i İbn Mâce, Ahkâm, 17; Muvatta', Akdiye, 31"
+    },
+    {
+      "id": "hadis_33",
+      "number": 33,
+      "title": "İddia Sahibine Delil, İnkâr Edene Yemin Gerekir",
+      "arabic": "الْبَيِّنَةُ عَلَى الْمُدَّعِي، وَالْيَمِينُ عَلَى مَنْ أَنْكَرَ",
+      "body": "İnsanlara her iddiaları delilsiz verilseydi kimileri başkalarının malına ve canına göz dikerdi. Bu sebeple delil getirmek iddia sahibine, yemin ise inkâr edene düşer.",
+      "commentary": "Adaletin duyum ve zanla değil, açık belge ve adil yargılama usulüyle tesis edileceğini ortaya koyar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Tefsîr 3/3; Sahîh-i Müslim, Akdiye, 1; Beyhakî, es-Sünenü'l-Kübrâ, X, 252"
+    },
+    {
+      "id": "hadis_34",
+      "number": 34,
+      "title": "Kötülüğü Hikmetle Düzeltme Ölçüsü",
+      "arabic": "مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ وَذٰلِكَ أَضْعَفُ الْإِيمَانِ",
+      "body": "Sizden kim bir kötülük görürse yetkisi dâhilinde onu eliyle düzeltsin; buna gücü yetmezse diliyle uyarsın; ona da gücü yetmezse kalbiyle buğzetsin ki bu imanın en asgari derecesidir.",
+      "commentary": "Toplumsal duyarsızlığa karşı meşru yetki, güzel söz ve vicdanî duruş kademelerini dengeli biçimde tanımlar. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Îmân, 78"
+    },
+    {
+      "id": "hadis_35",
+      "number": 35,
+      "title": "Müslüman Müslümanın Kardeşidir",
+      "arabic": "لَا تَحَاسَدُوا، وَلَا تَنَاجَشُوا، وَلَا تَبَاغَضُوا، وَلَا تَدَابَرُوا... الْمُسْلِمُ أَخُو الْمُسْلِمِ لَا يَظْلِمُهُ وَلَا يَخْذُلُهُ وَلَا يَحْقِرُهُ، التَّقْوَى هٰهُنَا",
+      "body": "Birbirinize haset etmeyin, alışverişte aldatmayın, kin beslemeyin, sırt çevirmeyin. Müslüman Müslümanın kardeşidir; ona zulmetmez, onu yüzüstü bırakmaz ve küçük görmez. Takva işte buradadır (kalbini işaret etti).",
+      "commentary": "Kardeşliği zedeleyen tüm kalbî ve ticarî hastalıkları tek tek yasaklayıp insan onurunu koruma altına alır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Birr, 32"
+    },
+    {
+      "id": "hadis_36",
+      "number": 36,
+      "title": "Müminin Sıkıntısını Gidermek ve İlim Yolu",
+      "arabic": "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ... وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+      "body": "Kim bir müminin dünyadaki bir sıkıntısını giderirse, Allah da onun kıyamet günündeki sıkıntılarından birini giderir. Kim ilim aramak için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.",
+      "commentary": "Toplumsal dayanışmayı, borçluya kolaylık göstermeyi, ayıpları örtmeyi ve ilim yolculuğunu aynı nebevî ufukta buluşturur. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Müslim, Zikir, 38"
+    },
+    {
+      "id": "hadis_37",
+      "number": 37,
+      "title": "İyiliklerin Katlanarak Yazılması",
+      "arabic": "إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ... فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً",
+      "body": "Kim bir iyilik yapmaya niyet eder de yapamazsa Allah ona tam bir iyilik yazar; yaparsa on kattan yedi yüz kata kadar yazar. Kötülüğe niyet edip Allah korkusuyla vazgeçene de tam bir iyilik yazılır.",
+      "commentary": "Allah'ın rahmetinin ve bağışlayıcılığının gazabını nasıl kuşattığını göstererek mümini sürekli hayra teşvik eder. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Rikâk, 31; Sahîh-i Müslim, Îmân, 207"
+    },
+    {
+      "id": "hadis_38",
+      "number": 38,
+      "title": "Farzlar ve Nafilelerle Allah'a Yakınlık (Kudsî Hadis)",
+      "arabic": "وَمَا تَقَرَّبَ إِلَيَّ عَبْدِي بِشَيْءٍ أَحَبَّ إِلَيَّ مِمَّا افْتَرَضْتُ عَلَيْهِ، وَلَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ",
+      "body": "Kulum Bana, kendisine farz kıldığım ibadetlerden daha sevimli bir şeyle yaklaşamaz. Kulum nafile ibadetlerle de Bana yaklaşmaya devam eder; nihayet Ben onu severim.",
+      "commentary": "Önce farzları titizlikle eda etmenin, ardından samimi nafile ibadetlerle gönül inceliği kazanmanın manevî derecesini anlatır. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Rikâk, 38"
+    },
+    {
+      "id": "hadis_39",
+      "number": 39,
+      "title": "Hata, Unutma ve Zorlama Hâlinde Bağışlanma",
+      "arabic": "إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ",
+      "body": "Şüphesiz Allah benim hatırıma ümmetimden kasıtsız hatayı, unutmayı ve zor altında bırakıldıkları şeylerin sorumluluğunu kaldırmıştır.",
+      "commentary": "İslâm'da sorumluluğun bilinç ve özgür iradeye bağlı olduğunu, kasıtsız hatalarda rahmet ve kolaylık bulunduğunu gösterir. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sünen-i İbn Mâce, Talâk, 16; Beyhakî, es-Sünenü'l-Kübrâ, VII, 356"
+    },
+    {
+      "id": "hadis_40",
+      "number": 40,
+      "title": "Dünyada Yolcu Bilinciyle Yaşamak",
+      "arabic": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+      "body": "Dünyada bir garip yahut bir yolcu gibi ol! İbn Ömer (r.a.) şöyle derdi: Akşama erdiğinde sabahı bekleme, sabaha erdiğinde akşamı bekleme; sağlığından hastalığın için, hayatından ölümün için azık hazırla.",
+      "commentary": "İmam Nevevî'nin kırkıncı hadisi, dünya hayatının geçiciliğini hatırlatarak bugünün iyiliğini yarına ertelememeyi öğütler. Hadis şârihleri bu nebevî ölçünün yalnız teorik bir bilgi değil; günlük hayatta niyet, söz, ibadet ve insan ilişkilerinde sürekli diri tutulması gereken temel bir ahlak ilkesi olduğunu vurgular.",
+      "source": "Sahîh-i Buhârî, Rikâk, 3"
+    }
+  ]
+}

@@ -54,3 +54,13 @@ android/key.properties
 *.p12
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+
+# Private reference voice, raw imports & temporary GPU studio outputs (never commit)
+assets/raw_imports/
+kaggle_voice_studio/
+colab_voice_studio/
+.venv-chatterbox/
+kaggle.json
+mockups/
+media_kit/
+tool/_tmp_blender_3d/

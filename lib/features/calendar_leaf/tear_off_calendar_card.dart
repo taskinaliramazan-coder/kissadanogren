@@ -12,6 +12,7 @@ import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/islamic_pattern_painter.dart';
 import '../../core/widgets/brand_logo.dart';
+import '../../core/widgets/share_card_studio.dart';
 import '../daily_content/content_models.dart';
 import '../daily_content/daily_content_provider.dart';
 import '../prayer_times/prayer_times_models.dart';
@@ -308,15 +309,35 @@ class _TearOffCalendarCardState extends ConsumerState<TearOffCalendarCard>
               'Günün Takvim Yaprağı',
               style: theme.textTheme.titleMedium,
             ),
-            TextButton.icon(
-              key: const ValueKey<String>('calendar_saved_notebook_button'),
-              onPressed: () => _openSavedLeavesNotebook(context),
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              ),
-              icon: const Icon(Icons.collections_bookmark_outlined, size: 17),
-              label: Text('Saklananlar (${savedLeaves.leaves.length})'),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextButton.icon(
+                  key: const ValueKey<String>('calendar_saved_notebook_button'),
+                  onPressed: () => _openSavedLeavesNotebook(context),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  ),
+                  icon:
+                      const Icon(Icons.collections_bookmark_outlined, size: 17),
+                  label: Text('Saklananlar (${savedLeaves.leaves.length})'),
+                ),
+                const SizedBox(width: 4),
+                QuickShareIconButton(
+                  key: const ValueKey<String>('calendar_quick_share_icon'),
+                  size: 34,
+                  iconSize: 17,
+                  compact: true,
+                  payload: QuickSharePayload(
+                    categoryLabel: currentLeaf.hijriLabel,
+                    title: currentLeaf.gregorianLabel,
+                    body: currentLeaf.quoteBody,
+                    sourceRef: currentLeaf.quoteSource,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

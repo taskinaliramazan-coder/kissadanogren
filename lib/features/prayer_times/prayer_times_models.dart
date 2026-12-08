@@ -112,6 +112,16 @@ String formatTurkishHijriDate({
   return '$cleanDay ${_kTurkishHijriMonths[safeIndex]} ${year.trim()}';
 }
 
+/// Kısa Hicri tarih metni (`26 Cemâziyelâhir`).
+String formatTurkishShortHijriDate({
+  required String day,
+  required int monthNumber,
+}) {
+  final int safeIndex = (monthNumber - 1).clamp(0, 11);
+  final String cleanDay = int.tryParse(day)?.toString() ?? day.trim();
+  return '$cleanDay ${_kTurkishHijriMonths[safeIndex]}';
+}
+
 /// Bir güne ait 6 vakitlik namaz vakti modeli.
 @immutable
 class DailyPrayerTimes {

@@ -83,9 +83,14 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Yanlış şıkkı seç -> çarpı ikonu (cancel_rounded) görünür, tamamla butonu pasif kalır
-        await tester.tap(find.byKey(const ValueKey<String>('hist_q_0_2')));
-        await tester.pumpAndSettle();
+        // QuizShuffleEngine ile karışan şıklardan yanlış şıkkı bul -> çarpı ikonu görünür, tamamla butonu pasif kalır
+        for (int oi = 0; oi < 3; oi++) {
+          await tester.tap(find.byKey(ValueKey<String>('hist_q_0_$oi')));
+          await tester.pumpAndSettle();
+          if (find.byIcon(Icons.cancel_rounded).evaluate().isNotEmpty) {
+            break;
+          }
+        }
         expect(find.byIcon(Icons.cancel_rounded), findsWidgets);
         final Finder completeBtn =
             find.byKey(const ValueKey<String>('history_complete_chapter'));

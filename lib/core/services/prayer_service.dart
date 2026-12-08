@@ -21,6 +21,78 @@ class HijriDateParts {
         monthNumber: month,
         year: year.toString(),
       );
+
+  String formattedShortTurkish() => formatTurkishShortHijriDate(
+        day: day.toString(),
+        monthNumber: month,
+      );
+}
+
+/// Bölgesel namaz vakti hesaplama yöntemleri (Türkiye varsayılanı: Diyanet).
+enum PrayerCalculationMethod {
+  diyanet(
+    code: 'diyanet',
+    label: 'Diyanet İşleri Başkanlığı',
+    fajrAngle: -18.0,
+    ishaAngle: -17.0,
+    useTemkin: true,
+  ),
+  mwl(
+    code: 'mwl',
+    label: 'Muslim World League (MWL)',
+    fajrAngle: -18.0,
+    ishaAngle: -17.0,
+    useTemkin: false,
+  ),
+  ummAlQura(
+    code: 'umm_al_qura',
+    label: 'Umm al-Qura (Makkah)',
+    fajrAngle: -18.5,
+    ishaAngle: null,
+    ishaFixedMinutesAfterMaghrib: 90,
+    useTemkin: false,
+  ),
+  isna(
+    code: 'isna',
+    label: 'ISNA (North America)',
+    fajrAngle: -15.0,
+    ishaAngle: -15.0,
+    useTemkin: false,
+  );
+
+  const PrayerCalculationMethod({
+    required this.code,
+    required this.label,
+    required this.fajrAngle,
+    required this.ishaAngle,
+    this.ishaFixedMinutesAfterMaghrib,
+    required this.useTemkin,
+  });
+
+  final String code;
+  final String label;
+  final double fajrAngle;
+  final double? ishaAngle;
+  final int? ishaFixedMinutesAfterMaghrib;
+  final bool useTemkin;
+
+  /// Seçili dile göre bölgesel varsayılan yöntem (`tr` -> daima Diyanet).
+  static PrayerCalculationMethod defaultForLanguage(String langCode) {
+    return switch (langCode.toLowerCase()) {
+      'tr' => PrayerCalculationMethod.diyanet,
+      'ar' => PrayerCalculationMethod.ummAlQura,
+      'de' => PrayerCalculationMethod.mwl,
+      'en' => PrayerCalculationMethod.mwl,
+      _ => PrayerCalculationMethod.diyanet,
+    };
+  }
+
+  static PrayerCalculationMethod fromCode(String? raw) {
+    for (final PrayerCalculationMethod m in values) {
+      if (m.code == raw) return m;
+    }
+    return PrayerCalculationMethod.diyanet;
+  }
 }
 
 /// Çevrimdışı Diyanet (method=13) astronomik namaz vakti ve Hicri takvim hesaplayıcısı.
@@ -60,7 +132,8 @@ abstract final class OfflinePrayerService {
     return HijriDateParts(day: day, month: month, year: year);
   }
 
-  /// Verilen koordinat ve gün için çevrimdışı Diyanet uyumlu namaz vakti üretir.
+  /// Verilen koordinat, gün ve hesaplama yöntemine göre çevrimdışı namaz vakti üretir.
+  /// Türkiye için varsayılan yöntem daima **Diyanet İşleri Başkanlığı**dır.
   static DailyPrayerTimes calculateDay({
     required String cityName,
     required double latitude,
@@ -69,6 +142,7 @@ abstract final class OfflinePrayerService {
     int hijriOffsetDays = 0,
     double? utcOffsetHours,
     DateTime? calculatedAt,
+    PrayerCalculationMethod method = PrayerCalculationMethod.diyanet,
   }) {
     final DateTime day = DateTime(date.year, date.month, date.day);
     final double tz = utcOffsetHours ?? 3.0; // Türkiye sabit UTC+3
@@ -90,9 +164,10 @@ abstract final class OfflinePrayerService {
       return math.acos(cosH) * _rad2deg / 15.0;
     }
 
-    final double fajrHa = hourAngle(-18.0) ?? 6.5;
+    final double fajrHa = hourAngle(method.fajrAngle) ?? 6.5;
     final double sunriseHa = hourAngle(-0.833) ?? 5.5;
-    final double ishaHa = hourAngle(-17.0) ?? 6.5;
+    final double? ishaHa =
+        method.ishaAngle != null ? (hourAngle(method.ishaAngle!) ?? 6.5) : null;
 
     // İkindi (Standart / Diyanet gölge faktörü = 1)
     final double asrAlt = math.atan(
@@ -101,13 +176,17 @@ abstract final class OfflinePrayerService {
         _rad2deg;
     final double asrHa = hourAngle(asrAlt) ?? 3.0;
 
-    // Diyanet temkin dakika düzeltmeleri
+    // Diyanet temkin dakika düzeltmeleri (diğer bölgesel yöntemlerde saf astronomik açı)
     final double fajrH = noon - fajrHa;
-    final double sunriseH = noon - sunriseHa - (7.0 / 60.0);
-    final double dhuhrH = noon + (5.0 / 60.0);
-    final double asrH = noon + asrHa + (4.0 / 60.0);
-    final double maghribH = noon + sunriseHa + (7.0 / 60.0);
-    final double ishaH = noon + ishaHa;
+    final double sunriseH =
+        noon - sunriseHa - (method.useTemkin ? 7.0 / 60.0 : 0.0);
+    final double dhuhrH = noon + (method.useTemkin ? 5.0 / 60.0 : 0.0);
+    final double asrH = noon + asrHa + (method.useTemkin ? 4.0 / 60.0 : 0.0);
+    final double maghribH =
+        noon + sunriseHa + (method.useTemkin ? 7.0 / 60.0 : 0.0);
+    final double ishaH = method.ishaFixedMinutesAfterMaghrib != null
+        ? maghribH + (method.ishaFixedMinutesAfterMaghrib! / 60.0)
+        : noon + (ishaHa ?? 6.5);
 
     final HijriDateParts hijri =
         gregorianToHijri(day, offsetDays: hijriOffsetDays);

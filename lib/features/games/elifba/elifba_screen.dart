@@ -11,6 +11,7 @@ import '../../../core/services/remote_sync_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ornate_headers.dart';
 import '../../../core/widgets/pattern_painters.dart';
+import '../../../core/widgets/safe_3d_asset.dart';
 import '../../home_vakit/goodness_garden_provider.dart';
 import 'pronunciation_evaluator.dart';
 
@@ -700,7 +701,7 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                                   final bool right = opt.id == target.id;
                                   setState(() {
                                     if (right) {
-                                      PlatformContentAudioService.playSuccessChimeSound();
+                                      PlatformContentAudioService.playGameCorrect();
                                       _quizCorrectCount++;
                                       _revealQuizHint = false;
                                       _masteredIds =
@@ -711,6 +712,7 @@ class _ElifbaScreenState extends ConsumerState<ElifbaScreen> {
                                       _quizTargetIndex =
                                           (_quizTargetIndex + 1) % _letters.length;
                                     } else {
+                                      PlatformContentAudioService.playGameWrong();
                                       _quizStatusMessage =
                                           '${opt.name} seçildi. "${target.name}" harfini tekrar deneyebilirsin.';
                                     }
@@ -883,7 +885,7 @@ class _MushafGrowthProgressBar extends StatelessWidget {
     final Color copper =
         isDark ? AppColors.dawnCopperDark : AppColors.dawnCopper;
     final Color brass = isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
-    final double iconSize = 22.0 + (progress * 16.0);
+    final double iconSize = 30.0 + (progress * 14.0);
     final bool isComplete = progress >= 0.99;
 
     return TezhipFrameBox(
@@ -914,18 +916,19 @@ class _MushafGrowthProgressBar extends StatelessWidget {
           const SizedBox(height: 12),
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
+              final double badgeDim = iconSize + 8;
               final double usableW =
-                  math.max(constraints.maxWidth - iconSize, 40.0);
+                  math.max(constraints.maxWidth - badgeDim, 40.0);
               final double fillW = usableW * progress;
               return SizedBox(
-                height: 44,
+                height: 54,
                 child: Stack(
                   alignment: Alignment.centerLeft,
                   children: [
                     // Zemin rayı
                     Container(
                       height: 8,
-                      margin: EdgeInsets.symmetric(horizontal: iconSize * 0.35),
+                      margin: EdgeInsets.symmetric(horizontal: badgeDim * 0.35),
                       decoration: BoxDecoration(
                         color: scheme.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(99),
@@ -939,8 +942,8 @@ class _MushafGrowthProgressBar extends StatelessWidget {
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 280),
                       height: 8,
-                      width: math.max(16.0, fillW + iconSize * 0.35),
-                      margin: EdgeInsets.only(left: iconSize * 0.35),
+                      width: math.max(16.0, fillW + badgeDim * 0.35),
+                      margin: EdgeInsets.only(left: badgeDim * 0.35),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: <Color>[copper, brass],
@@ -948,13 +951,13 @@ class _MushafGrowthProgressBar extends StatelessWidget {
                         borderRadius: BorderRadius.circular(99),
                       ),
                     ),
-                    // Yol ucunda büyüyen ve parıltı kazanan Kur'an-ı Kerim ikonu
+                    // Yol ucunda 4 aşamada açılan Blender 3D Mushaf rozeti
                     AnimatedPositioned(
                       duration: const Duration(milliseconds: 280),
                       left: fillW,
                       child: Container(
-                        width: iconSize + 6,
-                        height: iconSize + 6,
+                        width: badgeDim,
+                        height: badgeDim,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: isComplete
@@ -976,12 +979,19 @@ class _MushafGrowthProgressBar extends StatelessWidget {
                               : null,
                         ),
                         alignment: Alignment.center,
-                        child: CustomPaint(
-                          size: Size(iconSize * 0.72, iconSize * 0.72),
-                          painter: _MushafVectorPainter(
-                            color: isComplete ? copper : scheme.primary,
-                            brass: brass,
-                            isOpenMushaf: isComplete,
+                        child: Safe3DAsset(
+                          key: const ValueKey<String>('elifba_3d_mushaf_stage'),
+                          assetPath: Safe3DAsset.quranLevelForProgress(progress),
+                          width: iconSize * 0.90,
+                          height: iconSize * 0.90,
+                          excludeFromSemantics: true,
+                          fallbackBuilder: (_) => CustomPaint(
+                            size: Size(iconSize * 0.68, iconSize * 0.68),
+                            painter: _MushafVectorPainter(
+                              color: isComplete ? copper : scheme.primary,
+                              brass: brass,
+                              isOpenMushaf: isComplete,
+                            ),
                           ),
                         ),
                       ),

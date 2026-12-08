@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" fill="none">
+  <!-- Üst püsküller -->
+  <g stroke="#E4ECEA" stroke-width="2" stroke-linecap="round" opacity="0.88">
+    <line x1="20" y1="6" x2="20" y2="18"/>
+    <line x1="26" y1="6" x2="26" y2="18"/>
+    <line x1="32" y1="6" x2="32" y2="18"/>
+    <line x1="38" y1="6" x2="38" y2="18"/>
+    <line x1="44" y1="6" x2="44" y2="18"/>
+    <line x1="50" y1="6" x2="50" y2="18"/>
+    <line x1="56" y1="6" x2="56" y2="18"/>
+    <line x1="64" y1="6" x2="64" y2="18"/>
+    <line x1="70" y1="6" x2="70" y2="18"/>
+    <line x1="76" y1="6" x2="76" y2="18"/>
+    <line x1="82" y1="6" x2="82" y2="18"/>
+    <line x1="88" y1="6" x2="88" y2="18"/>
+    <line x1="94" y1="6" x2="94" y2="18"/>
+    <line x1="100" y1="6" x2="100" y2="18"/>
+  </g>
+  <!-- Seccade ana dokusu -->
+  <rect x="18" y="18" width="84" height="144" rx="4" fill="#5D9289"/>
+  <rect x="25" y="25" width="70" height="130" rx="2" fill="none" stroke="#E4ECEA" stroke-width="2.2"/>
+  <rect x="30" y="30" width="60" height="120" rx="1.5" fill="#4F867D" stroke="#2D4A5B" stroke-width="1.4"/>
+  <!-- Mihrap kemeri -->
+  <path d="M36 144 V78 H45 C45 64 51 54 60 44 C69 54 75 64 75 78 H84 V144 Z" fill="#4F887E" stroke="#E4ECEA" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M39 141 V81 H47.5 C47.5 67.5 53 58 60 49.5 C67 58 72.5 67.5 72.5 81 H81 V141 Z" fill="none" stroke="#2D4A5B" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- İç mihrap çizgisi -->
+  <path d="M39 108 L60 88 L81 108" fill="none" stroke="#2D4A5B" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Alt püsküller -->
+  <g stroke="#E4ECEA" stroke-width="2" stroke-linecap="round" opacity="0.88">
+    <line x1="20" y1="162" x2="20" y2="174"/>
+    <line x1="26" y1="162" x2="26" y2="174"/>
+    <line x1="32" y1="162" x2="32" y2="174"/>
+    <line x1="38" y1="162" x2="38" y2="174"/>
+    <line x1="44" y1="162" x2="44" y2="174"/>
+    <line x1="50" y1="162" x2="50" y2="174"/>
+    <line x1="56" y1="162" x2="56" y2="174"/>
+    <line x1="64" y1="162" x2="64" y2="174"/>
+    <line x1="70" y1="162" x2="70" y2="174"/>
+    <line x1="76" y1="162" x2="76" y2="174"/>
+    <line x1="82" y1="162" x2="82" y2="174"/>
+    <line x1="88" y1="162" x2="88" y2="174"/>
+    <line x1="94" y1="162" x2="94" y2="174"/>
+    <line x1="100" y1="162" x2="100" y2="174"/>
+  </g>
+</svg>

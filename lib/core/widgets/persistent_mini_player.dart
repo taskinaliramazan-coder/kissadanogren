@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/quran/kuran_audio_controller.dart';
 import '../audio/audio_player_service.dart';
 import '../theme/app_theme.dart';
+import '../theme/app_visual_kit.dart';
 
 /// Kalıcı Mini Ses Oynatıcı (Şartname Bölüm 7):
 /// Kur'an, Sesli Kıssa veya Tesbihat dinlerken başka sekmeye geçildiğinde alt sekme
@@ -17,13 +19,28 @@ class PersistentMiniPlayer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AudioPlayerState audio = ref.watch(audioPlayerControllerProvider);
-    if (!audio.hasActiveSession) return const SizedBox.shrink();
+    final KuranAudioState qAudio = ref.watch(kuranAudioControllerProvider);
+    final bool useQuran = qAudio.hasActiveSession;
+    if (!useQuran && !audio.hasActiveSession) return const SizedBox.shrink();
 
     final ThemeData theme = Theme.of(context);
     final bool isDark = theme.brightness == Brightness.dark;
     final Color bg = isDark ? AppColors.seljukTealDark : AppColors.seljukTeal;
     final Color brass =
         isDark ? AppColors.matteBrassDark : AppColors.matteBrass;
+
+    final String titleText = useQuran
+        ? '${qAudio.surahName} · ${qAudio.currentAyah?.numberInSurah ?? 1}. Ayet'
+        : (audio.title.isEmpty ? 'Sesli Anlatım' : audio.title);
+    final String subtitleText = useQuran
+        ? qAudio.reciter.displayName
+        : (audio.sleepMinutes != null
+            ? '${audio.subtitle} • Uyku: ${audio.sleepMinutes} dk'
+            : audio.subtitle);
+    final double speed = useQuran ? qAudio.speed : audio.speed;
+    final bool isPaused =
+        useQuran ? (qAudio.isPaused || !qAudio.isPlaying) : audio.isPaused;
+    final bool isQuranIcon = useQuran || audio.sourceTag == 'quran';
 
     return Material(
       key: const ValueKey<String>('persistent_mini_player'),
@@ -40,12 +57,11 @@ class PersistentMiniPlayer extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                audio.sourceTag == 'quran'
-                    ? Icons.menu_book_rounded
-                    : Icons.headphones_rounded,
-                size: 18,
-                color: brass,
+              PremiumIcon(
+                isQuranIcon
+                    ? PremiumIconId.kuran
+                    : PremiumIconId.sesliTilavet,
+                size: 28,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -54,7 +70,7 @@ class PersistentMiniPlayer extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      audio.title.isEmpty ? 'Sesli Anlatım' : audio.title,
+                      titleText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelMedium?.copyWith(
@@ -63,9 +79,7 @@ class PersistentMiniPlayer extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      audio.sleepMinutes != null
-                          ? '${audio.subtitle} • Uyku: ${audio.sleepMinutes} dk'
-                          : audio.subtitle,
+                      subtitleText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelSmall?.copyWith(
@@ -79,9 +93,13 @@ class PersistentMiniPlayer extends ConsumerWidget {
               InkWell(
                 key: const ValueKey<String>('mini_player_speed_button'),
                 onTap: () {
-                  final int idx = _speeds.indexOf(audio.speed);
+                  final int idx = _speeds.indexOf(speed);
                   final double next = _speeds[(idx + 1) % _speeds.length];
-                  ref.read(audioPlayerControllerProvider.notifier).setSpeed(next);
+                  if (useQuran) {
+                    ref.read(kuranAudioControllerProvider.notifier).setSpeed(next);
+                  } else {
+                    ref.read(audioPlayerControllerProvider.notifier).setSpeed(next);
+                  }
                 },
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
@@ -92,7 +110,7 @@ class PersistentMiniPlayer extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '${audio.speed}x',
+                    '${speed}x',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: brass,
                       fontWeight: FontWeight.w700,
@@ -105,15 +123,23 @@ class PersistentMiniPlayer extends ConsumerWidget {
                 key: const ValueKey<String>('mini_player_play_pause'),
                 visualDensity: VisualDensity.compact,
                 icon: Icon(
-                  audio.isPaused
+                  isPaused
                       ? Icons.play_arrow_rounded
                       : Icons.pause_rounded,
                   color: AppColors.ivoryCard,
                   size: 22,
                 ),
-                onPressed: () => ref
-                    .read(audioPlayerControllerProvider.notifier)
-                    .togglePauseResume(),
+                onPressed: () {
+                  if (useQuran) {
+                    ref
+                        .read(kuranAudioControllerProvider.notifier)
+                        .togglePauseResume();
+                  } else {
+                    ref
+                        .read(audioPlayerControllerProvider.notifier)
+                        .togglePauseResume();
+                  }
+                },
               ),
               IconButton(
                 key: const ValueKey<String>('mini_player_stop'),
@@ -123,8 +149,13 @@ class PersistentMiniPlayer extends ConsumerWidget {
                   color: AppColors.ivoryCard,
                   size: 19,
                 ),
-                onPressed: () =>
-                    ref.read(audioPlayerControllerProvider.notifier).stop(),
+                onPressed: () {
+                  if (useQuran) {
+                    ref.read(kuranAudioControllerProvider.notifier).stop();
+                  } else {
+                    ref.read(audioPlayerControllerProvider.notifier).stop();
+                  }
+                },
               ),
             ],
           ),

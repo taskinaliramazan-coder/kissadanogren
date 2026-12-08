@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title">
-  <title id="title">Kıssadan Öğren Adaptif Ön Plan</title>
-  <g id="symbol" transform="translate(40.96, 48.32) scale(3.6800)">
-    <path fill="#FCFBF7" d="M 30 94 C 30 83, 39 76, 50 78 C 80 83, 104 98, 118 124 L 118 204 C 100 185, 74 174, 42 172 C 35 172, 30 166, 30 158 Z"/>
-    <path fill="#FCFBF7" d="M 226 94 C 226 83, 217 76, 206 78 C 176 83, 152 98, 138 124 L 138 204 C 156 185, 182 174, 214 172 C 221 172, 226 166, 226 158 Z"/>
-    <path fill="#84B8A0" d="M 128 46 L 150 68 L 128 90 L 106 68 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t">
+  <title id="t">Kıssadan Öğren — Rahle Sembolü</title>
+  <defs>
+    <linearGradient id="rBack" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#45C8AE"/><stop offset="100%" stop-color="#1C8C9E"/></linearGradient>
+    <linearGradient id="rFront" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1F99A8"/><stop offset="55%" stop-color="#226CA8"/><stop offset="100%" stop-color="#2550A6"/></linearGradient>
+    <linearGradient id="rPage" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FCD462"/><stop offset="100%" stop-color="#E47E35"/></linearGradient>
+    <filter id="rCross" x="-16%" y="-16%" width="132%" height="132%">
+      <feDropShadow dx="-2" dy="4" stdDeviation="4" flood-color="#1D5E82" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g transform="translate(40.96, 40.96) scale(3.6800)">
+    <path d="M 36.00 75.00 Q 42.00 67.00 52.00 72.00 L 138.60 122.00 L 186.00 197.00 Q 190.00 205.00 180.00 205.00 L 156.00 205.00 Q 149.00 205.00 145.00 199.00 L 105.28 131.00 L 36.00 91.00 Q 30.00 85.00 36.00 75.00 Z" fill="url(#rBack)"/>
+    <path d="M 220.00 75.00 Q 214.00 67.00 204.00 72.00 L 117.40 122.00 L 70.00 197.00 Q 66.00 205.00 76.00 205.00 L 100.00 205.00 Q 107.00 205.00 111.00 199.00 L 150.72 131.00 L 220.00 91.00 Q 226.00 85.00 220.00 75.00 Z" fill="url(#rFront)" filter="url(#rCross)"/>
+    <path d="M 62.00 53.00 Q 94.00 69.00 128.00 99.00 Q 162.00 69.00 194.00 53.00 Q 202.00 49.00 204.00 57.00 Q 206.00 64.00 198.00 69.00 Q 164.00 87.00 134.00 115.00 Q 128.00 120.00 122.00 115.00 Q 92.00 87.00 58.00 69.00 Q 50.00 64.00 52.00 57.00 Q 54.00 49.00 62.00 53.00 Z" fill="url(#rPage)"/>
   </g>
 </svg>

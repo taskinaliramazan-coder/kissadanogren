@@ -6,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
 import 'local_prayer_notification_service.dart';
+import 'notification_deep_link.dart';
 import 'notification_models.dart';
 
 /// Arka planda gelen ücretsiz Spark FCM konu duyurularını işleyen üst düzey fonksiyon.
@@ -69,9 +70,13 @@ abstract interface class SparkFcmGateway {
 /// Yalnızca konu abonelikleri (`subscribeToTopic` / `unsubscribeFromTopic`) kullanır;
 /// analitik, reklam veya ücretli Cloud Functions gerektirmez.
 class FirebaseSparkFcmGateway implements SparkFcmGateway {
+  FirebaseSparkFcmGateway({this.onMessageOpened});
+
+  final void Function(Map<String, dynamic> data)? onMessageOpened;
   bool _initialized = false;
   bool _available = false;
   StreamSubscription<RemoteMessage>? _foregroundSubscription;
+  StreamSubscription<RemoteMessage>? _openedAppSubscription;
 
   bool get _isSupportedMobilePlatform {
     if (kIsWeb) return false;
@@ -137,15 +142,59 @@ class FirebaseSparkFcmGateway implements SparkFcmGateway {
             notif?.body ?? (message.data['body']?.toString() ?? '');
         if (title.isEmpty && body.isEmpty) return;
 
+        final bool isNewRelease =
+            (message.from ?? '').contains('yeni_icerikler') ||
+                message.data['route'] == 'library_new_releases' ||
+                message.data['platform'] == 'youtube' ||
+                message.data['platform'] == 'instagram';
+
+        final NotificationDeepLink deepLink =
+            NotificationDeepLink.fromFcmData(message.data);
+        final String payload = deepLink.kind != NotificationDeepLinkKind.none
+            ? deepLink.encodePayload()
+            : (isNewRelease
+                ? 'route:library_new_releases'
+                : 'fcm:${message.from ?? 'topic'}');
+
         await localGateway.showImmediateNotification(
           id: 20000 + (DateTime.now().millisecondsSinceEpoch % 8000),
           title: title.isEmpty ? 'Kıssadan Öğren' : title,
           body: body,
-          channelId: NotificationChannelIds.announcements,
-          channelName: NotificationChannelIds.announcementsName,
-          payload: 'fcm:${message.from ?? 'topic'}',
+          channelId: isNewRelease
+              ? NotificationChannelIds.newReleases
+              : NotificationChannelIds.announcements,
+          channelName: isNewRelease
+              ? NotificationChannelIds.newReleasesName
+              : NotificationChannelIds.announcementsName,
+          payload: payload,
         );
       });
+
+      _openedAppSubscription ??= FirebaseMessaging.onMessageOpenedApp.listen(
+        (RemoteMessage message) {
+          final Map<String, dynamic> data =
+              Map<String, dynamic>.from(message.data);
+          if ((message.from ?? '').contains('yeni_icerikler') &&
+              !data.containsKey('route')) {
+            data['route'] = 'library_new_releases';
+          }
+          onMessageOpened?.call(data);
+        },
+      );
+
+      FirebaseMessaging.instance.getInitialMessage().then(
+        (RemoteMessage? initial) {
+          if (initial == null) return;
+          final Map<String, dynamic> data =
+              Map<String, dynamic>.from(initial.data);
+          if ((initial.from ?? '').contains('yeni_icerikler') &&
+              !data.containsKey('route')) {
+            data['route'] = 'library_new_releases';
+          }
+          onMessageOpened?.call(data);
+        },
+        onError: (_) {},
+      );
     } catch (_) {
       // Sessizce geçer.
     }

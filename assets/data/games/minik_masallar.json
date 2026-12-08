@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "module": "minik_masallar",
+  "stories": [
+    {
+      "id": "masal_01_nuh_gemi",
+      "title": "Hz. Nûh'un Büyük Gemisi",
+      "tag": "Sabır ve Tevekkül",
+      "read_minutes": 2,
+      "moral": "Sabırla çalışmak ve Allah'a güvenmek her zaman selamete ulaştırır.",
+      "story_text": "Çok uzun zaman önce Hz. Nûh (a.s.) insanlara iyiliği, doğruluğu ve Allah'a şükretmeyi anlattı. Allah'ın emriyle sabırla büyük bir gemi inşa etti. Çevresindekiler ona gülse de vazgeçmedi ve işini özenle tamamladı. Tufan geldiğinde inananlar ve her canlıdan çiftler güvenle gemiye bindi. Yağmurlar dinince gemi selametle karaya oturdu. Allah sabreden ve kendisine güvenen kullarını korur.",
+      "source": "Kur'an-ı Kerim, Hûd Suresi, 11:37-44 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Hz. Nûh (a.s.) Allah'ın emriyle ne inşa etti?",
+          "options": [
+            "Büyük bir gemi",
+            "Taş bir kale",
+            "Uzun bir köprü"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Gemiye inananlarla birlikte neler bindi?",
+          "options": [
+            "Canlılardan çiftler",
+            "Sadece kitaplar",
+            "Sadece çiçekler"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssadan hangi güzel huyu öğreniriz?",
+          "options": [
+            "Sabır ve Allah'a güvenmek",
+            "Acele etmek",
+            "Vazgeçmek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_02_susuz_canli",
+      "title": "Susuz Canlıya İkram",
+      "tag": "Hayvan Sevgisi ve Merhamet",
+      "read_minutes": 2,
+      "moral": "Her canlıya merhamet etmek Allah katında büyük bir iyilik ve sevaptır.",
+      "story_text": "Peygamber Efendimiz (s.a.v.) bir gün ashâbına şöyle anlattı: Sıcak bir günde çölde yürüyen bir yolcu çok susamıştı. Bir kuyuya inip kana kana su içti. Yukarı çıktığında susuzluktan bitkin düşmüş bir köpek gördü. 'Benim gibi o da çok susamış' diyerek yeniden kuyuya indi, ayakkabısına su doldurup hayvana içirdi. Allah bu merhametinden dolayı o yolcuyu bağışladı. Peygamberimiz 'Her canlıya yapılan iyilikte sevap vardır' buyurdu.",
+      "source": "Sahîh-i Buhârî, Müsâkât 9 · Sahîh-i Müslim, Selâm 153",
+      "questions": [
+        {
+          "question": "Yolcu susamış köpeği görünce ne yaptı?",
+          "options": [
+            "Kuyudan su çıkarıp ona içirdi",
+            "Yoluna devam etti",
+            "Onu görmezden geldi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Peygamberimiz (s.a.v.) bu olay üzerine ne buyurdu?",
+          "options": [
+            "Her canlıya yapılan iyilikte sevap vardır",
+            "Yalnızca yazın yardım edilir",
+            "Sadece büyükler yardım edebilir"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_03_suleyman_karinca",
+      "title": "Hz. Süleyman ve Küçük Karınca",
+      "tag": "Dikkat ve İncelik",
+      "read_minutes": 2,
+      "moral": "En küçük canlıya bile zarar vermemek ve onların hakkını gözetmek güzel ahlaktır.",
+      "story_text": "Allah, Hz. Süleyman'a (a.s.) kuşların ve karıncaların dilini anlama nimeti vermişti. Bir gün ordusuyla bir vadiden geçerken küçük bir karıncanın arkadaşlarına 'Ey karıncalar! Yuvalarınıza girin, Süleyman ve ordusu farkında olmadan sizi ezmesin!' dediğini işitti. Hz. Süleyman bu sözlere tebessüm etti, ordusunu durdurdu ve kendisine verdiği nimetler için Allah'a şükretti. Güçlü olmak, küçüklere merhamet etmekle güzelleşir.",
+      "source": "Kur'an-ı Kerim, Neml Suresi, 27:18-19 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Küçük karınca arkadaşlarına neden yuvaya girmelerini söyledi?",
+          "options": [
+            "Ordu geçerken farkında olmadan ezilmemek için",
+            "Yağmur yağdığı için",
+            "Uyku vakti geldiği için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hz. Süleyman (a.s.) karıncanın sözünü duyunca nasıl davrandı?",
+          "options": [
+            "Tebessüm etti, dikkatli oldu ve Allah'a şükretti",
+            "Hiç umursamadı",
+            "Hemen koşmaya başladı"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_04_yunus_dua",
+      "title": "Hz. Yûnus'un Karanlıktaki Duası",
+      "tag": "Ümit ve Dua",
+      "read_minutes": 2,
+      "moral": "Zor bir anda bile ümidi kesmeden samimiyetle Allah'a dua etmek ferahlık kapısı açar.",
+      "story_text": "Hz. Yûnus (a.s.) deniz yolculuğu sırasında fırtınalı bir gecede kendini büyük bir balığın karnında buldu. Zifiri karanlıkta umudunu hiç kaybetmedi ve gönülden şöyle dua etti: 'Senden başka ilah yoktur, Seni bütün eksikliklerden tenzih ederim.' Allah onun samimi duasını kabul etti ve balık onu güvenle sahile bıraktı. Biz de zorlandığımızda sabırla dua edip Rabbimize sığınırız.",
+      "source": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:87-88 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Hz. Yûnus (a.s.) karanlıkta kaldığında ne yaptı?",
+          "options": [
+            "Samimiyetle Allah'a dua etti",
+            "Ümidini kaybetti",
+            "Kimseyle konuşmadı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssa bize zor zamanlarda neyi hatırlatır?",
+          "options": [
+            "Ümidi kesmeden dua etmeyi",
+            "Korkup saklanmayı",
+            "Acele karar vermeyi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_05_yusuf_affetmek",
+      "title": "Hz. Yûsuf'un Affeden Kalbi",
+      "tag": "Affedicilik ve Kardeşlik",
+      "read_minutes": 3,
+      "moral": "Kötülüğe iyilikle karşılık vermek ve affedici olmak kalbi büyütür.",
+      "story_text": "Hz. Yûsuf (a.s.) çocukken kardeşleri tarafından uzak diyarlara bırakıldı, ancak sabretti, dürüstlüğünden hiç ayrılmadı ve yıllar sonra Mısır'da önemli bir yönetici oldu. Kıtlık yıllarında kardeşleri yardım istemek için kapısına geldiklerinde onlara kızmadı. 'Bugün size hiçbir kınama yoktur, Allah sizi bağışlasın' diyerek onları sevgiyle kucakladı. Affetmek, güçlü ve merhametli insanların en güzel özelliğidir.",
+      "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:90-92 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Hz. Yûsuf (a.s.) yıllar sonra karşısına çıkan kardeşlerine nasıl davrandı?",
+          "options": [
+            "Onları affetti ve ikramda bulundu",
+            "Onları geri gönderdi",
+            "Onlara darıldı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssanın en güzel dersi hangisidir?",
+          "options": [
+            "Affetmek ve iyilikle karşılık vermek",
+            "Küs kalmak",
+            "Sadece kendini düşünmek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_06_ibrahim_misafir",
+      "title": "Hz. İbrâhim'in Cömert Sofrası",
+      "tag": "Misafirperverlik ve Paylaşma",
+      "read_minutes": 2,
+      "moral": "Misafire güler yüzle ikramda bulunmak bereketi ve sevgiyi artırır.",
+      "story_text": "Hz. İbrâhim (a.s.) misafir ağırlamayı çok sever, sofrasını tek başına paylaşmaktan hoşlanmazdı. Bir gün evine tanımadığı misafirler geldiğinde hemen 'Selâm olsun' diyerek onları güler yüzle karşıladı ve hiç vakit kaybetmeden en güzel ikramı hazırlayıp önlerine koydu. Misafirlerine gösterdiği bu zarif incelik Kur'an-ı Kerim'de bizlere örnek olarak anlatılır.",
+      "source": "Kur'an-ı Kerim, Zâriyât Suresi, 51:24-27 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Hz. İbrâhim (a.s.) evine gelen misafirleri nasıl karşıladı?",
+          "options": [
+            "Selâm verip hemen güzel ikram hazırladı",
+            "Kapıda bekletti",
+            "Ertesi gün gelmelerini istedi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Misafir ağırlarken en önemli davranış hangisidir?",
+          "options": [
+            "Güler yüzlü ve cömert olmak",
+            "Somurtmak",
+            "Odadan çıkmamak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_07_muhammedul_emin",
+      "title": "Güvenilir Çocuk: el-Emîn",
+      "tag": "Dürüstlük ve Emanet",
+      "read_minutes": 2,
+      "moral": "Her zaman doğruyu söylemek ve emaneti korumak herkesin güvenini kazandırır.",
+      "story_text": "Sevgili Peygamberimiz Hz. Muhammed (s.a.v.) daha çocukluk ve gençlik yıllarında bile asla yalan söylemez, kendisine bırakılan eşyaları gözü gibi korurdu. Bu yüzden Mekke halkı ona 'Muhammedü'l-Emîn' yani 'Çok Güvenilir Muhammed' adını vermişti. Bir gün Kâbe'nin duvarı tamir edilirken Hacerü'l-Esved taşını kimin yerine koyacağı konusunda anlaşmazlık çıktı. O, taşı bir örtünün ortasına koyup herkesin uçlarından tutmasını sağlayarak barışla sorunu çözdü.",
+      "source": "İbn Hişâm, es-Sîretü'n-Nebeviyye, I, 196 · TDV İslâm Ansiklopedisi",
+      "questions": [
+        {
+          "question": "Mekkeliler Peygamberimize (s.a.v.) hangi güzel unvanı vermişti?",
+          "options": [
+            "el-Emîn (Güvenilir)",
+            "el-Kâtib",
+            "es-Seyyah"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hacerü'l-Esved anlaşmazlığını nasıl çözdü?",
+          "options": [
+            "Herkesin örtünün ucundan tutmasını sağlayarak",
+            "Taşı saklayarak",
+            "Sadece bir kişiyi seçerek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_08_emanet_anahtar",
+      "title": "Kâbe'nin Anahtarı ve Emanet",
+      "tag": "Emanete Sahip Çıkmak",
+      "read_minutes": 2,
+      "moral": "Emanet kime aitse sahibine eksiksiz ve özenle geri verilmelidir.",
+      "story_text": "Mekke fethedildiğinde Peygamber Efendimiz (s.a.v.) Kâbe'nin anahtarını geçici olarak Osman bin Talha'dan aldı. Kâbe'nin içini ziyaret edip çıktıktan sonra 'Emanetleri mutlaka ehline veriniz' ayeti indi. Peygamberimiz hiç tereddüt etmeden anahtarı tekrar gerçek sahibi Osman bin Talha'ya teslim etti. Arkadaşımızdan ödünç aldığımız kalemi veya kitabı temiz tutup zamanında iade etmek de emanete sahip çıkmaktır.",
+      "source": "Kur'an-ı Kerim, Nisâ Suresi, 4:58 · Vâkıdî, el-Meğâzî, II, 837",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) Kâbe'nin anahtarını kime geri verdi?",
+          "options": [
+            "Gerçek emanet sahibi Osman bin Talha'ya",
+            "Saklayıp vermedi",
+            "Başka bir şehre gönderdi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Günlük hayatta emanete sahip çıkmak hangisidir?",
+          "options": [
+            "Ödünç alınan eşyayı temiz ve zamanında geri vermek",
+            "Eşyayı unutmak",
+            "İzinsiz kullanmak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_09_kus_yavrusu",
+      "title": "Anne Kuşa Merhamet",
+      "tag": "Hayvan Sevgisi",
+      "read_minutes": 2,
+      "moral": "Yavru hayvanları annelerinden ayırmamak ve yuvalarını korumak merhamettendir.",
+      "story_text": "Bir yolculuk sırasında bazı sahabeler çalıların arasında iki minik kuş yavrusu görüp ellerine aldılar. Anne kuş yavrularını göremeyince telaşla kanat çırparak başlarının üstünde dönmeye başladı. Bunu gören Peygamber Efendimiz (s.a.v.) hemen sordu: 'Bu kuşun yavrularını alıp onu kim üzdü? Yavrularını hemen yuvasına geri koyun!' O an herkes bir annenin kalbini korumanın ne kadar kıymetli olduğunu bir kez daha öğrendi.",
+      "source": "Ebû Dâvûd, Cihâd 112 · Edeb 164",
+      "questions": [
+        {
+          "question": "Anne kuş neden telaşla kanat çırpıyordu?",
+          "options": [
+            "Yavruları yuvasından alındığı için",
+            "Uçmayı unuttuğu için",
+            "Yağmur yağdığı için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Peygamberimiz (s.a.v.) sahabelere ne yapmalarını söyledi?",
+          "options": [
+            "Yavruları hemen yuvasına geri koymalarını",
+            "Kafese koymalarını",
+            "Yola devam etmelerini"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_10_yoldaki_dal",
+      "title": "Yoldaki Dikenli Dal",
+      "tag": "Çevre Bilinci ve İyilik",
+      "read_minutes": 2,
+      "moral": "İnsanlara zarar verecek bir engeli yoldan kaldırmak sadaka ve iman güzelliğidir.",
+      "story_text": "Peygamber Efendimiz (s.a.v.) bir gün şöyle anlattı: Yolda yürüyen bir adam, gelip geçenlerin ayağına takılabilecek dikenli bir ağaç dalı gördü. 'Bunu kenara çekeyim de kimseye zarar vermesin' dedi ve dalı dikkatlice yoldan kaldırdı. Yüce Allah onun bu ince düşüncesinden hoşnut oldu. Yere çöp atmamak, parktaki kırık bir dalı kenara almak küçük görünse de çok büyük bir iyiliktir.",
+      "source": "Sahîh-i Buhârî, Mezâlim 28 · Sahîh-i Müslim, Birr 128",
+      "questions": [
+        {
+          "question": "Yolcu yoldaki dikenli dalı neden kenara çekti?",
+          "options": [
+            "İnsanlara zarar vermesin diye",
+            "Oyun oynamak için",
+            "Evine götürmek için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Çevremizi temiz tutmak İslam'da nasıl görülür?",
+          "options": [
+            "İyilik ve sadaka olarak",
+            "Önemsiz bir iş olarak",
+            "Sadece büyüklerin görevi olarak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_11_anne_hakki",
+      "title": "En Çok Kime İyilik Edelim?",
+      "tag": "Anne-Baba Saygısı",
+      "read_minutes": 2,
+      "moral": "Anne ve babaya güzel söz söylemek, güler yüzlü olmak en büyük iyiliklerdendir.",
+      "story_text": "Bir sahabî Peygamber Efendimizin (s.a.v.) yanına gelerek sordu: 'Ey Allah'ın Elçisi! İnsanlar arasında güzel davranmama en çok kim lâyıktır?' Peygamberimiz 'Annen!' buyurdu. 'Sonra kim?' diye sordu. Yine 'Annen!' buyurdu. Üçüncü kez sorduğunda yine 'Annen!' dedi. Dördüncü kez 'Sonra kim?' diye sorunca 'Baban!' buyurdu. Anne ve babamıza tatlı dille cevap vermek, işlerine yardım etmek bizi Rabbimize yaklaştırır.",
+      "source": "Sahîh-i Buhârî, Edeb 2 · Sahîh-i Müslim, Birr 1",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) ilk üç soruda kime iyilik edilmesini söyledi?",
+          "options": [
+            "Anneye",
+            "Komşuya",
+            "Yolcuya"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Anne ve babamıza karşı nasıl davranmalıyız?",
+          "options": [
+            "Güler yüzlü, saygılı ve yardımcı olmalıyız",
+            "Sözlerini dinlememeliyiz",
+            "Kızarak cevap vermeliyiz"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_12_sutcu_kiz",
+      "title": "Allah Her Yerde Bizi Görür",
+      "tag": "Dürüstlük",
+      "read_minutes": 2,
+      "moral": "Kimse görmese de Yüce Allah'ın bizi gördüğünü bilerek daima dürüst davranırız.",
+      "story_text": "Hz. Ömer (r.a.) bir gece Medine sokaklarını dolaşırken bir evden gelen konuşmayı duydu. Anne, kızına 'Sabah satacağımız süte biraz su kat' dedi. Genç kız ise zarifçe karşılık verdi: 'Halife Ömer süte su katmayı yasakladı anneciğim.' Annesi 'Gece vakti Ömer bizi görmüyor' deyince kız şöyle dedi: 'Ömer görmüyorsa da Allah bizi görüyor!' Hz. Ömer bu dürüstlükten çok etkilendi. Dürüstlük, kimse bakmadığında bile doğru olanı yapmaktır.",
+      "source": "İbnü'l-Cevzî, Sıfatü's-Safve · TDV İslâm Ansiklopedisi",
+      "questions": [
+        {
+          "question": "Genç kız süte neden su katmak istemedi?",
+          "options": [
+            "Allah'ın her şeyi gördüğünü bildiği için",
+            "Su bulamadığı için",
+            "Süt çok az olduğu için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Gerçek dürüstlük ne demektir?",
+          "options": [
+            "Kimse görmediğinde bile doğru olanı yapmak",
+            "Sadece birileri bakarken doğru olmak",
+            "Hile yapmak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_13_cocuklara_selam",
+      "title": "Çocuklara İlk Selâm Veren Peygamber",
+      "tag": "Nezaket ve Selâm",
+      "read_minutes": 2,
+      "moral": "Selâm vermek sevgiyi, saygıyı ve güven duygusunu yayar.",
+      "story_text": "Hz. Enes (r.a.) çocukluğunda Peygamber Efendimizin (s.a.v.) yanındaydı. Peygamberimiz sokakta oynayan çocukların yanından geçerken onları hiç görmezden gelmez, durup güler yüzle 'Esselâmü aleyküm!' diyerek ilk selâmı kendisi verirdi. Hal hatır sorar, başlarını şefkatle okşardı. Biz de eve girerken, okula varırken ve arkadaşlarımızla karşılaştığımızda tatlı bir selâm vererek gönülleri ısıtabiliriz.",
+      "source": "Sahîh-i Buhârî, İsti'zân 15 · Sahîh-i Müslim, Selâm 15",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) oynayan çocukların yanından geçerken ne yapardı?",
+          "options": [
+            "Güler yüzle onlara selâm verirdi",
+            "Konuşmadan geçerdi",
+            "Oyunu bozardı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Selâm vermenin en güzel faydası nedir?",
+          "options": [
+            "Sevgi ve kardeşliği artırması",
+            "Zaman kaybettirmesi",
+            "Sadece büyüklere özel olması"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_14_paylasilan_hurma",
+      "title": "İki Yarım Hurmanın Bereketi",
+      "tag": "Paylaşma ve Cömertlik",
+      "read_minutes": 2,
+      "moral": "Az bile olsa elindekini sevgiyle paylaşmak büyük bir cömertliktir.",
+      "story_text": "Bir gün Hz. Âişe'nin (r.a.) kapısına iki küçük kızıyla birlikte yoksul bir anne geldi. Evde o an yalnızca tek bir hurma vardı. Hz. Âişe o tek hurmayı sevgiyle anneye uzattı. Anne ise kendisi yemeyip hurmayı ikiye böldü ve iki kızına paylaştırdı. Peygamberimiz (s.a.v.) bunu duyunca çok sevindi ve o annenin merhametini övdü. Paylaştıkça elimizdeki eksilmez, aksine gönlümüz zenginleşir.",
+      "source": "Sahîh-i Buhârî, Edeb 18 · Sahîh-i Müslim, Birr 147",
+      "questions": [
+        {
+          "question": "Anne kendisine verilen tek hurmayı ne yaptı?",
+          "options": [
+            "İkiye bölüp iki kızına verdi",
+            "Tek başına yedi",
+            "Cebine sakladı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Paylaşmak bize ne kazandırır?",
+          "options": [
+            "Gönül zenginliği ve bereket",
+            "Üzüntü",
+            "Yalnızlık"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_15_kedi_sevgisi",
+      "title": "Abdest Suyunu Paylaşan Kedi",
+      "tag": "Hayvanlara Şefkat",
+      "read_minutes": 2,
+      "moral": "Evimizin ve sokağımızın minik misafirlerine su ve şefkat sunmak sünnettir.",
+      "story_text": "Bir gün Peygamber Efendimiz (s.a.v.) abdest almak için su kabının başına geldiğinde susamış bir kedinin kaptan su içmeye çalıştığını gördü. Kediyi ürkütmeden bekledi, hatta rahatça içebilmesi için kabı hafifçe eğdi. Kedi suyunu içip gidince kalan temiz suyla abdest aldı ve kedilerin evlerin sevimli dolaşan dostları olduğunu söyledi. Hayvanlara nazik davranmak kalbi yumuşatır.",
+      "source": "Ebû Dâvûd, Tahâret 38 · Muvatta, Tahâret 13",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) su içen kediyi görünce ne yaptı?",
+          "options": [
+            "Rahat içmesi için kabı eğip bekledi",
+            "Kediyi uzaklaştırdı",
+            "Suyu döktü"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Sokaktaki canlılar için ne yapabiliriz?",
+          "options": [
+            "Temiz su ve yiyecek bırakabiliriz",
+            "Onları korkutabiliriz",
+            "Görmezden gelebiliriz"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_16_fidan_dikmek",
+      "title": "Elindeki Küçük Fidan",
+      "tag": "Doğa Sevgisi ve Gayret",
+      "read_minutes": 2,
+      "moral": "Bir ağaç dikmek ve doğayı korumak yıllar boyu süren güzel bir iyiliktir.",
+      "story_text": "Peygamber Efendimiz (s.a.v.) ağaç dikmeye ve yeşili korumaya çok önem verirdi. Şöyle buyurdu: 'Bir Müslüman bir ağaç diker veya ekin eker de ondan bir kuş, bir insan veya bir hayvan yerse bu onun için mutlaka bir sadaka olur.' Hatta kıyamet kopacak olsa bile elimizde bir fidan varsa onu dikmemizi tavsiye etti. Bir fidan, geleceğe bırakılan nefes ve gölgedir.",
+      "source": "Sahîh-i Buhârî, Hars 1 · Ahmed b. Hanbel, Müsned, III, 184",
+      "questions": [
+        {
+          "question": "Dikilen ağaçtan bir kuş faydalanırsa bu ne sayılır?",
+          "options": [
+            "Sadaka (sürekli iyilik)",
+            "Boş bir iş",
+            "Kayıp"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Doğayı korumak için en güzel davranış hangisidir?",
+          "options": [
+            "Fidan dikmek ve ağaçlara zarar vermemek",
+            "Dalları kırmak",
+            "Çiçekleri koparmak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_17_israf_etme",
+      "title": "Nehir Kenarında Bile Su Tasarrufu",
+      "tag": "Şükür ve Tasarruf",
+      "read_minutes": 2,
+      "moral": "Su çok olsa bile israf etmemek Allah'ın nimetlerine şükretmenin gereğidir.",
+      "story_text": "Bir gün sahabeden Sa'd bin Ebî Vakkâs (r.a.) abdest alırken suyu biraz fazla kullanıyordu. Peygamberimiz (s.a.v.) yanına gelip 'Bu israf nedir?' diye sordu. Sa'd şaşırarak 'Abdestte de israf olur mu?' deyince Peygamberimiz şu unutulmaz cevabı verdi: 'Evet, akan bir nehrin kenarında olsan bile suyu israf etme!' Musluğu işimiz bitince hemen kapatmak, tabağımıza yiyebileceğimiz kadar yemek almak güzel bir şükürdür.",
+      "source": "İbn Mâce, Tahâret 48 · Ahmed b. Hanbel, Müsned, II, 221",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) su çok olsa bile nasıl kullanmamızı öğütledi?",
+          "options": [
+            "İsraf etmeden ölçülü kullanmamızı",
+            "İstediğimiz kadar akıtmamızı",
+            "Sadece kışın tasarruf etmemizi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Evde su tasarrufu için ne yapmalıyız?",
+          "options": [
+            "Diş fırçalarken ve sabunlanırken musluğu kapatmak",
+            "Musluğu açık bırakmak",
+            "Suyla oynamak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_18_komsu_corba",
+      "title": "Çorbanın Suyunu Biraz Çok Koy",
+      "tag": "Komşuluk ve Paylaşma",
+      "read_minutes": 2,
+      "moral": "Komşularımızı hatırlamak ve onlara ikramda bulunmak mahalleyi güzelleştirir.",
+      "story_text": "Peygamber Efendimiz (s.a.v.) dostu Ebû Zer'e (r.a.) şöyle güzel bir öğüt verdi: 'Ey Ebû Zer! Çorba pişirdiğinde suyunu biraz fazla koy ve komşularını da gözet!' Kokusu sokağa yayılan sıcacık bir yemekten bir kâse de yan komşuya uzatmak, iki kapı arasında sıcacık bir sevgi köprüsü kurar. İyi komşu, sevincini paylaşan ve gürültüyle kimseyi rahatsız etmeyen kimsedir.",
+      "source": "Sahîh-i Müslim, Birr 142",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) çorbanın suyunu neden biraz fazla koymayı öğütledi?",
+          "options": [
+            "Komşulara da ikram edebilmek için",
+            "Çorba soğusun diye",
+            "Daha geç pişsin diye"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İyi bir komşu nasıl davranır?",
+          "options": [
+            "İkramda bulunur ve kimseyi rahatsız etmez",
+            "Kapısını hiç açmaz",
+            "Çok gürültü yapar"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_19_tebessum_sadaka",
+      "title": "Gülümsemek Bedava Bir İyiliktir",
+      "tag": "Güler Yüz ve Nezaket",
+      "read_minutes": 2,
+      "moral": "İçten bir tebessüm ve tatlı söz, her gün yapabileceğimiz en güzel sadakadır.",
+      "story_text": "Bazı insanlar iyilik yapmak için çok zengin olmak gerektiğini düşünürdü. Peygamber Efendimiz (s.a.v.) ise herkese umut veren şu müjdeyi verdi: 'Kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.' Güzel bir söz söylemek, arkadaşın düştüğünde elinden tutmak, teşekkür etmek ve içtenlikle gülümsemek hiç para harcamadan kazanılan harika iyiliklerdir.",
+      "source": "Tirmizî, Birr 36 · Sahîh-i Buhârî, Edeb 34",
+      "questions": [
+        {
+          "question": "Peygamberimiz (s.a.v.) kardeşimizin yüzüne gülümsemeyi neye benzetti?",
+          "options": [
+            "Sadakaya (iyiliğe)",
+            "Sadece bir oyuna",
+            "Sıradan bir şeye"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Para harcamadan yapabileceğimiz bir iyilik hangisidir?",
+          "options": [
+            "Tatlı söz söylemek ve tebessüm etmek",
+            "Somurtmak",
+            "Kötü söz söylemek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_20_sabir_eyyub",
+      "title": "Hz. Eyyûb'un Güzel Sabrı",
+      "tag": "Sabır ve Şükür",
+      "read_minutes": 2,
+      "moral": "Hastalık veya zorluk geldiğinde şikâyet etmeden sabırla dua etmek kalbi güçlendirir.",
+      "story_text": "Hz. Eyyûb (a.s.) uzun süre ağır bir hastalıkla imtihan oldu, ancak bir gün bile dilinden şükrü bırakmadı. Rabbine çok zarif bir edeple dua etti: 'Rabbim, bana zarar dokundu; Sen merhametlilerin en merhametlisisin.' Yüce Allah onun bu güzel sabrını ödüllendirdi, ona serin ve şifalı bir su pınarı ihsan ederek sağlığına kavuşturdu. Zor günler sabır ve dua ile aşılır.",
+      "source": "Kur'an-ı Kerim, Enbiyâ 21:83-84 · Sâd 38:41-42",
+      "questions": [
+        {
+          "question": "Hz. Eyyûb (a.s.) zor günlerinde nasıl davrandı?",
+          "options": [
+            "Şükretmeyi bırakmadı ve edeple dua etti",
+            "Sürekli şikâyet etti",
+            "Ümitsizliğe düştü"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Allah Hz. Eyyûb'a (a.s.) ne ile şifa verdi?",
+          "options": [
+            "Serin ve şifalı bir su pınarıyla",
+            "Altın bir sandıkla",
+            "Büyük bir gemiyle"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_21_lokman_ogut",
+      "title": "Hz. Lokmân'ın Oğluna Altın Öğütleri",
+      "tag": "Güzel Ahlak ve Tevazu",
+      "read_minutes": 2,
+      "moral": "Yürürken mütevazı olmak ve konuşurken yumuşak bir ses tonu kullanmak zarafettir.",
+      "story_text": "Hikmet sahibi Hz. Lokmân (a.s.) sevgili oğluna hayat boyu rehber olacak güzel öğütler verdi: 'Yavrucuğum! Allah'a şükret, namazını özenle kıl, iyiliği tavsiye et, başına gelen zorluklara sabret. İnsanlara kibirlenip yüz çevirme, yeryüzünde böbürlenerek yürüme. Yürüyüşünde ölçülü ol ve konuşurken sesini alçalt.' Bu öğütler hem büyükler hem çocuklar için altın değerindedir.",
+      "source": "Kur'an-ı Kerim, Lokmân Suresi, 31:17-19 (Diyanet Meali)",
+      "questions": [
+        {
+          "question": "Hz. Lokmân (a.s.) oğluna konuşurken nasıl davranmasını öğütledi?",
+          "options": [
+            "Sesini alçaltmasını ve nazik konuşmasını",
+            "Çok yüksek sesle bağırmasını",
+            "Kimseyle konuşmamasını"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İnsanlara karşı hangi davranıştan uzak durmalıyız?",
+          "options": [
+            "Kibirlenmekten ve böbürlenmekten",
+            "Güler yüzlü olmaktan",
+            "Yardımlaşmaktan"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_22_ofke_su",
+      "title": "Öfkeyi Yenen Gerçek Güçlü",
+      "tag": "Sabır ve Özdenetim",
+      "read_minutes": 2,
+      "moral": "Gerçek güç kaslarda değil, kızdığımız anda kendimize hâkim olabilmektedir.",
+      "story_text": "Bir gün Peygamber Efendimiz (s.a.v.) ashâbına sordu: 'Aranızda kime pehlivan (en güçlü) dersiniz?' Onlar 'Kimsenin sırtını yere getiremediği kişiye' dediler. Peygamberimiz ise şöyle buyurdu: 'Hayır! Gerçek güçlü, öfkelendiği zaman kendine hâkim olabilen kimsedir.' Kızdığımızda derin bir nefes almak, 'Eûzü billâhi mineşşeytânirracîm' demek ve bir bardak su içmek öfkemizi hızla yatıştırır.",
+      "source": "Sahîh-i Buhârî, Edeb 76 · Sahîh-i Müslim, Birr 107",
+      "questions": [
+        {
+          "question": "Peygamberimize (s.a.v.) göre gerçek güçlü kimdir?",
+          "options": [
+            "Öfkelendiğinde kendine hâkim olabilen kişi",
+            "En çok bağıran kişi",
+            "En hızlı koşan kişi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Kızdığımızda sakinleşmek için ne yapabiliriz?",
+          "options": [
+            "Eûzü çekip derin nefes almak",
+            "Eşyaları fırlatmak",
+            "Arkadaşımıza küsmek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_23_sukur_sofrasi",
+      "title": "Besmele ve Elhamdülillah",
+      "tag": "Şükür ve Yemek Adabı",
+      "read_minutes": 2,
+      "moral": "Yemeğe Besmele ile başlamak, önümüzden yemek ve bitince şükretmek bereket getirir.",
+      "story_text": "Küçük Ömer bin Ebî Seleme (r.a.) bir gün Peygamber Efendimizle (s.a.v.) aynı sofraya oturmuştu. Heyecandan eli tabağın her tarafına gidiyordu. Peygamberimiz onu hiç kırmadan tatlı bir dille şöyle öğretti: 'Evladım! Allah'ın adını an (Bismillâh de), sağ elinle ye ve kendi önünden ye!' Yemek bitince de 'Elhamdülillah' diyerek Rabbimize teşekkür etmek sofranın bereketini çoğaltır.",
+      "source": "Sahîh-i Buhârî, Et'ime 2 · Sahîh-i Müslim, Eşribe 108",
+      "questions": [
+        {
+          "question": "Yemeğe başlarken ne söylemeliyiz?",
+          "options": [
+            "Bismillâh (Besmele)",
+            "Hiçbir şey",
+            "Hemen kalkmalıyız"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Yemek bittiğinde nimetler için nasıl teşekkür ederiz?",
+          "options": [
+            "Elhamdülillah diyerek",
+            "Tabağı bırakıp kaçarak",
+            "Yemeği beğenmeyerek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "masal_24_ilim_yolcusu",
+      "title": "İlim Öğrenmek İçin Yürüyen Ayaklar",
+      "tag": "Merak ve Öğrenme Aşkı",
+      "read_minutes": 2,
+      "moral": "Faydalı bilgi öğrenmek için emek vermek hem dünyayı hem kalbi aydınlatır.",
+      "story_text": "Peygamber Efendimiz (s.a.v.) öğrenmeyi ve öğretmeyi çok severdi. Medine'de Mescid-i Nebevî'nin yanında 'Suffe' adı verilen ilk eğitim meclisini kurdu. Burada öğrenciler her gün Kur'an, güzel ahlak ve okuma yazma öğrenirlerdi. Peygamberimiz 'Kim ilim öğrenmek için bir yola çıkarsa Allah ona cennete giden yolu kolaylaştırır' müjdesini verdi. Her gün yeni ve faydalı bir bilgi öğrenmek en güzel hazinedir.",
+      "source": "Sahîh-i Müslim, Zikir 39 · Tâhâ Suresi, 20:114",
+      "questions": [
+        {
+          "question": "Mescid-i Nebevî'nin yanındaki ilk eğitim okulunun adı neydi?",
+          "options": [
+            "Suffe",
+            "Hira",
+            "Kuba"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Kur'an'da ilim için hangi güzel dua öğretilir?",
+          "options": [
+            "Rabbim, ilmimi artır! (Tâhâ, 114)",
+            "Hiç kitap okuma",
+            "Sadece oyun oyna"
+          ],
+          "correct_index": 0
+        }
+      ]
+    }
+  ]
+}

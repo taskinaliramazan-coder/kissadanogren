@@ -1,0 +1,2714 @@
+{
+  "schema_version": 3,
+  "module": "kavramlar",
+  "updated_at": "2026-12-08",
+  "items": [
+    {
+      "id": "kavram_01",
+      "title": "Tevekkül",
+      "arabic": "تَوَكُّلٌ",
+      "category": "Akaid",
+      "summary": "İnsanın elinden gelen tüm sebeplere ve tedbire sarıldıktan sonra sonucu gönül huzuruyla Allah'a bırakmasıdır.",
+      "body": "Tevekkül asla tembellik veya tedbirsizlik değildir. Peygamber Efendimiz'in (s.a.v.) 'Önce deveni bağla, sonra Allah'a tevekkül et' uyarısı, çalışma ile güven arasındaki İslâmî dengeyi özetler. Günlük hayatta elinden geleni titizlikle yapıp kaygıyı kontrol edemediğin noktada Rabbine emanet etmektir.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:159; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60",
+      "root_meaning": "İslam ilim geleneğinde 'Tevekkül' kavramı sözlükte özü itibarıyla insanın elinden gelen tüm sebeplere ve tedbire sarıldıktan sonra sonucu gönül huzuruyla Allah'a bırakmasıdır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Âl-i İmrân, 3:159; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60",
+      "daily_example": "Günlük hayatta Tevekkül bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_03",
+        "kavram_28",
+        "kavram_29"
+      ]
+    },
+    {
+      "id": "kavram_02",
+      "title": "İhlâs",
+      "arabic": "إِخْلَاصٌ",
+      "category": "Ahlak",
+      "summary": "İbadet ve iyilikleri gösteriş ve çıkar beklentisinden arındırarak yalnızca Allah'ın rızası için yapmaktır.",
+      "body": "Kur'an-ı Kerim'de dinin yalnız Allah'a has kılınarak yaşanması emredilir. İhlâs, küçük görünen bir iyiliğe büyük bereket katar; riyâ ise büyük amellerin manevî değerini eritir. Kimsenin görmediği yerde yapılan gizli bir hayır, ihlâsın en sahici ölçüsüdür.",
+      "source": "Kur'an-ı Kerim, Beyyine, 98:5; TDV İslâm Ansiklopedisi, 'İhlâs' md.",
+      "root_meaning": "İslam ilim geleneğinde 'İhlâs' kavramı sözlükte özü itibarıyla ibadet ve iyilikleri gösteriş ve çıkar beklentisinden arındırarak yalnızca Allah'ın rızası için yapmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Beyyine, 98:5; TDV İslâm Ansiklopedisi, 'İhlâs' md.",
+      "daily_example": "Günlük hayatta İhlâs bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_04",
+        "kavram_06",
+        "kavram_07"
+      ]
+    },
+    {
+      "id": "kavram_03",
+      "title": "Takvâ",
+      "arabic": "تَقْوَى",
+      "category": "Akaid",
+      "summary": "Allah'ın huzurunda olduğunun bilinciyle haramdan, zulümden ve gönlü kirleten davranışlardan titizlikle sakınmaktır.",
+      "body": "Kur'an-ı Kerim'de insanlar arasındaki gerçek değer ölçüsü soy, servet veya makam değil takvadır (Hucurât, 49:13). Takva, korkudan çok derin bir saygı, öz denetim ve sorumluluk bilincidir; dikenli bir yolda eteklerini toplayarak yürümek gibi dikkatli yaşamaktır.",
+      "source": "Kur'an-ı Kerim, Hucurât, 49:13; TDV İslâm Ansiklopedisi, 'Takvâ' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Takvâ' kavramı sözlükte özü itibarıyla allah'ın huzurunda olduğunun bilinciyle haramdan, zulümden ve gönlü kirleten davranışlardan titizlikle sakınmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hucurât, 49:13; TDV İslâm Ansiklopedisi, 'Takvâ' md.",
+      "daily_example": "Günlük hayatta Takvâ bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_28",
+        "kavram_29",
+        "kavram_38"
+      ]
+    },
+    {
+      "id": "kavram_04",
+      "title": "İhsân",
+      "arabic": "إِحْسَانٌ",
+      "category": "Ahlak",
+      "summary": "Allah'ı görüyormuş gibi kulluk etmek ve her işi en güzel, en özenli biçimde yerine getirmektir.",
+      "body": "Cibrîl hadisinde 'Sen O'nu görmesen de O seni görmektedir' diye tanımlanan ihsan, hem ibadetlerde derin huşuyu hem de insanlara, hayvanlara ve mesleki işlere gösterilen özeni kapsar. İhsan sahibi insan işini savsaklamaz, nezaketi elden bırakmaz.",
+      "source": "Kur'an-ı Kerim, Nahl, 16:90; Sahîh-i Müslim, Îmân, 1",
+      "root_meaning": "İslam ilim geleneğinde 'İhsân' kavramı sözlükte özü itibarıyla allah'ı görüyormuş gibi kulluk etmek ve her işi en güzel, en özenli biçimde yerine getirmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Nahl, 16:90; Sahîh-i Müslim, Îmân, 1",
+      "daily_example": "Günlük hayatta İhsân bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_06",
+        "kavram_07",
+        "kavram_08"
+      ]
+    },
+    {
+      "id": "kavram_05",
+      "title": "Sekînet",
+      "arabic": "سَكِينَةٌ",
+      "category": "Tasavvuf",
+      "summary": "Zorluk, telaş ve endişe anlarında Allah'ın müminlerin kalbine indirdiği derin sükûnet ve iç güven hâlidir.",
+      "body": "Kur'an-ı Kerim, Sevr Mağarası'nda ve Hudeybiye'de müminlerin kalplerine indirilen sekînetten söz ederek hakiki huzurun dış şartlardan önce iman ve teslimiyetle geldiğini bildirir. Kalp Allah'ı andıkça sükûnete erer.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:40; Fetih, 48:4; Ra'd, 13:28",
+      "root_meaning": "İslam ilim geleneğinde 'Sekînet' kavramı sözlükte özü itibarıyla zorluk, telaş ve endişe anlarında Allah'ın müminlerin kalbine indirdiği derin sükûnet ve iç güven hâlidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Tevbe, 9:40; Fetih, 48:4; Ra'd, 13:28",
+      "daily_example": "Günlük hayatta Sekînet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_10",
+        "kavram_23",
+        "kavram_25"
+      ]
+    },
+    {
+      "id": "kavram_06",
+      "title": "Îsâr",
+      "arabic": "إِيثَارٌ",
+      "category": "Ahlak",
+      "summary": "Kendi ihtiyacı olduğu hâlde din kardeşini ve muhtaç olanı kendine tercih edebilme fedakârlığıdır.",
+      "body": "Haşr Suresi'nde Medineli Ensâr'ın Muhâcir kardeşlerine gösterdiği paylaşım ve fedakârlık îsâr kavramıyla övülmüştür. Modern dünyanın bencillik kültürüne karşı gönül genişliğinin ve kardeşlik ruhunun en yüksek basamağıdır.",
+      "source": "Kur'an-ı Kerim, Haşr, 59:9; TDV İslâm Ansiklopedisi, 'Îsâr' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Îsâr' kavramı sözlükte özü itibarıyla kendi ihtiyacı olduğu hâlde din kardeşini ve muhtaç olanı kendine tercih edebilme fedakârlığıdır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Haşr, 59:9; TDV İslâm Ansiklopedisi, 'Îsâr' md.",
+      "daily_example": "Günlük hayatta Îsâr bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_07",
+        "kavram_08",
+        "kavram_09"
+      ]
+    },
+    {
+      "id": "kavram_07",
+      "title": "Sıla-i Rahim",
+      "arabic": "صِلَةُ الرَّحِمِ",
+      "category": "Ahlak",
+      "summary": "Akraba ile gönül bağını canlı tutmak, hâl hatır sormak, ziyaret etmek ve zor günlerinde yanında olmaktır.",
+      "body": "Peygamber Efendimiz (s.a.v.) rızkının bereketlenmesini ve ömrünün hayırla anılmasını isteyen kimseye sıla-i rahmi gözetmesini tavsiye etmiştir. Gerçek sıla-i rahim yalnız ziyaret edene karşılık vermek değil, bağı koparanı da iyilikle arayıp sormaktır.",
+      "source": "Sahîh-i Buhârî, Edeb, 12, 15; Sahîh-i Müslim, Birr, 20",
+      "root_meaning": "İslam ilim geleneğinde 'Sıla-i Rahim' kavramı sözlükte özü itibarıyla akraba ile gönül bağını canlı tutmak, hâl hatır sormak, ziyaret etmek ve zor günlerinde yanında olmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Edeb, 12, 15; Sahîh-i Müslim, Birr, 20",
+      "daily_example": "Günlük hayatta Sıla-i Rahim bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_08",
+        "kavram_09",
+        "kavram_11"
+      ]
+    },
+    {
+      "id": "kavram_08",
+      "title": "İstişâre",
+      "arabic": "اِسْتِشَارَةٌ",
+      "category": "Ahlak",
+      "summary": "Önemli kararlarda tek başına hareket etmeyip ehil, güvenilir ve hikmet sahibi kimselerin görüşüne başvurmaktır.",
+      "body": "Kur'an-ı Kerim'de müminlerin işlerinin aralarında şûrâ (istişare) ile yürütüldüğü vurgulanır. Resûlullah (s.a.v.) vahiy almasına rağmen Bedir, Uhud ve Hendek'te sahabesiyle istişare ederek ümmete ortak aklın değerini öğretmiştir.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:159; Şûrâ, 42:38",
+      "root_meaning": "İslam ilim geleneğinde 'İstişâre' kavramı sözlükte özü itibarıyla önemli kararlarda tek başına hareket etmeyip ehil, güvenilir ve hikmet sahibi kimselerin görüşüne başvurmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Âl-i İmrân, 3:159; Şûrâ, 42:38",
+      "daily_example": "Günlük hayatta İstişâre bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_09",
+        "kavram_11",
+        "kavram_12"
+      ]
+    },
+    {
+      "id": "kavram_09",
+      "title": "Hüsn-i Zan",
+      "arabic": "حُسْنُ الظَّنِّ",
+      "category": "Ahlak",
+      "summary": "İnsanlar hakkında kesin bilgi olmadan kötü niyet aramamak, söz ve davranışları hayra yormaktır.",
+      "body": "Zannın çoğundan sakınmayı emreden Hucurât Suresi, toplumsal barışın kalpte başlayan iyi niyetle korunduğunu hatırlatır. Hüsn-i zan, saflık değil; delil olmadan kimsenin kalbine ve niyetine hüküm kesmemektir.",
+      "source": "Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Buhârî, Edeb, 57",
+      "root_meaning": "İslam ilim geleneğinde 'Hüsn-i Zan' kavramı sözlükte özü itibarıyla insanlar hakkında kesin bilgi olmadan kötü niyet aramamak, söz ve davranışları hayra yormaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Buhârî, Edeb, 57",
+      "daily_example": "Günlük hayatta Hüsn-i Zan bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_11",
+        "kavram_12",
+        "kavram_15"
+      ]
+    },
+    {
+      "id": "kavram_10",
+      "title": "Tefekkür",
+      "arabic": "تَفَكُّرٌ",
+      "category": "Tasavvuf",
+      "summary": "Kâinatın düzeni, Kur'an ayetleri ve hayatın geçiciliği üzerinde derinlemesine düşünüp ibret almaktır.",
+      "body": "Göklerin ve yerin yaratılışı üzerinde düşünen akıl sahipleri Kur'an'da 'ülü'l-elbâb' diye övülür. Tefekkür, sıradan bir bakıştan sıyrılıp her varlıkta hikmeti, ölçüyü ve Yaratıcı'nın sanatını fark etmektir.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:190–191; TDV İslâm Ansiklopedisi, 'Tefekkür' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Tefekkür' kavramı sözlükte özü itibarıyla kâinatın düzeni, Kur'an ayetleri ve hayatın geçiciliği üzerinde derinlemesine düşünüp ibret almaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Âl-i İmrân, 3:190–191; TDV İslâm Ansiklopedisi, 'Tefekkür' md.",
+      "daily_example": "Günlük hayatta Tefekkür bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_23",
+        "kavram_25",
+        "kavram_26"
+      ]
+    },
+    {
+      "id": "kavram_11",
+      "title": "Kanaat",
+      "arabic": "قَنَاعَةٌ",
+      "category": "Ahlak",
+      "summary": "Helâl yoldan rızkını aramakla birlikte elde olana şükretmek, açgözlülük ve kıyas yorgunluğundan kurtulmaktır.",
+      "body": "Peygamber Efendimiz (s.a.v.), 'Gerçek zenginlik mal çokluğu değil, gönül zenginliğidir' buyurarak kanaatin kalbe verdiği özgürlüğü ifade etmiştir. Kanaat çalışmayı bırakmak değil, hırsın esiri olmadan helâl nimetle mutlu olabilmektir.",
+      "source": "Sahîh-i Buhârî, Rikāk, 15; Sahîh-i Müslim, Zekât, 130",
+      "root_meaning": "İslam ilim geleneğinde 'Kanaat' kavramı sözlükte özü itibarıyla helâl yoldan rızkını aramakla birlikte elde olana şükretmek, açgözlülük ve kıyas yorgunluğundan kurtulmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Rikāk, 15; Sahîh-i Müslim, Zekât, 130",
+      "daily_example": "Günlük hayatta Kanaat bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_12",
+        "kavram_15",
+        "kavram_16"
+      ]
+    },
+    {
+      "id": "kavram_12",
+      "title": "Sabır",
+      "arabic": "صَبْرٌ",
+      "category": "Ahlak",
+      "summary": "Zorluklar karşısında yıkılmadan metanet göstermek, ibadette sebat etmek ve haram karşısında nefsi tutmaktır.",
+      "body": "İslâm âlimleri sabrı üç boyutta ele alır: musibet anında sabır, ibadetleri sürdürmede sabır ve günahlardan uzak durmada sabır. Gerçek sabır, sarsıntının ilk anında vakarını koruyarak çare aramaya devam etmektir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:153; Sahîh-i Buhârî, Cenâiz, 32",
+      "root_meaning": "İslam ilim geleneğinde 'Sabır' kavramı sözlükte özü itibarıyla zorluklar karşısında yıkılmadan metanet göstermek, ibadette sebat etmek ve haram karşısında nefsi tutmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Bakara, 2:153; Sahîh-i Buhârî, Cenâiz, 32",
+      "daily_example": "Günlük hayatta Sabır bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_15",
+        "kavram_16",
+        "kavram_17"
+      ]
+    },
+    {
+      "id": "kavram_13",
+      "title": "Şükür",
+      "arabic": "شُكْرٌ",
+      "category": "Fıkıh",
+      "summary": "Verilen nimetin Allah'tan olduğunu kalple bilmek, dille hamdetmek ve nimeti yaratılış gayesine uygun kullanmaktır.",
+      "body": "İbrahim Suresi'nde şükredenlere nimetin artırılacağı müjdelenir. Gerçek şükür yalnız dil ile 'Elhamdülillah' demek değil; gözü, dili, sağlığı, vakti ve malı hayır yolunda değerlendirerek nimete fiilen vefa göstermektir.",
+      "source": "Kur'an-ı Kerim, İbrâhîm, 14:7; TDV İslâm Ansiklopedisi, 'Şükür' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Şükür' kavramı sözlükte özü itibarıyla verilen nimetin Allah'tan olduğunu kalple bilmek, dille hamdetmek ve nimeti yaratılış gayesine uygun kullanmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, İbrâhîm, 14:7; TDV İslâm Ansiklopedisi, 'Şükür' md.",
+      "daily_example": "Günlük hayatta Şükür bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_14",
+        "kavram_21",
+        "kavram_22"
+      ]
+    },
+    {
+      "id": "kavram_14",
+      "title": "Huşû",
+      "arabic": "خُشُوعٌ",
+      "category": "Fıkıh",
+      "summary": "İbadet ederken kalbin Allah'a yönelmesi, zihnin dağılmaktan kurtulup derin saygı ve dinginliğe ermesidir.",
+      "body": "Mü'minûn Suresi'nin başında kurtuluşa erenlerin ilk vasfı olarak 'namazlarında huşû içinde olanlar' zikredilir. Huşû, bedenin sükûneti kadar kalbin de kimin huzurunda durduğunu hissetmesidir.",
+      "source": "Kur'an-ı Kerim, Mü'minûn, 23:1–2; TDV İslâm Ansiklopedisi, 'Huşû' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Huşû' kavramı sözlükte özü itibarıyla ibadet ederken kalbin Allah'a yönelmesi, zihnin dağılmaktan kurtulup derin saygı ve dinginliğe ermesidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Mü'minûn, 23:1–2; TDV İslâm Ansiklopedisi, 'Huşû' md.",
+      "daily_example": "Günlük hayatta Huşû bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_21",
+        "kavram_22",
+        "kavram_24"
+      ]
+    },
+    {
+      "id": "kavram_15",
+      "title": "Hayâ",
+      "arabic": "حَيَاءٌ",
+      "category": "Ahlak",
+      "summary": "İnsanın çirkin söz, kaba davranış ve günahlardan içten bir utanma duygusuyla uzak durmasıdır.",
+      "body": "Peygamber Efendimiz (s.a.v.) hayânın imandan bir şube olduğunu ve yalnızca hayır getirdiğini bildirmiştir. Hayâ, hakkı söylemeye veya ilim sormaya engel olan çekingenlik değil; insan onurunu ve zarafeti koruyan iç kalkandır.",
+      "source": "Sahîh-i Buhârî, Îmân, 3; Edeb, 77; Sahîh-i Müslim, Îmân, 60",
+      "root_meaning": "İslam ilim geleneğinde 'Hayâ' kavramı sözlükte özü itibarıyla insanın çirkin söz, kaba davranış ve günahlardan içten bir utanma duygusuyla uzak durmasıdır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Îmân, 3; Edeb, 77; Sahîh-i Müslim, Îmân, 60",
+      "daily_example": "Günlük hayatta Hayâ bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_16",
+        "kavram_17",
+        "kavram_18"
+      ]
+    },
+    {
+      "id": "kavram_16",
+      "title": "Hilim",
+      "arabic": "حِلْمٌ",
+      "category": "Ahlak",
+      "summary": "Öfkelenme ve karşılık verme gücü varken yumuşak huylu davranmak, aceleci tepkilerden kaçınmaktır.",
+      "body": "Kur'an-ı Kerim'de Hz. İbrahim ve Hz. İsmail 'halîm' sıfatıyla övülür. Hilim, zayıflık veya hakka sessiz kalmak değil; nefsin taşkınlığını akıl ve merhametle dizginleyebilme olgunluğudur.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:114; Sahîh-i Müslim, Îmân, 25",
+      "root_meaning": "İslam ilim geleneğinde 'Hilim' kavramı sözlükte özü itibarıyla öfkelenme ve karşılık verme gücü varken yumuşak huylu davranmak, aceleci tepkilerden kaçınmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Tevbe, 9:114; Sahîh-i Müslim, Îmân, 25",
+      "daily_example": "Günlük hayatta Hilim bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_17",
+        "kavram_18",
+        "kavram_19"
+      ]
+    },
+    {
+      "id": "kavram_17",
+      "title": "Vakar",
+      "arabic": "وَقَارٌ",
+      "category": "Ahlak",
+      "summary": "Kibirlenmeden ağırbaşlı, dengeli ve ölçülü bir duruş sergilemektir.",
+      "body": "Kur'an'da Rahmân'ın kulları 'yeryüzünde vakar ve tevazu ile yürüyenler' olarak tarif edilir (Furkān, 25:63). Vakar, yapmacık ciddiyet değil; sözünde, yürüyüşünde ve zor anlarda sükûnetini muhafaza etmektir.",
+      "source": "Kur'an-ı Kerim, Furkān, 25:63; TDV İslâm Ansiklopedisi, 'Vakar' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Vakar' kavramı sözlükte özü itibarıyla kibirlenmeden ağırbaşlı, dengeli ve ölçülü bir duruş sergilemektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Furkān, 25:63; TDV İslâm Ansiklopedisi, 'Vakar' md.",
+      "daily_example": "Günlük hayatta Vakar bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_18",
+        "kavram_19",
+        "kavram_20"
+      ]
+    },
+    {
+      "id": "kavram_18",
+      "title": "Emanet",
+      "arabic": "أَمَانَةٌ",
+      "category": "Ahlak",
+      "summary": "Kişiye güvenilerek bırakılan mal, sır, görev, kamu yetkisi ve sorumlulukları titizlikle koruyup ehline teslim etmektir.",
+      "body": "Kur'an-ı Kerim emanetlerin mutlaka ehline verilmesini emreder (Nisâ, 4:58). Müminin hayatında beden sağlığı, aile, mesai vakti ve din kardeşinin paylaştığı sır da birer emanettir.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:58; Mü'minûn, 23:8",
+      "root_meaning": "İslam ilim geleneğinde 'Emanet' kavramı sözlükte özü itibarıyla kişiye güvenilerek bırakılan mal, sır, görev, kamu yetkisi ve sorumlulukları titizlikle koruyup ehline teslim etmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Nisâ, 4:58; Mü'minûn, 23:8",
+      "daily_example": "Günlük hayatta Emanet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_19",
+        "kavram_20",
+        "kavram_31"
+      ]
+    },
+    {
+      "id": "kavram_19",
+      "title": "Adalet",
+      "arabic": "عَدَالَةٌ",
+      "category": "Ahlak",
+      "summary": "Her hak sahibine hakkını eksiksiz vermek, yakınlık veya düşmanlık gözetmeksizin hakkaniyetle hükmetmektir.",
+      "body": "Nisâ Suresi 135. ayette, kendi aleyhimize yahut anne-babamız ve yakınlarımız aleyhine bile olsa adaleti titizlikle ayakta tutmamız emredilir. Adalet hem hukukun hem aile içi huzurun temel direğidir.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:135; Mâide, 5:8",
+      "root_meaning": "İslam ilim geleneğinde 'Adalet' kavramı sözlükte özü itibarıyla her hak sahibine hakkını eksiksiz vermek, yakınlık veya düşmanlık gözetmeksizin hakkaniyetle hükmetmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Nisâ, 4:135; Mâide, 5:8",
+      "daily_example": "Günlük hayatta Adalet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_20",
+        "kavram_31",
+        "kavram_32"
+      ]
+    },
+    {
+      "id": "kavram_20",
+      "title": "Merhamet",
+      "arabic": "رَحْمَةٌ",
+      "category": "Ahlak",
+      "summary": "Bütün canlılara karşı kalpte incelik, şefkat ve acıma duygusu besleyip bunu iyilikle göstermektir.",
+      "body": "Peygamber Efendimiz (s.a.v.) 'Merhamet etmeyene merhamet olunmaz' buyurarak şefkati imanın canlı göstergesi kılmıştır. Merhamet yalnız insanlara değil, sokaktaki susuz bir hayvana ve çevredeki bir fidanın hakkına da uzanır.",
+      "source": "Sahîh-i Buhârî, Edeb, 18; Sünen-i Ebû Dâvûd, Edeb, 58",
+      "root_meaning": "İslam ilim geleneğinde 'Merhamet' kavramı sözlükte özü itibarıyla bütün canlılara karşı kalpte incelik, şefkat ve acıma duygusu besleyip bunu iyilikle göstermektir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Edeb, 18; Sünen-i Ebû Dâvûd, Edeb, 58",
+      "daily_example": "Günlük hayatta Merhamet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_31",
+        "kavram_32",
+        "kavram_33"
+      ]
+    },
+    {
+      "id": "kavram_21",
+      "title": "İnfâk",
+      "arabic": "إِنْفَاقٌ",
+      "category": "Fıkıh",
+      "summary": "Allah'ın rızasını gözeterek maldan, zamandan ve imkândan ihtiyaç sahiplerine gönül hoşnutluğuyla harcamaktır.",
+      "body": "Bakara Suresi'nde sevilen şeylerden infâk edilmedikçe gerçek iyiliğe (birr) erişilemeyeceği belirtilir. İnfâk, başa kakmadan ve incitmeden yapıldığında hem verenin kalbini arındırır hem toplumda kardeşliği büyütür.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:92; Bakara, 2:261–264",
+      "root_meaning": "İslam ilim geleneğinde 'İnfâk' kavramı sözlükte özü itibarıyla allah'ın rızasını gözeterek maldan, zamandan ve imkândan ihtiyaç sahiplerine gönül hoşnutluğuyla harcamaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Âl-i İmrân, 3:92; Bakara, 2:261–264",
+      "daily_example": "Günlük hayatta İnfâk bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_22",
+        "kavram_24",
+        "kavram_46"
+      ]
+    },
+    {
+      "id": "kavram_22",
+      "title": "Sadaka-i Câriye",
+      "arabic": "صَدَقَةٌ جَارِيَةٌ",
+      "category": "Fıkıh",
+      "summary": "Kişinin vefatından sonra da insanlara fayda vermeye ve sevap kazandırmaya devam eden kalıcı hayırdır.",
+      "body": "Sahîh-i Müslim'deki hadise göre insan ölünce amel defteri kapanır; ancak kesintisiz hayır (çeşme, okul, vakıf), faydalanılan ilim ve arkasından dua eden hayırlı evlat bunun dışındadır.",
+      "source": "Sahîh-i Müslim, Vasiyyet, 14; TDV İslâm Ansiklopedisi, 'Sadaka-i Câriye' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Sadaka-i Câriye' kavramı sözlükte özü itibarıyla kişinin vefatından sonra da insanlara fayda vermeye ve sevap kazandırmaya devam eden kalıcı hayırdır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Müslim, Vasiyyet, 14; TDV İslâm Ansiklopedisi, 'Sadaka-i Câriye' md.",
+      "daily_example": "Günlük hayatta Sadaka-i Câriye bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_24",
+        "kavram_46",
+        "kavram_47"
+      ]
+    },
+    {
+      "id": "kavram_23",
+      "title": "Tevbe",
+      "arabic": "تَوْبَةٌ",
+      "category": "Tasavvuf",
+      "summary": "İşlenen hata ve günahlardan gönülden pişmanlık duyup onları terk ederek Allah'a yönelmektir.",
+      "body": "Nasûh tevbe; günahtan derhal vazgeçmek, samimi pişmanlık duymak, bir daha dönmemeye azmetmek ve varsa kul hakkını ödemekle gerçekleşir. Allah'ın rahmetinden ümit kesmemek tevbenin kalbidir.",
+      "source": "Kur'an-ı Kerim, Tahrîm, 66:8; Zümer, 39:53",
+      "root_meaning": "İslam ilim geleneğinde 'Tevbe' kavramı sözlükte özü itibarıyla işlenen hata ve günahlardan gönülden pişmanlık duyup onları terk ederek Allah'a yönelmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Tahrîm, 66:8; Zümer, 39:53",
+      "daily_example": "Günlük hayatta Tevbe bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_25",
+        "kavram_26",
+        "kavram_27"
+      ]
+    },
+    {
+      "id": "kavram_24",
+      "title": "İstiğfâr",
+      "arabic": "اِسْتِغْفَارٌ",
+      "category": "Fıkıh",
+      "summary": "Kusur ve günahların bağışlanmasını samimi bir kalp ve dil ile Allah'tan dilemektir.",
+      "body": "Kur'an'da seher vakitlerinde istiğfar eden müminler övülür; Nûh Suresi'nde istiğfarın rahmet ve bereket vesilesi olduğu bildirilir. İstiğfar, insanın acziyetini fark edip yenilenme iradesi göstermesidir.",
+      "source": "Kur'an-ı Kerim, Nûh, 71:10–12; Sahîh-i Buhârî, Deavât, 3",
+      "root_meaning": "İslam ilim geleneğinde 'İstiğfâr' kavramı sözlükte özü itibarıyla kusur ve günahların bağışlanmasını samimi bir kalp ve dil ile Allah'tan dilemektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Nûh, 71:10–12; Sahîh-i Buhârî, Deavât, 3",
+      "daily_example": "Günlük hayatta İstiğfâr bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_46",
+        "kavram_47",
+        "kavram_48"
+      ]
+    },
+    {
+      "id": "kavram_25",
+      "title": "Muhâsebe",
+      "arabic": "مُحَاسَبَةٌ",
+      "category": "Tasavvuf",
+      "summary": "İnsanın günün sonunda sözlerini, niyetlerini ve davranışlarını vicdan terazisinden geçirip kendini denetlemesidir.",
+      "body": "Hz. Ömer'in (r.a.) 'Hesaba çekilmeden önce kendinizi hesaba çekiniz' sözü muhasebe geleneğinin özetidir. Başkalarının kusurlarını aramak yerine kendi eksiklerini görmeyi ve ertesi gün daha güzel davranmayı sağlar.",
+      "source": "Kur'an-ı Kerim, Haşr, 59:18; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 25",
+      "root_meaning": "İslam ilim geleneğinde 'Muhâsebe' kavramı sözlükte özü itibarıyla insanın günün sonunda sözlerini, niyetlerini ve davranışlarını vicdan terazisinden geçirip kendini denetlemesidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Haşr, 59:18; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 25",
+      "daily_example": "Günlük hayatta Muhâsebe bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_26",
+        "kavram_27",
+        "kavram_30"
+      ]
+    },
+    {
+      "id": "kavram_26",
+      "title": "Murâkabe",
+      "arabic": "مُرَاقَبَةٌ",
+      "category": "Tasavvuf",
+      "summary": "Allah'ın her an kendisini gördüğünü, işittiğini ve kalbinden geçenleri bildiğini diri bir bilinçle hatırlamaktır.",
+      "body": "Murâkabe bilinci yerleşmiş bir insan yalnızken de kalabalık içindeyken de aynı dürüstlüğü korur. İhsan makamının günlük hayattaki sürekli uyanıklık hâlidir.",
+      "source": "Kur'an-ı Kerim, Ahzâb, 33:52; Kaf, 50:16; TDV İslâm Ansiklopedisi, 'Murâkabe' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Murâkabe' kavramı sözlükte özü itibarıyla allah'ın her an kendisini gördüğünü, işittiğini ve kalbinden geçenleri bildiğini diri bir bilinçle hatırlamaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Ahzâb, 33:52; Kaf, 50:16; TDV İslâm Ansiklopedisi, 'Murâkabe' md.",
+      "daily_example": "Günlük hayatta Murâkabe bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_27",
+        "kavram_30",
+        "kavram_39"
+      ]
+    },
+    {
+      "id": "kavram_27",
+      "title": "Rızâ",
+      "arabic": "رِضَاءٌ",
+      "category": "Tasavvuf",
+      "summary": "Allah'ın emirlerine gönülden teslim olmak ve takdiri karşısında isyan etmeden kalp hoşnutluğunu korumaktır.",
+      "body": "Beyyine Suresi'nde Allah'ın kendilerinden razı olduğu, onların da Allah'tan razı olduğu kullar müjdelenir. Rızâ, acı hissetmemek değil; imtihanın içinde hikmet olduğuna güvenerek kulluğa devam etmektir.",
+      "source": "Kur'an-ı Kerim, Beyyine, 98:8; Fecr, 89:27–28",
+      "root_meaning": "İslam ilim geleneğinde 'Rızâ' kavramı sözlükte özü itibarıyla allah'ın emirlerine gönülden teslim olmak ve takdiri karşısında isyan etmeden kalp hoşnutluğunu korumaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Beyyine, 98:8; Fecr, 89:27–28",
+      "daily_example": "Günlük hayatta Rızâ bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_30",
+        "kavram_39",
+        "kavram_40"
+      ]
+    },
+    {
+      "id": "kavram_28",
+      "title": "Recâ",
+      "arabic": "رَجَاءٌ",
+      "category": "Akaid",
+      "summary": "Gerekli kulluk gayretini gösterdikten sonra Allah'ın rahmetini, affını ve lütfunu ümit etmektir.",
+      "body": "İslâm ahlâkında recâ (ümit), kuru bir temenni değil; amel ve samimi çaba ile desteklenen bir güven duygusudur. İnsanı ümitsizlikten ve karamsarlıktan koruyarak hayra teşvik eder.",
+      "source": "Kur'an-ı Kerim, Zümer, 39:53; Kehf, 18:110",
+      "root_meaning": "İslam ilim geleneğinde 'Recâ' kavramı sözlükte özü itibarıyla gerekli kulluk gayretini gösterdikten sonra Allah'ın rahmetini, affını ve lütfunu ümit etmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Zümer, 39:53; Kehf, 18:110",
+      "daily_example": "Günlük hayatta Recâ bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_29",
+        "kavram_38",
+        "kavram_42"
+      ]
+    },
+    {
+      "id": "kavram_29",
+      "title": "Havf",
+      "arabic": "خَوْفٌ",
+      "category": "Akaid",
+      "summary": "Allah'ın rızasını kaybetmekten, günaha düşmekten ve kulluk sorumluluğunu aksatmaktan duyulan saygılı ürpertidir.",
+      "body": "Müminin kalbi havf (saygılı korku) ile recâ (ümit) arasında iki kanatlı bir kuş gibi dengede durur. Bu denge insanı hem gevşeklikten hem de ümitsizlikten muhafaza eder.",
+      "source": "Kur'an-ı Kerim, Secde, 32:16; TDV İslâm Ansiklopedisi, 'Havf' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Havf' kavramı sözlükte özü itibarıyla allah'ın rızasını kaybetmekten, günaha düşmekten ve kulluk sorumluluğunu aksatmaktan duyulan saygılı ürpertidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Secde, 32:16; TDV İslâm Ansiklopedisi, 'Havf' md.",
+      "daily_example": "Günlük hayatta Havf bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_38",
+        "kavram_42",
+        "kavram_43"
+      ]
+    },
+    {
+      "id": "kavram_30",
+      "title": "Zühd",
+      "arabic": "زُهْدٌ",
+      "category": "Tasavvuf",
+      "summary": "Dünyayı kalbin merkezine koymamak; helâl nimetleri kullanırken gönlü fânî tutkulardan arındırmaktır.",
+      "body": "Âlimler zühdü 'malın elinde olması değil, kalbinde yer etmemesi' şeklinde tarif etmiştir. Gerçek zühd çalışmayı terk etmek değil, elde edilen imkânı ahiret azığına ve insanlığa faydaya dönüştürebilmektir.",
+      "source": "Kur'an-ı Kerim, Hadîd, 57:23; Sünen-i İbn Mâce, Zühd, 1",
+      "root_meaning": "İslam ilim geleneğinde 'Zühd' kavramı sözlükte özü itibarıyla dünyayı kalbin merkezine koymamak; helâl nimetleri kullanırken gönlü fânî tutkulardan arındırmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hadîd, 57:23; Sünen-i İbn Mâce, Zühd, 1",
+      "daily_example": "Günlük hayatta Zühd bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_39",
+        "kavram_40",
+        "kavram_41"
+      ]
+    },
+    {
+      "id": "kavram_31",
+      "title": "Vera'",
+      "arabic": "وَرَعٌ",
+      "category": "Ahlak",
+      "summary": "Yalnız açık haramlardan değil, helâl mi haram mı olduğu şüpheli şeylerden de kalbi korumak için sakınmaktır.",
+      "body": "Peygamber Efendimiz (s.a.v.) 'Sana şüphe veren şeyi bırak, şüphe vermeyene bak' buyurmuştur. Vera', kazançta, sözde ve ilişkilerde ince bir vicdan titizliği geliştirmektir.",
+      "source": "Sahîh-i Buhârî, Îmân, 39; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60",
+      "root_meaning": "İslam ilim geleneğinde 'Vera'' kavramı sözlükte özü itibarıyla yalnız açık haramlardan değil, helâl mi haram mı olduğu şüpheli şeylerden de kalbi korumak için sakınmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Îmân, 39; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60",
+      "daily_example": "Günlük hayatta Vera' bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_32",
+        "kavram_33",
+        "kavram_34"
+      ]
+    },
+    {
+      "id": "kavram_32",
+      "title": "Tevâzu",
+      "arabic": "تَوَاضُعٌ",
+      "category": "Ahlak",
+      "summary": "Hakkı kabul etmek, kendini başkalarından üstün görmemek ve insanlara alçakgönüllü davranmaktır.",
+      "body": "Sahîh-i Müslim'de 'Kim Allah rızası için tevazu gösterirse Allah onu mutlaka yüceltir' buyurulur. Tevazu, zillet veya özgüvensizlik değil; sahip olduğu nimetlerin Allah'ın lütfu olduğunu bilme olgunluğudur.",
+      "source": "Sahîh-i Müslim, Birr, 69; Kur'an-ı Kerim, Lokmân, 31:18",
+      "root_meaning": "İslam ilim geleneğinde 'Tevâzu' kavramı sözlükte özü itibarıyla hakkı kabul etmek, kendini başkalarından üstün görmemek ve insanlara alçakgönüllü davranmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Müslim, Birr, 69; Kur'an-ı Kerim, Lokmân, 31:18",
+      "daily_example": "Günlük hayatta Tevâzu bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_33",
+        "kavram_34",
+        "kavram_35"
+      ]
+    },
+    {
+      "id": "kavram_33",
+      "title": "İzzet",
+      "arabic": "عِزَّةٌ",
+      "category": "Ahlak",
+      "summary": "İman ve ahlâk onurunu koruyarak hiçbir haksızlığa boyun eğmemek, yalnızca Allah'a kul olmanın şerefini taşımaktır.",
+      "body": "Münâfikūn Suresi 8. ayette gerçek izzetin Allah'a, Resûlü'ne ve müminlere ait olduğu bildirilir. İzzet, kibirlenmeden vakarını ve ilkelerini muhafaza edebilmektir.",
+      "source": "Kur'an-ı Kerim, Münâfikūn, 63:8; Fâtır, 35:10",
+      "root_meaning": "İslam ilim geleneğinde 'İzzet' kavramı sözlükte özü itibarıyla iman ve ahlâk onurunu koruyarak hiçbir haksızlığa boyun eğmemek, yalnızca Allah'a kul olmanın şerefini taşımaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Münâfikūn, 63:8; Fâtır, 35:10",
+      "daily_example": "Günlük hayatta İzzet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_34",
+        "kavram_35",
+        "kavram_36"
+      ]
+    },
+    {
+      "id": "kavram_34",
+      "title": "İffet",
+      "arabic": "عِفَّةٌ",
+      "category": "Ahlak",
+      "summary": "Beden, göz, dil ve gönlü haram ve yakışıksız şeylerden koruyarak onurlu ve nezih bir hayat sürmektir.",
+      "body": "Kur'an-ı Kerim iffetli duruşu yalnız bedensel temizlikle değil, muhtaçlık hâlinde dahi el açmayıp onurunu korumakla da ilişkilendirir (Bakara, 2:273). İffet, içsel özgürlüğün ve saygınlığın koruyucusudur.",
+      "source": "Kur'an-ı Kerim, Nûr, 24:30–31; Bakara, 2:273",
+      "root_meaning": "İslam ilim geleneğinde 'İffet' kavramı sözlükte özü itibarıyla beden, göz, dil ve gönlü haram ve yakışıksız şeylerden koruyarak onurlu ve nezih bir hayat sürmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Nûr, 24:30–31; Bakara, 2:273",
+      "daily_example": "Günlük hayatta İffet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_35",
+        "kavram_36",
+        "kavram_37"
+      ]
+    },
+    {
+      "id": "kavram_35",
+      "title": "Sıdk",
+      "arabic": "صِدْقٌ",
+      "category": "Ahlak",
+      "summary": "Özü, sözü ve davranışı bir olmak; zor şartlarda dahi doğruluktan sapmamaktır.",
+      "body": "Tevbe Suresi 119. ayette müminlere 'doğrularla (sâdıklarla) beraber olmaları' emredilir. Peygamber Efendimiz (s.a.v.) doğruluğun iyiliğe, iyiliğin de cennete götürdüğünü müjdelemiştir.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:119; Sahîh-i Buhârî, Edeb, 69",
+      "root_meaning": "İslam ilim geleneğinde 'Sıdk' kavramı sözlükte özü itibarıyla özü, sözü ve davranışı bir olmak; zor şartlarda dahi doğruluktan sapmamaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Tevbe, 9:119; Sahîh-i Buhârî, Edeb, 69",
+      "daily_example": "Günlük hayatta Sıdk bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_36",
+        "kavram_37",
+        "kavram_51"
+      ]
+    },
+    {
+      "id": "kavram_36",
+      "title": "Vefa",
+      "arabic": "وَفَاءٌ",
+      "category": "Ahlak",
+      "summary": "Verilen söze, ahde, dostluğa ve yapılan iyiliklere şartlar değişse de sadakat göstermektir.",
+      "body": "İsrâ Suresi'nde 'Verdiğiniz sözü yerine getirin; çünkü verilen söz sorumluluk gerektirir' buyurulur. Resûlullah'ın (s.a.v.) Hz. Hatice'nin vefatından yıllar sonra dahi onun dostlarını gözetmesi eşsiz bir vefa örneğidir.",
+      "source": "Kur'an-ı Kerim, İsrâ, 17:34; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 20",
+      "root_meaning": "İslam ilim geleneğinde 'Vefa' kavramı sözlükte özü itibarıyla verilen söze, ahde, dostluğa ve yapılan iyiliklere şartlar değişse de sadakat göstermektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, İsrâ, 17:34; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 20",
+      "daily_example": "Günlük hayatta Vefa bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_37",
+        "kavram_51",
+        "kavram_52"
+      ]
+    },
+    {
+      "id": "kavram_37",
+      "title": "Edeb",
+      "arabic": "أَدَبٌ",
+      "category": "Ahlak",
+      "summary": "Allah'a, Peygamber'e, insanlara ve tüm yaratılmışlara karşı incelik, ölçü ve güzel muaşeret üzere bulunmaktır.",
+      "body": "İslâm medeniyetinde edeb, yalnızca görgü kuralları değil; bilginin ahlâka dönüşmüş hâlidir. Büyükler 'İlimden önce edeb gerekir' diyerek nezaketsiz bilginin gönülleri incittiğini hatırlatmışlardır.",
+      "source": "Sahîh-i Buhârî, Edeb, 27; TDV İslâm Ansiklopedisi, 'Edeb' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Edeb' kavramı sözlükte özü itibarıyla allah'a, Peygamber'e, insanlara ve tüm yaratılmışlara karşı incelik, ölçü ve güzel muaşeret üzere bulunmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Edeb, 27; TDV İslâm Ansiklopedisi, 'Edeb' md.",
+      "daily_example": "Günlük hayatta Edeb bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_51",
+        "kavram_52",
+        "kavram_53"
+      ]
+    },
+    {
+      "id": "kavram_38",
+      "title": "İlim",
+      "arabic": "عِلْمٌ",
+      "category": "Akaid",
+      "summary": "Hakikati, vahyi, kâinatın kanunlarını ve insanlığa faydalı bilgiyi doğru yöntemle öğrenip amel etmektir.",
+      "body": "İlk emri 'Oku' olan Kur'an-ı Kerim, bilenlerle bilmeyenlerin bir olmayacağını bildirir (Zümer, 39:9). Faydalı ilim kişiye kibir değil, tevazu ve sorumluluk kazandırır.",
+      "source": "Kur'an-ı Kerim, Alak, 96:1–5; Zümer, 39:9",
+      "root_meaning": "İslam ilim geleneğinde 'İlim' kavramı sözlükte özü itibarıyla hakikati, vahyi, kâinatın kanunlarını ve insanlığa faydalı bilgiyi doğru yöntemle öğrenip amel etmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Alak, 96:1–5; Zümer, 39:9",
+      "daily_example": "Günlük hayatta İlim bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_42",
+        "kavram_43",
+        "kavram_44"
+      ]
+    },
+    {
+      "id": "kavram_39",
+      "title": "Hikmet",
+      "arabic": "حِكْمَةٌ",
+      "category": "Tasavvuf",
+      "summary": "Sözü ve işi yerli yerinde, zamanında ve ölçülü biçimde yapabilme derinliği ve isabetli kavrayıştır.",
+      "body": "Bakara Suresi 269. ayette 'Kime hikmet verilmişse ona pek çok hayır verilmiştir' buyurulur. Hikmet; ilim, ahlâk ve tecrübenin birleşerek hayatta doğru kararlara dönüşmesidir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:269; Lokmân, 31:12",
+      "root_meaning": "İslam ilim geleneğinde 'Hikmet' kavramı sözlükte özü itibarıyla sözü ve işi yerli yerinde, zamanında ve ölçülü biçimde yapabilme derinliği ve isabetli kavrayıştır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Bakara, 2:269; Lokmân, 31:12",
+      "daily_example": "Günlük hayatta Hikmet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_40",
+        "kavram_41",
+        "kavram_45"
+      ]
+    },
+    {
+      "id": "kavram_40",
+      "title": "Basîret",
+      "arabic": "بَصِيرَةٌ",
+      "category": "Tasavvuf",
+      "summary": "Olayların yalnız dış görünüşüne değil, arka planına, sebep ve sonuçlarına kalp gözü ve derin kavrayışla bakabilmektir.",
+      "body": "Yûsuf Suresi 108. ayette davetin basîret (açık bilgi ve bilinç) üzere yapıldığı bildirilir. Basîretli insan duygusal savrulmalara kapılmadan hakkı ve isabetli yolu seçer.",
+      "source": "Kur'an-ı Kerim, Yûsuf, 12:108; TDV İslâm Ansiklopedisi, 'Basîret' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Basîret' kavramı sözlükte özü itibarıyla olayların yalnız dış görünüşüne değil, arka planına, sebep ve sonuçlarına kalp gözü ve derin kavrayışla bakabilmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Yûsuf, 12:108; TDV İslâm Ansiklopedisi, 'Basîret' md.",
+      "daily_example": "Günlük hayatta Basîret bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_41",
+        "kavram_45",
+        "kavram_56"
+      ]
+    },
+    {
+      "id": "kavram_41",
+      "title": "Firâset",
+      "arabic": "فِرَاسَةٌ",
+      "category": "Tasavvuf",
+      "summary": "İnce gözlem, temiz kalp ve tecrübe ile insanları ve gelişmeleri sezgi ve isabetle okuyabilme kabiliyetidir.",
+      "body": "Firâset, keyfî zan ve önyargı değil; gönül berraklığı ile dikkatli aklın birleşimidir. İnsanı tedbirli kılar ve kararlarında hikmetli davranmasını sağlar.",
+      "source": "TDV İslâm Ansiklopedisi, 'Firâset' md., XIII, 116–117",
+      "root_meaning": "İslam ilim geleneğinde 'Firâset' kavramı sözlükte özü itibarıyla ince gözlem, temiz kalp ve tecrübe ile insanları ve gelişmeleri sezgi ve isabetle okuyabilme kabiliyetidir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Firâset' md., XIII, 116–117",
+      "daily_example": "Günlük hayatta Firâset bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_45",
+        "kavram_56",
+        "kavram_100"
+      ]
+    },
+    {
+      "id": "kavram_42",
+      "title": "Fıtrat",
+      "arabic": "فِطْرَةٌ",
+      "category": "Akaid",
+      "summary": "İnsanın doğuştan sahip olduğu temiz yaratılış, hakikati ve iyiliği tanımaya yatkın temel özüdür.",
+      "body": "Rûm Suresi 30. ayette İslâm'ın insanın fıtratına tam uyumlu yaratılış dini olduğu belirtilir. Kötülük ve aşırılıklar sonradan edinilir; fıtrat ise adalet, merhamet ve tevhide meyillidir.",
+      "source": "Kur'an-ı Kerim, Rûm, 30:30; Sahîh-i Buhârî, Cenâiz, 92",
+      "root_meaning": "İslam ilim geleneğinde 'Fıtrat' kavramı sözlükte özü itibarıyla insanın doğuştan sahip olduğu temiz yaratılış, hakikati ve iyiliği tanımaya yatkın temel özüdür.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Rûm, 30:30; Sahîh-i Buhârî, Cenâiz, 92",
+      "daily_example": "Günlük hayatta Fıtrat bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_43",
+        "kavram_44",
+        "kavram_61"
+      ]
+    },
+    {
+      "id": "kavram_43",
+      "title": "Hidâyet",
+      "arabic": "هِدَايَةٌ",
+      "category": "Akaid",
+      "summary": "Allah'ın insana doğru yolu göstermesi ve samimi arayış içinde olan kalbi hakikate ulaştırmasıdır.",
+      "body": "Her namazın her rekâtında Fâtiha Suresi ile 'Bizi dosdoğru yola ilet' diye dua edilir. Hidâyet bir defa elde edilip biten bir hâl değil, ömür boyu korunması ve yenilenmesi gereken bir nimettir.",
+      "source": "Kur'an-ı Kerim, Fâtiha, 1:6; Ankebût, 29:69",
+      "root_meaning": "İslam ilim geleneğinde 'Hidâyet' kavramı sözlükte özü itibarıyla allah'ın insana doğru yolu göstermesi ve samimi arayış içinde olan kalbi hakikate ulaştırmasıdır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Fâtiha, 1:6; Ankebût, 29:69",
+      "daily_example": "Günlük hayatta Hidâyet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_44",
+        "kavram_61",
+        "kavram_62"
+      ]
+    },
+    {
+      "id": "kavram_44",
+      "title": "Şefaat",
+      "arabic": "شَفَاعَةٌ",
+      "category": "Akaid",
+      "summary": "Ahirette Allah'ın izin verdiği ve razı olduğu kulların —başta peygamberlerin— müminlerin bağışlanması için dua etmesidir.",
+      "body": "Kur'an-ı Kerim'de şefaatin tümüyle Allah'ın iznine bağlı olduğu kesin biçimde bildirilir (Bakara, 2:255). Bu bilinç, mümini gevşekliğe değil, Allah'ın rızasını kazanacak amellere yöneltir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:255; Zümer, 39:44",
+      "root_meaning": "İslam ilim geleneğinde 'Şefaat' kavramı sözlükte özü itibarıyla ahirette Allah'ın izin verdiği ve razı olduğu kulların —başta peygamberlerin— müminlerin bağışlanması için dua etmesidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Bakara, 2:255; Zümer, 39:44",
+      "daily_example": "Günlük hayatta Şefaat bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_61",
+        "kavram_62",
+        "kavram_63"
+      ]
+    },
+    {
+      "id": "kavram_45",
+      "title": "Bereket",
+      "arabic": "بَرَكَةٌ",
+      "category": "Tasavvuf",
+      "summary": "Allah'ın vakte, rızka, ömre ve emeğe lütfettiği görünmez huzur, yeterlilik ve hayırlı artış hâlidir.",
+      "body": "Bereket salt sayıca çokluk değil, az olanın bile gönlü doyurması ve hayra vesile olmasıdır. Helâl kazanç, erken uyanmak, dürüst ticaret ve paylaşmak bereketin başlıca sebeplerindendir.",
+      "source": "Sahîh-i Buhârî, Büyû', 19; Sünen-i Ebû Dâvûd, Cihâd, 78",
+      "root_meaning": "İslam ilim geleneğinde 'Bereket' kavramı sözlükte özü itibarıyla allah'ın vakte, rızka, ömre ve emeğe lütfettiği görünmez huzur, yeterlilik ve hayırlı artış hâlidir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Büyû', 19; Sünen-i Ebû Dâvûd, Cihâd, 78",
+      "daily_example": "Günlük hayatta Bereket bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_56",
+        "kavram_100",
+        "kavram_101"
+      ]
+    },
+    {
+      "id": "kavram_46",
+      "title": "İtikâf",
+      "arabic": "اِعْتِكَافٌ",
+      "category": "Fıkıh",
+      "summary": "Dünya meşgalelerine kısa bir ara verip ibadet, Kur'an ve tefekkür amacıyla mescidde çekilme sünnetidir.",
+      "body": "Peygamber Efendimiz (s.a.v.) özellikle Ramazan'ın son on gününde itikâfa girerdi. Modern çağın dijital gürültüsü içinde itikâf bilinci, ruhun derin bir dinginliğe ve özüne dönmesine kapı aralar.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:187; Sahîh-i Buhârî, İtikâf, 1",
+      "root_meaning": "İslam ilim geleneğinde 'İtikâf' kavramı sözlükte özü itibarıyla dünya meşgalelerine kısa bir ara verip ibadet, Kur'an ve tefekkür amacıyla mescidde çekilme sünnetidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Bakara, 2:187; Sahîh-i Buhârî, İtikâf, 1",
+      "daily_example": "Günlük hayatta İtikâf bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_47",
+        "kavram_48",
+        "kavram_49"
+      ]
+    },
+    {
+      "id": "kavram_47",
+      "title": "Zikir",
+      "arabic": "ذِكْرٌ",
+      "category": "Fıkıh",
+      "summary": "Allah'ı kalple anmak, dil ile tesbih etmek ve hayatın her anında O'nu unutmadan yaşamaktır.",
+      "body": "Ra'd Suresi 28. ayette 'Bilesiniz ki kalpler ancak Allah'ı anmakla huzur bulur' buyurulur. Zikir yalnız tesbih çekmek değil; bir karar alırken helâl-haramı hatırlamak ve Kur'an okumak da en güçlü zikirdir.",
+      "source": "Kur'an-ı Kerim, Ra'd, 13:28; Bakara, 2:152",
+      "root_meaning": "İslam ilim geleneğinde 'Zikir' kavramı sözlükte özü itibarıyla allah'ı kalple anmak, dil ile tesbih etmek ve hayatın her anında O'nu unutmadan yaşamaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Ra'd, 13:28; Bakara, 2:152",
+      "daily_example": "Günlük hayatta Zikir bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_48",
+        "kavram_49",
+        "kavram_50"
+      ]
+    },
+    {
+      "id": "kavram_48",
+      "title": "Hamd",
+      "arabic": "حَمْدٌ",
+      "category": "Fıkıh",
+      "summary": "Bütün güzellik, kemâl ve nimetlerin gerçek sahibi olan Allah'ı sevgi ve saygıyla övmektir.",
+      "body": "Kur'an-ı Kerim 'Elhamdülillâhi Rabbi'l-âlemîn' ile başlar. Hamd, yalnızca sevinçli anlarda değil; imtihan anlarında dahi Allah'ın hikmetine güvenerek gönlü şükürde sabit tutmaktır.",
+      "source": "Kur'an-ı Kerim, Fâtiha, 1:2; Sahîh-i Müslim, Tahâret, 1",
+      "root_meaning": "İslam ilim geleneğinde 'Hamd' kavramı sözlükte özü itibarıyla bütün güzellik, kemâl ve nimetlerin gerçek sahibi olan Allah'ı sevgi ve saygıyla övmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Fâtiha, 1:2; Sahîh-i Müslim, Tahâret, 1",
+      "daily_example": "Günlük hayatta Hamd bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_49",
+        "kavram_50",
+        "kavram_69"
+      ]
+    },
+    {
+      "id": "kavram_49",
+      "title": "Tesbih",
+      "arabic": "تَسْبِيحٌ",
+      "category": "Fıkıh",
+      "summary": "Allah'ı bütün eksiklik ve kusurlardan tenzih ederek 'Sübhânallah' sözü ve bilinciyle yüceltmektir.",
+      "body": "İsrâ Suresi 44. ayette yedi göğün, yerin ve içindekilerin her birinin Allah'ı kendi diliyle tesbih ettiği bildirilir. Namaz sonrası tesbihat, müminin kâinatın bu büyük ahengine katılmasıdır.",
+      "source": "Kur'an-ı Kerim, İsrâ, 17:44; Sahîh-i Müslim, Mesâcid, 146",
+      "root_meaning": "İslam ilim geleneğinde 'Tesbih' kavramı sözlükte özü itibarıyla allah'ı bütün eksiklik ve kusurlardan tenzih ederek 'Sübhânallah' sözü ve bilinciyle yüceltmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, İsrâ, 17:44; Sahîh-i Müslim, Mesâcid, 146",
+      "daily_example": "Günlük hayatta Tesbih bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_50",
+        "kavram_69",
+        "kavram_70"
+      ]
+    },
+    {
+      "id": "kavram_50",
+      "title": "Tâzim",
+      "arabic": "تَعْظِيمٌ",
+      "category": "Fıkıh",
+      "summary": "Allah'ın şeâirine (namaz, Kur'an, Kâbe, ezan) ve manevî değerlere derin hürmet göstermektir.",
+      "body": "Hac Suresi 32. ayette 'Kim Allah'ın nişanelerine saygı gösterirse şüphesiz bu, kalplerin takvasındandır' buyurulur. Tâzim, kutsalı sıradanlaştırmadan özenle yaşatmayı gerektirir.",
+      "source": "Kur'an-ı Kerim, Hac, 22:32; TDV İslâm Ansiklopedisi, 'Tâzim' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Tâzim' kavramı sözlükte özü itibarıyla allah'ın şeâirine (namaz, Kur'an, Kâbe, ezan) ve manevî değerlere derin hürmet göstermektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hac, 22:32; TDV İslâm Ansiklopedisi, 'Tâzim' md.",
+      "daily_example": "Günlük hayatta Tâzim bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_69",
+        "kavram_70",
+        "kavram_71"
+      ]
+    },
+    {
+      "id": "kavram_51",
+      "title": "İstikamet",
+      "arabic": "اِسْتِقَامَةٌ",
+      "category": "Ahlak",
+      "summary": "İnanç, ibadet ve ahlâkta aşırılıklara savrulmadan dosdoğru çizgide ömür boyu sebat etmektir.",
+      "body": "Peygamber Efendimiz (s.a.v.) kendisine İslâm'ı tek cümlede özetlemesini isteyen sahabîye 'Allah'a inandım de, sonra dosdoğru ol!' buyurmuştur. İstikamet, anlık heveslerden çok tutarlı karakterdir.",
+      "source": "Kur'an-ı Kerim, Hûd, 11:112; Sahîh-i Müslim, Îmân, 62",
+      "root_meaning": "İslam ilim geleneğinde 'İstikamet' kavramı sözlükte özü itibarıyla inanç, ibadet ve ahlâkta aşırılıklara savrulmadan dosdoğru çizgide ömür boyu sebat etmektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hûd, 11:112; Sahîh-i Müslim, Îmân, 62",
+      "daily_example": "Günlük hayatta İstikamet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_52",
+        "kavram_53",
+        "kavram_54"
+      ]
+    },
+    {
+      "id": "kavram_52",
+      "title": "Muvâzene (İtidal)",
+      "arabic": "مُوَازَنَةٌ",
+      "category": "Ahlak",
+      "summary": "İfrat (aşırılık) ve tefrit (gevşeklik) arasında kalarak her işte denge ve ölçüyü korumaktır.",
+      "body": "Bakara Suresi 143. ayette Müslümanlar 'vasat (dengeli ve adil) ümmet' olarak nitelendirilir. İbadet, çalışma, dinlenme, harcama ve konuşmada dengeyi korumak nebevî yaşamın özüdür.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:143; Furkān, 25:67",
+      "root_meaning": "İslam ilim geleneğinde 'Muvâzene (İtidal)' kavramı sözlükte özü itibarıyla ifrat (aşırılık) ve tefrit (gevşeklik) arasında kalarak her işte denge ve ölçüyü korumaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Bakara, 2:143; Furkān, 25:67",
+      "daily_example": "Günlük hayatta Muvâzene (İtidal) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_53",
+        "kavram_54",
+        "kavram_55"
+      ]
+    },
+    {
+      "id": "kavram_53",
+      "title": "Af ve Müsamaha",
+      "arabic": "عَفْوٌ",
+      "category": "Ahlak",
+      "summary": "Öç alma gücü varken affetmeyi seçmek, insanların küçük kusurlarını büyütmeyip gönül genişliği göstermektir.",
+      "body": "Şûrâ Suresi 40. ayette affedip barıştıran kimsenin mükâfatının doğrudan Allah'a ait olduğu bildirilir. Af, haksızlığı onaylamak değil; kalbi kin yükünden özgürleştirerek iyileşmeyi seçmektir.",
+      "source": "Kur'an-ı Kerim, Şûrâ, 42:40; Âl-i İmrân, 3:134",
+      "root_meaning": "İslam ilim geleneğinde 'Af ve Müsamaha' kavramı sözlükte özü itibarıyla öç alma gücü varken affetmeyi seçmek, insanların küçük kusurlarını büyütmeyip gönül genişliği göstermektir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Şûrâ, 42:40; Âl-i İmrân, 3:134",
+      "daily_example": "Günlük hayatta Af ve Müsamaha bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_54",
+        "kavram_55",
+        "kavram_57"
+      ]
+    },
+    {
+      "id": "kavram_54",
+      "title": "Sehâvet (Cömertlik)",
+      "arabic": "سَخَاوَةٌ",
+      "category": "Ahlak",
+      "summary": "İsrafa kaçmadan ve karşılık beklemeden gönül zenginliğiyle ikram ve yardımda bulunmaktır.",
+      "body": "Peygamber Efendimiz (s.a.v.) insanların en cömerdiydi; özellikle Ramazan aylarında rahmet rüzgârından daha cömert olurdu. Cömertlik yalnız malda değil; güzel sözde, tebessümde ve bilgi paylaşımında da görülür.",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 6; TDV İslâm Ansiklopedisi, 'Cömertlik' md.",
+      "root_meaning": "İslam ilim geleneğinde 'Sehâvet (Cömertlik)' kavramı sözlükte özü itibarıyla israfa kaçmadan ve karşılık beklemeden gönül zenginliğiyle ikram ve yardımda bulunmaktır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Bed'ü'l-Vahy, 6; TDV İslâm Ansiklopedisi, 'Cömertlik' md.",
+      "daily_example": "Günlük hayatta Sehâvet (Cömertlik) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_55",
+        "kavram_57",
+        "kavram_58"
+      ]
+    },
+    {
+      "id": "kavram_55",
+      "title": "Gayret",
+      "arabic": "غَيْرَةٌ",
+      "category": "Ahlak",
+      "summary": "Hayır, ilim ve sorumluluk yolunda tembellikten sıyrılıp azimle çaba harcamak ve mukaddes değerleri korumaktır.",
+      "body": "Necm Suresi 39. ayette 'İnsan için ancak çalıştığının karşılığı vardır' buyurulur. Gayretli mümin bahaneler üretmek yerine küçük ama sürekli adımlarla hayra emek verir.",
+      "source": "Kur'an-ı Kerim, Necm, 53:39; Ankebût, 29:69",
+      "root_meaning": "İslam ilim geleneğinde 'Gayret' kavramı sözlükte özü itibarıyla hayır, ilim ve sorumluluk yolunda tembellikten sıyrılıp azimle çaba harcamak ve mukaddes değerleri korumaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Necm, 53:39; Ankebût, 29:69",
+      "daily_example": "Günlük hayatta Gayret bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_57",
+        "kavram_58",
+        "kavram_59"
+      ]
+    },
+    {
+      "id": "kavram_56",
+      "title": "Himmet",
+      "arabic": "هِمَّةٌ",
+      "category": "Tasavvuf",
+      "summary": "Kişinin hedeflerini ve kalbî yönelişini yüce, kalıcı ve insanlığa faydalı gayelere bağlamasıdır.",
+      "body": "Yüksek himmet sahibi insan küçük hesaplarla ömrünü tüketmez; hem kendi tekâmülü hem de toplumun hayrı için kalıcı izler bırakmaya niyet eder.",
+      "source": "TDV İslâm Ansiklopedisi, 'Himmet' md., XVIII, 56–57",
+      "root_meaning": "İslam ilim geleneğinde 'Himmet' kavramı sözlükte özü itibarıyla kişinin hedeflerini ve kalbî yönelişini yüce, kalıcı ve insanlığa faydalı gayelere bağlamasıdır.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Himmet' md., XVIII, 56–57",
+      "daily_example": "Günlük hayatta Himmet bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_100",
+        "kavram_101",
+        "kavram_102"
+      ]
+    },
+    {
+      "id": "kavram_57",
+      "title": "Uhuvvet (Kardeşlik)",
+      "arabic": "أُخُوَّةٌ",
+      "category": "Ahlak",
+      "summary": "Müminlerin renk, dil ve coğrafya farkı gözetmeksizin birbirine gönül bağı, dayanışma ve merhametle bağlı olmasıdır.",
+      "body": "Hucurât Suresi 10. ayette 'Müminler ancak kardeştirler' buyurulur. Uhuvvet, sevinçte ortak olmayı, hüzünde omuz vermeyi ve aradaki kırgınlıkları adaletle onarmayı gerektirir.",
+      "source": "Kur'an-ı Kerim, Hucurât, 49:10; Sahîh-i Buhârî, Edeb, 27",
+      "root_meaning": "İslam ilim geleneğinde 'Uhuvvet (Kardeşlik)' kavramı sözlükte özü itibarıyla müminlerin renk, dil ve coğrafya farkı gözetmeksizin birbirine gönül bağı, dayanışma ve merhametle bağlı olmasıdır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hucurât, 49:10; Sahîh-i Buhârî, Edeb, 27",
+      "daily_example": "Günlük hayatta Uhuvvet (Kardeşlik) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_58",
+        "kavram_59",
+        "kavram_60"
+      ]
+    },
+    {
+      "id": "kavram_58",
+      "title": "Riyâ (Sakınma Bilinci)",
+      "arabic": "رِيَاءٌ",
+      "category": "Ahlak",
+      "summary": "İbadet ve iyilikleri Allah rızası için değil, insanların övgüsünü ve beğenisini kazanmak için yapma tehlikesidir.",
+      "body": "Peygamber Efendimiz (s.a.v.) riyâyı 'gizli şirk' diye nitelendirerek müminleri uyarmıştır. Riyâdan korunmanın yolu, yapılan hayrı gizlemeye özen göstermek ve her işin başında niyeti tazelemektir.",
+      "source": "Kur'an-ı Kerim, Mâûn, 107:4–6; Müsned-i Ahmed, V, 428",
+      "root_meaning": "İslam ilim geleneğinde 'Riyâ (Sakınma Bilinci)' kavramı sözlükte özü itibarıyla ibadet ve iyilikleri Allah rızası için değil, insanların övgüsünü ve beğenisini kazanmak için yapma tehlikesidir.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Mâûn, 107:4–6; Müsned-i Ahmed, V, 428",
+      "daily_example": "Günlük hayatta Riyâ (Sakınma Bilinci) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_59",
+        "kavram_60",
+        "kavram_105"
+      ]
+    },
+    {
+      "id": "kavram_59",
+      "title": "Kibir (Sakınma Bilinci)",
+      "arabic": "كِبْرٌ",
+      "category": "Ahlak",
+      "summary": "Hakkı küçümseyip kabul etmemek ve insanları hor görerek kendini üstün sanma kalp hastalığıdır.",
+      "body": "Sahîh-i Müslim'de kalbinde zerre kadar kibir bulunanın cennete giremeyeceği bildirilmiş; kibir 'hakkı reddetmek ve insanları küçük görmek' olarak tanımlanmıştır. Kibrin ilacı tevazu, şükür ve insanlara selâmı yaymaktır.",
+      "source": "Sahîh-i Müslim, Îmân, 147; Kur'an-ı Kerim, İsrâ, 17:37",
+      "root_meaning": "İslam ilim geleneğinde 'Kibir (Sakınma Bilinci)' kavramı sözlükte özü itibarıyla hakkı küçümseyip kabul etmemek ve insanları hor görerek kendini üstün sanma kalp hastalığıdır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Müslim, Îmân, 147; Kur'an-ı Kerim, İsrâ, 17:37",
+      "daily_example": "Günlük hayatta Kibir (Sakınma Bilinci) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_60",
+        "kavram_105",
+        "kavram_106"
+      ]
+    },
+    {
+      "id": "kavram_60",
+      "title": "Gıybet (Sakınma Bilinci)",
+      "arabic": "غِيبَةٌ",
+      "category": "Ahlak",
+      "summary": "Bir kimsenin arkasından, duyduğunda hoşlanmayacağı bir kusurunu —doğru bile olsa— konuşmaktır.",
+      "body": "Hucurât Suresi 12. ayet gıybeti en çarpıcı benzetmeyle yasaklar; çünkü gıybet güveni, kardeşliği ve kalp temizliğini tahrip eder. Bir kişinin gıybeti yapıldığında konuşmayı hayra çevirmek veya kardeşinin onurunu savunmak mümin sorumluluğudur.",
+      "source": "Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Müslim, Birr, 70",
+      "root_meaning": "İslam ilim geleneğinde 'Gıybet (Sakınma Bilinci)' kavramı sözlükte özü itibarıyla bir kimsenin arkasından, duyduğunda hoşlanmayacağı bir kusurunu —doğru bile olsa— konuşmaktır.",
+      "scripture_basis": "Birincil dayanak: Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Müslim, Birr, 70",
+      "daily_example": "Günlük hayatta Gıybet (Sakınma Bilinci) bilincini söz, niyet ve davranışlarda ölçülü bir tutarlılıkla yaşamak kalbe huzur ve istikamet kazandırır.",
+      "related_ids": [
+        "kavram_105",
+        "kavram_106",
+        "kavram_107"
+      ]
+    },
+    {
+      "id": "kavram_61",
+      "title": "Tevhîd",
+      "arabic": "تَوْحِيدٌ",
+      "category": "Akaid",
+      "summary": "Allah'ın zatında, sıfatlarında ve fiillerinde bir olduğuna, ibadete lâyık tek ilâhın yalnız O olduğuna kesin olarak inanmaktır.",
+      "root_meaning": "Arapça 'vahd' (tek olmak) kökünden gelir; birlemek, tek kabul etmek demektir.",
+      "body": "Allah'ın zatında, sıfatlarında ve fiillerinde bir olduğuna, ibadete lâyık tek ilâhın yalnız O olduğuna kesin olarak inanmaktır.",
+      "scripture_basis": "İhlâs Suresi, 112:1-4 · 'De ki: O, Allah'tır, bir tektir.'",
+      "daily_example": "Her işe Besmele ile başlamak, yalnız Allah'tan yardım ve rızâ beklemek tevhîdin hayata yansımasıdır.",
+      "source": "Kur'an-ı Kerim, İhlâs 112:1-4 · TDV İslâm Ansiklopedisi, 'Tevhid' md.",
+      "related_ids": [
+        "kavram_62",
+        "kavram_63",
+        "kavram_64"
+      ]
+    },
+    {
+      "id": "kavram_62",
+      "title": "Nübüvvet",
+      "arabic": "نُبُوَّةٌ",
+      "category": "Akaid",
+      "summary": "Yüce Allah'ın insanlara doğru yolu göstermek üzere seçtiği kullarına vahiy göndererek onları elçi kılmasıdır.",
+      "root_meaning": "Arapça 'nebe' (yüce haber) kökünden gelir; elçilik ve peygamberlik makamı demektir.",
+      "body": "Yüce Allah'ın insanlara doğru yolu göstermek üzere seçtiği kullarına vahiy göndererek onları elçi kılmasıdır.",
+      "scripture_basis": "Ahzâb Suresi, 33:40 · 'Muhammed, Allah'ın elçisi ve peygamberlerin sonuncusudur.'",
+      "daily_example": "Peygamberlerin örnek hayatını okuyup ahlaklarını gündelik ilişkilerimize taşımak nübüvvete imanın gereğidir.",
+      "source": "Kur'an-ı Kerim, Ahzâb 33:40 · TDV İslâm Ansiklopedisi, 'Nübüvvet' md.",
+      "related_ids": [
+        "kavram_63",
+        "kavram_64",
+        "kavram_65"
+      ]
+    },
+    {
+      "id": "kavram_63",
+      "title": "Âhiret",
+      "arabic": "الْآخِرَةُ",
+      "category": "Akaid",
+      "summary": "Dünya hayatının ardından başlayan, yeniden diriliş (ba's), hesap, mîzan ve ebedî karşılık yurdunu ifade eden iman esasıdır.",
+      "root_meaning": "Sözlükte 'sonra gelen, son yurt' anlamına gelir.",
+      "body": "Dünya hayatının ardından başlayan, yeniden diriliş (ba's), hesap, mîzan ve ebedî karşılık yurdunu ifade eden iman esasıdır.",
+      "scripture_basis": "Bakara Suresi, 2:4 · 'Onlar ahirete de kesin olarak inanırlar.'",
+      "daily_example": "Bir davranışa karar verirken 'Bunun ebedî hesaptaki karşılığı nedir?' ölçüsünü gözetmek ahiret bilincidir.",
+      "source": "Kur'an-ı Kerim, Bakara 2:4 · Diyanet İslam İlmihali, C. 1",
+      "related_ids": [
+        "kavram_64",
+        "kavram_65",
+        "kavram_66"
+      ]
+    },
+    {
+      "id": "kavram_64",
+      "title": "Kader ve Kazâ",
+      "arabic": "الْقَدَرُ وَالْقَضَاءُ",
+      "category": "Akaid",
+      "summary": "Allah'ın ezelî ilmiyle evrende olacak her şeyi bir ölçü üzere bilmesine kader, zamanı geldiğinde yaratmasına kazâ denir; insan cüz'î iradesiyle sorumludur.",
+      "root_meaning": "Kader 'ölçü ve takdir', kazâ ise 'hükmetmek ve yerine getirmek' anlamına gelir.",
+      "body": "Allah'ın ezelî ilmiyle evrende olacak her şeyi bir ölçü üzere bilmesine kader, zamanı geldiğinde yaratmasına kazâ denir; insan cüz'î iradesiyle sorumludur.",
+      "scripture_basis": "Kamer Suresi, 54:49 · 'Şüphesiz biz her şeyi bir ölçüye göre yarattık.'",
+      "daily_example": "Tedbiri eksiksiz alıp sonucu gönül sükûnetiyle karşılamak doğru kader anlayışının meyvesidir.",
+      "source": "Kur'an-ı Kerim, Kamer 54:49 · Sahîh-i Müslim, Îmân 1",
+      "related_ids": [
+        "kavram_65",
+        "kavram_66",
+        "kavram_67"
+      ]
+    },
+    {
+      "id": "kavram_65",
+      "title": "Şirk",
+      "arabic": "شِرْكٌ",
+      "category": "Akaid",
+      "summary": "Allah'ın zatında, sıfatlarında veya ibadete lâyık oluşunda O'na başka varlıkları eş veya ortak kabul etmektir; İslam'da en büyük günahtır.",
+      "root_meaning": "Sözlükte 'ortak koşmak, paydaş kılmak' anlamına gelir.",
+      "body": "Allah'ın zatında, sıfatlarında veya ibadete lâyık oluşunda O'na başka varlıkları eş veya ortak kabul etmektir; İslam'da en büyük günahtır.",
+      "scripture_basis": "Lokmân Suresi, 31:13 · 'Şüphesiz Allah'a ortak koşmak büyük bir zulümdür.'",
+      "daily_example": "İbadetlere gösteriş (riyâ) karıştırmaktan kaçınmak gizli şirkten korunmanın temel yoludur.",
+      "source": "Kur'an-ı Kerim, Lokmân 31:13 · Nisâ 4:48",
+      "related_ids": [
+        "kavram_66",
+        "kavram_67",
+        "kavram_68"
+      ]
+    },
+    {
+      "id": "kavram_66",
+      "title": "Mîzan",
+      "arabic": "مِيزَانٌ",
+      "category": "Akaid",
+      "summary": "Kıyamet gününde kulların iyilik ve kötülüklerinin tam bir ilahî adaletle tartılacağı manevî ölçüdür.",
+      "root_meaning": "Arapça 'vezn' (tartmak) kökünden gelir; terazi ve adalet ölçüsü demektir.",
+      "body": "Kıyamet gününde kulların iyilik ve kötülüklerinin tam bir ilahî adaletle tartılacağı manevî ölçüdür.",
+      "scripture_basis": "Enbiyâ Suresi, 21:47 · 'Kıyamet günü için adalet terazileri kurarız.'",
+      "daily_example": "Dünyada ölçüde, tartıda ve insanlar arasında adaletli davranmak ahirette mîzanın ağır gelmesine vesiledir.",
+      "source": "Kur'an-ı Kerim, Enbiyâ 21:47 · A'râf 7:8-9",
+      "related_ids": [
+        "kavram_67",
+        "kavram_68",
+        "kavram_01"
+      ]
+    },
+    {
+      "id": "kavram_67",
+      "title": "Berzah",
+      "arabic": "بَرْزَخٌ",
+      "category": "Akaid",
+      "summary": "Ölümden sonra başlayıp kıyamette yeniden dirilişe kadar sürecek olan dünya ile ahiret arasındaki kabir âlemidir.",
+      "root_meaning": "Sözlükte 'iki şey arasındaki engel, perde ve geçit' anlamına gelir.",
+      "body": "Ölümden sonra başlayıp kıyamette yeniden dirilişe kadar sürecek olan dünya ile ahiret arasındaki kabir âlemidir.",
+      "scripture_basis": "Mü'minûn Suresi, 23:100 · 'Önlerinde diriltilecekleri güne kadar bir berzah vardır.'",
+      "daily_example": "Ömrün geçici olduğunu hatırlayıp sadaka-i câriye ve hayırlı eserler bırakmaya gayret etmek berzah şuurudur.",
+      "source": "Kur'an-ı Kerim, Mü'minûn 23:100 · TDV İslâm Ansiklopedisi, 'Berzah' md.",
+      "related_ids": [
+        "kavram_68",
+        "kavram_01",
+        "kavram_03"
+      ]
+    },
+    {
+      "id": "kavram_68",
+      "title": "Esmâü'l-Hüsnâ",
+      "arabic": "الْأَسْمَاءُ الْحُسْنَى",
+      "category": "Akaid",
+      "summary": "Kur'an-ı Kerim ve sahih hadislerde Yüce Allah'a nispet edilen, O'nun yüce sıfat ve kemalini tanıtan güzel isimlerdir.",
+      "root_meaning": "Sözlükte 'en güzel isimler' anlamına gelir.",
+      "body": "Kur'an-ı Kerim ve sahih hadislerde Yüce Allah'a nispet edilen, O'nun yüce sıfat ve kemalini tanıtan güzel isimlerdir.",
+      "scripture_basis": "A'râf Suresi, 7:180 · 'En güzel isimler Allah'ındır. O'na o güzel isimlerle dua edin.'",
+      "daily_example": "Merhamet dilerken 'Yâ Rahmân', şifa isterken 'Yâ Şâfî' diyerek duaya anlam derinliği katmak bu şuuru yaşatır.",
+      "source": "Kur'an-ı Kerim, A'râf 7:180 · Sahîh-i Buhârî, Deavât 68",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_69",
+      "title": "Farz",
+      "arabic": "فَرْضٌ",
+      "category": "Fıkıh",
+      "summary": "Allah ve Resûlü tarafından kesin ve açık delille yapılması emredilen sorumluluklardır; farz-ı ayn (her bireye) ve farz-ı kifâye (topluma) olarak ikiye ayrılır.",
+      "root_meaning": "Sözlükte 'kesin olarak belirlemek, takdir etmek ve ayırmak' anlamına gelir.",
+      "body": "Allah ve Resûlü tarafından kesin ve açık delille yapılması emredilen sorumluluklardır; farz-ı ayn (her bireye) ve farz-ı kifâye (topluma) olarak ikiye ayrılır.",
+      "scripture_basis": "Bakara Suresi, 2:43 · 'Namazı dosdoğru kılın, zekâtı verin.'",
+      "daily_example": "Beş vakit namaz farz-ı ayn, cenaze namazı ise bir topluluk tarafından kılındığında diğerlerinden düşen farz-ı kifâyedir.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Farz' md.",
+      "related_ids": [
+        "kavram_70",
+        "kavram_71",
+        "kavram_72"
+      ]
+    },
+    {
+      "id": "kavram_70",
+      "title": "Vâcip",
+      "arabic": "وَاجِبٌ",
+      "category": "Fıkıh",
+      "summary": "Hanefî fıkhında yapılması farz kadar kesin olmamakla birlikte kuvvetli delille sabit olan dinî yükümlülüktür.",
+      "root_meaning": "Sözlükte 'gerekli, sabit ve bağlayıcı olan' anlamına gelir.",
+      "body": "Hanefî fıkhında yapılması farz kadar kesin olmamakla birlikte kuvvetli delille sabit olan dinî yükümlülüktür.",
+      "scripture_basis": "Kevser Suresi, 108:2 · 'Rabbin için namaz kıl ve kurban kes.'",
+      "daily_example": "Vitir namazı, bayram namazları, fıtır sadakası (fitre) ve kurban kesmek Hanefî mezhebinde vâciptir.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Vâcip' md.",
+      "related_ids": [
+        "kavram_71",
+        "kavram_72",
+        "kavram_73"
+      ]
+    },
+    {
+      "id": "kavram_71",
+      "title": "Sünnet",
+      "arabic": "سُنَّةٌ",
+      "category": "Fıkıh",
+      "summary": "Hz. Peygamber'in (s.a.v.) söz, fiil ve onaylarını ifade eder; fıkıhta farz ve vâcip dışında yapılmasında sevap bulunan nebevî uygulamalardır.",
+      "root_meaning": "Sözlükte 'izlenen yol, gidişat ve örnek uygulama' anlamına gelir.",
+      "body": "Hz. Peygamber'in (s.a.v.) söz, fiil ve onaylarını ifade eder; fıkıhta farz ve vâcip dışında yapılmasında sevap bulunan nebevî uygulamalardır.",
+      "scripture_basis": "Ahzâb Suresi, 33:21 · 'Andolsun Allah'ın Resûlünde sizin için güzel bir örnek vardır.'",
+      "daily_example": "Namazların sünnetlerini kılmak, selâmı yaymak ve sağ elle besmele çekerek yemek günlük sünnetlerdendir.",
+      "source": "Kur'an-ı Kerim, Ahzâb 33:21 · Diyanet İslam İlmihali, C. 1",
+      "related_ids": [
+        "kavram_72",
+        "kavram_73",
+        "kavram_74"
+      ]
+    },
+    {
+      "id": "kavram_72",
+      "title": "Mekrûh",
+      "arabic": "مَكْرُوهٌ",
+      "category": "Fıkıh",
+      "summary": "Dinî açıdan yapılması hoş karşılanmayan, terk edilmesinde sevap bulunan davranışlardır; tahrimen (harama yakın) ve tenzihen (helale yakın) olmak üzere iki derecesi vardır.",
+      "root_meaning": "Sözlükte 'hoş görülmeyen, sevilmeyen' anlamına gelir.",
+      "body": "Dinî açıdan yapılması hoş karşılanmayan, terk edilmesinde sevap bulunan davranışlardır; tahrimen (harama yakın) ve tenzihen (helale yakın) olmak üzere iki derecesi vardır.",
+      "scripture_basis": "İsrâ Suresi, 17:38 · 'Bütün bunların kötüsü Rabbinin katında hoş görülmeyen (mekrûh) şeylerdir.'",
+      "daily_example": "Abdest alırken suyu gereksiz yere fazla akıtmak veya namazda etrafa bakınmak mekrûh davranışlara örnektir.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Mekruh' md.",
+      "related_ids": [
+        "kavram_73",
+        "kavram_74",
+        "kavram_75"
+      ]
+    },
+    {
+      "id": "kavram_73",
+      "title": "Haram",
+      "arabic": "حَرَامٌ",
+      "category": "Fıkıh",
+      "summary": "Kur'an ve sahih sünnette kesin delille yasaklanan, yapıldığında günah olan, Allah rızası için terk edildiğinde sevap kazandıran fiillerdir.",
+      "root_meaning": "Sözlükte 'yasaklanmış, dokunulmaz ve sınır konmuş' anlamına gelir.",
+      "body": "Kur'an ve sahih sünnette kesin delille yasaklanan, yapıldığında günah olan, Allah rızası için terk edildiğinde sevap kazandıran fiillerdir.",
+      "scripture_basis": "A'râf Suresi, 7:33 · 'Rabbim ancak açık ve gizli kötülükleri haram kılmıştır.'",
+      "daily_example": "Kul hakkı yemek, yalan şahitlik yapmak, faiz ve gıybet kesin haramlardan sakınmanın günlük ölçüleridir.",
+      "source": "Kur'an-ı Kerim, A'râf 7:33 · Diyanet İslam İlmihali, C. 1",
+      "related_ids": [
+        "kavram_74",
+        "kavram_75",
+        "kavram_76"
+      ]
+    },
+    {
+      "id": "kavram_74",
+      "title": "Mübah",
+      "arabic": "مُبَاحٌ",
+      "category": "Fıkıh",
+      "summary": "Yapılması veya terk edilmesi mükellefin tercihine bırakılan, helal dairesindeki serbest davranışlardır; güzel niyetle ibadet sevabı kazanabilir.",
+      "root_meaning": "Sözlükte 'serbest bırakılmış, izin verilmiş' anlamına gelir.",
+      "body": "Yapılması veya terk edilmesi mükellefin tercihine bırakılan, helal dairesindeki serbest davranışlardır; güzel niyetle ibadet sevabı kazanabilir.",
+      "scripture_basis": "Bakara Suresi, 2:168 · 'Yeryüzündeki helal ve temiz şeylerden yiyin.'",
+      "daily_example": "Dinlenmek, spor yapmak veya helal bir meslekte çalışmak doğru niyetle bereketlenen mübah amellerdir.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Mübah' md.",
+      "related_ids": [
+        "kavram_75",
+        "kavram_76",
+        "kavram_77"
+      ]
+    },
+    {
+      "id": "kavram_75",
+      "title": "İcmâ",
+      "arabic": "إِجْمَاعٌ",
+      "category": "Fıkıh",
+      "summary": "Hz. Peygamber'den (s.a.v.) sonraki bir çağda İslam müçtehitlerinin şer'î bir hüküm üzerinde görüş birliğine varmasıdır; fıkhın üçüncü ana kaynağıdır.",
+      "root_meaning": "Sözlükte 'bir konuda kararlı olmak ve fikir birliğine varmak' demektir.",
+      "body": "Hz. Peygamber'den (s.a.v.) sonraki bir çağda İslam müçtehitlerinin şer'î bir hüküm üzerinde görüş birliğine varmasıdır; fıkhın üçüncü ana kaynağıdır.",
+      "scripture_basis": "Nisâ Suresi, 4:115 · Müminlerin ortak yoluna tabi olmayı vurgular.",
+      "daily_example": "Kur'an-ı Kerim'in sahabe dönemindeki mushaf hâlinde cem edilmesi tarihî icmânın en parlak örneklerindendir.",
+      "source": "TDV İslâm Ansiklopedisi, 'İcmâ' md. · Diyanet İslam İlmihali",
+      "related_ids": [
+        "kavram_76",
+        "kavram_77",
+        "kavram_78"
+      ]
+    },
+    {
+      "id": "kavram_76",
+      "title": "Kıyâs",
+      "arabic": "قِيَاسٌ",
+      "category": "Fıkıh",
+      "summary": "Hakkında açık nas bulunmayan yeni bir meselenin hükmünü, aralarındaki ortak illet (gerekçe) sebebiyle hükmü bilinen meseleye göre belirlemektir.",
+      "root_meaning": "Sözlükte 'ölçmek, karşılaştırmak ve eşitlemek' anlamına gelir.",
+      "body": "Hakkında açık nas bulunmayan yeni bir meselenin hükmünü, aralarındaki ortak illet (gerekçe) sebebiyle hükmü bilinen meseleye göre belirlemektir.",
+      "scripture_basis": "Haşr Suresi, 59:2 · 'Ey akıl sahipleri, ibret alın!'",
+      "daily_example": "Yeni ortaya çıkan çağdaş ticaret ve finans meselelerinde helal-haram ilkelerinin tutarlı biçimde uygulanması kıyâs ile sağlanır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Kıyas' md. · Diyanet İslam İlmihali",
+      "related_ids": [
+        "kavram_77",
+        "kavram_78",
+        "kavram_79"
+      ]
+    },
+    {
+      "id": "kavram_77",
+      "title": "İçtihad",
+      "arabic": "اِجْتِهَادٌ",
+      "category": "Fıkıh",
+      "summary": "Alanında yetkin fıkıh âliminin (müçtehit), Kur'an ve Sünnet delillerinden şer'î hükümleri çıkarmak için ilmî çaba göstermesidir.",
+      "root_meaning": "Arapça 'cehd' (bütün gücü sarf etmek) kökünden gelir.",
+      "body": "Alanında yetkin fıkıh âliminin (müçtehit), Kur'an ve Sünnet delillerinden şer'î hükümleri çıkarmak için ilmî çaba göstermesidir.",
+      "scripture_basis": "Sahîh-i Buhârî, İ'tisâm 21 · 'Hâkim içtihad edip isabet ederse iki, yanılırsa bir sevap alır.'",
+      "daily_example": "Modern tıbbî ve dijital meselelerde İslam hukuku kurullarının ilmî delillerle çözüm üretmesi içtihad geleneğinin devamıdır.",
+      "source": "Sahîh-i Buhârî, İ'tisâm 21 · TDV İslâm Ansiklopedisi, 'İctihad' md.",
+      "related_ids": [
+        "kavram_78",
+        "kavram_79",
+        "kavram_80"
+      ]
+    },
+    {
+      "id": "kavram_78",
+      "title": "Nisap",
+      "arabic": "نِصَابٌ",
+      "category": "Fıkıh",
+      "summary": "Zekât, fitre ve kurban gibi malî ibadetlerle yükümlü olabilmek için temel ihtiyaçlar ve borçlar dışında sahip olunması gereken asgarî zenginlik ölçüsüdür (80,18 g altın değeri).",
+      "root_meaning": "Sözlükte 'asıl, sınır ve belirli miktar' anlamına gelir.",
+      "body": "Zekât, fitre ve kurban gibi malî ibadetlerle yükümlü olabilmek için temel ihtiyaçlar ve borçlar dışında sahip olunması gereken asgarî zenginlik ölçüsüdür (80,18 g altın değeri).",
+      "scripture_basis": "Sahîh-i Buhârî, Zekât 32 · Zekât yükümlülüğünün asgarî ölçüsünü belirler.",
+      "daily_example": "Birikimleri üzerinden bir kamerî yıl geçip nisap sınırına ulaşan Müslüman malının kırkta birini (%2,5) zekât olarak verir.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Nisab' md.",
+      "related_ids": [
+        "kavram_79",
+        "kavram_80",
+        "kavram_13"
+      ]
+    },
+    {
+      "id": "kavram_79",
+      "title": "Vakıf",
+      "arabic": "وَقْفٌ",
+      "category": "Fıkıh",
+      "summary": "Bir malın mülkiyetini Allah rızası için alım-satımdan çıkarıp gelir veya faydasını sürekli olarak insanlara ve canlılara adamaktır.",
+      "root_meaning": "Sözlükte 'durdurmak, alıkoymak ve ebedî olarak hayra tahsis etmek' demektir.",
+      "body": "Bir malın mülkiyetini Allah rızası için alım-satımdan çıkarıp gelir veya faydasını sürekli olarak insanlara ve canlılara adamaktır.",
+      "scripture_basis": "Âl-i İmrân 3:92 · Sahîh-i Buhârî, Vesâyâ 22 (Hz. Ömer'in Hayber vakfı).",
+      "daily_example": "Sebiller, öğrenci bursları, şifahâneler, kütüphaneler ve kuş evleri İslam vakıf medeniyetinin yaşattığı hayır kurumlarıdır.",
+      "source": "Sahîh-i Buhârî, Vesâyâ 22 · TDV İslâm Ansiklopedisi, 'Vakıf' md.",
+      "related_ids": [
+        "kavram_80",
+        "kavram_13",
+        "kavram_14"
+      ]
+    },
+    {
+      "id": "kavram_80",
+      "title": "Zekât",
+      "category": "Fıkıh",
+      "arabic": "الزَّكَاة",
+      "root_meaning": "Arapça 'z-k-v' kökünden gelir; temizlenme, arınma, bereketlenme ve artma anlamlarını taşır.",
+      "body": "İslam'ın beş temel şartından biri olup nisap miktarı mal varlığına sahip zengin Müslümanların, üzerinden bir kamerî yıl geçen mallarının belirli bir oranını (genellikle kırkta bir / %2,5) Kur'an'da belirtilen sekiz sınıf hak sahibine mülkiyet olarak vermesidir. Malı manevî kirlerden arındırır ve toplumsal dayanışmayı kurumsallaştırır.",
+      "scripture_basis": "Tevbe Suresi 9:103 — 'Onların mallarından, kendilerini temizleyeceğin ve arındıracağın bir sadaka (zekât) al.'",
+      "daily_example": "Ramazan ayında veya nisap yılı dolduğunda altın, nakit ve ticari birikimlerin kırkta birini hesaplayıp öncelikle muhtaç akraba ve komşulara onurlarını incitmeden ulaştırmak.",
+      "source": "Kur'an-ı Kerim, Tevbe 9:60, 103; TDV İslâm Ansiklopedisi, 'Zekât' md.; Diyanet İslam İlmihali.",
+      "related_ids": [
+        "kavram_22",
+        "kavram_77",
+        "kavram_78"
+      ]
+    },
+    {
+      "id": "kavram_81",
+      "title": "Vahiy",
+      "arabic": "وَحْيٌ",
+      "category": "Tefsir",
+      "summary": "Yüce Allah'ın emir, öğüt ve hakikatlerini peygamberlerine doğrudan veya vahiy meleği Cebrâil (a.s.) aracılığıyla bildirmesidir.",
+      "root_meaning": "Sözlükte 'gizlice ve süratle bildirmek, işaret etmek' anlamına gelir.",
+      "body": "Yüce Allah'ın emir, öğüt ve hakikatlerini peygamberlerine doğrudan veya vahiy meleği Cebrâil (a.s.) aracılığıyla bildirmesidir.",
+      "scripture_basis": "Şûrâ Suresi, 42:51 · Allah'ın elçilerine vahiy gönderme biçimlerini açıklar.",
+      "daily_example": "Kur'an-ı Kerim ayetlerini anlamını düşünerek okumak ilahî vahiy ile canlı bir bağ kurmaktır.",
+      "source": "Kur'an-ı Kerim, Şûrâ 42:51 · TDV İslâm Ansiklopedisi, 'Vahiy' md.",
+      "related_ids": [
+        "kavram_82",
+        "kavram_83",
+        "kavram_84"
+      ]
+    },
+    {
+      "id": "kavram_82",
+      "title": "Tefsîr",
+      "arabic": "تَفْسِيرٌ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim ayetlerinin anlamlarını, nüzul sebeplerini, dil inceliklerini ve hükümlerini ilmî usullerle açıklayan temel İslam ilmidir.",
+      "root_meaning": "Arapça 'fesr' (örtüyü açmak, açıklamak) kökünden gelir.",
+      "body": "Kur'an-ı Kerim ayetlerinin anlamlarını, nüzul sebeplerini, dil inceliklerini ve hükümlerini ilmî usullerle açıklayan temel İslam ilmidir.",
+      "scripture_basis": "Nahl Suresi, 16:44 · 'İnsanlara indirilenleri açıklayasın diye sana Kur'an'ı indirdik.'",
+      "daily_example": "Ayetlerin bağlamını bilmeden yüzeysel yorum yapmak yerine muteber tefsirlerden yararlanmak doğru anlayışı korur.",
+      "source": "Kur'an-ı Kerim, Nahl 16:44 · TDV İslâm Ansiklopedisi, 'Tefsir' md.",
+      "related_ids": [
+        "kavram_83",
+        "kavram_84",
+        "kavram_85"
+      ]
+    },
+    {
+      "id": "kavram_83",
+      "title": "Te'vîl",
+      "arabic": "تَأْوِيلٌ",
+      "category": "Tefsir",
+      "summary": "Birden fazla anlama ihtimali bulunan bir ayeti veya ifadeyi Kur'an'ın bütünlüğü ve sahih deliller ışığında en uygun manaya yorumlamaktır.",
+      "root_meaning": "Arapça 'evl' (aslına döndürmek, varacağı noktayı göstermek) kökünden gelir.",
+      "body": "Birden fazla anlama ihtimali bulunan bir ayeti veya ifadeyi Kur'an'ın bütünlüğü ve sahih deliller ışığında en uygun manaya yorumlamaktır.",
+      "scripture_basis": "Âl-i İmrân Suresi, 3:7 · Muhkem ve müteşâbih ayetlerin ilimdeki derinliğini bildirir.",
+      "daily_example": "Kısa bir ifadeyi bağlamından koparmak yerine metnin bütünlüğüne bakarak anlamlandırmak te'vîl disiplininin esasıdır.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân 3:7 · TDV İslâm Ansiklopedisi, 'Te'vil' md.",
+      "related_ids": [
+        "kavram_84",
+        "kavram_85",
+        "kavram_86"
+      ]
+    },
+    {
+      "id": "kavram_84",
+      "title": "Esbâb-ı Nüzûl",
+      "arabic": "أَسْبَابُ النُّزُولِ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim'deki bazı ayet veya surelerin hangi tarihî olay, soru veya ihtiyaç üzerine nazil olduğunu inceleyen tefsir disiplinidir.",
+      "root_meaning": "Sözlükte 'iniş sebepleri' anlamına gelir.",
+      "body": "Kur'an-ı Kerim'deki bazı ayet veya surelerin hangi tarihî olay, soru veya ihtiyaç üzerine nazil olduğunu inceleyen tefsir disiplinidir.",
+      "scripture_basis": "İsrâ Suresi, 17:106 · Kur'an'ın insanlara olaylar içinde bölüm bölüm indirildiğini bildirir.",
+      "daily_example": "Bir ayetin indirildiği tarihî ortamı bilmek, mesajın hem o günkü muhatabını hem bugünkü evrensel ilkesini berraklaştırır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Esbâb-ı Nüzûl' md.",
+      "related_ids": [
+        "kavram_85",
+        "kavram_86",
+        "kavram_87"
+      ]
+    },
+    {
+      "id": "kavram_85",
+      "title": "Muhkem ve Müteşâbih",
+      "arabic": "مُحْكَمٌ وَمُتَشَابِهٌ",
+      "category": "Tefsir",
+      "summary": "Kur'an'da anlamı doğrudan açık ve kesin olan ayetlere muhkem; anlam derinliği ancak muhkem ayetlerin ışığında kavranabilen ayetlere müteşâbih denir.",
+      "root_meaning": "Muhkem 'sağlam ve anlamı açık', müteşâbih ise 'birden çok manaya benzeyen' demektir.",
+      "body": "Kur'an'da anlamı doğrudan açık ve kesin olan ayetlere muhkem; anlam derinliği ancak muhkem ayetlerin ışığında kavranabilen ayetlere müteşâbih denir.",
+      "scripture_basis": "Âl-i İmrân Suresi, 3:7 · 'Onun bir kısım ayetleri muhkemdir ki bunlar Kitab'ın anasıdır.'",
+      "daily_example": "İnanç ve ibadette açık ve kesin ayetleri esas almak, hikmeti derin konularda haddini bilerek teslimiyet göstermektir.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân 3:7 · TDV İslâm Ansiklopedisi, 'Muhkem' md.",
+      "related_ids": [
+        "kavram_86",
+        "kavram_87",
+        "kavram_81"
+      ]
+    },
+    {
+      "id": "kavram_86",
+      "title": "Tecvîd",
+      "arabic": "تَجْوِيدٌ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim harflerini doğru çıkış yerlerinden (mahreç), sıfatlarına ve uzatma (med) ölçülerine riayet ederek güzel okuma ilmidir.",
+      "root_meaning": "Arapça 'cevd' (bir şeyi güzel ve kusursuz yapmak) kökünden gelir.",
+      "body": "Kur'an-ı Kerim harflerini doğru çıkış yerlerinden (mahreç), sıfatlarına ve uzatma (med) ölçülerine riayet ederek güzel okuma ilmidir.",
+      "scripture_basis": "Müzzemmil Suresi, 73:4 · 'Kur'an'ı ağır ağır, tane tane (tertîl üzere) oku.'",
+      "daily_example": "Namazda okuduğumuz kısa sureleri aceleye getirmeden, harflerin hakkını vererek okumak tecvîdin günlük uygulamasıdır.",
+      "source": "Kur'an-ı Kerim, Müzzemmil 73:4 · TDV İslâm Ansiklopedisi, 'Tecvid' md.",
+      "related_ids": [
+        "kavram_87",
+        "kavram_81",
+        "kavram_82"
+      ]
+    },
+    {
+      "id": "kavram_87",
+      "title": "Kırâat",
+      "arabic": "قِرَاءَةٌ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim kelimelerinin Hz. Peygamber'den (s.a.v.) mütevâtir senetlerle nakledilen farklı sahih telaffuz ve okunuş rivayetlerini inceleyen ilimdir.",
+      "root_meaning": "Sözlükte 'okumak ve tilavet etmek' anlamına gelir.",
+      "body": "Kur'an-ı Kerim kelimelerinin Hz. Peygamber'den (s.a.v.) mütevâtir senetlerle nakledilen farklı sahih telaffuz ve okunuş rivayetlerini inceleyen ilimdir.",
+      "scripture_basis": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân 5 · Kur'an'ın farklı lehçe kolaylıklarıyla okunmasına izin verildiğini bildirir.",
+      "daily_example": "Bugün İslam dünyasında en yaygın okunan Âsım kırâati (Hafs rivayeti), kesintisiz senetle sahabeye dayanır.",
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân 5 · TDV İslâm Ansiklopedisi, 'Kıraat' md.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_88",
+      "title": "Sahîh Hadîs",
+      "arabic": "حَدِيثٌ صَحِيحٌ",
+      "category": "Hadis",
+      "summary": "Adalet ve hafıza (zabt) sahibi râvilerin kesintisiz (muttasıl) senetle naklettiği, şâz ve gizli kusurdan (illet) uzak hadistir.",
+      "root_meaning": "Sözlükte 'sağlam, kusursuz ve güvenilir' anlamına gelir.",
+      "body": "Adalet ve hafıza (zabt) sahibi râvilerin kesintisiz (muttasıl) senetle naklettiği, şâz ve gizli kusurdan (illet) uzak hadistir.",
+      "scripture_basis": "TDV İslâm Ansiklopedisi, 'Sahih' md. · İbnü's-Salâh, Ulûmü'l-Hadîs.",
+      "daily_example": "Dini bir söz paylaşmadan önce güvenilir hadis kaynaklarında (Buhârî, Müslim vb.) sahih olup olmadığını kontrol etmek ilim sorumluluğudur.",
+      "source": "TDV İslâm Ansiklopedisi, 'Sahih' md. · Diyanet Hadislerle İslam",
+      "related_ids": [
+        "kavram_89",
+        "kavram_90",
+        "kavram_91"
+      ]
+    },
+    {
+      "id": "kavram_89",
+      "title": "Mütevâtir",
+      "arabic": "مُتَوَاتِرٌ",
+      "category": "Hadis",
+      "summary": "Yalan üzerinde birleşmeleri aklen imkânsız olan kalabalık bir topluluğun, her nesilde aynı şekilde naklettiği kesin bilgi ve haberdir.",
+      "root_meaning": "Sözlükte 'peş peşe ve kesintisiz gelen' anlamına gelir.",
+      "body": "Yalan üzerinde birleşmeleri aklen imkânsız olan kalabalık bir topluluğun, her nesilde aynı şekilde naklettiği kesin bilgi ve haberdir.",
+      "scripture_basis": "TDV İslâm Ansiklopedisi, 'Mütevâtir' md.",
+      "daily_example": "Kur'an-ı Kerim'in metni ve beş vakit namazın rekât sayıları İslam ümmetine mütevâtir yolla ulaşmıştır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mütevâtir' md.",
+      "related_ids": [
+        "kavram_90",
+        "kavram_91",
+        "kavram_92"
+      ]
+    },
+    {
+      "id": "kavram_90",
+      "title": "Sened ve Metin",
+      "arabic": "سَنَدٌ وَمَتْنٌ",
+      "category": "Hadis",
+      "summary": "Bir hadisi Hz. Peygamber'e (s.a.v.) ulaştıran râviler zincirine sened, o zincirin sonunda nakledilen nebevî söze ise metin denir.",
+      "root_meaning": "Sened 'dayanak ve râvi zinciri', metin ise 'aktarılan asıl söz' demektir.",
+      "body": "Bir hadisi Hz. Peygamber'e (s.a.v.) ulaştıran râviler zincirine sened, o zincirin sonunda nakledilen nebevî söze ise metin denir.",
+      "scripture_basis": "Sahîh-i Müslim, Mukaddime · Abdullah b. Mübârek: 'İsnad dindendir.'",
+      "daily_example": "Bir bilgiyi veya alıntıyı kaynak göstermeden yaymamak, hadis âlimlerinin kurduğu sened bilincinin bugünkü yansımasıdır.",
+      "source": "Sahîh-i Müslim, Mukaddime · TDV İslâm Ansiklopedisi, 'İsnad' md.",
+      "related_ids": [
+        "kavram_91",
+        "kavram_92",
+        "kavram_88"
+      ]
+    },
+    {
+      "id": "kavram_91",
+      "title": "Kütüb-i Sitte",
+      "arabic": "الْكُتُبُ السِّتَّةُ",
+      "category": "Hadis",
+      "summary": "İslam dünyasında en muteber kabul edilen altı ana hadis eseridir: Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî ve İbn Mâce.",
+      "root_meaning": "Sözlükte 'altı temel kitap' anlamına gelir.",
+      "body": "İslam dünyasında en muteber kabul edilen altı ana hadis eseridir: Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî ve İbn Mâce.",
+      "scripture_basis": "TDV İslâm Ansiklopedisi, 'Kütüb-i Sitte' md.",
+      "daily_example": "Hadis araştırmalarında ve güvenilir kaynak doğrulamalarında ilk başvuru çerçevesi Kütüb-i Sitte eserleridir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Kütüb-i Sitte' md. · Diyanet Hadislerle İslam",
+      "related_ids": [
+        "kavram_92",
+        "kavram_88",
+        "kavram_89"
+      ]
+    },
+    {
+      "id": "kavram_92",
+      "title": "Hasen Hadîs",
+      "arabic": "حَدِيثٌ حَسَنٌ",
+      "category": "Hadis",
+      "summary": "Senet zinciri kesintisiz ve râvileri adil olmakla birlikte hafıza (zabt) derecesi sahih hadisin bir basamak altında kalan, ancak amel edilmeye elverişli hadistir.",
+      "root_meaning": "Sözlükte 'güzel ve kabul gören' anlamına gelir.",
+      "body": "Senet zinciri kesintisiz ve râvileri adil olmakla birlikte hafıza (zabt) derecesi sahih hadisin bir basamak altında kalan, ancak amel edilmeye elverişli hadistir.",
+      "scripture_basis": "Tirmizî, el-Câmiu's-Sahîh · İbn Hacer, Nuhbetü'l-Fiker.",
+      "daily_example": "Hadis ilmindeki bu hassas sınıflandırma, İslam medeniyetindeki tarihî metin tenkidinin ne kadar titiz olduğunu gösterir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Hasen' md.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_93",
+      "title": "Sîyer",
+      "arabic": "سِيَرٌ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) doğumundan vefatına kadar hayatını, ahlakını, davetini ve kurduğu medeniyeti kronolojik olarak inceleyen ilim dalıdır.",
+      "root_meaning": "Arapça 'sîret' (hâl, gidişat ve hayat hikâyesi) kelimesinin çoğuludur.",
+      "body": "Hz. Peygamber'in (s.a.v.) doğumundan vefatına kadar hayatını, ahlakını, davetini ve kurduğu medeniyeti kronolojik olarak inceleyen ilim dalıdır.",
+      "scripture_basis": "Ahzâb Suresi, 33:21 · Resûlullah'ın örnek hayatını rehber edinmeyi vurgular.",
+      "daily_example": "Siyer okumak sadece tarihî olayları ezberlemek değil, zorluklarda nebevî nezaket ve stratejiyi öğrenmektir.",
+      "source": "İbn Hişâm, es-Sîre · TDV İslâm Ansiklopedisi, 'Siyer' md.",
+      "related_ids": [
+        "kavram_94",
+        "kavram_95",
+        "kavram_96"
+      ]
+    },
+    {
+      "id": "kavram_94",
+      "title": "Hicret",
+      "arabic": "هِجْرَةٌ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber (s.a.v.) ve Müslümanların 622 yılında inançlarını özgürce yaşamak için Mekke'den Medine'ye göç etmesi; manevî olarak da kötülükleri terk etmektir.",
+      "root_meaning": "Sözlükte 'terk etmek, bir yerden başka bir yere göç etmek' anlamına gelir.",
+      "body": "Hz. Peygamber (s.a.v.) ve Müslümanların 622 yılında inançlarını özgürce yaşamak için Mekke'den Medine'ye göç etmesi; manevî olarak da kötülükleri terk etmektir.",
+      "scripture_basis": "Sahîh-i Buhârî, Îmân 4 · 'Gerçek muhacir, Allah'ın yasakladıklarını terk edendir.'",
+      "daily_example": "Kötü alışkanlıkları geride bırakıp hayırlı bir düzene adım atmak her Müslümanın günlük hicretidir.",
+      "source": "Sahîh-i Buhârî, Îmân 4 · TDV İslâm Ansiklopedisi, 'Hicret' md.",
+      "related_ids": [
+        "kavram_95",
+        "kavram_96",
+        "kavram_97"
+      ]
+    },
+    {
+      "id": "kavram_95",
+      "title": "Ensâr ve Muhâcir",
+      "arabic": "الْأَنْصَارُ وَالْمُهَاجِرُونَ",
+      "category": "Siyer",
+      "summary": "İnançları uğruna Mekke'den göç eden sahabelere Muhâcir; onları Medine'de evlerine ve gönüllerine kabul eden sahabelere Ensâr denir.",
+      "root_meaning": "Ensâr 'yardımcılar', Muhâcir ise 'hicret edenler' anlamına gelir.",
+      "body": "İnançları uğruna Mekke'den göç eden sahabelere Muhâcir; onları Medine'de evlerine ve gönüllerine kabul eden sahabelere Ensâr denir.",
+      "scripture_basis": "Tevbe Suresi, 9:100 · Muhâcir ve Ensâr'ın öncü faziletini över.",
+      "daily_example": "Yeni bir şehre taşınan komşuya veya öğrenciye destek olmak Ensâr ruhunu günümüzde yaşatmaktır.",
+      "source": "Kur'an-ı Kerim, Tevbe 9:100 · Haşr 59:8-9",
+      "related_ids": [
+        "kavram_96",
+        "kavram_97",
+        "kavram_98"
+      ]
+    },
+    {
+      "id": "kavram_96",
+      "title": "Muâhât",
+      "arabic": "مُؤَاخَاةٌ",
+      "category": "Siyer",
+      "summary": "Hicretin ilk aylarında Hz. Peygamber'in (s.a.v.) her bir Muhâcir sahabeyi bir Ensâr sahabesiyle kardeş ilan ederek kurduğu tarihî dayanışma sözleşmesidir.",
+      "root_meaning": "Arapça 'ah' (kardeş) kökünden gelir; kardeşleştirme demektir.",
+      "body": "Hicretin ilk aylarında Hz. Peygamber'in (s.a.v.) her bir Muhâcir sahabeyi bir Ensâr sahabesiyle kardeş ilan ederek kurduğu tarihî dayanışma sözleşmesidir.",
+      "scripture_basis": "İbn Hişâm, es-Sîre, II, 150 · Sahîh-i Buhârî, Menâkıbü'l-Ensâr 3.",
+      "daily_example": "Zor dönemlerde imkânı olanların ihtiyaç sahipleriyle omuz omuza vermesi Muâhât kardeşliğinin devamıdır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Muâhât' md.",
+      "related_ids": [
+        "kavram_97",
+        "kavram_98",
+        "kavram_99"
+      ]
+    },
+    {
+      "id": "kavram_97",
+      "title": "Suffe",
+      "arabic": "الصُّفَّةُ",
+      "category": "Siyer",
+      "summary": "Medine'de Mescid-i Nebevî'nin bitişiğinde yatılı eğitim gören sahabelerin (Ashâb-ı Suffe) Kur'an, hadis ve yazı öğrendiği ilk İslam akademisidir.",
+      "root_meaning": "Sözlükte 'gölgelik ve üzeri örtülü sundurma' anlamına gelir.",
+      "body": "Medine'de Mescid-i Nebevî'nin bitişiğinde yatılı eğitim gören sahabelerin (Ashâb-ı Suffe) Kur'an, hadis ve yazı öğrendiği ilk İslam akademisidir.",
+      "scripture_basis": "Sahîh-i Buhârî, Salât 58 · İbn Sa'd, et-Tabakât, I, 255.",
+      "daily_example": "Öğrencilere burs ve barınma desteği sağlamak, ilim meclislerini desteklemek Suffe geleneğini sürdürmektir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Suffe' md.",
+      "related_ids": [
+        "kavram_98",
+        "kavram_99",
+        "kavram_93"
+      ]
+    },
+    {
+      "id": "kavram_98",
+      "title": "Şemâil",
+      "arabic": "شَمَائِلُ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) dış görünüşünü, yürüyüşünü, konuşma üslubunu, tebessümünü ve günlük yaşantısındaki zarif ahlakını anlatan eser ve ilim dalıdır.",
+      "root_meaning": "Arapça 'şîme' (huy, karakter ve görünüş) kelimesinin çoğuludur.",
+      "body": "Hz. Peygamber'in (s.a.v.) dış görünüşünü, yürüyüşünü, konuşma üslubunu, tebessümünü ve günlük yaşantısındaki zarif ahlakını anlatan eser ve ilim dalıdır.",
+      "scripture_basis": "Tirmizî, eş-Şemâilü'l-Muhammediyye · Kalem Suresi, 68:4.",
+      "daily_example": "Konuşurken muhataba yönelmek, kimsenin sözünü kesmemek ve güler yüzlü olmak şemâil kitaplarının öğrettiği zarafettir.",
+      "source": "Tirmizî, eş-Şemâilü'l-Muhammediyye · TDV İslâm Ansiklopedisi, 'Şemâil' md.",
+      "related_ids": [
+        "kavram_99",
+        "kavram_93",
+        "kavram_94"
+      ]
+    },
+    {
+      "id": "kavram_99",
+      "title": "Hılfü'l-Fudûl",
+      "arabic": "حِلْفُ الْفُضُولِ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) peygamberlikten önce Mekke'de haksızlığa uğrayan yabancı ve kimsesizleri korumak amacıyla katıldığı adalet ittifakıdır.",
+      "root_meaning": "Sözlükte 'erdemliler yeminleşmesi / ittifakı' anlamına gelir.",
+      "body": "Hz. Peygamber'in (s.a.v.) peygamberlikten önce Mekke'de haksızlığa uğrayan yabancı ve kimsesizleri korumak amacıyla katıldığı adalet ittifakıdır.",
+      "scripture_basis": "İbn Hişâm, es-Sîre, I, 133 · Ahmed b. Hanbel, Müsned, I, 190.",
+      "daily_example": "Kimden gelirse gelsin haksızlığa karşı mazlumun yanında durmak Hılfü'l-Fudûl vicdanıdır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Hılfü'l-Fudûl' md.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_100",
+      "title": "Huzûr-ı Kalb",
+      "category": "Tasavvuf",
+      "arabic": "حُضُورُ الْقَلْب",
+      "root_meaning": "'Huzûr' (hazır bulunma) ve 'kalb' (gönül) kelimelerinden oluşan terkip; kalbin Allah'ın huzurunda olduğunun bilinciyle uyanık bulunmasıdır.",
+      "body": "İbadet ve günlük hayat esnasında zihnin dağınıklıktan kurtulup bütünüyle Yüce Allah'a yönelmesi hâlidir. İmam Gazâlî'ye göre namazın ruhu ve özü huzûr-ı kalbdir; bedenin kıbleye dönmesi gibi kalbin de Mevla'ya dönmesiyle ibadet diri bir kulluğa dönüşür.",
+      "scripture_basis": "Tâhâ Suresi 20:14 — 'Beni anmak için namazı dosdoğru kıl.'",
+      "daily_example": "Namaza durmadan önce telefonu sessize alıp birkaç saniye nefeslenerek kimin huzuruna durduğunu tefekkür etmek ve okunan sûrelerin manasını gönülden takip etmek.",
+      "source": "İmam Gazâlî, İhyâu Ulûmi'd-Dîn, I, 159; TDV İslâm Ansiklopedisi, 'Huzur' md.",
+      "related_ids": [
+        "kavram_14",
+        "kavram_10",
+        "kavram_25"
+      ]
+    },
+    {
+      "id": "kavram_101",
+      "title": "Fütüvvet",
+      "category": "Tasavvuf",
+      "arabic": "الفُتُوَّة",
+      "root_meaning": "Arapça 'fetâ' (yiğit, cömert ve olgun genç) kökünden gelir; başkalarının hakkını kendi nefsine tercih eden ahlakî olgunluk demektir.",
+      "body": "İslam kültür ve tasavvuf geleneğinde cömertlik, diğergâmlık, sözünde durma, düşkünü gözetme ve nefsine karşı dürüst olma erdemlerinin bütünüdür. Anadolu'da Ahîlik teşkilatının ahlakî temelini oluşturmuş, meslek ahlakı ile gönül terbiyesini birleştirmiştir.",
+      "scripture_basis": "Kehf Suresi 18:13 — 'Onlar Rablerine inanmış gençlerdi (fitye); biz de onların hidayetini artırdık.'",
+      "daily_example": "İş hayatında müşteriye kusurlu mal satmamak, siftah eden komşusunu gözetmek ve yapılan bir iyiliği asla başa kakmamak.",
+      "source": "Kuşeyrî, er-Risâle, Fütüvvet babı; TDV İslâm Ansiklopedisi, 'Fütüvvet' md.",
+      "related_ids": [
+        "kavram_21",
+        "kavram_33",
+        "kavram_41"
+      ]
+    },
+    {
+      "id": "kavram_102",
+      "title": "Sohbet (Suhbet)",
+      "category": "Tasavvuf",
+      "arabic": "الصُّحْبَة",
+      "root_meaning": "Arapça 's-h-b' kökünden gelir; arkadaşlık etmek, bir arada bulunmak ve hayır üzere hemhâl olmak anlamındadır.",
+      "body": "İslam terbiye geleneğinde sâlih, ilim ve ahlak sahibi kimselerle Allah rızası için bir araya gelip ilim, hikmet ve güzel ahlak paylaşımında bulunmaktır. Sahâbe neslinin adı da Hz. Peygamber'in (s.a.v.) mübarek sohbetinde bulunmalarından gelir.",
+      "scripture_basis": "Tevbe Suresi 9:119 — 'Ey iman edenler! Allah'a karşı gelmekten sakının ve doğrularla beraber olun.'",
+      "daily_example": "Gıybet ve boş konuşma meclisleri yerine haftada bir güvenilir dostlarla kitap, tefsir veya siyer okuyup tefekkür edilen bir ilim halkası kurmak.",
+      "source": "Kur'an-ı Kerim, Tevbe 9:119; Sahîh-i Buhârî, Büyû', 38; TDV İslâm Ansiklopedisi, 'Sohbet' md.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_08",
+        "kavram_47"
+      ]
+    },
+    {
+      "id": "kavram_103",
+      "title": "Riyâzet",
+      "category": "Tasavvuf",
+      "arabic": "الرِّيَاضَة",
+      "root_meaning": "Arapça 'r-v-d' kökünden gelir; serkeş olanı alıştırmak, nefsi ölçülü disiplinle terbiye etmek demektir.",
+      "body": "Nefsin aşırı yeme, içme, uyuma, konuşma ve dünyevî tüketim arzularını İslam'ın itidal ölçüleri içinde dizginleyip kalbi ibadete ve tefekküre hazırlama eğitimidir. Bedene eziyet etmek değil, iradeyi güçlendirip nefsi hikmete ram kılmaktır.",
+      "scripture_basis": "A'râf Suresi 7:31 — 'Yiyin, için fakat israf etmeyin; çünkü Allah israf edenleri sevmez.'",
+      "daily_example": "Pazartesi-Perşembe sünnet oruçlarıyla, dijital ekran süresini azaltarak ve sofradan tam doymadan kalkarak iradeyi terbiye etmek.",
+      "source": "İmam Gazâlî, İhyâu Ulûmi'd-Dîn, III, 52; TDV İslâm Ansiklopedisi, 'Riyâzet' md.",
+      "related_ids": [
+        "kavram_30",
+        "kavram_25",
+        "kavram_04"
+      ]
+    },
+    {
+      "id": "kavram_104",
+      "title": "Mürüvvet",
+      "category": "Ahlak",
+      "arabic": "المُرُوءَة",
+      "root_meaning": "Arapça 'mer' (olgun insan) kökünden türemiştir; insana yakışan yüce seciye, nezaket ve fazilet demektir.",
+      "body": "Kişinin kendini küçültecek söz ve davranışlardan uzak durması, gücü yettiğinde affetmesi, ikram sahibi olması, emaneti koruması ve insan onuruna yaraşır zarif bir duruş sergilemesidir. İslam ahlak kitaplarında edep ve şahsiyet bütünlüğünün ölçüsü sayılır.",
+      "scripture_basis": "Şûrâ Suresi 42:40 — 'Kim affeder ve ıslah ederse onun mükâfatı Allah'a aittir.'",
+      "daily_example": "Haklı olduğu bir tartışmada dahi karşısındakini küçük düşürecek ağır sözler söylemekten sakınıp nezaketini korumak.",
+      "source": "Mâverdî, Edebü'd-Dünyâ ve'd-Dîn, s. 312; TDV İslâm Ansiklopedisi, 'Mürüvvet' md.",
+      "related_ids": [
+        "kavram_16",
+        "kavram_34",
+        "kavram_39"
+      ]
+    },
+    {
+      "id": "kavram_105",
+      "title": "İnsaf",
+      "category": "Ahlak",
+      "arabic": "الإِنْصَاف",
+      "root_meaning": "Arapça 'nısf' (yarı, denge) kökünden gelir; hakkı iki taraf arasında tam ortadan ve adaletle paylaştırmak anlamındadır.",
+      "body": "Kişinin kendi aleyhine bile olsa gerçeği kabul etmesi, muhalifine dahi hakkaniyetle davranması ve kendisine yapılmasını istemediği bir muameleyi başkasına reva görmemesidir. İnsaf, kalbin adaletle karar verme melekesidir.",
+      "scripture_basis": "Nisâ Suresi 4:135 — 'Kendinizin, anne-babanızın ve akrabalarınızın aleyhine de olsa adaleti titizlikle ayakta tutun.'",
+      "daily_example": "Bir anlaşmazlıkta karşı tarafın haklı olduğu noktaları açık yüreklilikle teslim etmek ve hata yaptığında bahane üretmeden özür dilemek.",
+      "source": "Sahîh-i Buhârî, Îmân, 7; TDV İslâm Ansiklopedisi, 'İnsaf' md.",
+      "related_ids": [
+        "kavram_12",
+        "kavram_09",
+        "kavram_36"
+      ]
+    },
+    {
+      "id": "kavram_106",
+      "title": "Teennî",
+      "category": "Ahlak",
+      "arabic": "التَّأَنِّي",
+      "root_meaning": "Arapça 'e-n-y' kökünden gelir; acele etmeden, ölçüp biçerek, sükûnet ve ihtiyatla hareket etmek demektir.",
+      "body": "Önemli kararlarda, haberleri değerlendirmede ve insan ilişkilerinde fevrî tepkiler yerine düşünerek, araştırarak ve hikmetle adım atma erdemidir. Hz. Peygamber (s.a.v.) teennînin Allah'tan, aceleciliğin ise şeytandan olduğunu bildirmiştir.",
+      "scripture_basis": "Tirmizî, Birr, 66 — 'Teennî (ağırbaşlılık ve tedbir) Allah'tandır; acelecilik ise şeytandandır.'",
+      "daily_example": "Öfkelendiren bir mesaj aldığında anında sert cevap yazmak yerine bekleyip konuyu serinkanlılıkla tahkik etmek.",
+      "source": "Sünen-i Tirmizî, Birr, 66; TDV İslâm Ansiklopedisi, 'Acele / Teennî' md.",
+      "related_ids": [
+        "kavram_05",
+        "kavram_08",
+        "kavram_39"
+      ]
+    },
+    {
+      "id": "kavram_107",
+      "title": "Kudsî Hadîs",
+      "category": "Hadis",
+      "arabic": "الحَدِيثُ القُدْسِيّ",
+      "root_meaning": "'Kudsî' (kutsal, Yüce Allah'a nispet edilen) ve 'hadîs' (söz) kelimelerinden oluşur; manası Allah'a, lafzı Peygamberimize ait rivayettir.",
+      "body": "Hz. Peygamber'in (s.a.v.) 'Yüce Allah şöyle buyurdu...' şeklinde doğrudan Rabbinden naklettiği, ancak Kur'an ayeti olmadığı için namazda kıraat edilmeyen özel hadislerdir. İlahî rahmet, kulluk sevgisi ve tevekkül konularında derin bir manevi ufuk sunar.",
+      "scripture_basis": "Sahîh-i Buhârî, Tevhîd, 15 — 'Ben kulumun bana olan zannı üzereyim; beni andığında onunla beraberim.'",
+      "daily_example": "Kudsî hadislerdeki 'Rahmetim gazabımı geçmiştir' müjdesini hatırlayarak umutsuzluğa kapılmadan tövbe ve iyiliğe sarılmak.",
+      "source": "Sahîh-i Buhârî, Tevhîd, 15, 55; TDV İslâm Ansiklopedisi, 'Kudsî Hadis' md.",
+      "related_ids": [
+        "kavram_86",
+        "kavram_87",
+        "kavram_88"
+      ]
+    },
+    {
+      "id": "kavram_108",
+      "title": "Nâsih ve Mensûh",
+      "category": "Tefsir",
+      "arabic": "النَّاسِخُ وَالمَنْسُوخ",
+      "root_meaning": "'Nesh' kökünden gelir; bir şer'î hükmün sonradan gelen bir vahiy deliliyle tedricî hikmet gereği kaldırılması veya yenilenmesidir.",
+      "body": "Tefsir ve fıkıh usulünde, İslam'ın ilk yıllarında toplumu kademeli olarak eğiten bazı geçici hükümlerin (örneğin kıblenin Kudüs'ten Kâbe'ye çevrilmesi veya içkinin aşamalı yasaklanması) nihai hükümle güncellenmesini inceleyen ilim dalıdır.",
+      "scripture_basis": "Bakara Suresi 2:106 — 'Biz bir ayetin hükmünü yürürlükten kaldırır veya unutturursak, ondan daha hayırlısını yahut benzerini getiririz.'",
+      "daily_example": "Kur'an'daki tedricî eğitim hikmetini örnek alarak kendi hayatında da kötü alışkanlıkları sabırlı ve aşamalı adımlarla kalıcı biçimde terk etmek.",
+      "source": "Kur'an-ı Kerim, Bakara 2:106; Zerkeşî, el-Burhân; TDV İslâm Ansiklopedisi, 'Nesih' md.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_109",
+      "title": "Akabe Biatları",
+      "category": "Siyer",
+      "arabic": "بَيْعَةُ العَقَبَة",
+      "root_meaning": "Mekke yakınlarında Mina'daki 'Akabe' mevkiinde Medineli Müslümanların Hz. Peygamber'e (s.a.v.) verdikleri bağlılık sözleşmesidir.",
+      "body": "621 ve 622 yıllarında hac mevsiminde gizlice gerçekleşen Birinci ve İkinci Akabe Biatları, İslam'ın Medine'de kök salmasının ve Hicret'in önünü açan tarihî dönüm noktasıdır. Medineliler tevhide, güzel ahlaka ve Resûlullah'ı canları pahasına korumaya söz vermişlerdir.",
+      "scripture_basis": "Sahîh-i Buhârî, Îmân, 11 — Birinci Akabe'de şirk koşmama, hırsızlık ve iftiradan uzak durma üzere verilen ahlak sözleşmesi.",
+      "daily_example": "Verilen her sözü bir ahit ve emanet bilerek zorluk anlarında bile doğruluktan ve dostluktan vazgeçmemek.",
+      "source": "İbn Hişâm, es-Sîretü'n-Nebeviyye, II, 73-90; TDV İslâm Ansiklopedisi, 'Akabe Biatları' md.",
+      "related_ids": [
+        "kavram_91",
+        "kavram_92",
+        "kavram_94"
+      ]
+    },
+    {
+      "id": "kavram_110",
+      "title": "Kul Hakkı",
+      "arabic": "حَقُّ الْعِبَادِ",
+      "category": "Ahlak",
+      "summary": "Bir kimsenin maddi veya manevî hakkına tecavüz edildiğinde, hak sahibi affetmedikçe veya helallik alınmadıkça sorumluluğu süren ağır ahlakî yükümlülüktür.",
+      "root_meaning": "İnsanların can, mal, onur, emek ve özgürlük üzerindeki dokunulmaz haklarıdır.",
+      "body": "Bir kimsenin maddi veya manevî hakkına tecavüz edildiğinde, hak sahibi affetmedikçe veya helallik alınmadıkça sorumluluğu süren ağır ahlakî yükümlülüktür.",
+      "scripture_basis": "Sahîh-i Buhârî, Mezâlim 10 · Hak sahibiyle dünyada helalleşmeyi emreder.",
+      "daily_example": "Trafikte sıraya riayet etmek, çalışanın emeğini vaktinde ödemek ve kamu malını korumak kul hakkına saygıdır.",
+      "source": "Sahîh-i Buhârî, Mezâlim 10 · TDV İslâm Ansiklopedisi, 'Kul Hakkı' md.",
+      "related_ids": [
+        "kavram_111",
+        "kavram_112",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "kavram_111",
+      "title": "İstihsân",
+      "category": "Fıkıh",
+      "arabic": "الاِسْتِحْسَان",
+      "root_meaning": "Arapça 'h-s-n' kökünden gelir; bir şeyi daha güzel, maslahata daha uygun ve kolaylaştırıcı bulup tercih etmek demektir.",
+      "body": "Fıkıh usulünde, özellikle Hanefî ve Mâlikî mezheplerinde açık bir kıyasın doğuracağı zorluğu gidermek için daha güçlü bir nas, icmâ, örf veya zaruret deliline dayanarak daha âdil ve insan yararına olan hükme yönelme yöntemidir.",
+      "scripture_basis": "Bakara Suresi 2:185 — 'Allah sizin için kolaylık diler, zorluk dilemez.'",
+      "daily_example": "Meseleleri kuru şekilcilikle kilitlemek yerine hukukun maksadını, kolaylığı ve adaleti gözeten hikmetli çözümler üretmek.",
+      "source": "Serahsî, el-Usûl, II, 200; TDV İslâm Ansiklopedisi, 'İstihsan' md.",
+      "related_ids": [
+        "kavram_71",
+        "kavram_72",
+        "kavram_73"
+      ]
+    },
+    {
+      "id": "kavram_112",
+      "title": "Şecaat",
+      "category": "Ahlak",
+      "arabic": "الشَّجَاعَة",
+      "root_meaning": "Arapça 'ş-c-a' kökünden gelir; hak ve adalet uğrunda korkaklık ile ölçüsüz saldırganlık arasındaki dengeli yürekliliktir.",
+      "body": "İslam ahlak felsefesinin dört ana faziletinden (hikmet, şecaat, iffet, adalet) biri olup, öfke duygusunun akıl ve dinin kontrolünde terbiye edilmesiyle doğar. Gerçek şecaat, yalnız zor anlarda sebat etmek değil, öfke anında nefsine hâkim olabilmektir.",
+      "scripture_basis": "Sahîh-i Buhârî, Edeb, 76 — 'Gerçek yiğit güreşte rakibini yenen değil, öfkelendiği zaman nefsine hâkim olabilendir.'",
+      "daily_example": "Kalabalığın yanlış bir tavra sürüklendiği anda sessiz kalmayıp nezaketle hakkı ve doğrunun tarafını savunabilmek.",
+      "source": "Sahîh-i Buhârî, Edeb, 76; İbn Miskeveyh, Tehzîbü'l-Ahlâk; TDV İslâm Ansiklopedisi, 'Şecaat' md.",
+      "related_ids": [
+        "kavram_12",
+        "kavram_34",
+        "kavram_36"
+      ]
+    },
+    {
+      "id": "kavram_113",
+      "title": "Zayıf Hadîs",
+      "arabic": "الْحَدِيثُ الضَّعِيفُ",
+      "category": "Hadis",
+      "summary": "Sahîh veya hasen hadîs şartlarından birini ya da birkaçını taşımayan rivayettir.",
+      "body": "Hadis usulünde isnadında kopukluk bulunan veya râvîsinin zabt yahut adâletinde kusur tespit edilen hadislere zayıf hadîs denir. İtikadî esaslarda ve helâl-haram hükümlerinde delil olarak kullanılmaz; âlimlerin sıkı şartları altında yalnızca ahlakî teşvik (fezâilü'l-a'mâl) bağlamında zayıflığı belirtilerek zikredilebilir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Zayıf' md.; İbnü's-Salâh, Ulûmü'l-Hadîs, s. 41",
+      "root_meaning": "Sözlükte 'güçsüz, dayanaksız' anlamına gelen 'daîf' (ضَعِيف) kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Zayıf' md.; İbnü's-Salâh, Ulûmü'l-Hadîs, s. 41",
+      "daily_example": "Bir sözü Peygamber Efendimiz'e (s.a.v.) nispet etmeden önce kaynağını ve sıhhat derecesini araştırmak ilim emanetinin gereğidir.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_114",
+      "title": "Merfû Hadîs",
+      "arabic": "الْحَدِيثُ الْمَرْفُوعُ",
+      "category": "Hadis",
+      "summary": "Söz, fiil veya takrir olarak doğrudan Hz. Peygamber'e (s.a.v.) nispet edilen hadistir.",
+      "body": "İsnadı ister muttasıl ister munkatı olsun, kaynağında Hz. Peygamber'e (s.a.v.) ulaştırılan her rivayete merfû denir. Sahâbînin kendi görüşüyle bilinemeyecek gaybî konularda söylediği sözler de 'hükmen merfû' sayılır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Merfû' md.; İbn Hacer, Nuhbetü'l-Fiker",
+      "root_meaning": "Arapça 'yükseltmek, nispet etmek' anlamındaki 'ref'' (رَفْع) kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Merfû' md.; İbn Hacer, Nuhbetü'l-Fiker",
+      "daily_example": "Hadis okurken sözün doğrudan Peygamber Efendimiz'e mi yoksa bir sahâbîye mi ait olduğunu ayırt etmek doğru anlamanın temelidir.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_115",
+      "title": "Mevkûf Hadîs",
+      "arabic": "الْحَدِيثُ الْمَوْقُوفُ",
+      "category": "Hadis",
+      "summary": "Söz, fiil veya onay olarak bir sahâbîye nispet edilip onda duran rivayettir.",
+      "body": "İsnadı Hz. Peygamber'e (s.a.v.) çıkmayıp sahâbîde sona eren haberlere mevkûf denir. Sahâbe neslinin Kur'an ve Sünnet anlayışını yansıttığı için fıkıh ve tefsir kaynaklarında büyük değer taşır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mevkûf' md.; Hatîb el-Bağdâdî, el-Kifâye",
+      "root_meaning": "Arapça 'durmak, durdurmak' anlamındaki 'vakf' (وَقْف) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Mevkûf' md.; Hatîb el-Bağdâdî, el-Kifâye",
+      "daily_example": "Hz. Ömer veya İbn Mes'ûd'un hikmetli bir sözünü paylaşırken hadîs-i şerîf yerine sahâbe sözü (eser) olarak anmak ilmî titizliktir.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_116",
+      "title": "Maktû Hadîs",
+      "arabic": "الْحَدِيثُ الْمَقْطُوعُ",
+      "category": "Hadis",
+      "summary": "Tâbiîn nesline veya onlardan sonraki âlimlere nispet edilen söz ve uygulamalardır.",
+      "body": "Hasan-ı Basrî, Saîd b. Müseyyeb gibi tâbiîn büyüklerinden nakledilen fıkhî görüş ve hikmetli sözlere maktû denir. Hadis ıstılahında 'munkatı' (senedi kopuk) kavramından ayrıdır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Maktû' md.; İbnü's-Salâh, Ulûmü'l-Hadîs, s. 47",
+      "root_meaning": "Arapça 'kesilmiş, sona ermiş' anlamındaki 'kat'' (قَطْع) kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Maktû' md.; İbnü's-Salâh, Ulûmü'l-Hadîs, s. 47",
+      "daily_example": "Klasik kaynaklarda geçen âlim sözlerini doğru tabaka ve isimle aktarmak bilgi güvenilirliğini artırır.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_117",
+      "title": "Mürsel Hadîs",
+      "arabic": "الْحَدِيثُ الْمُرْسَلُ",
+      "category": "Hadis",
+      "summary": "Tâbiînden bir râvînin aradaki sahâbîyi zikretmeden doğrudan Hz. Peygamber'den naklettiği rivayettir.",
+      "body": "Tâbiîn âlimi Hz. Peygamber'i (s.a.v.) görmediği hâlde 'Resûlullah buyurdu ki...' diyerek rivayette bulunduğunda bu hadise mürsel denir. Mezhepler mürsel hadisin delil olma şartlarını belirli ölçütlere bağlamıştır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mürsel' md.; Nevevî, et-Takrîb",
+      "root_meaning": "Arapça 'salıvermek, bağlamadan bırakmak' anlamındaki 'irsâl' (إِرْسَال) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Mürsel' md.; Nevevî, et-Takrîb",
+      "daily_example": "Tarihî ve dinî bir haberi değerlendirirken aracı kaynakların kimliğini bilmek sağlam karar vermeyi sağlar.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_118",
+      "title": "Âhâd Hadîs",
+      "arabic": "خَبَرُ الْوَاحِدِ",
+      "category": "Hadis",
+      "summary": "Mütevâtir derecesine ulaşmayan, her tabakada sınırlı sayıda râvînin naklettiği hadistir.",
+      "body": "Meşhûr, azîz ve garîb olmak üzere üç kısma ayrılan âhâd haberler, sahîh ve hasen şartlarını taşıdığında amelî konularda hüccet kabul edilir. Hadis kitaplarındaki rivayetlerin büyük çoğunluğu bu sınıftadır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Haber-i Vâhid' md.; İbn Hacer, Nüzhetü'n-Nazar",
+      "root_meaning": "Arapça 'bir, tek' anlamındaki 'ehad' (أَحَد) kelimesinin çoğuludur.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Haber-i Vâhid' md.; İbn Hacer, Nüzhetü'n-Nazar",
+      "daily_example": "Güvenilir bir tek şahidin bile titiz inceleme sonrası dinlenip doğrulanması İslâm ilim metodolojisinin dengeli yaklaşımını gösterir.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_119",
+      "title": "Cerh ve Ta'dîl",
+      "arabic": "الْجَرْحُ وَالتَّعْدِيلُ",
+      "category": "Hadis",
+      "summary": "Hadis râvîlerinin güvenilirliğini adâlet ve hafıza (zabt) açısından inceleyen eleştiri ilmidir.",
+      "body": "İslam âlimleri, Hz. Peygamber'e (s.a.v.) ait olmayan sözlerin dine karışmasını önlemek için binlerce râvînin biyografisini, ahlâkını, yolculuklarını ve hafıza gücünü kayıt altına almıştır. 'Cerh' kusuru tespit, 'ta'dîl' ise güvenilirliği onaylamaktır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Cerh ve Ta'dîl' md.; Zehebî, Mîzânü'l-İ'tidâl",
+      "root_meaning": "'Cerh' yaralamak/eleştirmek, 'ta'dîl' ise doğrulamak ve adaletli saymak anlamındadır.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Cerh ve Ta'dîl' md.; Zehebî, Mîzânü'l-İ'tidâl",
+      "daily_example": "Güncel hayatta da duyulan her haberi kaynağına göre tartmak, doğrulanmamış bilgiyi yaymamak bu köklü ilmin günümüzdeki yankısıdır.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_120",
+      "title": "Râvî",
+      "arabic": "الرَّاوِي",
+      "category": "Hadis",
+      "summary": "Hadîs-i şerîfi usulüne uygun şekilde alıp sonraki nesillere aktaran kişidir.",
+      "body": "Bir râvînin rivayetinin makbul sayılması için 'adâlet' (Müslüman, akıllı, bâliğ, takvâlı ve mürüvvetli olmak) ile 'zabt' (işittiğini eksiksiz ezberlemek veya koruyarak yazmak) vasıflarını birlikte taşıması şarttır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Râvî' md.; Sahîh-i Müslim, Mukaddime",
+      "root_meaning": "Arapça 'su taşımak, nakletmek, anlatmak' anlamındaki 'rivâyet' (رِوَايَة) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Râvî' md.; Sahîh-i Müslim, Mukaddime",
+      "daily_example": "Söz taşırken kelimeleri değiştirmeden, anlamı çarpıtmadan ve emanet bilinciyle aktarmak güvenilir insan olmanın ölçüsüdür.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_121",
+      "title": "İsnâd",
+      "arabic": "الْإِسْنَادُ",
+      "category": "Hadis",
+      "summary": "Bir hadisi ilk kaynağına kadar ulaştıran râvîler zincirini zikretme sistemidir.",
+      "body": "Abdullah b. Mübârek'in 'İsnâd dindendir; isnâd olmasaydı dileyen dilediğini söylerdi' sözü bu sistemin önemini özetler. İsnâd, İslâm medeniyetinin insanlık tarihine armağan ettiği en köklü kaynak doğrulama yöntemidir.",
+      "source": "Sahîh-i Müslim, Mukaddime, 5; TDV İslâm Ansiklopedisi, 'İsnâd' md.",
+      "root_meaning": "Arapça 'dayandırmak, bir sözü sahibine bağlamak' anlamındaki 'sened' (سَنَد) kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Müslim, Mukaddime, 5; TDV İslâm Ansiklopedisi, 'İsnâd' md.",
+      "daily_example": "Sosyal medyada veya sohbetlerde bir alıntı paylaşırken aslını ve kaynağını kontrol etmek isnâd bilincini yaşatmaktır.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_122",
+      "title": "Garîb Hadîs",
+      "arabic": "الْحَدِيثُ الْغَرِيبُ",
+      "category": "Hadis",
+      "summary": "Senedinin herhangi bir tabakasında yalnızca tek bir râvînin naklettiği hadistir.",
+      "body": "Metnin başında veya ortasında tek râvîye düşen rivayete garîb denir. 'Ameller niyetlere göredir' hadisi ilk tabakalarda tek kanalla geldiği hâlde bütün hadis âlimlerince sahîh kabul edilen en meşhur örnektir.",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-vahy, 1; TDV İslâm Ansiklopedisi, 'Garîb' md.",
+      "root_meaning": "Arapça 'tek kalan, benzeri az olan' anlamındaki 'garâbet' (غَرَابَة) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Bed'ü'l-vahy, 1; TDV İslâm Ansiklopedisi, 'Garîb' md.",
+      "daily_example": "Bir kavramın terim anlamı gündelik anlamından farklı olabilir; 'garîb' burada tuhaf değil, tek râvîli anlamındadır.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_123",
+      "title": "Tahammül ve Edâ",
+      "arabic": "التَّحَمُّلُ وَالْأَدَاءُ",
+      "category": "Hadis",
+      "summary": "Hadisin hocadan usulüne göre öğrenilmesi (tahammül) ve başkasına aktarılması (edâ) yöntemleridir.",
+      "body": "Semâ (hocadan bizzat dinleme), kırâat (hocaya okuyup onaylatma), icâzet ve münâvele gibi sekiz farklı öğrenim-aktarım yolu, hadislerin metin bütünlüğünü asırlar boyunca titizlikle korumuştur.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tahammül ve Edâ' md.; İbnü's-Salâh, Ulûmü'l-Hadîs",
+      "root_meaning": "'Tahammül' yüklenip almak, 'edâ' ise emaneti yerine ulaştırmak demektir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Tahammül ve Edâ' md.; İbnü's-Salâh, Ulûmü'l-Hadîs",
+      "daily_example": "İlmi yalnızca yüzeysel okumakla yetinmeyip ehil kaynaklardan usulüne uygun öğrenmek ve doğru üslupla aktarmaktır.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_124",
+      "title": "Mevzû (Uydurma) Söz",
+      "arabic": "الْمَوْضُوعُ",
+      "category": "Hadis",
+      "summary": "Hz. Peygamber'e (s.a.v.) ait olmadığı hâlde ona yalan yere isnat edilen uydurma sözdür.",
+      "body": "İslam âlimleri uydurma rivayetleri ayıklamak için müstakil 'mevzûât' kitapları telif etmiş; 'Kim benim adıma bilerek yalan uydurursa ateşteki yerine hazırlansın' hadisi gereği bu tür sözlerin hadis diye nakledilmesini kesinlikle yasaklamıştır.",
+      "source": "Sahîh-i Buhârî, İlim, 38; TDV İslâm Ansiklopedisi, 'Mevzû' md.",
+      "root_meaning": "Arapça 'sonradan konulmuş, uydurulmuş' anlamındaki 'vad'' (وَضْع) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, İlim, 38; TDV İslâm Ansiklopedisi, 'Mevzû' md.",
+      "daily_example": "Kulağa ne kadar hoş gelirse gelsin, kaynağı belirsiz sözleri hadis diye paylaşmaktan kaçınmak büyük bir sorumluluktur.",
+      "related_ids": [
+        "kavram_88",
+        "kavram_89",
+        "kavram_90"
+      ]
+    },
+    {
+      "id": "kavram_125",
+      "title": "Mekkî ve Medenî",
+      "arabic": "الْمَكِّيُّ وَالْمَدَنِيُّ",
+      "category": "Tefsir",
+      "summary": "Kur'an sûre ve âyetlerinin Hicret'ten önce (Mekkî) veya sonra (Medenî) inişine göre tasnifidir.",
+      "body": "Mekkî âyetler ağırlıklı olarak tevhîd, âhiret, peygamber kıssaları ve temel ahlak ilkelerini kısa ve çarpıcı üslupla işler. Medenî âyetler ise ibadetlerin ayrıntıları, hukuk, aile ve toplum düzenini beyan eder.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mekkî ve Medenî' md.; Süyûtî, el-İtkân, I, 23",
+      "root_meaning": "Mekke ve Medine şehirlerine nispet edilmekle birlikte en yaygın ölçü Hicret zamanıdır.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Mekkî ve Medenî' md.; Süyûtî, el-İtkân, I, 23",
+      "daily_example": "Bir sûreyi okurken Mekkî mi Medenî mi olduğuna bakmak, âyetlerin tarihî bağlamını ve ana mesajını kavramayı kolaylaştırır.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_126",
+      "title": "Müfessir",
+      "arabic": "الْمُفَسِّرُ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim âyetlerini usul, dil, sünnet ve nüzûl ortamı ışığında açıklayan tefsir âlimidir.",
+      "body": "Taberî, İbn Kesîr, Fahreddîn er-Râzî, Kurtubî ve Elmalılı Hamdi Yazır gibi müfessirler, âyetlerin manalarını nesilden nesile ilmî disiplinle aktarmıştır. Müfessirin Arap dili, hadis, fıkıh ve akâid ilimlerine hâkim olması şarttır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tefsir' md.; Zerkeşî, el-Burhân",
+      "root_meaning": "Arapça 'örtüyü açmak, açıklamak' anlamındaki 'fesr' (فَسْر) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Tefsir' md.; Zerkeşî, el-Burhân",
+      "daily_example": "Anlamakta zorlandığımız bir âyeti kendi kişisel tahminimizle yorumlamak yerine güvenilir tefsirlere başvurmak gerekir.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_127",
+      "title": "Rivâyet Tefsîri",
+      "arabic": "التَّفْسِيرُ بِالْمَأْثُورِ",
+      "category": "Tefsir",
+      "summary": "Kur'an'ı yine Kur'an âyetleriyle, sahîh hadislerle, sahâbe ve tâbiîn nakilleriyle açıklayan yöntemdir.",
+      "body": "En güvenilir tefsir metodu sayılan rivâyet tefsirinde bir âyette kapalı geçen ifade başka bir âyetle veya Hz. Peygamber'in (s.a.v.) açıklamasıyla aydınlatılır. İmam Taberî'nin 'Câmiu'l-Beyân'ı ve İbn Kesîr'in tefsiri başlıca örnekleridir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tefsir' md.; Süyûtî, el-İtkân",
+      "root_meaning": "'Rivâyet' veya 'me'sûr', önceki güvenilir kaynaklardan nakledilen bilgi demektir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Tefsir' md.; Süyûtî, el-İtkân",
+      "daily_example": "Bir âyeti tek başına cımbızlamak yerine Kur'an'ın bütünlüğü ve Sünnet açıklaması içinde okumak yanılgıları önler.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_128",
+      "title": "Dirâyet Tefsîri",
+      "arabic": "التَّفْسِيرُ بِالرَّأْيِ",
+      "category": "Tefsir",
+      "summary": "Rivâyetlerin yanında Arap dili, belâgat, mantık ve şer'î ilimler ışığında yapılan tefsirdir.",
+      "body": "Kur'an ve Sünnet ilkelerine bağlı kalarak yapılan meşru dirâyet tefsiri, âyetlerin inceliklerini ve çağlara hitap eden hikmetlerini ortaya koyar. Fahreddîn er-Râzî'nin 'Mefâtîhu'l-Gayb'ı ve Beyzâvî tefsiri önde gelen eserlerdendir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tefsir' md.; Zehebî, et-Tefsîr ve'l-Müfessirûn",
+      "root_meaning": "Arapça 'ince kavrayış, derin bilgi ve akıl yürütme' anlamındaki 'dirâyet' (دِرَايَة) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Tefsir' md.; Zehebî, et-Tefsîr ve'l-Müfessirûn",
+      "daily_example": "Rivâyetle sağlam temel kurup hikmet ve tefekkürle âyetleri hayatla buluşturmak dengeli bir okuma alışkanlığı kazandırır.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_129",
+      "title": "Hurûf-ı Mukattaa",
+      "arabic": "الْحُرُوفُ الْمُقَطَّعَةُ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim'de yirmi dokuz sûrenin başında ayrı ayrı okunan 'Elif-Lâm-Mîm, Yâ-Sîn' gibi harflerdir.",
+      "body": "Anlamı kesin olarak Allah'a havale edilen bu müteşâbih harflerin, Kur'an'ın insanların bildiği harflerle indiği hâlde benzerinin getirilemeyeceğini (i'câz) gösterdiği ve dinleyicinin dikkatini vahye topladığı vurgulanmıştır.",
+      "source": "Bakara Suresi, 2:1; TDV İslâm Ansiklopedisi, 'Hurûf-ı Mukattaa' md.",
+      "root_meaning": "'Kesik, birbirinden ayrı okunan harfler' anlamında Arapça bir tamlamadır.",
+      "scripture_basis": "Birincil dayanak: Bakara Suresi, 2:1; TDV İslâm Ansiklopedisi, 'Hurûf-ı Mukattaa' md.",
+      "daily_example": "İnsan aklının her sırrı kuşatamayacağını kabul edip Allah'ın sonsuz ilmine teslim olmak tevazunun işaretidir.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_130",
+      "title": "Secâvend",
+      "arabic": "عَلَامَاتُ الْوَقْفِ",
+      "category": "Tefsir",
+      "summary": "Kur'an okurken anlamın bozulmaması için nerede durulup nerede geçileceğini gösteren işaretlerdir.",
+      "body": "XII. yüzyıl âlimi Muhammed b. Tayfûr es-Secâvendî tarafından sistemleştirildiği için bu adla anılır. Mîm (م) lâzım vakıf, tâ (ط) mutlak vakıf, cîm (ج) câiz vakıf ve lâ (لا) durulmaması gereken yeri gösterir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Secâvendî' ve 'Vakf ve İbtidâ' md.",
+      "root_meaning": "İsmini Horasanlı kıraat ve tefsir âlimi es-Secâvendî'den (ö. 560/1165) alır.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Secâvendî' ve 'Vakf ve İbtidâ' md.",
+      "daily_example": "Tilâvet sırasında vakıf işaretlerine dikkat etmek hem manayı korur hem okuyuşa sakinlik ve güzellik katar.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_131",
+      "title": "Hizib ve Cüz",
+      "arabic": "الْحِزْبُ وَالْجُزْءُ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim'in düzenli okunması ve ezberlenmesi için yapılan bölümlendirme birimleridir.",
+      "body": "Mushaf-ı Şerîf yirmişer sayfalık 30 cüze, her cüz ise beşer sayfalık 4 hizbe (toplam 120 hizib, bazı mushaflarda 60 hizib) ayrılır. Bu düzenleme Ramazan aylarında ve yıl boyunca hatim okumayı kolaylaştırmak amacıyla geliştirilmiştir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Cüz' ve 'Hizib' md.",
+      "root_meaning": "'Cüz' parça/bölüm, 'hizib' ise düzenli okunan pay ve dilim demektir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Cüz' ve 'Hizib' md.",
+      "daily_example": "Günde yarım hizib veya bir hizib bile olsa düzenli Kur'an okumak, sürekliliği olan bereketli bir alışkanlık oluşturur.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_132",
+      "title": "Mukâbele",
+      "arabic": "الْمُقَابَلَةُ",
+      "category": "Tefsir",
+      "summary": "Bir kişinin Kur'an-ı Kerim'i sesli okuyup diğerlerinin mushaftan takip etmesi geleneğidir.",
+      "body": "Cebrâîl'in (a.s.) her Ramazan ayında Hz. Peygamber'le (s.a.v.) buluşup o ana kadar inen Kur'an âyetlerini karşılıklı okumasına (arza) dayanır. Vefat ettiği yıl bu karşılıklı okuyuş iki kez gerçekleşmiştir.",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-vahy, 5; Fezâilü'l-Kur'ân, 7; TDV İslâm Ansiklopedisi, 'Mukâbele' md.",
+      "root_meaning": "Arapça 'karşılıklı okumak, karşılaştırmak' anlamındaki 'k-b-l' kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Bed'ü'l-vahy, 5; Fezâilü'l-Kur'ân, 7; TDV İslâm Ansiklopedisi, 'Mukâbele' md.",
+      "daily_example": "Aile içinde veya camide kısa da olsa karşılıklı Kur'an okuyup mealini paylaşmak bu güzel sünneti canlı tutar.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_133",
+      "title": "Kıssa-i Kur'ân",
+      "arabic": "قَصَصُ الْقُرْآنِ",
+      "category": "Tefsir",
+      "summary": "Kur'an-ı Kerim'in geçmiş peygamberler ve topluluklar üzerinden ibret, hikmet ve tevhîd dersi veren anlatımlarıdır.",
+      "body": "Kur'an kıssaları sıradan tarih hikâyeleri değildir; insan psikolojisini, sabrı, adaleti, şükür ve nankörlüğün sonuçlarını diri bir dille ortaya koyar. Yûsuf sûresinde 'en güzel kıssa' (ahsenü'l-kasas) ifadesiyle anılır.",
+      "source": "Yûsuf Suresi, 12:3, 12:111; TDV İslâm Ansiklopedisi, 'Kıssa' md.",
+      "root_meaning": "Arapça 'iz sürmek, bir olayı adım adım aktarmak' anlamındaki 'kass' (قَصّ) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Yûsuf Suresi, 12:3, 12:111; TDV İslâm Ansiklopedisi, 'Kıssa' md.",
+      "daily_example": "Peygamber kıssalarını okurken 'bu olay bugün benim hayatıma ne söylüyor?' sorusunu sormak gerçek hisseyi almaktır.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_134",
+      "title": "Tenâsüb (Sûreler Arası Uyum)",
+      "arabic": "تَنَاسُبُ الْآيَاتِ وَالسُّوَرِ",
+      "category": "Tefsir",
+      "summary": "Kur'an âyetleri ve sûreleri arasındaki ince anlam bağı, bütünlük ve ahenktir.",
+      "body": "Tefsir ilminde bir sûrenin sonu ile sonraki sûrenin başı arasındaki ilişki ve âyetlerin sıralanış hikmeti 'münâsebâtü'l-Kur'ân' başlığı altında incelenir. Bu bütünlük, farklı zamanlarda inen âyetlerin ilâhî bir nizam taşıdığını gösterir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Münâsebâtü'l-Kur'ân' md.; Zerkeşî, el-Burhân, I, 35",
+      "root_meaning": "Arapça 'uygunluk, akrabalık ve ahenkli bağ' anlamındaki 'nisbet' kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Münâsebâtü'l-Kur'ân' md.; Zerkeşî, el-Burhân, I, 35",
+      "daily_example": "Bir âyeti önündeki ve arkasındaki âyetlerle (siyak-sibak) birlikte okumak, bağlamından kopuk çıkarımları engeller.",
+      "related_ids": [
+        "kavram_81",
+        "kavram_82",
+        "kavram_83"
+      ]
+    },
+    {
+      "id": "kavram_135",
+      "title": "Hüzün Yılı (Âmü'l-Hüzn)",
+      "arabic": "عَامُ الْحُزْنِ",
+      "category": "Siyer",
+      "summary": "Hz. Hatîce (r.anhâ) ve Ebû Tâlib'in aynı yıl içinde vefat ettiği peygamberliğin 10. yılıdır.",
+      "body": "Üç yıl süren ağır muhasara ve tecridin hemen ardından hem gönül yoldaşı Hz. Hatîce'yi hem de koruyucusu amcası Ebû Tâlib'i kaybeden Hz. Peygamber (s.a.v.) için bu dönem büyük bir imtihan oldu; hemen sonrasında İsrâ ve Mi'râc ile teselli edildi.",
+      "source": "İbn Hişâm, es-Sîre, II, 57; TDV İslâm Ansiklopedisi, 'Hüzün Yılı' md.",
+      "root_meaning": "Arapça 'hüzün senesi' anlamına gelen 'âmü'l-hüzn' terkibinden gelir.",
+      "scripture_basis": "Birincil dayanak: İbn Hişâm, es-Sîre, II, 57; TDV İslâm Ansiklopedisi, 'Hüzün Yılı' md.",
+      "daily_example": "Ağır kayıplar ve darlık zamanları umudun bittiği yer değildir; sabrın ardından ilâhî ferahlık kapıları açılır.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_136",
+      "title": "Medine Vesîkası",
+      "arabic": "صَحِيفَةُ الْمَدِينَةِ",
+      "category": "Siyer",
+      "summary": "Hicret sonrasında Medine'deki farklı toplulukların birlikte yaşama esaslarını belirleyen yazılı sözleşmedir.",
+      "body": "Hz. Peygamber'in (s.a.v.) öncülüğünde Muhâcirler, Ensâr ve Medine'deki gayrimüslim kabileler arasında inanç özgürlüğü, ortak savunma, adalet ve suçun şahsîliği ilkelerini kayda geçiren tarihî bir anayasal metindir.",
+      "source": "İbn Hişâm, es-Sîre, II, 147–150; TDV İslâm Ansiklopedisi, 'Medine Vesikası' md.",
+      "root_meaning": "'Vesîka', sağlamlaştırılmış yazılı belge ve antlaşma anlamına gelir.",
+      "scripture_basis": "Birincil dayanak: İbn Hişâm, es-Sîre, II, 147–150; TDV İslâm Ansiklopedisi, 'Medine Vesikası' md.",
+      "daily_example": "Farklılıklara rağmen adalet, hakkaniyet ve verilen söze sadakat temelinde barış içinde yaşamak nebevî bir mirastır.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_137",
+      "title": "Gazve ve Seriyye",
+      "arabic": "الْغَزْوَةُ وَالسَّرِيَّةُ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) bizzat katıldığı seferlere gazve, bir sahâbî komutasında gönderdiği birliklere seriyye denir.",
+      "body": "Asr-ı Saâdet'teki savunma ve güvenlik tedbirleri sivil hakların korunması, ağaçlara ve masumlara zarar verilmemesi, barış teklifinin öncelenmesi gibi katı ahlak kurallarına bağlı olarak icra edilmiştir.",
+      "source": "İbn Sa'd, et-Tabakât, II, 5; TDV İslâm Ansiklopedisi, 'Gazve' ve 'Seriyye' md.",
+      "root_meaning": "Siyer ve megâzî literatürünün iki temel tarihî tasnif kavramıdır.",
+      "scripture_basis": "Birincil dayanak: İbn Sa'd, et-Tabakât, II, 5; TDV İslâm Ansiklopedisi, 'Gazve' ve 'Seriyye' md.",
+      "daily_example": "Zorluk ve mücadele anlarında bile hukuktan, merhametten ve ölçüden sapmamak İslâm ahlakının değişmez ilkesidir.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_138",
+      "title": "Vedâ Hutbesi",
+      "arabic": "خُطْبَةُ الْوَدَاعِ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) Hicret'in 10. yılında Arafat'ta yüz bini aşkın sahâbîye irad ettiği evrensel insan hakları hitabesidir.",
+      "body": "Can ve mal dokunulmazlığı, kadın hakları, ırk üstünlüğünün reddi, faizin ve kan davasının kaldırılması, emanetlerin korunması ve Kur'an ile Sünnet'e bağlılık bu hutbede bütün insanlığa ilan edilmiştir.",
+      "source": "Sahîh-i Müslim, Hac, 147; İbn Hişâm, es-Sîre, IV, 250; TDV İslâm Ansiklopedisi, 'Vedâ Hutbesi' md.",
+      "root_meaning": "Resûlullah'ın (s.a.v.) vefatından yaklaşık üç ay önce yaptığı son haccında okunduğu için bu adla anılır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Müslim, Hac, 147; İbn Hişâm, es-Sîre, IV, 250; TDV İslâm Ansiklopedisi, 'Vedâ Hutbesi' md.",
+      "daily_example": "Üstünlüğün soyda, renkte veya zenginlikte değil yalnızca takvâ ve güzel ahlakta olduğunu hayatın her alanında gözetmektir.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_139",
+      "title": "İsrâ ve Mi'râc",
+      "arabic": "الْإِسْرَاءُ وَالْمِعْرَاجُ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) bir gece Mescid-i Harâm'dan Mescid-i Aksâ'ya yürütülmesi (İsrâ) ve yüce makamlara yükseltilmesi (Mi'râc) mucizesidir.",
+      "body": "Bu mübarek gecede beş vakit namaz farz kılınmış, Bakara sûresinin son iki âyeti (Âmenerrasûlü) indirilmiş ve şirk koşmayan müminlerin bağışlanabileceği müjdelenmiştir.",
+      "source": "İsrâ Suresi, 17:1; Sahîh-i Müslim, Îmân, 279; TDV İslâm Ansiklopedisi, 'Mi'râc' md.",
+      "root_meaning": "'İsrâ' gece yürüyüşü, 'mi'râc' ise yükselme makamı ve merdiven demektir.",
+      "scripture_basis": "Birincil dayanak: İsrâ Suresi, 17:1; Sahîh-i Müslim, Îmân, 279; TDV İslâm Ansiklopedisi, 'Mi'râc' md.",
+      "daily_example": "Günde beş vakit namazı sıradan bir görev değil, kalbin Rabbine yöneldiği bir yükseliş anı bilinciyle kılmaktır.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_140",
+      "title": "Bey'atü'r-Rıdvân",
+      "arabic": "بَيْعَةُ الرِّضْوَانِ",
+      "category": "Siyer",
+      "summary": "Hudeybiye'de Hz. Osman'ın şehit edildiği söylentisi üzerine sahâbenin bir ağaç altında verdiği sadakat sözüdür.",
+      "body": "Fetih sûresinin 18. âyetinde Allah'ın bu biata katılan müminlerden razı olduğu bildirilmiş ve kalplerine sekînet indirildiği müjdelenmiştir. Bu kararlı duruş, Hudeybiye Barış Antlaşması'na giden yolu açmıştır.",
+      "source": "Fetih Suresi, 48:18; Sahîh-i Buhârî, Megâzî, 35; TDV İslâm Ansiklopedisi, 'Bey'atürrıdvân' md.",
+      "root_meaning": "'Rıdvân', Allah'ın hoşnutluğu ve rızası anlamına gelir.",
+      "scripture_basis": "Birincil dayanak: Fetih Suresi, 48:18; Sahîh-i Buhârî, Megâzî, 35; TDV İslâm Ansiklopedisi, 'Bey'atürrıdvân' md.",
+      "daily_example": "Zor zamanlarda dostları ve haklı değerleri yarı yolda bırakmamak, verilen sözün arkasında vakarla durmaktır.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_141",
+      "title": "Dârü'l-Erkam",
+      "arabic": "دَارُ الْأَرْقَمِ",
+      "category": "Siyer",
+      "summary": "Mekke'de İslâm'ın ilk yıllarında eğitim, ibadet ve buluşma merkezi olan genç sahâbî Erkam b. Ebü'l-Erkam'ın evidir.",
+      "body": "Safâ tepesi yakınlarındaki bu ev, İslâm tarihinin ilk ilim ve terbiye ocağı kabul edilir. İlk müminler burada yeni inen âyetleri öğrenmiş, kardeşlik bağlarını pekiştirmiş ve zorlu yıllara hazırlanmıştır.",
+      "source": "İbn Sa'd, et-Tabakât, III, 242; TDV İslâm Ansiklopedisi, 'Dârülerkam' md.",
+      "root_meaning": "'Erkam'ın evi' anlamında olup 'Dârü'l-İslâm' diye de anılmıştır.",
+      "scripture_basis": "Birincil dayanak: İbn Sa'd, et-Tabakât, III, 242; TDV İslâm Ansiklopedisi, 'Dârülerkam' md.",
+      "daily_example": "Gönül dostlarıyla bir araya gelip evleri ilim, güzel sohbet ve huzur yuvasına dönüştürmektir.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_142",
+      "title": "Bi'set",
+      "arabic": "الْبِعْثَةُ",
+      "category": "Siyer",
+      "summary": "Hz. Muhammed'e (s.a.v.) 610 yılında Hira Mağarası'nda ilk vahyin inmesiyle peygamberlik görevinin başlamasıdır.",
+      "body": "Alak sûresinin ilk beş âyetindeki 'Oku!' emriyle başlayan bi'set, insanlığı cehaletten ilme, zulümden adalete ve tevhîde çağıran tarihî dönüm noktasıdır.",
+      "source": "Alak Suresi, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-vahy, 3; TDV İslâm Ansiklopedisi, 'Bi'set' md.",
+      "root_meaning": "Arapça 'göndermek, diriltip harekete geçirmek' anlamındaki 'ba's' kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Alak Suresi, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-vahy, 3; TDV İslâm Ansiklopedisi, 'Bi'set' md.",
+      "daily_example": "Öğrenmeyi ömür boyu süren bir ibadet bilinciyle sürdürmek ilk vahyin çağrısına cevap vermektir.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_143",
+      "title": "Asr-ı Saâdet",
+      "arabic": "عَصْرُ السَّعَادَةِ",
+      "category": "Siyer",
+      "summary": "Hz. Peygamber'in (s.a.v.) hayatta olduğu, vahyin indiği ve sahâbe neslinin yetiştiği kutlu dönemdir.",
+      "body": "Özellikle risâlet yıllarını (610–632) ve geniş anlamda Hulefâ-yi Râşidîn devrini kapsar. İman, merhamet, adalet ve kardeşliğin bizzat yaşanarak örnek gösterildiği en bereketli çağdır.",
+      "source": "Sahîh-i Buhârî, Şehâdât, 9; TDV İslâm Ansiklopedisi, 'Asr-ı Saâdet' md.",
+      "root_meaning": "'Mutluluk ve esenlik çağı' anlamında bir terkiptir.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Şehâdât, 9; TDV İslâm Ansiklopedisi, 'Asr-ı Saâdet' md.",
+      "daily_example": "Bu dönemi yalnızca nostaljik bir hatıra değil, bugün ahlâk ve adaletle örnek alınacak canlı bir rehber olarak okumaktır.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_144",
+      "title": "Mescid-i Nebevî",
+      "arabic": "الْمَسْجِدُ النَّبَوِيُّ",
+      "category": "Siyer",
+      "summary": "Hicret'ten sonra Hz. Peygamber'in (s.a.v.) bizzat çalışarak Medine'de inşa ettirdiği, İslâm'ın ikinci en faziletli mescididir.",
+      "body": "Sadece namaz kılınan bir mekân değil; Suffe mektebiyle eğitim yuvası, ihtiyaç sahiplerine barınak, istişare ve toplumsal dayanışma merkezi olarak bütün İslâm şehirlerine model olmuştur.",
+      "source": "Sahîh-i Buhârî, Fazlü's-salât, 1; TDV İslâm Ansiklopedisi, 'Mescid-i Nebevî' md.",
+      "root_meaning": "'Peygamber Mescidi' anlamındadır; Ravza-i Mutahhara da burada yer alır.",
+      "scripture_basis": "Birincil dayanak: Sahîh-i Buhârî, Fazlü's-salât, 1; TDV İslâm Ansiklopedisi, 'Mescid-i Nebevî' md.",
+      "daily_example": "Camileri yalnızca vakitlik mekânlar değil, mahallenin selamlaştığı, öğrendiği ve yardımlaştığı huzur merkezleri bilmektir.",
+      "related_ids": [
+        "kavram_93",
+        "kavram_94",
+        "kavram_95"
+      ]
+    },
+    {
+      "id": "kavram_145",
+      "title": "Farz-ı Ayn ve Farz-ı Kifâye",
+      "arabic": "فَرْضُ الْعَيْنِ وَفَرْضُ الْكِفَايَةِ",
+      "category": "Fıkıh",
+      "summary": "Her mükellefin bizzat yapmakla sorumlu olduğu farza farz-ı ayn; bir kısmının yapmasıyla diğerlerinden düşene farz-ı kifâye denir.",
+      "body": "Beş vakit namaz, Ramazan orucu ve gücü yetene zekât farz-ı ayndır. Cenaze namazı, selamı almak ve toplumun muhtaç olduğu ilim/mesleklerde uzmanlaşmak ise farz-ı kifâyedir.",
+      "source": "Diyanet İşleri Başkanlığı, İslâm İlmihali, I; TDV İslâm Ansiklopedisi, 'Farz' md.",
+      "root_meaning": "'Ayn' şahsın kendisi, 'kifâye' ise toplumsal yeterlilik anlamına gelir.",
+      "scripture_basis": "Birincil dayanak: Diyanet İşleri Başkanlığı, İslâm İlmihali, I; TDV İslâm Ansiklopedisi, 'Farz' md.",
+      "daily_example": "Bireysel ibadetlerimizi aksatmadığımız gibi toplumun ihtiyaç duyduğu faydalı işlerde de sorumluluk üstlenmektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_146",
+      "title": "Sünnet-i Müekkede",
+      "arabic": "السُّنَّةُ الْمُؤَكَّدَةُ",
+      "category": "Fıkıh",
+      "summary": "Hz. Peygamber'in (s.a.v.) sürekli yerine getirdiği ve nadir olarak terk ettiği kuvvetli sünnetlerdir.",
+      "body": "Sabah, öğle, akşam ve yatsı namazlarının düzenli sünnetleri, cemaatle namaz, ezan ve ikâmet sünnet-i müekkedeye örnektir. Yapılması büyük sevap vesilesi olup özürsüz sürekli terki uygun görülmez.",
+      "source": "Diyanet İşleri Başkanlığı, İslâm İlmihali, I; TDV İslâm Ansiklopedisi, 'Sünnet' md.",
+      "root_meaning": "'Müekked', pekiştirilmiş ve kuvvetlendirilmiş anlamındadır.",
+      "scripture_basis": "Birincil dayanak: Diyanet İşleri Başkanlığı, İslâm İlmihali, I; TDV İslâm Ansiklopedisi, 'Sünnet' md.",
+      "daily_example": "Sadece asgarî zorunluluklarla yetinmeyip Peygamber Efendimiz'in (s.a.v.) güzel alışkanlıklarıyla ibadeti zenginleştirmektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_147",
+      "title": "Teyemmüm",
+      "arabic": "التَّيَمُّمُ",
+      "category": "Fıkıh",
+      "summary": "Su bulunmadığında veya sağlık sebebiyle kullanılamadığında temiz toprak cinsinden bir yüzeyle yapılan manevî temizliktir.",
+      "body": "Niyet edip elleri temiz toprağa sürerek yüzü ve kolları meshetmekten ibarettir. Teyemmüm, İslâm'ın ibadetlerde kolaylık (teysîr) ve güç yetirebilirlik ilkesinin açık bir göstergesidir.",
+      "source": "Mâide Suresi, 5:6; Nisâ Suresi, 4:43; TDV İslâm Ansiklopedisi, 'Teyemmüm' md.",
+      "root_meaning": "Arapça 'yönelmek, kastetmek' anlamındaki 'yemm' kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Mâide Suresi, 5:6; Nisâ Suresi, 4:43; TDV İslâm Ansiklopedisi, 'Teyemmüm' md.",
+      "daily_example": "Yolculuk veya hastalık gibi olağanüstü durumlarda ibadeti bırakmak yerine dinin tanıdığı kolaylıktan yararlanmaktır.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_148",
+      "title": "Fıtır Sadakası (Fitre)",
+      "arabic": "صَدَقَةُ الْفِطْرِ",
+      "category": "Fıkıh",
+      "summary": "Ramazan bayramına ulaşan ve temel ihtiyaçları dışında nisap miktarı mala sahip müminlerin verdiği malî ibadettir.",
+      "body": "Oruçluyu küçük kusurlardan arındırır ve yoksulların da bayram sevincine ortak olmasını sağlar. Bayram namazından önce verilmesi faziletlidir; Ramazan ayı içinde de ödenebilir.",
+      "source": "Ebû Dâvûd, Zekât, 18; Sahîh-i Buhârî, Zekât, 70; TDV İslâm Ansiklopedisi, 'Fıtır Sadakası' md.",
+      "root_meaning": "'Fıtır', orucu açmak ve yaratılış (fıtrat) şükrü anlamlarını taşır.",
+      "scripture_basis": "Birincil dayanak: Ebû Dâvûd, Zekât, 18; Sahîh-i Buhârî, Zekât, 70; TDV İslâm Ansiklopedisi, 'Fıtır Sadakası' md.",
+      "daily_example": "Bayram hazırlığına başlarken önce bir ihtiyaç sahibinin sofrasını şenlendirmeyi planlamaktır.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_149",
+      "title": "Karz-ı Hasen",
+      "arabic": "الْقَرْضُ الْحَسَنُ",
+      "category": "Fıkıh",
+      "summary": "Hiçbir faiz, çıkar veya fazlalık beklemeden yalnızca Allah rızası için verilen güzel ödünçtür.",
+      "body": "İhtiyaç sahibi kimseyi minnet altında bırakmadan, ödeme gücü oluncaya kadar kolaylık tanıyarak desteklemeyi esas alır. Kur'an-ı Kerim, Allah yolunda karşılıksız harcamayı da bu yüce isimle över.",
+      "source": "Bakara Suresi, 2:245; Hadîd Suresi, 57:11; TDV İslâm Ansiklopedisi, 'Karz' md.",
+      "root_meaning": "'Karz' ödünç, 'hasen' ise güzel ve gönül incitmeyen anlamındadır.",
+      "scripture_basis": "Birincil dayanak: Bakara Suresi, 2:245; Hadîd Suresi, 57:11; TDV İslâm Ansiklopedisi, 'Karz' md.",
+      "daily_example": "Darda kalan bir yakınımıza borç verirken onu mahcup etmemek, borç aldığımızda da söz verdiğimiz vakitte ödemektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_150",
+      "title": "Maslahat (İstıslâh)",
+      "arabic": "الْمَصْلَحَةُ الْمُرْسَلَةُ",
+      "category": "Fıkıh",
+      "summary": "Kur'an ve Sünnet'in genel amaçlarına uygun olarak toplumun yararını gözetme ve zararı önleme ilkesidir.",
+      "body": "İslam hukukunun beş temel gayesi (makâsıdü'ş-şerîa) olan can, din, akıl, nesil ve malın korunması maslahat ilkesiyle sağlanır. Mushafın kitap hâline getirilmesi bu uygulamanın ilk tarihî örneklerindendir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Maslahat' md.; Şâtıbî, el-Muvâfakât",
+      "root_meaning": "Arapça 'iyilik, fayda ve düzen' anlamındaki 'salâh' kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Maslahat' md.; Şâtıbî, el-Muvâfakât",
+      "daily_example": "Alınan kararlarda yalnızca kendi kısa vadeli menfaatimizi değil, toplumun ortak iyiliğini ve uzun vadeli faydasını gözetmektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_151",
+      "title": "Ruhsat ve Azîmet",
+      "arabic": "الرُّخْصَةُ وَالْعَزِيمَةُ",
+      "category": "Fıkıh",
+      "summary": "Olağan şartlardaki aslî hükme azîmet; yolculuk, hastalık ve zaruret hâlinde tanınan kolaylığa ruhsat denir.",
+      "body": "Yolcunun dört rekâtlı farz namazları iki kılması veya hastanın orucunu sonraya ertelemesi ruhsattır. Hz. Peygamber (s.a.v.), 'Allah azîmetlerinin yapılmasını sevdiği gibi ruhsatlarından faydalanılmasını da sever' buyurmuştur.",
+      "source": "Ahmed b. Hanbel, Müsned, II, 108; TDV İslâm Ansiklopedisi, 'Ruhsat' md.",
+      "root_meaning": "'Azîmet' kesin kararlılık, 'ruhsat' ise genişlik ve kolaylık demektir.",
+      "scripture_basis": "Birincil dayanak: Ahmed b. Hanbel, Müsned, II, 108; TDV İslâm Ansiklopedisi, 'Ruhsat' md.",
+      "daily_example": "Sağlığı tehlikeye atacak aşırı zorlamalar yerine Allah'ın verdiği meşru kolaylığı şükürle kabul etmektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_152",
+      "title": "Helâl ve Tayyib",
+      "arabic": "حَلَالًا طَيِّبًا",
+      "category": "Fıkıh",
+      "summary": "Kazanç ve tüketimde hem dinen meşru (helâl) hem de temiz, sağlıklı ve faydalı (tayyib) olma ölçüsüdür.",
+      "body": "Kur'an-ı Kerim birçok âyette 'helâl' kelimesini 'tayyib' (temiz, hoş, zararsız) sıfatıyla birlikte zikreder. Bu yaklaşım sadece haramdan kaçınmayı değil, kul hakkı barındırmayan, sağlıklı ve israfsız bir hayatı da kapsar.",
+      "source": "Bakara Suresi, 2:168; Mâide Suresi, 5:88; TDV İslâm Ansiklopedisi, 'Helâl' md.",
+      "root_meaning": "'Helâl' serbest/meşru, 'tayyib' ise temiz, saf ve faydalı demektir.",
+      "scripture_basis": "Birincil dayanak: Bakara Suresi, 2:168; Mâide Suresi, 5:88; TDV İslâm Ansiklopedisi, 'Helâl' md.",
+      "daily_example": "Alışverişte ve kazançta hem emeğin hakkını gözetmek hem de bedene ve çevreye zarar vermeyen ürünleri seçmektir.",
+      "related_ids": [
+        "kavram_13",
+        "kavram_14",
+        "kavram_21"
+      ]
+    },
+    {
+      "id": "kavram_153",
+      "title": "Mîsâk (Kâlû Belâ)",
+      "arabic": "الْمِيثَاقُ",
+      "category": "Akaid",
+      "summary": "İnsanın fıtratına yerleştirilen, Allah'ın Rabliğini tanıma sözü ve manevî ahiddir.",
+      "body": "A'râf sûresinin 172. âyetinde 'Ben sizin Rabbiniz değil miyim?' hitabına 'Evet, şahit olduk!' (Kâlû belâ) cevabıyla ifade edilir. İnsanın doğuştan Yaratıcı'yı tanımaya ve iyiliğe meyilli fıtratını hatırlatır.",
+      "source": "A'râf Suresi, 7:172; TDV İslâm Ansiklopedisi, 'Mîsâk' md.",
+      "root_meaning": "Arapça 'sağlam söz, pekiştirilmiş antlaşma' anlamındaki 'v-s-k' kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: A'râf Suresi, 7:172; TDV İslâm Ansiklopedisi, 'Mîsâk' md.",
+      "daily_example": "Hayatın yoğunluğu içinde yaratılış gayemizi ve Rabbimize verdiğimiz sadakat sözünü sık sık hatırlamaktır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_154",
+      "title": "Levh-i Mahfûz",
+      "arabic": "اللَّوْحُ الْمَحْفُوظُ",
+      "category": "Akaid",
+      "summary": "Allah'ın ezeli ilmiyle kâinatta olmuş ve olacak her şeyin ve Kur'an'ın aslının korunduğu yüce kayıt makamıdır.",
+      "body": "Burûc sûresinde Kur'an-ı Kerim'in 'Levh-i Mahfûz'da' korunduğu bildirilir. Mahiyetini yalnızca Allah'ın bildiği bu gaybî kavram, ilâhî ilmin kuşatıcılığını ve vahiylerin her türlü tahriften korunduğunu ifade eder.",
+      "source": "Burûc Suresi, 85:21–22; TDV İslâm Ansiklopedisi, 'Levh-i Mahfûz' md.",
+      "root_meaning": "'Korunmuş levha / kayıt' anlamına gelen Arapça bir sıfat tamlamasıdır.",
+      "scripture_basis": "Birincil dayanak: Burûc Suresi, 85:21–22; TDV İslâm Ansiklopedisi, 'Levh-i Mahfûz' md.",
+      "daily_example": "Hiçbir iyiliğin, hiçbir sabrın ve hiçbir gözyaşının Allah'ın katında zayi olmadığını bilip teselli bulmaktır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_155",
+      "title": "Sırat",
+      "arabic": "الصِّرَاطُ",
+      "category": "Akaid",
+      "summary": "Geniş anlamıyla dosdoğru din yolu (Sırât-ı Müstakîm); âhirette ise herkesin üzerinden geçeceği manevî köprüdür.",
+      "body": "Fâtiha sûresinde her gün en az kırk kez 'Bizi dosdoğru yola (sırât-ı müstakîme) ilet' diye dua edilir. Âlimler, dünyada istikamet üzere yürüyenlerin âhirette de kolaylıkla geçeceğini vurgulamıştır.",
+      "source": "Fâtiha Suresi, 1:6; Meryem Suresi, 19:71; Sahîh-i Müslim, Îmân, 329; TDV İslâm Ansiklopedisi, 'Sırat' md.",
+      "root_meaning": "Arapça 'açık, geniş ve dosdoğru yol' demektir.",
+      "scripture_basis": "Birincil dayanak: Fâtiha Suresi, 1:6; Meryem Suresi, 19:71; Sahîh-i Müslim, Îmân, 329; TDV İslâm Ansiklopedisi, 'Sırat' md.",
+      "daily_example": "Âhiretteki selamet, bugün dürüstlükten, adaletten ve merhametten ayrılmadan yürüdüğümüz yolla doğrudan bağlantılıdır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_156",
+      "title": "Ba's (Yeniden Diriliş)",
+      "arabic": "الْبَعْثُ",
+      "category": "Akaid",
+      "summary": "Kıyametin ardından bütün insanların hesap vermek üzere yeniden diriltilmesi inancıdır.",
+      "body": "Âhirete imanın temel unsurlarından olan ba's, kuruyan toprağın yağmurla tekrar yeşermesine benzetilerek Kur'an'da pek çok yerde delillendirilir. Bu inanç, dünya hayatına anlam, adalet beklentisi ve sorumluluk bilinci katar.",
+      "source": "Hac Suresi, 22:5–7; Yâsîn Suresi, 36:78–79; TDV İslâm Ansiklopedisi, 'Ba's' md.",
+      "root_meaning": "Arapça 'uyandırmak, diriltip kaldırmak' anlamındaki 'ba's' kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Hac Suresi, 22:5–7; Yâsîn Suresi, 36:78–79; TDV İslâm Ansiklopedisi, 'Ba's' md.",
+      "daily_example": "Baharda canlanan her yaprakta yeniden dirilişi tefekkür etmek ve fânî işlerde kul hakkına girmemektir.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_157",
+      "title": "Haşir ve Mahşer",
+      "arabic": "الْحَشْرُ وَالْمَحْشَرُ",
+      "category": "Akaid",
+      "summary": "Yeniden diriltilen bütün insanların hesap için toplanmasına haşir, toplandıkları yere ise mahşer denir.",
+      "body": "Dünyada gizli kalan pek çok hakkın teslim edileceği bu büyük buluşma, mazlum için umut, zalim için uyarıdır. İnsan oraya servetiyle değil imanı, temiz kalbi (kalb-i selîm) ve salih amelleriyle gelir.",
+      "source": "Kehf Suresi, 18:47; Şuarâ Suresi, 26:88–89; TDV İslâm Ansiklopedisi, 'Haşir' md.",
+      "root_meaning": "'Haşir' bir araya toplamak, 'mahşer' ise toplanma yeri demektir.",
+      "scripture_basis": "Birincil dayanak: Kehf Suresi, 18:47; Şuarâ Suresi, 26:88–89; TDV İslâm Ansiklopedisi, 'Haşir' md.",
+      "daily_example": "İnsanların görmediği yerde de dürüst kalmak, hesap gününde yüzümüzü ağartacak işler bırakmaktır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_158",
+      "title": "Kelâm İlmi",
+      "arabic": "عِلْمُ الْكَلَامِ",
+      "category": "Akaid",
+      "summary": "İslâm'ın inanç esaslarını Kur'an, Sünnet ve aklî delillerle temellendirip açıklayan ilim dalıdır.",
+      "body": "İmam Mâtürîdî ve İmam Eş'arî gibi büyük öncülerin katkılarıyla gelişen kelâm ilmi, imanı taklitten tahkike (bilinçli kavrayışa) yükseltmeyi ve inançla ilgili soruları ilmî delillerle cevaplamayı amaçlar.",
+      "source": "TDV İslâm Ansiklopedisi, 'Kelâm' md.; İbn Haldûn, Mukaddime",
+      "root_meaning": "Söz, akıl yürütme ve ilmî muhakeme anlamındaki 'kelâm' kelimesinden gelir.",
+      "scripture_basis": "Birincil dayanak: TDV İslâm Ansiklopedisi, 'Kelâm' md.; İbn Haldûn, Mukaddime",
+      "daily_example": "İnançla ilgili zihne takılan soruları bastırmak yerine güvenilir kaynaklarla araştırıp sağlam bir bilinç kazanmaktır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_159",
+      "title": "Mü'min",
+      "arabic": "الْمُؤْمِنُ",
+      "category": "Akaid",
+      "summary": "Allah'a, meleklerine, kitaplarına, peygamberlerine, âhiret gününe ve kadere gönülden inanıp güven veren kimsedir.",
+      "body": "Hz. Peygamber (s.a.v.) mü'mini 'insanların canları ve malları konusunda kendisinden emin olduğu kimse' şeklinde tarif etmiştir. İman sadece kalpte saklı bir fikir değil, çevreye güven yayan bir karakterdir.",
+      "source": "Mü'minûn Suresi, 23:1–11; Sünen-i Tirmizî, Îmân, 12; TDV İslâm Ansiklopedisi, 'İman' md.",
+      "root_meaning": "Arapça 'güvenmek, emniyette olmak ve güven vermek' anlamındaki 'emn' (أَمْن) kökünden türemiştir.",
+      "scripture_basis": "Birincil dayanak: Mü'minûn Suresi, 23:1–11; Sünen-i Tirmizî, Îmân, 12; TDV İslâm Ansiklopedisi, 'İman' md.",
+      "daily_example": "Ailemizin, komşumuzun ve iş arkadaşlarımızın sözümüze ve emanetimize tereddütsüz güvenebilmesi gerçek mü'minlik göstergesidir.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    },
+    {
+      "id": "kavram_160",
+      "title": "İslâm",
+      "arabic": "الْإِسْلَامُ",
+      "category": "Akaid",
+      "summary": "Tek olan Allah'a gönül rızasıyla teslim olmak, barış ve esenlik yolunda yaşamaktır.",
+      "body": "Hz. Âdem'den (a.s.) Hz. Muhammed'e (s.a.v.) kadar bütün peygamberlerin getirdiği ortak tevhîd dininin adıdır. 'Müslüman, elinden ve dilinden insanların selamette olduğu kimsedir' hadisi bu teslimiyetin sosyal yüzünü özetler.",
+      "source": "Âl-i İmrân Suresi, 3:19; Sahîh-i Buhârî, Îmân, 4; TDV İslâm Ansiklopedisi, 'İslâm' md.",
+      "root_meaning": "Arapça 'barış, esenlik, kurtuluş ve teslimiyet' anlamındaki 'silm/selâm' (سِلْم) kökünden gelir.",
+      "scripture_basis": "Birincil dayanak: Âl-i İmrân Suresi, 3:19; Sahîh-i Buhârî, Îmân, 4; TDV İslâm Ansiklopedisi, 'İslâm' md.",
+      "daily_example": "Sadece ibadet anında değil, trafikte, ticarette ve dijital dünyada da dilimizle ve tavrımızla esenlik yaymaktır.",
+      "related_ids": [
+        "kavram_01",
+        "kavram_03",
+        "kavram_28"
+      ]
+    }
+  ]
+}

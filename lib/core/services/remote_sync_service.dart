@@ -117,8 +117,11 @@ class RemoteSyncService {
     }
 
     try {
-      final String rawAsset =
-          await _bundle.loadString(module.assetPath, cache: false);
+      final ByteData bytes = await _bundle.load(module.assetPath);
+      final String rawAsset = utf8.decode(
+        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+        allowMalformed: true,
+      );
       final Object? decoded = jsonDecode(rawAsset);
       if (decoded is Map<String, dynamic>) {
         return decoded;

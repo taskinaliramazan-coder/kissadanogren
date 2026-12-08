@@ -17,7 +17,6 @@ import 'package:kissadan_ogren/core/services/remote_sync_service.dart';
 import 'package:kissadan_ogren/core/theme/app_theme.dart';
 import 'package:kissadan_ogren/core/theme/vakit_atmosphere.dart';
 import 'package:kissadan_ogren/core/time/clock_provider.dart';
-import 'package:kissadan_ogren/features/home_vakit/goodness_garden_provider.dart';
 import 'package:kissadan_ogren/features/onboarding/onboarding_controller.dart';
 import 'package:kissadan_ogren/features/prayer_times/prayer_times_models.dart';
 import 'package:kissadan_ogren/main.dart';
@@ -208,39 +207,42 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(find.byKey(const ValueKey<String>('vakit_hero_card')),
             findsOneWidget);
-        expect(find.byKey(const ValueKey<String>('vakit_friday_mode_strip')),
+        expect(find.byKey(const ValueKey<String>('vakit_quick_access_row')),
             findsOneWidget);
-        expect(find.byKey(const ValueKey<String>('vakit_night_routine_button')),
+        expect(find.byKey(const ValueKey<String>('vakit_spiritual_pageview')),
             findsOneWidget);
         expect(find.textContaining('Ali'), findsWidgets);
 
-        // Vakit ekranı: Ruh hâli chip'leri, Günün Kıssası ve İyilik Bahçesi özet kartı
-        expect(find.byKey(const ValueKey<String>('vakit_mood_section')),
-            findsOneWidget);
-        expect(find.byKey(const ValueKey<String>('vakit_daily_kissa_card')),
-            findsOneWidget);
+        // 2'li Bento satırı: Cuma Mesajları + Ali'nin İyilik Bahçesi
+        final Finder fridayBento =
+            find.byKey(const ValueKey<String>('vakit_friday_messages_card'));
+        await tester.ensureVisible(fridayBento);
+        await tester.pumpAndSettle();
+        expect(fridayBento, findsOneWidget);
+
         final Finder goodnessCard =
             find.byKey(const ValueKey<String>('vakit_goodness_card'));
         await tester.ensureVisible(goodnessCard);
         await tester.pumpAndSettle();
-        expect(find.byType(GoodnessFlowerWidget), findsOneWidget);
-        final Finder confirmBtn =
-            find.byKey(const ValueKey<String>('charity_confirm_button'));
-        await tester.ensureVisible(confirmBtn);
-        await tester.pumpAndSettle();
-        await tester.tap(confirmBtn);
-        await tester.pumpAndSettle();
+        expect(find.text("Ali'nin İyilik Bahçesi"), findsOneWidget);
         expect(tester.takeException(), isNull);
 
-        // Keşfet -> Tefekkür & Hâl sekmesine geç ve PNG Paylaşım Stüdyosunu aç
+        // Keşfet -> Tefekkür & Hâl Bento kartını aç ve PNG Paylaşım Stüdyosunu doğrula
         await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
         await tester.pumpAndSettle();
-        await tester
-            .tap(find.byKey(const ValueKey<String>('explore_tab_reflection')));
+        final Finder reflectionTile =
+            find.byKey(const ValueKey<String>('explore_bento_reflection'));
+        await tester.ensureVisible(reflectionTile);
+        await tester.pumpAndSettle();
+        await tester.tap(reflectionTile);
         await tester.pumpAndSettle();
         final Finder pngStudioBtn =
             find.byKey(const ValueKey<String>('deck_open_png_studio'));
-        await tester.ensureVisible(pngStudioBtn);
+        await tester.scrollUntilVisible(
+          pngStudioBtn,
+          240,
+          scrollable: find.byType(Scrollable).last,
+        );
         await tester.pumpAndSettle();
         await tester.tap(pngStudioBtn);
         await tester.pumpAndSettle();

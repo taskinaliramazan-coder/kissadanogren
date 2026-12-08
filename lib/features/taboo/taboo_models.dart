@@ -2,7 +2,8 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Tek bir İslami Tabu kartı (1 Ana Kelime + 5 Yasaklı Kelime).
+/// Tek bir Kelâm & Kavram (eski Kıssa Tabu) kartı:
+/// 1 Ana Kavram + 5 Yasaklı Kelime + doğrulanmış birincil kaynak (`source`).
 @immutable
 class TabooCard {
   const TabooCard({
@@ -10,12 +11,14 @@ class TabooCard {
     required this.category,
     required this.word,
     required this.forbidden,
+    this.source = '',
   });
 
   final String id;
   final String category;
   final String word;
   final List<String> forbidden;
+  final String source;
 
   factory TabooCard.fromJson(Map<String, dynamic> json) {
     final List<String> rawForbidden =
@@ -28,13 +31,17 @@ class TabooCard {
       category: (json['category'] ?? '').toString().trim(),
       word: (json['word'] ?? '').toString().trim(),
       forbidden: rawForbidden,
+      source: (json['source'] ?? '').toString().trim(),
     );
   }
 }
 
-/// Çevrimdışı `assets/data/islamic_taboo_cards.json` kart destesi yükleyici.
+/// Çevrimdışı `assets/data/islamic_taboo_cards.json` ve `kelam_kavram_cards.json`
+/// kart destesi yükleyici.
 abstract final class TabooDeckLoader {
   static const String defaultAssetPath = 'assets/data/islamic_taboo_cards.json';
+  static const String sourcedAssetPath =
+      'assets/data/games/kelam_kavram_cards.json';
 
   static List<TabooCard> parseJson(String raw) {
     final Object? decoded = jsonDecode(raw);
@@ -53,6 +60,13 @@ abstract final class TabooDeckLoader {
   static Future<List<TabooCard>> loadFromAssetBundle(
     AssetBundle bundle,
   ) async {
+    try {
+      final String sourcedRaw = await bundle.loadString(sourcedAssetPath);
+      final List<TabooCard> parsed = parseJson(sourcedRaw);
+      if (parsed.isNotEmpty) return parsed;
+    } catch (_) {
+      // Testlerde veya yalnızca legacy asset bulunan ortamlarda varsayılan desteye düşer.
+    }
     final String raw = await bundle.loadString(defaultAssetPath);
     return parseJson(raw);
   }

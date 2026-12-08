@@ -8,13 +8,20 @@ import '../database/app_database.dart';
 import '../database/database_provider.dart';
 import '../location/location_provider.dart';
 import '../security/secure_prefs.dart';
+import '../services/content_repository.dart';
 import '../time/clock_provider.dart';
 import 'local_prayer_notification_service.dart';
+import 'notification_deep_link.dart';
 import 'notification_models.dart';
 import 'spark_fcm_service.dart';
 
 final localNotificationGatewayProvider = Provider<LocalNotificationGateway>(
-  (ref) => FlutterLocalNotificationsGateway(),
+  (ref) => FlutterLocalNotificationsGateway(
+    onNotificationTap: (String payload) {
+      if (!ref.mounted) return;
+      ref.read(notificationDeepLinkProvider.notifier).dispatchPayload(payload);
+    },
+  ),
 );
 
 final prayerNotificationSchedulerProvider =
@@ -26,7 +33,12 @@ final prayerNotificationSchedulerProvider =
 });
 
 final sparkFcmGatewayProvider = Provider<SparkFcmGateway>(
-  (ref) => FirebaseSparkFcmGateway(),
+  (ref) => FirebaseSparkFcmGateway(
+    onMessageOpened: (Map<String, dynamic> data) {
+      if (!ref.mounted) return;
+      ref.read(notificationDeepLinkProvider.notifier).dispatchFcmData(data);
+    },
+  ),
 );
 
 final sparkFcmTopicManagerProvider = Provider<SparkFcmTopicManager>((ref) {
@@ -163,6 +175,12 @@ class NotificationCenterController extends Notifier<NotificationCenterState> {
       await db.upsertPreference(
         'fcm_topics',
         PrayerNotificationPreferences.encodeTopicSet(next.subscribedTopics),
+      );
+      await db.upsertPreference(
+        ContentRepository.prefNewReleasesNotif,
+        (next.masterEnabled &&
+                next.subscribedTopics.contains(SparkFcmTopic.newReleases))
+            .toString(),
       );
     } catch (_) {
       // DB override edilmemiş izole testlerde sessizce geçer.
@@ -341,6 +359,25 @@ class NotificationCenterController extends Notifier<NotificationCenterState> {
     );
   }
 
+  /// `İlim Kütüphanesi` ve `Ayarlar` anahtarlarını `yeni_icerikler` FCM konusu ile
+  /// çift yönlü senkronize eder.
+  Future<void> setNewReleasesEnabled(bool enabled) {
+    final Set<SparkFcmTopic> updated =
+        Set<SparkFcmTopic>.from(state.preferences.subscribedTopics);
+    if (enabled) {
+      updated.add(SparkFcmTopic.newReleases);
+    } else {
+      updated.remove(SparkFcmTopic.newReleases);
+    }
+    return _updateAndSync(
+      state.preferences.copyWith(
+        subscribedTopics: updated,
+        masterEnabled: enabled ? true : state.preferences.masterEnabled,
+      ),
+      requestPermissionIfNeeded: enabled,
+    );
+  }
+
   /// Ayarlar ekranından anlık yerel test bildirimi tetikler.
   Future<void> sendTestNotification() async {
     final TurkeyCity city = ref.read(selectedCityProvider);
@@ -350,6 +387,56 @@ class NotificationCenterController extends Notifier<NotificationCenterState> {
       cityName: city.name,
       preferences: state.preferences,
     );
+  }
+
+  /// Yönetici & Denetim Paneli için tür bazlı yerel test bildirimi gönderir
+  /// (Ezan / Cuma Mesajı / YouTube & Instagram Yeni İçerik).
+  Future<void> sendTypedTestNotification(TestNotificationKind kind) async {
+    final LocalNotificationGateway gateway =
+        ref.read(localNotificationGatewayProvider);
+    final TurkeyCity city = ref.read(selectedCityProvider);
+    final PrayerNotificationPreferences prefs = state.preferences;
+
+    switch (kind) {
+      case TestNotificationKind.prayer:
+        await gateway.showImmediateNotification(
+          id: 29101,
+          title: 'Vakit Hatırlatması (Test) · ${city.name}',
+          body: 'Akşam vakti yaklaştı. Hayırlı ve huzurlu vakitler.',
+          channelId: NotificationChannelIds.prayerTimes,
+          channelName: NotificationChannelIds.prayerTimesName,
+          payload: 'route:prayer_times',
+          soundEnabled: prefs.soundEnabled,
+          vibrationEnabled: prefs.vibrationEnabled,
+        );
+      case TestNotificationKind.friday:
+        await gateway.showImmediateNotification(
+          id: 29102,
+          title: 'Hayırlı Cumalar (Test)',
+          body: 'Gönlünüz huzurla, eviniz bereketle dolsun. Yeni kartlar hazır.',
+          channelId: NotificationChannelIds.announcements,
+          channelName: NotificationChannelIds.announcementsName,
+          payload: 'route:friday_messages',
+          soundEnabled: prefs.soundEnabled,
+          vibrationEnabled: prefs.vibrationEnabled,
+        );
+      case TestNotificationKind.newRelease:
+        const NotificationDeepLink link = NotificationDeepLink(
+          kind: NotificationDeepLinkKind.libraryNewReleases,
+          platform: 'youtube',
+          title: 'Kıssadan Öğren · Yeni Video & Reels',
+        );
+        await gateway.showImmediateNotification(
+          id: 29103,
+          title: 'Yeni Video & Reels Yayında (Test)',
+          body: 'Kıssadan Öğren kanalında yeni bir kıssa paylaşıldı. Açmak için dokunun.',
+          channelId: NotificationChannelIds.newReleases,
+          channelName: NotificationChannelIds.newReleasesName,
+          payload: link.encodePayload(),
+          soundEnabled: prefs.soundEnabled,
+          vibrationEnabled: prefs.vibrationEnabled,
+        );
+    }
   }
 }
 

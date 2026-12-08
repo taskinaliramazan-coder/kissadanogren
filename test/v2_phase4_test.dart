@@ -131,7 +131,7 @@ void main() {
     });
 
     testWidgets(
-      'GamesHubScreen (2 üst hap + 7 modül) dar 360px ekranda taşmasız açılır ve alt modüllere geçer',
+      'GamesHubScreen (tekrarsız 5 İlim Oyunu) dar 360px ekranda çift başlık ve Akademi sekmesi olmadan açılır',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(360, 740);
         tester.view.devicePixelRatio = 1.0;
@@ -156,22 +156,22 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Sekme A: Akademi (3 tekrarsız modül: Elif-Ba, Abdest & Namaz Rehberi, Dinimi Öğreniyorum)
+        // Akademi/Oyunlar ikili sekmesi ve tekrarlı modüller kaldırıldı
+        expect(find.byKey(const ValueKey<String>('games_hub_segmented')),
+            findsNothing);
         expect(find.byKey(const ValueKey<String>('game_card_elifba')),
-            findsOneWidget);
+            findsNothing);
         expect(find.byKey(const ValueKey<String>('game_card_namaz')),
-            findsOneWidget);
+            findsNothing);
         expect(find.byKey(const ValueKey<String>('game_card_dinimi')),
-            findsOneWidget);
+            findsNothing);
 
-        // Sekme B: Oyunlar (5 bağımsız tam ekran rota)
-        await tester.tap(find.text('Oyunlar'));
-        await tester.pumpAndSettle();
+        // Doğrudan 5 İlim Oyunu açılır
         expect(find.byKey(const ValueKey<String>('game_card_ludo')),
             findsOneWidget);
-        expect(find.byKey(const ValueKey<String>('game_card_history')),
-            findsOneWidget);
         expect(find.byKey(const ValueKey<String>('game_card_taboo')),
+            findsOneWidget);
+        expect(find.byKey(const ValueKey<String>('game_card_history')),
             findsOneWidget);
         await tester.scrollUntilVisible(
           find.byKey(const ValueKey<String>('game_card_kids')),
@@ -269,7 +269,10 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey<String>('namaz_pill_1')));
+        final Finder namazPill1 = find.byKey(const ValueKey<String>('namaz_pill_1'));
+        await tester.ensureVisible(namazPill1);
+        await tester.pumpAndSettle();
+        await tester.tap(namazPill1);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Kadın'));
         await tester.pumpAndSettle();

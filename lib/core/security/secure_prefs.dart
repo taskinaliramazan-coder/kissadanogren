@@ -100,6 +100,12 @@ abstract final class SecurePrefKeys {
   static const String languageCode = 'ko_language_code';
   static const String userDisplayName = 'ko_user_display_name';
   static const String hijriOffsetDays = 'ko_hijri_offset_days';
+  static const String clockSize = 'ko_clock_size';
+  static const String clockBold = 'ko_clock_bold';
+  static const String backgroundPattern = 'ko_bg_pattern';
+  static const String themePalette = 'ko_theme_palette';
+  static const String clockStyle = 'ko_clock_style';
+  static const String cardSurface = 'ko_card_surface';
 }
 
 /// Uygulama başlangıç durumu (şifreli depodan tek seferde yüklenir).
@@ -115,6 +121,12 @@ class BootstrapPrefs {
     this.languageCode = 'tr',
     this.userDisplayName = '',
     this.hijriOffsetDays = 0,
+    this.clockSizeKey = 'medium',
+    this.clockBold = true,
+    this.backgroundPatternKey = 'geometric',
+    this.themePaletteKey = 'sage_slate',
+    this.clockStyleKey = 'classic_bold',
+    this.cardSurfaceKey = 'soft_gradient_glass',
   });
 
   final bool onboardingCompleted;
@@ -126,6 +138,12 @@ class BootstrapPrefs {
   final String languageCode;
   final String userDisplayName;
   final int hijriOffsetDays;
+  final String clockSizeKey;
+  final bool clockBold;
+  final String backgroundPatternKey;
+  final String themePaletteKey;
+  final String clockStyleKey;
+  final String cardSurfaceKey;
 }
 
 /// Hassas kullanıcı tercihlerini Keychain/Keystore üzerinde saklayan servis.
@@ -376,6 +394,92 @@ class SecurePrefs {
     );
   }
 
+  Future<String> getClockSizeKey() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.clockSize);
+    return switch (raw) {
+      'small' => 'small',
+      'large' => 'large',
+      'giant' => 'giant',
+      _ => 'medium',
+    };
+  }
+
+  Future<void> setClockSizeKey(String key) async {
+    await _store.write(key: SecurePrefKeys.clockSize, value: key);
+  }
+
+  Future<bool> isClockBold() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.clockBold);
+    return raw == null ? true : raw == 'true';
+  }
+
+  Future<void> setClockBold(bool bold) async {
+    await _store.write(
+      key: SecurePrefKeys.clockBold,
+      value: bold ? 'true' : 'false',
+    );
+  }
+
+  Future<String> getBackgroundPatternKey() async {
+    final String? raw =
+        await _store.read(key: SecurePrefKeys.backgroundPattern);
+    return switch (raw) {
+      'calligraphy' => 'calligraphy',
+      'mihrab_arch' => 'mihrab_arch',
+      'iznik_tile' => 'iznik_tile',
+      'night_stars' => 'night_stars',
+      'soft_light' => 'soft_light',
+      _ => 'geometric',
+    };
+  }
+
+  Future<void> setBackgroundPatternKey(String key) async {
+    await _store.write(key: SecurePrefKeys.backgroundPattern, value: key);
+  }
+
+  Future<String> getThemePaletteKey() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.themePalette);
+    return switch (raw) {
+      'madinah_green' => 'madinah_green',
+      'quds_sand' => 'quds_sand',
+      'night_sapphire' => 'night_sapphire',
+      'minimal_paper' => 'minimal_paper',
+      _ => 'sage_slate',
+    };
+  }
+
+  Future<void> setThemePaletteKey(String key) async {
+    await _store.write(key: SecurePrefKeys.themePalette, value: key);
+  }
+
+  Future<String> getClockStyleKey() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.clockStyle);
+    return switch (raw) {
+      'slim_elegant' => 'slim_elegant',
+      'digital_block' => 'digital_block',
+      'circular_ring' => 'circular_ring',
+      'minimal_large' => 'minimal_large',
+      _ => 'classic_bold',
+    };
+  }
+
+  Future<void> setClockStyleKey(String key) async {
+    await _store.write(key: SecurePrefKeys.clockStyle, value: key);
+  }
+
+  Future<String> getCardSurfaceKey() async {
+    final String? raw = await _store.read(key: SecurePrefKeys.cardSurface);
+    return switch (raw) {
+      'patterned_paper' => 'patterned_paper',
+      'clean_matte' => 'clean_matte',
+      _ => 'soft_gradient_glass',
+    };
+  }
+
+  Future<void> setCardSurfaceKey(String key) async {
+    await _store.write(key: SecurePrefKeys.cardSurface, value: key);
+  }
+
   Future<BootstrapPrefs> loadBootstrap() async {
     final bool completed = await isOnboardingCompleted();
     final ThemeMode mode = await getThemeMode();
@@ -386,6 +490,12 @@ class SecurePrefs {
     final String lang = await getLanguageCode();
     final String displayName = await getUserDisplayName();
     final int hijriOffset = await getHijriOffsetDays();
+    final String clockSize = await getClockSizeKey();
+    final bool clockBold = await isClockBold();
+    final String bgPattern = await getBackgroundPatternKey();
+    final String themePalette = await getThemePaletteKey();
+    final String clockStyle = await getClockStyleKey();
+    final String cardSurface = await getCardSurfaceKey();
     return BootstrapPrefs(
       onboardingCompleted: completed,
       themeMode: mode,
@@ -396,6 +506,12 @@ class SecurePrefs {
       languageCode: lang,
       userDisplayName: displayName,
       hijriOffsetDays: hijriOffset,
+      clockSizeKey: clockSize,
+      clockBold: clockBold,
+      backgroundPatternKey: bgPattern,
+      themePaletteKey: themePalette,
+      clockStyleKey: clockStyle,
+      cardSurfaceKey: cardSurface,
     );
   }
 

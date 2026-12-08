@@ -1,33 +1,43 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_l10n.dart';
+import '../../core/navigation/deep_link_router.dart';
+import '../../core/notifications/notification_deep_link.dart';
 import '../../core/notifications/notification_provider.dart';
+import '../../core/services/content_repository.dart';
 import '../../core/services/remote_sync_service.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/time/clock_provider.dart';
-import '../../core/widgets/brand_logo.dart';
-import '../../core/widgets/custom_icons.dart';
+import '../../core/theme/app_visual_kit.dart';
+import '../../core/widgets/app_ui_components.dart';
+import '../../core/widgets/pattern_painters.dart';
 import '../../core/widgets/persistent_mini_player.dart';
 import '../explore/explore_hub_screen.dart';
 import '../favorites/favorites_screen.dart';
+import '../friday_messages/friday_messages_screen.dart';
 import '../games/games_hub_screen.dart';
 import '../home_vakit/home_vakit_screen.dart';
-import '../prayer_times/prayer_times_models.dart';
-import '../prayer_times/prayer_times_provider.dart';
-import '../religious_days/religious_days_screen.dart';
+import '../kissa/kissa_library_screen.dart';
+import '../library/ilim_kutuphanesi_screen.dart';
+import '../qibla/qibla_mosques_tab.dart';
 import '../settings/settings_screen.dart';
+import '../surahs/surah_list_screen.dart';
+import '../tasbih/tasbih_controller.dart';
 import '../tasbih/tasbih_hub_screen.dart';
+import '../tools/goodness_garden_screen.dart';
 import 'worship_hub_screen.dart';
 
-/// Aktif alt sekme indeksini tutan Riverpod Notifier (4 kesin sekme: 0..3).
-/// 0: Vakit · 1: Keşfet · 2: Öğren & Oyna · 3: İbadet
+/// Aktif alt sekme indeksini tutan Riverpod Notifier (5 sekme: 0..4):
+/// 0: Vakit · 1: Keşfet · 2: Kıble (merkez yükseltilmiş pusula) · 3: Oyunlar · 4: İbadet
 class SelectedTabNotifier extends Notifier<int> {
   @override
   int build() => 0;
 
   void select(int index) {
-    state = index.clamp(0, 3);
+    state = index.clamp(0, 4);
   }
 }
 
@@ -35,10 +45,8 @@ final selectedTabProvider = NotifierProvider<SelectedTabNotifier, int>(
   SelectedTabNotifier.new,
 );
 
-/// Kıssadan Öğren — Faz 1: 4 Sekmeli `IndexedStack` Navigasyon İskeleti.
-/// - Üstteki eski sabit "Kur'an | Kıssa" barı kaldırılmıştır.
-/// - AppBar sağ üstte yalnızca `Favoriler` ve `Ayarlar` (dişli çark ikonu) bulunur.
-/// - Alt menü 4 sekmeden oluşur: `Vakit`, `Keşfet`, `Öğren & Oyna`, `İbadet`.
+/// Kıssadan Öğren — 5 Sekmeli Yüzen Buzlu Cam Alt Menü (`IndexedStack`).
+/// - `Vakit` | `Keşfet` | `Kıble` (ortada hafif yükseltilmiş belirgin pusula dairesi) | `Oyunlar` | `İbadet`
 class MainShell extends ConsumerStatefulWidget {
   const MainShell({super.key});
 
@@ -46,33 +54,153 @@ class MainShell extends ConsumerStatefulWidget {
   ConsumerState<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends ConsumerState<MainShell> {
+class _MainShellState extends ConsumerState<MainShell>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     Future<void>.microtask(() {
       try {
         ref.read(remoteSyncServiceProvider).syncChangedModules();
+        final ContentRepository repo = ref.read(contentRepositoryProvider);
+        repo.syncFromGitHubPages();
+        repo.syncSocialFeed();
       } catch (_) {}
+      try {
+        ref
+            .read(tasbihControllerProvider.notifier)
+            .absorbPendingWidgetIncrements();
+      } catch (_) {}
+      final NotificationDeepLink? pending =
+          ref.read(notificationDeepLinkProvider);
+      if (pending != null && mounted) {
+        _handleDeepLink(pending);
+      }
+      final AppDeepLinkRoute? pendingWidgetLink = ref.read(appDeepLinkProvider);
+      if (pendingWidgetLink != null && pendingWidgetLink.isValid && mounted) {
+        _handleWidgetDeepLink(pendingWidgetLink);
+      }
     });
   }
 
-  String? _findTodayReligiousDay(DateTime now) {
-    final DateTime today = DateTime(now.year, now.month, now.day);
-    for (final ReligiousDayItem item in kDiyanetReligiousDays) {
-      if (item.date.year == today.year &&
-          item.date.month == today.month &&
-          item.date.day == today.day) {
-        return item.title;
-      }
-    }
-    return null;
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
-  void _openExploreSubTab(int subTabIndex) {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      try {
+        ref
+            .read(tasbihControllerProvider.notifier)
+            .absorbPendingWidgetIncrements();
+      } catch (_) {}
+    }
+  }
+
+  void _handleWidgetDeepLink(AppDeepLinkRoute route) {
+    ref.read(appDeepLinkProvider.notifier).consume();
+    if (!mounted || !route.isValid) return;
+    final AppL10n l10n = AppL10n(ref.read(appLanguageProvider));
+    switch (route.target) {
+      case AppDeepLinkTarget.vakit:
+        ref.read(selectedTabProvider.notifier).select(0);
+      case AppDeepLinkTarget.quran:
+        _openQuranLibrary(l10n);
+      case AppDeepLinkTarget.kissaToday:
+        _openKissaLibrary(l10n);
+      case AppDeepLinkTarget.tasbih:
+        _openTasbihPage(l10n);
+      case AppDeepLinkTarget.garden:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const GoodnessGardenScreen(),
+          ),
+        );
+      case AppDeepLinkTarget.qibla:
+        ref.read(qiblaSectionProvider.notifier).select(QiblaMosquesSection.qibla);
+        ref.read(selectedTabProvider.notifier).select(2);
+      case AppDeepLinkTarget.unknown:
+        break;
+    }
+  }
+
+  Future<void> _handleDeepLink(NotificationDeepLink link) async {
+    ref.read(notificationDeepLinkProvider.notifier).consume();
+    if (!mounted) return;
+    switch (link.kind) {
+      case NotificationDeepLinkKind.externalSocial:
+        final bool opened = await link.launchExternalIfSafe();
+        if (!opened && mounted) {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  const IlimKutuphanesiScreen(highlightNewReleases: true),
+            ),
+          );
+        }
+      case NotificationDeepLinkKind.libraryNewReleases:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                const IlimKutuphanesiScreen(highlightNewReleases: true),
+          ),
+        );
+      case NotificationDeepLinkKind.fridayMessages:
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const FridayMessagesScreen(),
+          ),
+        );
+      case NotificationDeepLinkKind.prayerTimes:
+        ref.read(selectedTabProvider.notifier).select(0);
+      case NotificationDeepLinkKind.none:
+        break;
+    }
+  }
+
+  void _openKissaLibrary(AppL10n l10n) {
     ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
-    ref.read(exploreSubTabProvider.notifier).select(subTabIndex);
-    ref.read(selectedTabProvider.notifier).select(1);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(l10n.t('exploreKissalar'))),
+          body: const SafeArea(child: KissaLibraryScreen()),
+          bottomNavigationBar: const PersistentMiniPlayer(),
+        ),
+      ),
+    );
+  }
+
+  void _openQuranLibrary(AppL10n l10n) {
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(l10n.t('exploreQuran'))),
+          body: const SafeArea(child: SurahListScreen()),
+          bottomNavigationBar: const PersistentMiniPlayer(),
+        ),
+      ),
+    );
+  }
+
+  void _openReflectionPage() {
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ReflectionMoodScreen(),
+      ),
+    );
+  }
+
+  void _openNearbyMosques() {
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    ref.read(qiblaSectionProvider.notifier).select(QiblaMosquesSection.mosques);
+    ref.read(selectedTabProvider.notifier).select(2);
   }
 
   void _openTasbihPage(AppL10n l10n) {
@@ -93,175 +221,98 @@ class _MainShellState extends ConsumerState<MainShell> {
       notificationCenterProvider,
       (_, _) {},
     );
+    ref.listen<NotificationDeepLink?>(
+      notificationDeepLinkProvider,
+      (_, NotificationDeepLink? next) {
+        if (next != null && mounted) {
+          Future<void>.microtask(() => _handleDeepLink(next));
+        }
+      },
+    );
+    ref.listen<AppDeepLinkRoute?>(
+      appDeepLinkProvider,
+      (_, AppDeepLinkRoute? next) {
+        if (next != null && next.isValid && mounted) {
+          Future<void>.microtask(() => _handleWidgetDeepLink(next));
+        }
+      },
+    );
     final int currentIndex = ref.watch(selectedTabProvider);
     final AppLanguage lang = ref.watch(appLanguageProvider);
     final AppL10n l10n = AppL10n(lang);
-    final String displayName = ref.watch(userDisplayNameProvider);
-    final DateTime now = ref.watch(clockProvider)();
-    final PrayerTimesState prayerState =
-        ref.watch(prayerTimesControllerProvider);
-    final DailyPrayerTimes? todayPrayer = prayerState.bundle?.today;
-    final PrayerName? activePrayer = todayPrayer != null
-        ? calculateNextPrayerInfo(
-            today: todayPrayer,
-            now: now,
-            tomorrow: prayerState.bundle?.tomorrow,
-          ).currentPrayer
-        : null;
-
-    final String greeting = l10n.buildLiveGreeting(
-      now: now,
-      displayName: displayName,
-      currentPrayer: activePrayer,
-      specialReligiousDayTitle: _findTodayReligiousDay(now),
-    );
-
-    final ThemeData theme = Theme.of(context);
-    final Brightness brightness = theme.brightness;
-    final bool isDark = brightness == Brightness.dark;
-    final Color favFg = AppColors.accentKissa.foreground(brightness);
-    final Color favBg = AppColors.accentKissa.tint(brightness);
-    final Color setFg = AppColors.accentVakit.foreground(brightness);
-    final Color setBg = AppColors.accentVakit.tint(brightness);
 
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 60,
-        titleSpacing: AppTheme.pageHorizontalPadding,
-        title: Row(
-          children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.darkSoftSurface
-                    : AppColors.lightSoftSurface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isDark ? AppColors.darkLine : AppColors.lightLine,
-                ),
-              ),
-              alignment: Alignment.center,
-              child: const BrandLogo(size: 24),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.t('appName'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontSize: 17.5,
-                      fontWeight: FontWeight.w700,
-                      height: 1.15,
-                    ),
-                  ),
-                  const SizedBox(height: 1),
-                  Text(
-                    greeting,
-                    key: const ValueKey<String>('live_greeting_text'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark
-                          ? AppColors.darkAccent
-                          : AppColors.aegeanPetrol,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        actions: <Widget>[
-          _HeaderIconAction(
-            key: const ValueKey<String>('quick_action_favorites'),
-            tooltip: l10n.t('favoritesTitle'),
-            iconType: KoIconType.favorites,
-            foreground: favFg,
-            background: favBg,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const FavoritesScreen(),
-                ),
-              );
-            },
+      extendBody: true,
+      body: IndexedStack(
+        key: const ValueKey<String>('main_indexed_stack'),
+        index: currentIndex,
+        children: <Widget>[
+          HomeVakitScreen(
+            key: const ValueKey<String>('tab_vakit'),
+            onOpenKissa: () => _openKissaLibrary(l10n),
+            onOpenQuran: () => _openQuranLibrary(l10n),
+            onOpenReflection: _openReflectionPage,
+            onOpenMosques: _openNearbyMosques,
+            onOpenTasbih: () => _openTasbihPage(l10n),
           ),
-          const SizedBox(width: 8),
-          _HeaderIconAction(
-            key: const ValueKey<String>('quick_action_settings'),
-            tooltip: l10n.t('settingsTitle'),
-            iconType: KoIconType.settings,
-            foreground: setFg,
-            background: setBg,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SettingsScreen(),
-                ),
-              );
-            },
+          const _AtmosphericTabShell(
+            key: ValueKey<String>('tab_explore'),
+            child: ExploreHubScreen(),
           ),
-          const SizedBox(width: AppTheme.pageHorizontalPadding),
+          const _AtmosphericTabShell(
+            key: ValueKey<String>('tab_qibla'),
+            child: QiblaMosquesTab(),
+          ),
+          _SecondaryTabChrome(
+            key: const ValueKey<String>('tab_games'),
+            title: l10n.t('tabGamesShort'),
+            l10n: l10n,
+            child: const GamesHubScreen(),
+          ),
+          _SecondaryTabChrome(
+            key: const ValueKey<String>('tab_worship'),
+            title: l10n.t('tabWorship'),
+            l10n: l10n,
+            child: const WorshipHubScreen(),
+          ),
         ],
-      ),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: IndexedStack(
-          key: const ValueKey<String>('main_indexed_stack'),
-          index: currentIndex,
-          children: <Widget>[
-            HomeVakitScreen(
-              key: const ValueKey<String>('tab_vakit'),
-              onOpenKissa: () => _openExploreSubTab(0),
-              onOpenQuran: () => _openExploreSubTab(1),
-              onOpenReflection: () => _openExploreSubTab(2),
-              onOpenTasbih: () => _openTasbihPage(l10n),
-            ),
-            const ExploreHubScreen(key: ValueKey<String>('tab_explore')),
-            const GamesHubScreen(key: ValueKey<String>('tab_games')),
-            const WorshipHubScreen(key: ValueKey<String>('tab_worship')),
-          ],
-        ),
       ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const PersistentMiniPlayer(),
-          _IznikBottomNavBar(
+          _FloatingFrostedNavBar(
             key: const ValueKey<String>('main_bottom_nav'),
             currentIndex: currentIndex,
-            items: <({KoIconType icon, String label, ModuleAccent accent})>[
+            items: <({PremiumIconId icon, String label, bool isCenter})>[
               (
-                icon: KoIconType.vakit,
+                icon: PremiumIconId.navVakit,
                 label: l10n.t('tabVakit'),
-                accent: AppColors.accentVakit,
+                isCenter: false,
               ),
               (
-                icon: KoIconType.explore,
+                icon: PremiumIconId.navKesfet,
                 label: l10n.t('tabExplore'),
-                accent: AppColors.accentQuran,
+                isCenter: false,
               ),
               (
-                icon: KoIconType.learnPlay,
-                label: l10n.t('tabLearnPlay'),
-                accent: AppColors.accentGames,
+                icon: PremiumIconId.navKible,
+                label: l10n.t('tabQibla'),
+                isCenter: true,
               ),
               (
-                icon: KoIconType.worship,
+                icon: PremiumIconId.navOyunlar,
+                label: l10n.t('tabGamesShort'),
+                isCenter: false,
+              ),
+              (
+                icon: PremiumIconId.navIbadet,
                 label: l10n.t('tabWorship'),
-                accent: AppColors.accentQibla,
+                isCenter: false,
               ),
             ],
             onTap: (int index) {
+              HapticFeedback.selectionClick();
               ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
               ref.read(selectedTabProvider.notifier).select(index);
             },
@@ -272,58 +323,157 @@ class _MainShellState extends ConsumerState<MainShell> {
   }
 }
 
-class _HeaderIconAction extends StatelessWidget {
-  const _HeaderIconAction({
+/// Kendi özel üst başlığına sahip ana sekmeler (`Keşfet`, `Kıble`) için
+/// atmosferik zemin ve yüzen alt menü alt boşluğu kapsayıcısı.
+class _AtmosphericTabShell extends StatelessWidget {
+  const _AtmosphericTabShell({
     super.key,
-    required this.tooltip,
-    required this.iconType,
-    required this.foreground,
-    required this.background,
-    required this.onTap,
+    required this.child,
   });
 
-  final String tooltip;
-  final KoIconType iconType;
-  final Color foreground;
-  final Color background;
-  final VoidCallback onTap;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: background,
-        borderRadius: BorderRadius.circular(12),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: foreground.withValues(alpha: 0.20),
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return AmbientGeometricBackdrop(
+      patternOpacity: isDark ? 0.052 : 0.048,
+      child: SafeArea(
+        bottom: false,
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Paylaşımlı üst başlıklı ana sekmeler (`Oyunlar`, `İbadet`) için
+/// sakin atmosferik zemin, çerçevesiz üst başlık ve yüzen alt bar alt boşluğu.
+class _SecondaryTabChrome extends StatelessWidget {
+  const _SecondaryTabChrome({
+    super.key,
+    required this.title,
+    required this.l10n,
+    required this.child,
+  });
+
+  final String title;
+  final AppL10n l10n;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
+
+    return AmbientGeometricBackdrop(
+      patternOpacity: isDark ? 0.052 : 0.048,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppTheme.pageHorizontalPadding,
+                10,
+                AppTheme.pageHorizontalPadding,
+                4,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: l10n.t('favoritesTitle'),
+                    child: AppTactileScale(
+                      key: const ValueKey<String>('quick_action_favorites'),
+                      borderRadius: 99,
+                      pressedScale: 0.92,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const FavoritesScreen(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: isDark
+                              ? AppColors.darkSoftSurface.withValues(alpha: 0.85)
+                              : AppColors.cardSurface.withValues(alpha: 0.92),
+                          boxShadow: AppShadows.softCard(brightness),
+                        ),
+                        alignment: Alignment.center,
+                        child: const PremiumIcon(
+                          PremiumIconId.kaydedilenler,
+                          size: 26,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: l10n.t('settingsTitle'),
+                    child: AppTactileScale(
+                      key: const ValueKey<String>('quick_action_settings'),
+                      borderRadius: 99,
+                      pressedScale: 0.92,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const SettingsScreen(),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: isDark
+                              ? AppColors.darkSoftSurface.withValues(alpha: 0.85)
+                              : AppColors.cardSurface.withValues(alpha: 0.92),
+                          boxShadow: AppShadows.softCard(brightness),
+                        ),
+                        alignment: Alignment.center,
+                        child: const PremiumIcon(
+                          PremiumIconId.ayarlar,
+                          size: 26,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            alignment: Alignment.center,
-            child: KoCustomIcon(
-              type: iconType,
-              size: 20,
-              color: foreground,
+            Expanded(
+              child: child,
             ),
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// 4 sekmeli, RTL ve büyük sistem yazı boyutuna (1.30x / DE) dayanıklı alt navigasyon barı.
-class _IznikBottomNavBar extends StatelessWidget {
-  const _IznikBottomNavBar({
+/// Referans görsellerdeki 5 sekmeli havada duran (`floating frosted pill`) alt menü:
+/// `Vakit` | `Keşfet` | `Kıble` (merkez yükseltilmiş pusula) | `Oyunlar` | `İbadet`
+class _FloatingFrostedNavBar extends StatelessWidget {
+  const _FloatingFrostedNavBar({
     super.key,
     required this.currentIndex,
     required this.items,
@@ -331,109 +481,240 @@ class _IznikBottomNavBar extends StatelessWidget {
   });
 
   final int currentIndex;
-  final List<({KoIconType icon, String label, ModuleAccent accent})> items;
+  final List<({PremiumIconId icon, String label, bool isCenter})> items;
   final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final ColorScheme scheme = theme.colorScheme;
     final Brightness brightness = theme.brightness;
     final bool isDark = brightness == Brightness.dark;
 
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 10),
-        child: Container(
-          height: 66,
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.nightCard : AppColors.cardSurface,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: isDark ? AppColors.darkLine : AppColors.lightLine,
-              width: 1,
-            ),
-            boxShadow: AppShadows.floatingNav(brightness),
-          ),
-          child: Row(
-            children: List<Widget>.generate(items.length, (int i) {
-              final ({KoIconType icon, String label, ModuleAccent accent}) item =
-                  items[i];
-              final bool active = currentIndex == i;
-              final Color activeBg = isDark
-                  ? AppColors.darkSoftSurface
-                  : item.accent.tint(brightness);
-              final Color activeFg = isDark
-                  ? AppColors.darkAccent
-                  : item.accent.foreground(brightness);
-
-              return Expanded(
-                child: Material(
-                  color: Colors.transparent,
-                  borderRadius: BorderRadius.circular(16),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: ValueKey<String>('bottom_nav_item_$i'),
-                    onTap: () => onTap(i),
-                    borderRadius: BorderRadius.circular(16),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOutCubic,
-                      margin: const EdgeInsets.symmetric(horizontal: 2),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+        child: SizedBox(
+          height: 78,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.bottomCenter,
+            children: [
+              // Ana buzlu cam kapsül
+              Container(
+                height: 66,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  boxShadow: AppShadows.floatingNav(brightness),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(30),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                    child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
+                        horizontal: 6,
                         vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: active ? activeBg : Colors.transparent,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: active
-                              ? activeFg.withValues(alpha: 0.24)
-                              : Colors.transparent,
-                          width: 1,
-                        ),
+                        color: isDark
+                            ? AppColors.darkGlassSurface
+                            : AppColors.lightGlassSurface,
+                        borderRadius: BorderRadius.circular(30),
                       ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: Row(
                         children: [
-                          KoCustomIcon(
-                            type: item.icon,
-                            size: 21,
-                            active: active,
-                            color: active
-                                ? activeFg
-                                : scheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(height: 3),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                item.label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  fontSize: 11,
-                                  fontWeight: active
-                                      ? FontWeight.w700
-                                      : FontWeight.w600,
-                                  color: active
-                                      ? activeFg
-                                      : scheme.onSurfaceVariant,
-                                ),
-                              ),
+                          for (int i = 0; i < items.length; i++)
+                            Expanded(
+                              child: items[i].isCenter
+                                  ? const SizedBox.shrink()
+                                  : _SideFloatingNavItem(
+                                      key: ValueKey<String>(
+                                        'bottom_nav_item_$i',
+                                      ),
+                                      icon: items[i].icon,
+                                      label: items[i].label,
+                                      selected: currentIndex == i,
+                                      onTap: () => onTap(i),
+                                    ),
                             ),
-                          ),
                         ],
                       ),
                     ),
                   ),
                 ),
-              );
-            }),
+              ),
+
+              // Merkezde hafif yükseltilmiş belirgin Kıble pusula dairesi (Tab 2)
+              Positioned(
+                top: 0,
+                child: _CenterQiblaNavItem(
+                  key: const ValueKey<String>('bottom_nav_item_2'),
+                  label: items[2].label,
+                  selected: currentIndex == 2,
+                  onTap: () => onTap(2),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SideFloatingNavItem extends StatelessWidget {
+  const _SideFloatingNavItem({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final PremiumIconId icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final AppColorTokens tokens = AppColorTokens.of(context);
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: AppTactileScale(
+        onTap: onTap,
+        borderRadius: 22,
+        pressedScale: 0.93,
+        enableHaptic: false,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          height: 54,
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+          decoration: BoxDecoration(
+            gradient: selected ? tokens.primaryLinearGradient : null,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PremiumIcon(
+                icon,
+                size: selected ? 26 : 24,
+                muted: !selected,
+              ),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 10.5,
+                    height: 1.1,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: selected ? tokens.onAccent : tokens.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CenterQiblaNavItem extends StatelessWidget {
+  const _CenterQiblaNavItem({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final AppColorTokens tokens = AppColorTokens.of(context);
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: AppTactileScale(
+        onTap: onTap,
+        borderRadius: 32,
+        pressedScale: 0.92,
+        enableHaptic: false,
+        child: SizedBox(
+          width: 68,
+          height: 76,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: tokens.primaryLinearGradient,
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: tokens.accentStart.withValues(
+                        alpha: selected ? 0.44 : 0.26,
+                      ),
+                      blurRadius: selected ? 18 : 12,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                alignment: Alignment.center,
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: selected
+                        ? Colors.white.withValues(alpha: 0.14)
+                        : Colors.transparent,
+                  ),
+                  alignment: Alignment.center,
+                  child: const PremiumIcon(
+                    PremiumIconId.navKible,
+                    size: 32,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 3),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 10.5,
+                    height: 1.1,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                    color: selected
+                        ? tokens.accentStart
+                        : tokens.textSecondary,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

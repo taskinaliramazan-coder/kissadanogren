@@ -92,10 +92,14 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Keşfet -> Kur'an-ı Kerim alt sekmesini aç
-        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_1')));
+        // İbadet -> Kur'an-ı Kerim Bento kartından 114 sure listesini aç
+        await tester.tap(find.byKey(const ValueKey<String>('bottom_nav_item_4')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey<String>('explore_tab_quran')));
+        final Finder quranCard =
+            find.byKey(const ValueKey<String>('worship_card_quran'));
+        await tester.ensureVisible(quranCard);
+        await tester.pumpAndSettle();
+        await tester.tap(quranCard);
         await tester.pumpAndSettle();
 
         // 30 Cüz Hatim Takibini açıp 1. cüzü işaretle
@@ -154,8 +158,11 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byKey(const ValueKey<String>('mood_chip_huzursuz')),
-            findsOneWidget);
+        // Tekrarlı ruh hâli şeridi Kıssa Kütüphanesi'nden kaldırılıp yalnızca Tefekkür & Hâl'e toplanmıştır
+        expect(
+          find.byKey(const ValueKey<String>('mood_chip_huzursuz')),
+          findsNothing,
+        );
         await tester.tap(find.byKey(const ValueKey<String>('kissa_card_kissa_01')));
         await tester.pumpAndSettle();
 
@@ -184,16 +191,27 @@ void main() {
         await tester.tap(openQuiz);
         await tester.pumpAndSettle();
 
-        // Ayrı quiz ekranında metin gizlidir, sorular görünür
-        await tester.tap(find.byKey(const ValueKey<String>('kissa_quiz_0_0')));
-        await tester.pumpAndSettle();
-        final Finder q1Btn = find.byKey(const ValueKey<String>('kissa_quiz_1_1'));
-        await tester.ensureVisible(q1Btn);
-        await tester.pumpAndSettle();
-        await tester.tap(q1Btn);
-        await tester.pumpAndSettle();
+        // Ayrı quiz ekranında metin gizlidir; QuizShuffleEngine ile karışan şıklardan doğrular seçilir
         final Finder finishBtn =
             find.byKey(const ValueKey<String>('kissa_quiz_finish_button'));
+        for (int oi0 = 0; oi0 < 3; oi0++) {
+          final Finder b0 = find.byKey(ValueKey<String>('kissa_quiz_0_$oi0'));
+          if (b0.evaluate().isEmpty) continue;
+          await tester.ensureVisible(b0);
+          await tester.tap(b0);
+          await tester.pumpAndSettle();
+          for (int oi1 = 0; oi1 < 3; oi1++) {
+            final Finder b1 = find.byKey(ValueKey<String>('kissa_quiz_1_$oi1'));
+            if (b1.evaluate().isEmpty) continue;
+            await tester.ensureVisible(b1);
+            await tester.tap(b1);
+            await tester.pumpAndSettle();
+            final FilledButton btn = tester.widget<FilledButton>(finishBtn);
+            if (btn.onPressed != null) break;
+          }
+          final FilledButton btn = tester.widget<FilledButton>(finishBtn);
+          if (btn.onPressed != null) break;
+        }
         await tester.ensureVisible(finishBtn);
         await tester.pumpAndSettle();
         await tester.tap(finishBtn);

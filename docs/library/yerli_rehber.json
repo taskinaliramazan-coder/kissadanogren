@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "version": 1,
+  "updated_at": "2026-12-07T00:00:00Z",
+  "module": "library_yerli_rehber",
+  "note": "Yalnızca doğrulanmış pozitif yerli ve milli üretim tanıtım rehberidir; herhangi bir karşılaştırma veya olumsuz değerlendirme içermez.",
+  "items": [
+    {
+      "id": "yr_01_torku",
+      "brandName": "Torku",
+      "category": "Gıda",
+      "cityOrOrigin": "Konya, Türkiye",
+      "summary": {
+        "tr": "Konya Şeker üretici kooperatifi çatısı altında şeker pancarından süt, et ve unlu mamullere kadar tarımsal gıda üretimi yapan yerli marka.",
+        "en": "Turkish cooperative-backed food producer under Konya Şeker, offering agricultural, dairy, and bakery products.",
+        "de": "Türkische Lebensmittelmarke unter der Genossenschaft Konya Şeker mit landwirtschaftlichen Produkten, Milch- und Backwaren.",
+        "ar": "علامة غذائية تركية تابعة لتعاونية قونية للسكر، تنتج الأغذية الزراعية ومنتجات الألبان والمخبوزات."
+      },
+      "websiteOrSource": "https://www.torku.com.tr",
+      "source": "Konya Şeker / Torku Resmî Kurumsal Kayıt (torku.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_02_caykur",
+      "brandName": "Çaykur",
+      "category": "Gıda",
+      "cityOrOrigin": "Rize, Türkiye",
+      "summary": {
+        "tr": "1971'den bu yana Doğu Karadeniz'in doğal çay yapraklarını işleyen Türkiye Cumhuriyeti kamu iktisadi kuruluşu.",
+        "en": "Public enterprise operating since 1971 in Rize, processing natural tea leaves from Türkiye's Eastern Black Sea region.",
+        "de": "Seit 1971 in Rize tätiges öffentliches Unternehmen für die Verarbeitung von Tee aus der östlichen Schwarzmeerregion.",
+        "ar": "مؤسسة عامة تركية تأسست عام ١٩٧١ في ريزا لمعالجة أوراق الشاي الطبيعية من شرق البحر الأسود."
+      },
+      "websiteOrSource": "https://www.caykur.gov.tr",
+      "source": "Çay İşletmeleri Genel Müdürlüğü Resmî Sitesi (caykur.gov.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_03_taris",
+      "brandName": "Tariş",
+      "category": "Gıda",
+      "cityOrOrigin": "İzmir / Ege, Türkiye",
+      "summary": {
+        "tr": "1915'ten bugüne zeytinyağı, incir, üzüm ve pamuk alanlarında Ege çiftçisini destekleyen köklü tarım satış kooperatifleri birliği.",
+        "en": "Historic Aegean agricultural cooperatives union established in 1915, known for olive oil, figs, raisins, and cotton.",
+        "de": "Historischer Agrargenossenschaftsverband der Ägäis (gegr. 1915) für Olivenöl, Feigen, Rosinen und Baumwolle.",
+        "ar": "اتحاد تعاونيات زراعية عريق في منطقة إيجة منذ عام ١٩١٥، يُعرف بزيت الزيتون والتين والزبيب."
+      },
+      "websiteOrSource": "https://www.taris.com.tr",
+      "source": "Tariş Birlikleri Resmî Kurumsal Sitesi (taris.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_04_fiskobirlik",
+      "brandName": "Fiskobirlik",
+      "category": "Gıda",
+      "cityOrOrigin": "Giresun, Türkiye",
+      "summary": {
+        "tr": "1938 kuruluşlu Fındık Tarım Satış Kooperatifleri Birliği bünyesinde yerli fındık ve fındık mamulleri üreten kooperatif markası.",
+        "en": "Founded in 1938 in Giresun as the union of hazelnut agricultural sales cooperatives producing local hazelnut foods.",
+        "de": "1938 in Giresun gegründeter Verband der Haselnuss-Agrargenossenschaften mit regionalen Haselnussprodukten.",
+        "ar": "اتحاد تعاونيات البندق في غيرسون منذ عام ١٩٣٨، يُنتج البندق التركي ومشتقاته الغذائية."
+      },
+      "websiteOrSource": "https://www.fiskobirlik.com.tr",
+      "source": "Fiskobirlik Resmî Kurumsal Sitesi (fiskobirlik.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_05_eyup_sabri_tuncer",
+      "brandName": "Eyüp Sabri Tuncer",
+      "category": "Kişisel Bakım",
+      "cityOrOrigin": "Ankara / İstanbul, Türkiye",
+      "summary": {
+        "tr": "1923'te kurulan; geleneksel Türk kolonyası, sıvı sabun, şampuan ve doğal içerikli kişisel bakım ürünleri üreten köklü yerli marka.",
+        "en": "Established in 1923, producing traditional Turkish cologne, soaps, and personal care items in Türkiye.",
+        "de": "1923 gegründete türkische Traditionsmarke für Kolonya, Seifen und Körperpflegeprodukte.",
+        "ar": "علامة تركية عريقة تأسست عام ١٩٢٣، تنتج الكولونيا التقليدية ومنتجات العناية الشخصية."
+      },
+      "websiteOrSource": "https://www.eyupsabrituncer.com",
+      "source": "Eyüp Sabri Tuncer Resmî Kurumsal Sitesi (eyupsabrituncer.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_06_evyap_duru",
+      "brandName": "Evyap / Duru",
+      "category": "Kişisel Bakım",
+      "cityOrOrigin": "İstanbul (Erzurum kökenli), Türkiye",
+      "summary": {
+        "tr": "1927'de Erzurum'da sabun üretimiyle temelleri atılan, Duru başta olmak üzere kişisel temizlik ve bakım ürünleri geliştiren yerli sanayi kuruluşu.",
+        "en": "Founded in 1927 in Erzurum as a soap maker; Turkish industrial producer behind Duru soaps and personal care lines.",
+        "de": "1927 in Erzurum als Seifenhersteller gegründet; türkischer Hersteller von Duru und Körperpflegeprodukten.",
+        "ar": "مؤسسة صناعية تركية بدأت بصناعة الصابون في أرضروم عام ١٩٢٧، وتنتج علامة دورو ومستحضرات العناية."
+      },
+      "websiteOrSource": "https://www.evyap.com.tr",
+      "source": "Evyap Resmî Kurumsal Sitesi (evyap.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_07_hayat_bingo",
+      "brandName": "Hayat Kimya / Bingo",
+      "category": "Temizlik",
+      "cityOrOrigin": "İstanbul / Kocaeli, Türkiye",
+      "summary": {
+        "tr": "Hayat Holding bünyesinde 1987'den bu yana ev bakım, deterjan ve temizlik çözümleri üreten Türkiye merkezli marka.",
+        "en": "Türkiye-headquartered home care and detergent manufacturer operating under Hayat Holding since 1987.",
+        "de": "Türkischer Hersteller für Haushaltspflege und Reinigungsmittel unter dem Dach der Hayat Holding seit 1987.",
+        "ar": "شركة تركية ضمن مجموعة حياة القابضة، تنتج منظفات المنزل ومستلزمات النظافة منذ عام ١٩٨٧."
+      },
+      "websiteOrSource": "https://www.hayat.com",
+      "source": "Hayat Kimya Resmî Kurumsal Sitesi (hayat.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_08_arcelik",
+      "brandName": "Arçelik",
+      "category": "Teknoloji",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1955'te kurulan, Türkiye'de geniş Ar-Ge ve üretim tesisleriyle beyaz eşya ve tüketici elektroniği geliştiren yerli teknoloji markası.",
+        "en": "Founded in 1955 in Istanbul, manufacturing home appliances and consumer electronics with major R&D centers in Türkiye.",
+        "de": "1955 in Istanbul gegründet; türkischer Hersteller für Haushaltsgeräte und Elektronik mit eigener Forschung.",
+        "ar": "علامة تقنية تركية تأسست عام ١٩٥٥ في إسطنبول لتصنيع الأجهزة المنزلية والإلكترونيات."
+      },
+      "websiteOrSource": "https://www.arcelik.com.tr",
+      "source": "Arçelik A.Ş. Resmî Kurumsal Sitesi (arcelik.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_09_vestel",
+      "brandName": "Vestel",
+      "category": "Teknoloji",
+      "cityOrOrigin": "Manisa, Türkiye",
+      "summary": {
+        "tr": "1984'te kurulan, Manisa'daki Vestel City kampüsünde beyaz eşya, televizyon ve elektronik ürünler üreten yerli teknoloji üreticisi.",
+        "en": "Established in 1984 with its Vestel City manufacturing complex in Manisa, producing TVs, appliances, and electronics.",
+        "de": "1984 gegründeter türkischer Technologiehersteller mit großem Produktionsstandort Vestel City in Manisa.",
+        "ar": "شركة تقنية تركية تأسست عام ١٩٨٤ وتضم مجمع فيستل سيتي الصناعي في مانيسا للأجهزة والإلكترونيات."
+      },
+      "websiteOrSource": "https://www.vestel.com.tr",
+      "source": "Vestel Elektronik Resmî Kurumsal Sitesi (vestel.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_10_kutahya_porselen",
+      "brandName": "Kütahya Porselen",
+      "category": "Ev & Yaşam",
+      "cityOrOrigin": "Kütahya, Türkiye",
+      "summary": {
+        "tr": "1970 yılında Kütahya'da kurulan, Anadolu seramik geleneğini modern porselen ve sofra tasarımlarıyla buluşturan yerli üretici.",
+        "en": "Founded in 1970 in Kütahya, blending Anatolian ceramic heritage with modern porcelain tableware manufacturing.",
+        "de": "1970 in Kütahya gegründeter türkischer Porzellan- und Geschirrhersteller in anatolischer Keramiktradition.",
+        "ar": "مصنع تركي تأسس عام ١٩٧٠ في كوتاهية، يجمع بين إرث الخزف الأناضولي وتصاميم البورسلان الحديثة."
+      },
+      "websiteOrSource": "https://www.kutahyaporselen.com.tr",
+      "source": "Kütahya Porselen Sanayi A.Ş. Resmî Sitesi (kutahyaporselen.com.tr)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_11_pasabahce",
+      "brandName": "Paşabahçe",
+      "category": "Ev & Yaşam",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1935'te Şişecam bünyesinde Beykoz'da temelleri atılan, cam ev eşyası ve sofra tasarımında öncü köklü yerli marka.",
+        "en": "Founded in 1935 under Şişecam in Istanbul, Türkiye's flagship glassware and tabletop design producer.",
+        "de": "1935 unter Şişecam in Istanbul gegründet; traditionsreiche türkische Marke für Glas- und Tischkultur.",
+        "ar": "علامة تركية عريقة تأسست عام ١٩٣٥ ضمن مجموعة شيشه جام لصناعة الأواني الزجاجية المنزلية."
+      },
+      "websiteOrSource": "https://www.pasabahce.com",
+      "source": "Şişecam / Paşabahçe Resmî Kurumsal Sitesi (pasabahce.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_12_lc_waikiki",
+      "brandName": "LC Waikiki",
+      "category": "Giyim",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1997'den bu yana Türkiye merkezli yönetim ve yerli tedarik ekosistemiyle her yaş grubuna hazır giyim sunan marka.",
+        "en": "Operating from Istanbul under Turkish ownership since 1997, providing apparel for families and youth.",
+        "de": "Seit 1997 unter türkischer Führung mit Sitz in Istanbul tätige Bekleidungsmarke für die ganze Familie.",
+        "ar": "علامة ملابس جاهزة مقرها إسطنبول وتعمل بملكية وإدارة تركية منذ عام ١٩٩٧ لجميع أفراد الأسرة."
+      },
+      "websiteOrSource": "https://www.lcw.com",
+      "source": "LC Waikiki Mağazacılık Hiz. Tic. A.Ş. (lcw.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_13_koton",
+      "brandName": "Koton",
+      "category": "Giyim",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1988'de İstanbul'da kurulan, tasarım ekipleri ve yerli tekstil üretimiyle hazır giyim koleksiyonları geliştiren Türk markası.",
+        "en": "Turkish ready-to-wear fashion brand founded in Istanbul in 1988 with local textile design and production.",
+        "de": "1988 in Istanbul gegründete türkische Modemarke mit eigenen Designteams und Textilproduktion.",
+        "ar": "علامة أزياء تركية تأسست في إسطنبول عام ١٩٨٨، تطوّر مجموعاتها بفرق تصميم وإنتاج نسيجي محلي."
+      },
+      "websiteOrSource": "https://www.koton.com",
+      "source": "Koton Mağazacılık Tekstil A.Ş. (koton.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_14_mavi",
+      "brandName": "Mavi",
+      "category": "Giyim",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1991 yılında İstanbul'da kurulan, sürdürülebilir denim ve günlük giyim alanlarında üretim yapan yerli tekstil markası.",
+        "en": "Istanbul-born denim and casualwear brand founded in 1991, rooted in Türkiye's textile expertise.",
+        "de": "1991 in Istanbul gegründete türkische Denim- und Freizeitmodemarke mit Fokus auf nachhaltige Textilien.",
+        "ar": "علامة تركية للملابس اليومية والدنيم تأسست في إسطنبول عام ١٩٩١ استناداً إلى خبرة النسيج المحلي."
+      },
+      "websiteOrSource": "https://www.mavi.com",
+      "source": "Mavi Giyim Sanayi ve Ticaret A.Ş. (mavi.com)",
+      "badge": "Yerli & Milli"
+    },
+    {
+      "id": "yr_15_karaca",
+      "brandName": "Karaca",
+      "category": "Ev & Yaşam",
+      "cityOrOrigin": "İstanbul, Türkiye",
+      "summary": {
+        "tr": "1973'ten beri sofra, mutfak, ev tekstili ve küçük ev aletleri tasarlayıp geliştiren Türkiye merkezli ev yaşam markası.",
+        "en": "Turkish home and living brand established in 1973, specializing in tableware, cookware, and home textiles.",
+        "de": "Seit 1973 in der Türkei ansässige Marke für Tischkultur, Küchenutensilien und Heimtextilien.",
+        "ar": "علامة تركية لمستلزمات المنزل والمطبخ والمائدة تأسست عام ١٩٧٣."
+      },
+      "websiteOrSource": "https://www.karaca.com",
+      "source": "Karaca Züccaciye Tic. ve San. A.Ş. (karaca.com)",
+      "badge": "Yerli & Milli"
+    }
+  ]
+}

@@ -31,6 +31,9 @@ class MosquesRepository {
   static final Uri overpassEndpoint =
       Uri.parse('https://overpass-api.de/api/interpreter');
 
+  static final Uri kumiOverpassEndpoint =
+      Uri.parse('https://overpass.kumi.systems/api/interpreter');
+
   static final Uri secondaryOverpassEndpoint =
       Uri.parse('https://maps.mail.ru/osm/tools/overpass/api/interpreter');
 
@@ -370,52 +373,55 @@ class MosquesRepository {
         lastError = e;
       }
 
-      // 2) OpenStreetMap Nominatim (gerçek cihazlarda hızlı & isimli Türk camileri)
+      // 2) OpenStreetMap Nominatim (gerçek cihazlarda hızlı & isimli camiler — TR + uluslararası fallback)
       if (parsed == null || parsed.isEmpty) {
-        try {
-          final double latDelta = 0.055; // ~6 km
-          final double lngDelta =
-              0.055 / math.max(0.35, math.cos(latitude * math.pi / 180.0));
-          final String viewbox =
-              '${(longitude - lngDelta).toStringAsFixed(5)},'
-              '${(latitude + latDelta).toStringAsFixed(5)},'
-              '${(longitude + lngDelta).toStringAsFixed(5)},'
-              '${(latitude - latDelta).toStringAsFixed(5)}';
-          final Uri nominatimUri = Uri.https(
-            'nominatim.openstreetmap.org',
-            '/search',
-            <String, String>{
-              'format': 'jsonv2',
-              'q': 'cami',
-              'viewbox': viewbox,
-              'bounded': '1',
-              'limit': '35',
-              'addressdetails': '1',
-              'accept-language': 'tr',
-            },
-          );
-          final http.Response response = await httpClient
-              .get(
-                nominatimUri,
-                headers: const <String, String>{
-                  'User-Agent': osmUserAgent,
-                  'Accept': 'application/json',
-                },
-              )
-              .timeout(const Duration(seconds: 8));
-          if (response.statusCode == 200) {
-            final List<Mosque> res = parseNominatimResponse(
-              utf8.decode(response.bodyBytes),
-              originLat: latitude,
-              originLng: longitude,
+        final double latDelta = 0.055; // ~6 km
+        final double lngDelta =
+            0.055 / math.max(0.35, math.cos(latitude * math.pi / 180.0));
+        final String viewbox =
+            '${(longitude - lngDelta).toStringAsFixed(5)},'
+            '${(latitude + latDelta).toStringAsFixed(5)},'
+            '${(longitude + lngDelta).toStringAsFixed(5)},'
+            '${(latitude - latDelta).toStringAsFixed(5)}';
+        for (final String term in const <String>['cami', 'mosque']) {
+          if (parsed != null && parsed.isNotEmpty) break;
+          try {
+            final Uri nominatimUri = Uri.https(
+              'nominatim.openstreetmap.org',
+              '/search',
+              <String, String>{
+                'format': 'jsonv2',
+                'q': term,
+                'viewbox': viewbox,
+                'bounded': '1',
+                'limit': '35',
+                'addressdetails': '1',
+                'accept-language': 'tr',
+              },
             );
-            if (res.isNotEmpty) {
-              parsed = res;
-              sourceLabel = 'OpenStreetMap Nominatim';
+            final http.Response response = await httpClient
+                .get(
+                  nominatimUri,
+                  headers: const <String, String>{
+                    'User-Agent': osmUserAgent,
+                    'Accept': 'application/json',
+                  },
+                )
+                .timeout(const Duration(seconds: 7));
+            if (response.statusCode == 200) {
+              final List<Mosque> res = parseNominatimResponse(
+                utf8.decode(response.bodyBytes),
+                originLat: latitude,
+                originLng: longitude,
+              );
+              if (res.isNotEmpty) {
+                parsed = res;
+                sourceLabel = 'OpenStreetMap Nominatim';
+              }
             }
+          } catch (e) {
+            lastError = e;
           }
-        } catch (e) {
-          lastError = e;
         }
       }
 
@@ -458,8 +464,12 @@ class MosquesRepository {
         }
       }
 
-      // 4) İkincil Overpass Aynası (son canlı yedek)
-      if (parsed == null || parsed.isEmpty) {
+      // 4) İkincil Overpass Aynaları (kumi.systems + maps.mail.ru son canlı yedekler)
+      for (final Uri mirror in <Uri>[
+        kumiOverpassEndpoint,
+        secondaryOverpassEndpoint,
+      ]) {
+        if (parsed != null && parsed.isNotEmpty) break;
         try {
           final String query = buildOverpassQuery(
             latitude: latitude,
@@ -468,7 +478,7 @@ class MosquesRepository {
           );
           final http.Response response = await httpClient
               .post(
-                secondaryOverpassEndpoint,
+                mirror,
                 headers: const <String, String>{
                   'User-Agent': osmUserAgent,
                   'Content-Type': 'application/x-www-form-urlencoded',
@@ -476,15 +486,17 @@ class MosquesRepository {
                 },
                 body: 'data=${Uri.encodeQueryComponent(query)}',
               )
-              .timeout(const Duration(seconds: 10));
+              .timeout(const Duration(seconds: 8));
           if (response.statusCode == 200) {
             final List<Mosque> res = parseOverpassResponse(
               utf8.decode(response.bodyBytes),
               originLat: latitude,
               originLng: longitude,
             );
-            parsed = res;
-            sourceLabel = 'OpenStreetMap Yedek';
+            if (res.isNotEmpty || parsed == null) {
+              parsed = res;
+              sourceLabel = 'OpenStreetMap Yedek';
+            }
           }
         } catch (e) {
           lastError = e;

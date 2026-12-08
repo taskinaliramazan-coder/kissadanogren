@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/services/home_widget_service.dart';
 import '../../core/time/clock_provider.dart';
+import '../home_vakit/goodness_garden_provider.dart';
 import '../streak/spiritual_streak_provider.dart';
 import 'tasbih_feedback_service.dart';
 import 'tasbih_models.dart';
@@ -108,6 +110,10 @@ class TasbihController extends Notifier<TasbihState> {
             active.currentCount >= active.targetCount,
         isPersistentStorageAvailable: true,
       );
+      if (active != null) {
+        _syncActiveToWidget(active);
+      }
+      Future<void>.microtask(absorbPendingWidgetIncrements);
     } catch (_) {
       // Test veya kısıtlı ortamlarda veritabanı erişilemese bile ekran bellek içi yedekle açılır.
       if (!ref.mounted) return;
@@ -400,6 +406,58 @@ class TasbihController extends Notifier<TasbihState> {
     }
   }
 
+  /// Ana ekran 2×2 Hızlı Tesbih widget'ından yapılan `+1` dokunuşlarını
+  /// uygulama açıldığında/öne geldiğinde kalıcı veritabanına aktarır.
+  Future<void> absorbPendingWidgetIncrements() async {
+    final int delta = await HomeWidgetService.consumePendingTasbihDelta();
+    if (delta <= 0 || !ref.mounted) return;
+    final TasbihSession? current = state.activeSession;
+    if (current == null) return;
+
+    final int target = current.targetCount <= 0 ? 33 : current.targetCount;
+    final int rawNext = current.currentCount + delta;
+    final int nextCurrent = rawNext > target
+        ? ((rawNext - 1) % target) + 1
+        : rawNext;
+    final int nextTotal = current.totalCount + delta;
+    final DateTime now = ref.read(clockProvider)();
+
+    final TasbihSession updated = current.copyWith(
+      currentCount: nextCurrent,
+      totalCount: nextTotal,
+      updatedAt: now,
+    );
+    _applyLocalUpdate(updated, targetJustCompleted: nextCurrent == target);
+
+    if (state.isPersistentStorageAvailable) {
+      try {
+        final AppDatabase db = ref.read(appDatabaseProvider);
+        await db.updateTasbihSessionById(
+          current.id,
+          TasbihSessionsCompanion(
+            currentCount: Value(nextCurrent),
+            totalCount: Value(nextTotal),
+            updatedAt: Value(now),
+          ),
+        );
+      } catch (_) {}
+    }
+  }
+
+  void _syncActiveToWidget(TasbihSession session) {
+    try {
+      final GoodnessGardenState garden = ref.read(goodnessGardenProvider);
+      final String gardenSummary =
+          'İyilik Bahçem • ${garden.oliveStage.stageNumber}/7';
+      HomeWidgetService.syncTasbihAndGardenWidget(
+        tasbihTitle: session.title,
+        tasbihCount: session.currentCount,
+        tasbihTarget: session.targetCount,
+        gardenSummary: gardenSummary,
+      );
+    } catch (_) {}
+  }
+
   void _applyLocalUpdate(
     TasbihSession updated, {
     required bool targetJustCompleted,
@@ -412,6 +470,7 @@ class TasbihController extends Notifier<TasbihState> {
       activeSession: updated,
       targetJustCompleted: targetJustCompleted,
     );
+    _syncActiveToWidget(updated);
   }
 }
 

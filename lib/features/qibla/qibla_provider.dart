@@ -144,10 +144,10 @@ class QiblaState {
   }
 }
 
-/// Kıble açısını, pusula sensör akışını ve `±3°` hizalanma titreşimini yöneten kontrolcü.
+/// Kıble açısını, pusula sensör akışını ve `±5°` hizalanma titreşimini yöneten kontrolcü.
 class QiblaController extends Notifier<QiblaState> {
-  static const double alignmentToleranceDegrees = 3.0;
-  static const double alignmentResetHysteresisDegrees = 6.0;
+  static const double alignmentToleranceDegrees = 5.0;
+  static const double alignmentResetHysteresisDegrees = 8.5;
 
   StreamSubscription<CompassSample>? _compassSub;
   bool _hasVibratedForCurrentAlignment = false;
@@ -245,6 +245,13 @@ class QiblaController extends Notifier<QiblaState> {
         qiblaBearingDegrees: bearing,
       );
       aligned = delta.abs() <= alignmentToleranceDegrees;
+    }
+
+    if (aligned && !_hasVibratedForCurrentAlignment) {
+      _hasVibratedForCurrentAlignment = true;
+      ref.read(qiblaHapticFeedbackProvider).onAligned();
+    } else if (delta != null && delta.abs() > alignmentResetHysteresisDegrees) {
+      _hasVibratedForCurrentAlignment = false;
     }
 
     state = state.copyWith(

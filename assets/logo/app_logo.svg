@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="rahleLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5BA398"/>
+      <stop offset="100%" stop-color="#4F948A"/>
+    </linearGradient>
+    <linearGradient id="rahleRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A7A9F"/>
+      <stop offset="100%" stop-color="#3E698C"/>
+    </linearGradient>
+    <linearGradient id="openBook" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F6F5"/>
+      <stop offset="100%" stop-color="#E4ECEA"/>
+    </linearGradient>
+  </defs>
+  <path d="M 36 75 Q 42 67 52 72 L 138.6 122 L 186 197 Q 190 205 180 205 L 156 205 Q 149 205 145 199 L 105.28 131 L 36 91 Q 30 85 36 75 Z" fill="url(#rahleLeft)"/>
+  <path d="M 220 75 Q 214 67 204 72 L 117.4 122 L 70 197 Q 66 205 76 205 L 100 205 Q 107 205 111 199 L 150.72 131 L 220 91 Q 226 85 220 75 Z" fill="url(#rahleRight)"/>
+  <path d="M 62 53 Q 94 69 128 99 Q 162 69 194 53 Q 202 49 204 57 Q 206 64 198 69 Q 164 87 134 115 Q 128 120 122 115 Q 92 87 58 69 Q 50 64 52 57 Q 54 49 62 53 Z" fill="url(#openBook)"/>
+</svg>

@@ -1,7 +1,7 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "min_app_version": "1.1.0",
-  "updated_at": "2026-12-06T09:00:00Z",
+  "updated_at": "2026-12-07T00:00:00Z",
   "files": {
     "config": {
       "version": 1,
@@ -26,6 +26,66 @@
     "religious_days": {
       "version": 1,
       "updated_at": "2026-12-06T09:00:00Z"
+    },
+    "library_siyer": {
+      "version": 1,
+      "path": "library/siyer.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_hadis_40": {
+      "version": 1,
+      "path": "library/hadis_40.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_sahabe_alimler": {
+      "version": 1,
+      "path": "library/sahabe_alimler.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_kavramlar": {
+      "version": 1,
+      "path": "library/kavramlar.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_ilmihal_fikih": {
+      "version": 2,
+      "path": "library/ilmihal.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_akademi": {
+      "version": 2,
+      "path": "library/akademi.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_klasik_kitaplar": {
+      "version": 1,
+      "path": "library/klasik_kitaplar.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "library_yerli_rehber": {
+      "version": 1,
+      "path": "library/yerli_rehber.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "game_kelam_kavram": {
+      "version": 2,
+      "path": "games/kelam_kavram_cards.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "game_tarih_atlasi": {
+      "version": 1,
+      "path": "games/tarih_atlasi_events.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "game_ilim_meclisi": {
+      "version": 1,
+      "path": "games/ilim_meclisi_questions.json",
+      "updated_at": "2026-12-07T00:00:00Z"
+    },
+    "game_menzil_hikmet": {
+      "version": 1,
+      "path": "games/menzil_hikmet_questions.json",
+      "updated_at": "2026-12-07T00:00:00Z"
     }
   }
 }

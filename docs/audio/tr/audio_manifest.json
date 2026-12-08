@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "language": "tr",
+  "format": "ogg/opus",
+  "sample_rate_hz": 48000,
+  "bitrate_kbps": 48,
+  "loudness_lufs": -16,
+  "base_url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/tr",
+  "updated_at": "2026-12-08T01:40:00+00:00",
+  "total_items": 1,
+  "items": {
+    "kissa_01": {
+      "id": "kissa_01",
+      "category": "kissalar",
+      "path": "kissalar/kissa_01.ogg",
+      "url": "https://taskinaliramazan-coder.github.io/kissadanogren/audio/tr/kissalar/kissa_01.ogg",
+      "duration_sec": 56.41,
+      "size_bytes": 356385,
+      "sha256": "cc1152fbecebd3f548522e1ac0f722677b40256158b3f56cf53dd27badbfa6ed"
+    }
+  }
+}

@@ -9,8 +9,15 @@ import '../../core/database/database_provider.dart';
 enum FavoriteItemType {
   ayet(storageKey: 'ayet', label: 'Ayet', icon: Icons.auto_stories_rounded),
   hadis(storageKey: 'hadis', label: 'Hadis', icon: Icons.menu_book_rounded),
-  soz(storageKey: 'soz', label: 'Söz', icon: Icons.format_quote_rounded),
+  dua(storageKey: 'dua', label: 'Dua', icon: Icons.volunteer_activism_outlined),
   kissa(storageKey: 'kissa', label: 'Kıssa', icon: Icons.history_edu_rounded),
+  siyer(storageKey: 'siyer', label: 'Siyer', icon: Icons.timeline_rounded),
+  sahabe(storageKey: 'sahabe', label: 'Sahabe', icon: Icons.groups_outlined),
+  kavram(storageKey: 'kavram', label: 'Kavram', icon: Icons.lightbulb_outline_rounded),
+  ilmihal(storageKey: 'ilmihal', label: 'İlmihal', icon: Icons.balance_outlined),
+  kitap(storageKey: 'kitap', label: 'Klasik Kitap', icon: Icons.library_books_outlined),
+  akademi(storageKey: 'akademi', label: 'Akademi', icon: Icons.school_outlined),
+  soz(storageKey: 'soz', label: 'Söz', icon: Icons.format_quote_rounded),
   mesaj(
     storageKey: 'mesaj',
     label: 'Mesaj',
@@ -31,8 +38,15 @@ enum FavoriteItemType {
     return switch (raw.trim().toLowerCase()) {
       'ayet' => FavoriteItemType.ayet,
       'hadis' => FavoriteItemType.hadis,
-      'soz' => FavoriteItemType.soz,
+      'dua' => FavoriteItemType.dua,
       'kissa' => FavoriteItemType.kissa,
+      'siyer' => FavoriteItemType.siyer,
+      'sahabe' => FavoriteItemType.sahabe,
+      'kavram' => FavoriteItemType.kavram,
+      'ilmihal' => FavoriteItemType.ilmihal,
+      'kitap' => FavoriteItemType.kitap,
+      'akademi' => FavoriteItemType.akademi,
+      'soz' => FavoriteItemType.soz,
       'mesaj' => FavoriteItemType.mesaj,
       _ => FavoriteItemType.soz,
     };

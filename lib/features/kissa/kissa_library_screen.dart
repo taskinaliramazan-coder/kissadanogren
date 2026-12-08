@@ -5,12 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/audio/audio_player_service.dart';
+import '../../core/audio/narration_audio_service.dart';
 import '../../core/database/app_database.dart';
 import '../../core/database/database_provider.dart';
+import '../../core/games/quiz_shuffle_engine.dart';
 import '../../core/l10n/app_l10n.dart';
 import '../../core/services/remote_sync_service.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/ornate_headers.dart';
+import '../../core/widgets/app_svg_icons.dart';
 import '../../core/widgets/pattern_painters.dart';
 import '../../core/widgets/share_card_studio.dart';
 import '../favorites/favorites_provider.dart';
@@ -248,7 +250,6 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
       const <({String id, String label})>[];
   List<String> _topics = const <String>[];
   List<KissaStory> _stories = const <KissaStory>[];
-  List<MoodGuideEntry> _moods = const <MoodGuideEntry>[];
   bool _loaded = false;
 
   @override
@@ -261,12 +262,8 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
     try {
       final String lang = ref.read(appLanguageProvider).code;
       final RemoteSyncService sync = ref.read(remoteSyncServiceProvider);
-      final List<Map<String, dynamic>> modules = await Future.wait<Map<String, dynamic>>([
-        sync.loadModuleJson(RemoteModuleKey.kissalar),
-        sync.loadModuleJson(RemoteModuleKey.dailyFeed),
-      ]);
-      final Map<String, dynamic> kData = modules[0];
-      final Map<String, dynamic> dData = modules[1];
+      final Map<String, dynamic> kData =
+          await sync.loadModuleJson(RemoteModuleKey.kissalar);
       if (!mounted) return;
 
       final List<({String id, String label})> cats =
@@ -291,96 +288,15 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
               .map((Map<String, dynamic> m) => KissaStory.fromJson(m, lang))
               .toList();
 
-      final List<MoodGuideEntry> moods =
-          (dData['mood_guide'] as List<dynamic>? ?? const <dynamic>[])
-              .whereType<Map<String, dynamic>>()
-              .map((Map<String, dynamic> m) => MoodGuideEntry.fromJson(m, lang))
-              .toList();
-
       setState(() {
         _categories = cats;
         _topics = topics;
         _stories = stories;
-        _moods = moods;
         _loaded = true;
       });
     } catch (_) {
       if (mounted) setState(() => _loaded = true);
     }
-  }
-
-  void _openMoodSheet(MoodGuideEntry mood) {
-    final KissaStory? matched = _stories
-        .where((KissaStory s) => s.id == mood.kissaId)
-        .firstOrNull;
-    final ThemeData theme = Theme.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (BuildContext ctx) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SemseBrassHeader(
-                title: 'Hâl Rehberi • ${mood.label}',
-                subtitle: 'Kalbine şifa olacak sahih ayet, dua ve kıssa',
-              ),
-              const SizedBox(height: 14),
-              TezhipFrameBox(
-                child: Column(
-                  children: [
-                    Text(
-                      mood.verseArabic,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(
-                        fontFamily: AppTheme.arabicFontFamily,
-                        fontSize: 22,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      mood.verseTr,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontFamily: AppTheme.displayFontFamily,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(mood.verseRef, style: theme.textTheme.labelSmall),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text('Kısa Dua', style: theme.textTheme.labelLarge),
-              const SizedBox(height: 4),
-              Text(mood.duaTr, style: theme.textTheme.bodyMedium),
-              if (matched != null) ...[
-                const SizedBox(height: 14),
-                FilledButton.icon(
-                  key: ValueKey<String>('mood_open_kissa_${matched.id}'),
-                  onPressed: () {
-                    Navigator.of(ctx).pop();
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => KissaReaderScreen(story: matched),
-                      ),
-                    );
-                  },
-                  icon: const Icon(Icons.auto_stories_rounded, size: 18),
-                  label: Text('Kıssayı Oku: ${matched.title}'),
-                ),
-              ],
-            ],
-          ),
-        );
-      },
-    );
   }
 
   @override
@@ -404,45 +320,21 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
 
     return ListView(
       key: const ValueKey<String>('kissa_library_screen'),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+      padding: const EdgeInsets.fromLTRB(0, 10, 0, 112),
       children: [
-        // 1) "Şu An Nasıl Hissediyorsun?" Hâl Rehberi
-        if (_moods.isNotEmpty) ...[
-          Text(
-            'Şu An Nasıl Hissediyorsun?',
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontFamily: AppTheme.displayFontFamily,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 7,
-            runSpacing: 6,
-            children: [
-              for (final MoodGuideEntry mood in _moods)
-                ActionChip(
-                  key: ValueKey<String>('mood_chip_${mood.id}'),
-                  visualDensity: VisualDensity.compact,
-                  label: Text(mood.label),
-                  onPressed: () => _openMoodSheet(mood),
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-        ],
-
-        // 2) 6 Kategori Filtresi
-        SizedBox(
-          height: 38,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
+        // 1) Kategori Filtresi (yatay kaydırılabilir, sıfır kırpılma)
+        SingleChildScrollView(
+          key: const ValueKey<String>('kissa_categories_scroll'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
             children: [
               ChoiceChip(
                 label: const Text('Tümü'),
                 selected: _selectedCategory == 'all',
                 onSelected: (_) => setState(() => _selectedCategory = 'all'),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
               for (final ({String id, String label}) cat in _categories) ...[
                 ChoiceChip(
                   key: ValueKey<String>('kissa_cat_${cat.id}'),
@@ -450,19 +342,20 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                   selected: _selectedCategory == cat.id,
                   onSelected: (_) => setState(() => _selectedCategory = cat.id),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
               ],
             ],
           ),
         ),
         const SizedBox(height: 8),
 
-        // 3) Konu Etiketleri (Sabır, Tevekkül, Adalet, Vefa, Merhamet, İlim)
+        // 2) Konu Etiketleri (Sabır, Tevekkül, Adalet, Vefa, Merhamet, İlim)
         if (_topics.isNotEmpty) ...[
-          SizedBox(
-            height: 34,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+          SingleChildScrollView(
+            key: const ValueKey<String>('kissa_topics_scroll'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
               children: [
                 FilterChip(
                   visualDensity: VisualDensity.compact,
@@ -470,7 +363,7 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                   selected: _selectedTopic == 'all',
                   onSelected: (_) => setState(() => _selectedTopic = 'all'),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 for (final String topic in _topics) ...[
                   FilterChip(
                     visualDensity: VisualDensity.compact,
@@ -478,7 +371,7 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                     selected: _selectedTopic == topic,
                     onSelected: (_) => setState(() => _selectedTopic = topic),
                   ),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 8),
                 ],
               ],
             ),
@@ -494,18 +387,23 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
             ),
           )
         else if (filtered.isEmpty)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Text(
-                'Bu filtreye uygun kıssa bulunamadı. Tüm kategorileri seçebilirsiniz.',
-                style: theme.textTheme.bodyMedium,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Text(
+                  'Bu filtreye uygun kıssa bulunamadı. Tüm kategorileri seçebilirsiniz.',
+                  style: theme.textTheme.bodyMedium,
+                ),
               ),
             ),
           )
         else
           for (final KissaStory story in filtered) ...[
-            Card(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Card(
               child: InkWell(
                 key: ValueKey<String>('kissa_card_${story.id}'),
                 borderRadius: BorderRadius.circular(16),
@@ -521,37 +419,42 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: story.isLiteraryParable
-                                  ? copper.withValues(alpha: 0.14)
-                                  : scheme.primary.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              story.classification,
-                              style: theme.textTheme.labelSmall?.copyWith(
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
                                 color: story.isLiteraryParable
-                                    ? copper
-                                    : scheme.primary,
-                                fontWeight: FontWeight.w700,
+                                    ? copper.withValues(alpha: 0.14)
+                                    : scheme.primary.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                story.classification,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: story.isLiteraryParable
+                                      ? copper
+                                      : scheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 6),
                           Text(
                             '${story.readMinutes} dk',
+                            maxLines: 1,
                             style: theme.textTheme.labelSmall,
                           ),
                           const Spacer(),
-                          if (progress.learnedIds.contains(story.id))
+                          if (progress.learnedIds.contains(story.id)) ...[
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
+                                horizontal: 7,
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
@@ -561,12 +464,31 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                               ),
                               child: Text(
                                 'Öğrenildi',
+                                maxLines: 1,
                                 style: theme.textTheme.labelSmall?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   color: scheme.onSurface,
                                 ),
                               ),
                             ),
+                            const SizedBox(width: 6),
+                          ],
+                          QuickShareIconButton(
+                            key: ValueKey<String>(
+                              'kissa_card_share_${story.id}',
+                            ),
+                            size: 30,
+                            iconSize: 15,
+                            compact: true,
+                            payload: QuickSharePayload(
+                              categoryLabel: story.classification,
+                              title: story.title,
+                              body: story.hisseler.isNotEmpty
+                                  ? story.hisseler.first
+                                  : story.body,
+                              sourceRef: story.sourceRef,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -594,6 +516,7 @@ class _KissaLibraryScreenState extends ConsumerState<KissaLibraryScreen> {
                   ),
                 ),
               ),
+            ),
             ),
             const SizedBox(height: 10),
           ],
@@ -692,15 +615,24 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
                     ),
           ),
           IconButton(
-            icon: const Icon(Icons.image_outlined),
-            onPressed: () => ShareCardStudioSheet.open(
+            key: const ValueKey<String>('kissa_reader_quick_share_icon'),
+            icon: AppSvgIcon(
+              AppSvgIconName.share,
+              size: 20,
+              sageColor: _readerTheme.fg,
+              mistColor: _readerTheme.fg,
+            ),
+            onPressed: () => showQuickShareSheet(
               context,
-              categoryLabel: widget.story.classification,
-              title: widget.story.title,
-              body: widget.story.hisseler.isNotEmpty
-                  ? widget.story.hisseler.first
-                  : widget.story.body,
-              sourceRef: widget.story.sourceRef,
+              ref,
+              payload: QuickSharePayload(
+                categoryLabel: widget.story.classification,
+                title: widget.story.title,
+                body: widget.story.hisseler.isNotEmpty
+                    ? widget.story.hisseler.first
+                    : widget.story.body,
+                sourceRef: widget.story.sourceRef,
+              ),
             ),
           ),
         ],
@@ -739,8 +671,19 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Yalnızca gerçek stüdyo HTTPS ses kaydı varsa oynatıcı göster (yapay ses kullanılmaz)
-          if (widget.story.audioUrl != null &&
+          // Kişisel Türkçe sesli anlatım (yalnızca manifest veya yerel önbellekte varsa görünür)
+          NarrationPlayerBar(
+            itemId: widget.story.id,
+            category: 'kissalar',
+            title: widget.story.title,
+            margin: const EdgeInsets.only(bottom: 12),
+          ),
+
+          // Yalnızca kişisel sesli anlatım yoksa ve eski stüdyo HTTPS kaydı varsa yedek oynatıcıyı göster
+          if (!ref
+                  .watch(narrationAudioControllerProvider)
+                  .isAvailable(widget.story.id, category: 'kissalar') &&
+              widget.story.audioUrl != null &&
               widget.story.audioUrl!.startsWith('https://')) ...[
             Container(
               padding: const EdgeInsets.all(12),
@@ -846,11 +789,11 @@ class _KissaReaderScreenState extends ConsumerState<KissaReaderScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Kıssa Metni (Lora)
+          // Kıssa Metni (Tırnaksız geometrik okuma fontu)
           Text(
             widget.story.body,
             style: TextStyle(
-              fontFamily: AppTheme.displayFontFamily,
+              fontFamily: AppTheme.bodyFontFamily,
               fontSize: _fontSize,
               height: 1.72,
               color: _readerTheme.fg,
@@ -1036,11 +979,25 @@ class _KissaSeparatedQuizScreen extends StatefulWidget {
 }
 
 class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
+  late final List<ShuffledQuizItem<KissaQuizItem>> _shuffledQuiz;
   final Map<int, int> _selected = <int, int>{};
 
+  @override
+  void initState() {
+    super.initState();
+    _shuffledQuiz = QuizShuffleEngine.instance.prepareSession<KissaQuizItem>(
+      poolKey: 'kissa_quiz_${widget.story.id}',
+      items: widget.story.quiz,
+      idOf: (KissaQuizItem q) => '${widget.story.id}_${q.question}',
+      optionsOf: (KissaQuizItem q) => q.options,
+      correctIndexOf: (KissaQuizItem q) => q.correctIndex,
+      recordAsSeen: false,
+    );
+  }
+
   bool get _allCorrect {
-    for (int i = 0; i < widget.story.quiz.length; i++) {
-      if (_selected[i] != widget.story.quiz[i].correctIndex) return false;
+    for (int i = 0; i < _shuffledQuiz.length; i++) {
+      if (_selected[i] != _shuffledQuiz[i].correctIndex) return false;
     }
     return true;
   }
@@ -1064,7 +1021,7 @@ class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
-              'Kıssa metni gizlendi · ${widget.story.quiz.length} soruyu doğru yanıtlayarak "Öğrenildi" rozetini kazan.',
+              'Kıssa metni gizlendi · ${_shuffledQuiz.length} soruyu doğru yanıtlayarak "Öğrenildi" rozetini kazan.',
               style: theme.textTheme.labelMedium?.copyWith(
                 color: kissaFg,
                 fontWeight: FontWeight.w700,
@@ -1072,7 +1029,7 @@ class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          for (int qi = 0; qi < widget.story.quiz.length; qi++) ...[
+          for (int qi = 0; qi < _shuffledQuiz.length; qi++) ...[
             Card(
               margin: const EdgeInsets.only(bottom: 12),
               child: Padding(
@@ -1081,12 +1038,12 @@ class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      '${qi + 1}) ${widget.story.quiz[qi].question}',
+                      '${qi + 1}) ${_shuffledQuiz[qi].original.question}',
                       style: theme.textTheme.titleSmall,
                     ),
                     const SizedBox(height: 10),
                     for (int oi = 0;
-                        oi < widget.story.quiz[qi].options.length;
+                        oi < _shuffledQuiz[qi].options.length;
                         oi++)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
@@ -1094,15 +1051,17 @@ class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
                           key: ValueKey<String>('kissa_quiz_${qi}_$oi'),
                           onPressed: () {
                             setState(() => _selected[qi] = oi);
-                            if (oi == widget.story.quiz[qi].correctIndex) {
-                              PlatformContentAudioService.playSuccessChimeSound();
+                            if (oi == _shuffledQuiz[qi].correctIndex) {
+                              PlatformContentAudioService.playGameCorrect();
+                            } else {
+                              PlatformContentAudioService.playGameWrong();
                             }
                           },
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size(double.infinity, 44),
                             alignment: Alignment.centerLeft,
                             backgroundColor: _selected[qi] == oi
-                                ? (oi == widget.story.quiz[qi].correctIndex
+                                ? (oi == _shuffledQuiz[qi].correctIndex
                                     ? AppColors.accentQuran
                                         .foreground(brightness)
                                         .withValues(alpha: 0.16)
@@ -1110,7 +1069,7 @@ class _KissaSeparatedQuizScreenState extends State<_KissaSeparatedQuizScreen> {
                                         .withValues(alpha: 0.16))
                                 : null,
                           ),
-                          child: Text(widget.story.quiz[qi].options[oi]),
+                          child: Text(_shuffledQuiz[qi].options[oi]),
                         ),
                       ),
                   ],

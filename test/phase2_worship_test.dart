@@ -212,9 +212,9 @@ void main() {
       expect(db.schemaVersion, 1);
       final List<String> tables = await db.listUserTableNames();
       expect(tables.length, 6);
-      expect(AppColors.marbleScaffold, const Color(0xFFF5F7F6));
-      expect(AppColors.lapisPrimary, const Color(0xFF132A46));
-      expect(AppColors.nightGround, const Color(0xFF0B1522));
+      expect(AppColors.marbleScaffold, const Color(0xFFF2F4F2));
+      expect(AppColors.lapisPrimary, const Color(0xFF3E698C));
+      expect(AppColors.nightGround, const Color(0xFF0D1317));
     });
   });
 
@@ -489,10 +489,10 @@ void main() {
         expect(find.textContaining('Sağa'), findsOneWidget);
         expect(fakeHaptic.alignCount, 0);
 
-        // 151.5° -> İstanbul Kıblesiyle (±3°) hizalı -> titreşim 1 kez tetiklenir
+        // 151.5° -> İstanbul Kıblesiyle (±5°) hizalı -> titreşim 1 kez tetiklenir
         fakeCompass.emitHeading(151.5);
         await tester.pumpAndSettle();
-        expect(find.text('Kıble Yönündesiniz'), findsOneWidget);
+        expect(find.text('Kıbleye Hizalandı'), findsOneWidget);
         expect(fakeHaptic.alignCount, 1);
 
         // Küçük dalgalanmada (152.0°) tekrar titreşim atmaz (histerezis)

@@ -50,26 +50,23 @@ Türkiye'nin 81 ili için Diyanet hesaplama yöntemiyle (method=13) aylık namaz
 • Seccade Görünümlü Kıble Pusulası ve Yakındaki Camiler
 Mihraplı seccade pusulasıyla kıble yönünü hassas biçimde gösterir, hizalandığında hafif titreşimle uyarır; pusula sensörü olmayan cihazlarda dahi gerçek kuzeye göre kıble açısını sunar. İsteğe bağlı olarak 5 km yarıçap içindeki camileri OpenStreetMap haritası üzerinde görüntüleyip tek dokunuşla yol tarifi alabilirsiniz.
 
-• 114 Sure Uygulama İçi Kur'an-ı Kerim, 30 Cüz Hatim ve Kıssa Kütüphanesi
-Kur'an-ı Kerim'in 114 suresini hiçbir dış siteye yönlendirmeden doğrudan uygulama içinde Amiri Arapça metin, Diyanet meali ve 3 okuyucu seçeneğiyle okuyup dinleyebilir; 30 Cüz Hatim takibi yapabilirsiniz. Kıssa Kütüphanesi'nde 6 kategori, Hâl Rehberi, 3 okuma modu, 3 Hisse, mini testler ve Tefekkür Notu ile kalıcı öğrenme elde edersiniz.
+• 114 Sure Uygulama İçi Kur'an-ı Kerim, 30 Cüz Hatim ve Geniş İlim Kütüphanesi
+Kur'an-ı Kerim'in 114 suresini uygulama içinde Arapça metin, Diyanet meali ve sesli tilavetle okuyup dinleyebilir; 30 Cüz Hatim takibi yapabilirsiniz. İlim Kütüphanesi'nde 40 sahih kıssa, 40 Hadis & Şerh, Siyer-i Nebî, Sahabe & Âlimler, 160 kavramlı A–Z İslami Sözlük, İlmihal ve Klasik Kitaplar çevrimdışı olarak elinizin altındadır.
 
-• 7 Modüllü Oyun & Öğrenme Merkezi (Elif-Ba, İlmihal, Minik Kâşifler, Namaz, Kızma Birader, Tarih, Tabu)
-Diyanet uyumlu 28 harfli Elif-Ba akademisi, Dinimi Öğreniyorum, %100 reklamsız çocuk köşesi Minik Kâşifler, adım adım Erkek/Kadın Namaz Öğren rehberi, Bilgili Kızma Birader, 4 kademeli Dini Tarih Yolculuğu ve 105 kartlı Kıssa Tabu tek çatı altında çevrimdışı çalışır.
+• 5 Özgün İlim & Aile Oyunu + Akademi (Zarsız, %100 Reklamsız)
+Selçuklu tahtalı ve Usturlap Adım Çarklı "Menzil & Hikmet", 130+ kartlı "Kelâm & Kavram", 40 olay ve 6 tematik kronoloji turlu "Tarih-i İslâm Atlası", 5 kategorili "İlim Meclisi" bilgi yarışması ve çocuklara özel "Minik Çınarlar" hafıza/abdest/masal köşesi; ayrıca 28 harfli sesli Elif-Ba, Dinimi Öğreniyorum ve adım adım Erkek/Kadın Namaz Rehberi çevrimdışı çalışır.
 
-• 2026–2030+ Dini Günler, İyilik Bahçesi, Zekât Hesaplayıcı ve Ana Ekran Widget'ı
-Çok yıllık Diyanet takvimi, PNG Tebrik Kartı Stüdyosu, günlük sadaka takibiyle büyüyen İyilik Bahçesi, Diyanet 80,18 gr nisaplı Zekât/Fitre hesaplayıcı, JSON yedekleme ve Android ana ekran vakit widget'ı her an elinizin altındadır.
+• Zaman Aynası, 90 Markalı Yerli & Milli Rehber, İyilik Bahçesi ve Ana Ekran Widget'ı
+126 kaynaklı tarih yaprağı ve Günün İbreti sunan Zaman Aynası, 9 sektörde 90 doğrulanmış yerli üreticiyi tanıtan pozitif Yerli & Milli Üretim Rehberi, günlük anlık niyetlerle büyüyen 7 evreli 3D Zeytin Ağacı İyilik Bahçesi, çok yıllık Diyanet takvimi, Zekât/Fitre hesaplayıcı ve Android ana ekran vakit widget'ı tek çatı altındadır.
 
-• Kalıcı Zikirmatik
-Hedef belirleyerek zikirlerinizi takip edebilir, sesli, titreşimli veya sessiz modlar arasında geçiş yapabilirsiniz. Sayaçlarınız yalnızca cihazınızda güvenle saklanır.
+• Derli Toplu Tesbihat, Zikir Taşları & 99 Esma
+Kısa/uzun namaz tesbihatı, sabah-akşam evrâdı, 4 gerçek akustik tesbih sesi (ahşap/kuka, kehribar, yumuşak tık, sessiz), dokunsal 3D zikir taşları ve 99 Esmâü'l-Hüsnâ tek ekranda düzenli biçimde sunulur.
 
-• Kaydırmalı Günün Ayeti, Hadisi, Sözü ve Sesli Kıssası
-Her gün Diyanet meali ve sahih hadis kaynaklarından özenle derlenen ayet, hadis, tefekkür notu ve sesli kıssalar 14 günlük çevrimdışı arşiv olarak cihazınızda hazır tutulur; sağa/sola kaydırarak veya konu/duygu aramasıyla anında ulaşabilirsiniz.
+• 100+ Hazır Cuma & Özel Gün Kartı Stüdyosu
+10 sakin tasarım şablonu ve 5 farklı modern tipografi stiliyle 9:16 Hikâye veya 4:5 Gönderi oranında yüksek çözünürlüklü PNG tebrik kartları oluşturup tek dokunuşla paylaşabilirsiniz.
 
-• Hazır Mesajlar ve Favorilerim
-Cuma, Kandil, Bayram ve Ramazan için özenli tebrik mesajlarını tek dokunuşla kopyalayıp paylaşabilir; beğendiğiniz ayet, hadis ve kıssaları Favorilerim arşivinizde toplayabilirsiniz.
-
-• Göz Yormayan Pastel Tasarım ve Erişilebilirlik
-Aydınlık ve karanlık pastel adaçayı/krem temaları ile 3 kademeli yazı boyutu (Normal, Büyük, Çok Büyük) sayesinde her yaş grubu için rahat bir okuma deneyimi sunar.
+• Göz Yormayan 5 Mimari Tema Paleti ve 4 Dil (TR / EN / DE / AR)
+Aydınlık ve karanlık modda 5 özel renk paleti (Adaçayı & Gece Mavisi, Medine Yeşili, Kudüs Kumu, Gece Safiri, Sade Kâğıt), 6 ince İslami mimari desen ve 3 kademeli yazı boyutuyla her yaş grubuna huzurlu bir okuma deneyimi sunar.
 
 GİZLİLİK VE KVKK GÜVENCESİ
 • Üyelik, reklam ve analitik yok: Hiçbir kişisel profil oluşturulmaz, reklam ağı veya takip SDK'sı içermez.
@@ -112,6 +109,6 @@ Aşağıdaki yanıtlar, uygulamanın gerçek veri akışı ve `docs/privacy.html
 ---
 
 ## 5. Mağaza Grafik Varlıkları
-- **Uygulama İkonu (`512×512`):** `D:\important\kissadan-ogren-app-logo\kit\03-store-assets\play_store_icon_512.png`
-- **Özellik Grafiği (`1024×500`):** `D:\important\kissadan-ogren-app-logo\kit\03-store-assets\play_store_feature_graphic_1024x500.png`
-- **App Store İkonu (`1024×1024`):** `D:\important\kissadan-ogren-app-logo\kit\03-store-assets\app_store_icon_1024.png`
+- **Uygulama İkonu (`512×512`):** `D:\important\kissadan_ogren\media_kit\03_play_store_varliklari\play_store_icon_512.png`
+- **Özellik Grafiği (`1024×500`):** `D:\important\kissadan_ogren\media_kit\03_play_store_varliklari\play_store_feature_graphic_1024x500.png`
+- **App Store İkonu (`1024×1024`):** `D:\important\kissadan_ogren\media_kit\03_play_store_varliklari\play_store_icon_1024.png`

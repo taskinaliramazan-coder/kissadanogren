@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/prayer_times/prayer_times_models.dart';
 import 'app_colors.dart';
 
-/// İznik Lapis (`#132A46`) -> Ege Petrolü (`#1B6B68`) merkezli vakit atmosferi.
+/// Mat Adaçayı (`#4F948A`) -> Sisli Gece Mavisi (`#3E698C`) merkezli sakin vakit atmosferi.
 /// Tüm metin/zemin çiftleri WCAG AA (>= 4.5:1) kontrastını garanti eder.
 @immutable
 class VakitAtmosphere {
@@ -25,10 +25,11 @@ class VakitAtmosphere {
   final Color accentColor;
   final Color borderColor;
 
-  /// Standart İznik Lapis -> Ege Petrolü Hero kart gradyanı.
+  /// Standart sakin adaçayı -> sisli gece mavisi gradyanı.
   static const List<Color> signatureHeroGradient = <Color>[
-    AppColors.lapisPrimary, // #132A46
-    AppColors.aegeanPetrol, // #1B6B68
+    Color(0xFF285552),
+    Color(0xFF2E546B),
+    Color(0xFF2A4863),
   ];
 
   static VakitAtmosphere forPrayer({
@@ -41,56 +42,56 @@ class VakitAtmosphere {
         PrayerName.fajr => const VakitAtmosphere(
             prayer: PrayerName.fajr,
             label: 'Seher · Fecir',
-            gradientColors: <Color>[Color(0xFF0E1E33), Color(0xFF16434E)],
+            gradientColors: <Color>[Color(0xFF132025), Color(0xFF172731)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFC2D4E2),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
         PrayerName.sunrise => const VakitAtmosphere(
             prayer: PrayerName.sunrise,
             label: 'İşrak · Sabah',
-            gradientColors: <Color>[Color(0xFF11253D), Color(0xFF195354)],
+            gradientColors: <Color>[Color(0xFF152527), Color(0xFF182A34)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFC6D8E4),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
         PrayerName.dhuhr => const VakitAtmosphere(
             prayer: PrayerName.dhuhr,
             label: 'Öğle Vakti',
-            gradientColors: <Color>[Color(0xFF132A46), Color(0xFF1B5E5C)],
+            gradientColors: <Color>[Color(0xFF162629), Color(0xFF192B36)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFC8DCE0),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
         PrayerName.asr => const VakitAtmosphere(
             prayer: PrayerName.asr,
             label: 'İkindi Vakti',
-            gradientColors: <Color>[Color(0xFF122740), Color(0xFF1A5253)],
+            gradientColors: <Color>[Color(0xFF152328), Color(0xFF192835)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFC6D7E1),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
         PrayerName.maghrib => const VakitAtmosphere(
             prayer: PrayerName.maghrib,
             label: 'Akşam Vakti',
-            gradientColors: <Color>[Color(0xFF13243B), Color(0xFF1D4950)],
+            gradientColors: <Color>[Color(0xFF142126), Color(0xFF1A2A36)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFC8D6E2),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
         PrayerName.isha => const VakitAtmosphere(
             prayer: PrayerName.isha,
             label: 'Yatsı · Gece',
-            gradientColors: <Color>[Color(0xFF0D1B2E), Color(0xFF153D45)],
+            gradientColors: <Color>[Color(0xFF111C21), Color(0xFF162430)],
             foregroundColor: AppColors.darkInkText,
-            mutedForegroundColor: Color(0xFFBED2E0),
-            accentColor: AppColors.matteBrassDark,
-            borderColor: AppColors.darkLine,
+            mutedForegroundColor: AppColors.darkMutedText,
+            accentColor: AppColors.sageHighlight,
+            borderColor: Colors.transparent,
           ),
       };
     }
@@ -99,56 +100,56 @@ class VakitAtmosphere {
       PrayerName.fajr => const VakitAtmosphere(
           prayer: PrayerName.fajr,
           label: 'Seher · Fecir',
-          gradientColors: signatureHeroGradient,
+          gradientColors: <Color>[Color(0xFF285552), Color(0xFF2D5068)],
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD6E4E8),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF28556B),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
       PrayerName.sunrise => const VakitAtmosphere(
           prayer: PrayerName.sunrise,
           label: 'Sabah Ferahı',
           gradientColors: signatureHeroGradient,
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD8E8E9),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF2C6669),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
       PrayerName.dhuhr => const VakitAtmosphere(
           prayer: PrayerName.dhuhr,
           label: 'Öğle Vakti',
           gradientColors: signatureHeroGradient,
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD9EAE9),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF2D6D6C),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
       PrayerName.asr => const VakitAtmosphere(
           prayer: PrayerName.asr,
           label: 'İkindi Vakti',
-          gradientColors: signatureHeroGradient,
+          gradientColors: <Color>[Color(0xFF2A5854), Color(0xFF30536E)],
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD9E7E8),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF2C6568),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
       PrayerName.maghrib => const VakitAtmosphere(
           prayer: PrayerName.maghrib,
           label: 'Akşam Vakti',
-          gradientColors: signatureHeroGradient,
+          gradientColors: <Color>[Color(0xFF295352), Color(0xFF2E4D6B)],
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD8E4EA),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF2A5C66),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
       PrayerName.isha => const VakitAtmosphere(
           prayer: PrayerName.isha,
           label: 'Yatsı · Gece',
-          gradientColors: signatureHeroGradient,
+          gradientColors: <Color>[Color(0xFF224648), Color(0xFF27425D)],
           foregroundColor: AppColors.cardSurface,
-          mutedForegroundColor: Color(0xFFD3E2E8),
-          accentColor: AppColors.matteBrassDark,
-          borderColor: Color(0xFF244F62),
+          mutedForegroundColor: AppColors.mistWhite,
+          accentColor: AppColors.mistWhite,
+          borderColor: Colors.transparent,
         ),
     };
   }

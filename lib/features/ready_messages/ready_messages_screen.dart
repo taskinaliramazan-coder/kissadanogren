@@ -7,6 +7,7 @@ import '../../core/sharing/share_service.dart';
 import '../../core/sharing/widget_card_capture.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_logo.dart';
+import '../../core/widgets/share_card_studio.dart';
 import '../daily_content/content_models.dart';
 import '../daily_content/daily_content_provider.dart';
 import '../favorites/favorites_provider.dart';
@@ -532,6 +533,20 @@ class _CollageMessageCardState extends State<_CollageMessageCard> {
                     color: widget.isFavorite
                         ? scheme.primary
                         : scheme.onSurfaceVariant,
+                  ),
+                ),
+                QuickShareIconButton(
+                  key: ValueKey<String>('ready_msg_share_icon_${item.id}'),
+                  size: 32,
+                  iconSize: 16,
+                  compact: true,
+                  payload: QuickSharePayload(
+                    categoryLabel: item.category.label,
+                    title: item.title,
+                    body: item.body,
+                    sourceRef: item.sourceRef ?? item.category.label,
+                    customShareText: item.formattedShareText,
+                    subject: '${item.category.label} — ${item.title}',
                   ),
                 ),
               ],

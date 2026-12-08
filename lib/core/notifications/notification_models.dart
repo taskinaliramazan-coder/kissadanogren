@@ -23,6 +23,12 @@ enum SparkFcmTopic {
     subtitle: 'Mübarek geceler ve bayramlar için özel duyurular.',
     defaultSubscribed: true,
   ),
+  newReleases(
+    topicKey: 'yeni_icerikler',
+    title: 'Yeni Video & Reels Bildirimleri',
+    subtitle: 'YouTube ve Instagram kanalında yeni yayın paylaşıldığında haber al.',
+    defaultSubscribed: true,
+  ),
   appAnnouncements(
     topicKey: 'kissadan_duyurular',
     title: 'Uygulama Duyuruları',
@@ -81,6 +87,7 @@ class PrayerNotificationPreferences {
       SparkFcmTopic.dailyContent,
       SparkFcmTopic.fridayMessages,
       SparkFcmTopic.blessedNights,
+      SparkFcmTopic.newReleases,
     },
   });
 

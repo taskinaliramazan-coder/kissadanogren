@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="prayer_widget_description">Kıssadan Öğren sıradaki namaz vakti ve kalan süre widget’ı</string>
+    <string name="prayer_widget_description">Vakitler, canlı geri sayım ve 6 vakit şeridi (4×2)</string>
+    <string name="prayer_strip_widget_description">Sıradaki vakit, geri sayım, Kur’an ve Tesbih kısayolları (4×1)</string>
+    <string name="editorial_daily_widget_description">Günün Hissesi, Ayeti ve Hadisi — ekranda değiştirilebilir (4×2)</string>
+    <string name="quick_tasbih_widget_description">Tek dokunuşla +1 Hızlı Tesbih ve İyilik Bahçesi (2×2)</string>
 </resources>

@@ -6,5 +6,6 @@
   "featured_video_url": "https://www.youtube.com/@KissadanOgren",
   "instagram_url": "https://www.instagram.com/kissadanogren/",
   "ramadan_mode_override": false,
+  "ads_enabled": false,
   "min_app_version": "1.1.0"
 }

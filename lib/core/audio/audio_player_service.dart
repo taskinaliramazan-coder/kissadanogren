@@ -83,6 +83,13 @@ class PlatformContentAudioService implements ContentAudioService {
     } catch (_) {}
   }
 
+  /// Yanlış cevap / uyarı için belirgin farklı alçak tonlu ahşap/marimba ikili tını çalar.
+  static Future<void> playWrongToneSound() async {
+    try {
+      await _channel.invokeMethod<bool>('playWrongTone');
+    } catch (_) {}
+  }
+
   @override
   Future<void> pause() async {
     try {
@@ -127,6 +134,69 @@ class PlatformContentAudioService implements ContentAudioService {
       await _channel.invokeMethod<bool>('playBeadClick');
     } catch (_) {}
   }
+
+  /// Düşük gecikmeli yerel `.wav` tesbih / hedef tınısı çalar (SoundPool).
+  static Future<void> playTesbihAssetSound(String assetPath) async {
+    if (assetPath.trim().isEmpty) return;
+    try {
+      final bool? ok = await _channel.invokeMethod<bool>(
+        'playShortAsset',
+        <String, Object?>{'assetPath': assetPath.trim()},
+      );
+      if (ok != true) {
+        if (assetPath.contains('hedef')) {
+          await playSuccessChimeSound();
+        } else {
+          await playBeadClickSound();
+        }
+      }
+    } catch (_) {}
+  }
+
+  /// Oyun içi yerel `.wav` efektlerini çalar (doğru/yanlış kesinlikle ayrı tınıdadır).
+  static Future<void> playGameAssetSound(String assetPath) async {
+    if (assetPath.trim().isEmpty) return;
+    try {
+      final bool? ok = await _channel.invokeMethod<bool>(
+        'playShortAsset',
+        <String, Object?>{'assetPath': assetPath.trim()},
+      );
+      if (ok != true) {
+        if (assetPath.contains('dogru') || assetPath.contains('zafer')) {
+          await playSuccessChimeSound();
+        } else if (assetPath.contains('yanlis') || assetPath.contains('sure')) {
+          await playWrongToneSound();
+        } else {
+          await playBeadClickSound();
+        }
+      }
+    } catch (_) {}
+  }
+
+  /// Tüm oyunlar için standart anlamlı ses kısayolları.
+  static Future<void> playGameCorrect() =>
+      playGameAssetSound('assets/audio/games/tabu_dogru.wav');
+
+  static Future<void> playGameWrong() =>
+      playGameAssetSound('assets/audio/games/tabu_yanlis.wav');
+
+  static Future<void> playGamePass() =>
+      playGameAssetSound('assets/audio/games/tabu_pas.wav');
+
+  static Future<void> playGameTimeUp() =>
+      playGameAssetSound('assets/audio/games/tabu_sure_bitti.wav');
+
+  static Future<void> playGameWheelTick() =>
+      playGameAssetSound('assets/audio/games/usturlap_tik.wav');
+
+  static Future<void> playGameCardFlip() =>
+      playGameAssetSound('assets/audio/games/oyun_kart_cevir.wav');
+
+  static Future<void> playGameVictory() =>
+      playGameAssetSound('assets/audio/games/oyun_zafer.wav');
+
+  static Future<void> playGameTap() =>
+      playGameAssetSound('assets/audio/games/oyun_secim_tik.wav');
 }
 
 final contentAudioServiceProvider = Provider<ContentAudioService>(

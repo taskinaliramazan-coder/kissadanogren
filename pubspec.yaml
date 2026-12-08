@@ -55,12 +55,29 @@ flutter:
     - assets/data/games_data.json
     - assets/data/daily_feed.json
     - assets/data/religious_days.json
+    - assets/data/social_feed.json
+    - assets/data/library/
+    - assets/data/games/
     - assets/images/messages/
+    - assets/images/garden/
+    - assets/images/3d/
+    - assets/images/namaz/erkek/
+    - assets/images/namaz/kadin/
     - assets/audio/kissa/
     - assets/audio/adhan/
     - assets/audio/tesbihat/
+    - assets/audio/tesbih/
     - assets/audio/elifba/
     - assets/audio/surahs/
+    - assets/audio/namaz/
+    - assets/audio/games/
+    - assets/logo/
+    - assets/icons/
+    - assets/icons/premium/
+    - assets/surfaces/
+    - assets/game_cards/
+    - assets/patterns/
+    - assets/share_backgrounds/
     - assets/icon/app_logo.png
     - assets/icon/logo_symbol_light.png
     - assets/icon/logo_symbol_dark.png
@@ -147,6 +164,8 @@ flutter:
           weight: 600
         - asset: assets/fonts/PlusJakartaSans-700.ttf
           weight: 700
+        - asset: assets/fonts/PlusJakartaSans-800.ttf
+          weight: 800
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-400.ttf
@@ -157,3 +176,29 @@ flutter:
           weight: 600
         - asset: assets/fonts/Inter-700.ttf
           weight: 700
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat-400.ttf
+          weight: 400
+        - asset: assets/fonts/Caveat-600.ttf
+          weight: 600
+        - asset: assets/fonts/Caveat-700.ttf
+          weight: 700
+    - family: Bricolage Grotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-500.ttf
+          weight: 500
+        - asset: assets/fonts/BricolageGrotesque-700.ttf
+          weight: 700
+    - family: Comfortaa
+      fonts:
+        - asset: assets/fonts/Comfortaa-500.ttf
+          weight: 500
+        - asset: assets/fonts/Comfortaa-700.ttf
+          weight: 700
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora-400.ttf
+          weight: 400
+        - asset: assets/fonts/Sora-600.ttf
+          weight: 600

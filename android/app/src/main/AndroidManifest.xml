@@ -32,6 +32,13 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Kıssadan Öğren v2.0: Ana ekran widget'ları için Cold/Warm Deep Link şeması -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="kissadanogren"/>
+            </intent-filter>
         </activity>
 
         <!-- Faz 4: flutter_local_notifications çevrimdışı zamanlanmış bildirim alıcıları -->
@@ -74,7 +81,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Faz 3 (v2.0): Android Ana Ekran Vakit Widget'ı (Çini Petrolü + Mat Pirinç) -->
+        <!-- Kıssadan Öğren v2.0: 4'lü Gelişmiş Android Ana Ekran Widget Paketi -->
         <receiver
             android:name=".PrayerHomeWidgetProvider"
             android:exported="true">
@@ -84,6 +91,53 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/prayer_home_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".PrayerStripWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_strip_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".EditorialDailyWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.kissadanogren.app.ACTION_CYCLE_EDITORIAL" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/editorial_daily_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".QuickTasbihWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.kissadanogren.app.ACTION_INCREMENT_TASBIH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_tasbih_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WidgetRefreshReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="com.kissadanogren.app.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
         </receiver>
 
         <!-- Don't delete the meta-data below.

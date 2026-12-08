@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
@@ -271,49 +273,87 @@ class OnboardingController extends Notifier<OnboardingState> {
     state = state.copyWith(isSubmitting: true);
     try {
       final SecurePrefs prefs = ref.read(securePrefsProvider);
-      await ref
-          .read(userDisplayNameProvider.notifier)
-          .setDisplayName(state.displayName);
-      await prefs.setSelectedCity(
-        cityName: state.selectedCity.name,
-        plateCode: state.selectedCity.plateCode,
-        latitude: state.selectedCity.latitude,
-        longitude: state.selectedCity.longitude,
-      );
-      await prefs.setNotificationPreferences(
-        enabled: state.notificationsEnabled,
-        prayerAlerts: state.prayerAlertsEnabled,
-        dailyContentAlerts: state.dailyContentAlertsEnabled,
-      );
+      final TurkeyCity chosenCity = state.selectedCity;
+      final String chosenName = state.displayName;
+      final bool notifEnabled = state.notificationsEnabled;
+      final bool prayerAlerts = state.prayerAlertsEnabled;
+      final bool dailyAlerts = state.dailyContentAlertsEnabled;
 
+      // 1) Anlık bellek durumu ve temel şifreli tercihleri paralel yaz (sıfır bekletme).
+      await Future.wait<void>(<Future<void>>[
+        ref.read(userDisplayNameProvider.notifier).setDisplayName(chosenName),
+        prefs.setSelectedCity(
+          cityName: chosenCity.name,
+          plateCode: chosenCity.plateCode,
+          latitude: chosenCity.latitude,
+          longitude: chosenCity.longitude,
+        ),
+        prefs.setNotificationPreferences(
+          enabled: notifEnabled,
+          prayerAlerts: prayerAlerts,
+          dailyContentAlerts: dailyAlerts,
+        ),
+        ref.read(selectedCityProvider.notifier).selectCity(chosenCity),
+      ]);
+
+      // Ağır veritabanı ve bildirim/FCM eşitlemesi için referansları geçişten önce al.
+      AppDatabase? db;
       if (syncDatabase) {
         try {
-          final AppDatabase db = ref.read(appDatabaseProvider);
-          await db.upsertPreference('selected_city', state.selectedCity.name);
-          await db.upsertPreference(
-            'notifications_enabled',
-            state.notificationsEnabled.toString(),
-          );
+          db = ref.read(appDatabaseProvider);
         } catch (_) {}
       }
-
-      await ref
-          .read(selectedCityProvider.notifier)
-          .selectCity(state.selectedCity);
+      NotificationCenterController? notifController;
       try {
-        await ref
-            .read(notificationCenterProvider.notifier)
-            .applyOnboardingPreferences(
-              masterEnabled: state.notificationsEnabled,
-              prayerAlertsEnabled: state.prayerAlertsEnabled,
-              dailyContentAlertsEnabled: state.dailyContentAlertsEnabled,
-            );
+        notifController = ref.read(notificationCenterProvider.notifier);
       } catch (_) {}
+
+      // 2) "Uygulamaya Başla" geçişini ağ/izin beklemeden hemen tamamla.
       await ref.read(onboardingCompletedProvider.notifier).markCompleted();
+
+      // 3) Veritabanı ve bildirim planlamasını arka planda sessizce çalıştır.
+      unawaited(
+        _syncPostOnboardingAsync(
+          db: db,
+          notifController: notifController,
+          cityName: chosenCity.name,
+          notificationsEnabled: notifEnabled,
+          prayerAlertsEnabled: prayerAlerts,
+          dailyContentAlertsEnabled: dailyAlerts,
+        ),
+      );
     } finally {
       if (ref.mounted) {
         state = state.copyWith(isSubmitting: false);
       }
+    }
+  }
+
+  Future<void> _syncPostOnboardingAsync({
+    required AppDatabase? db,
+    required NotificationCenterController? notifController,
+    required String cityName,
+    required bool notificationsEnabled,
+    required bool prayerAlertsEnabled,
+    required bool dailyContentAlertsEnabled,
+  }) async {
+    if (db != null) {
+      try {
+        await db.upsertPreference('selected_city', cityName);
+        await db.upsertPreference(
+          'notifications_enabled',
+          notificationsEnabled.toString(),
+        );
+      } catch (_) {}
+    }
+    if (notifController != null) {
+      try {
+        await notifController.applyOnboardingPreferences(
+          masterEnabled: notificationsEnabled,
+          prayerAlertsEnabled: prayerAlertsEnabled,
+          dailyContentAlertsEnabled: dailyContentAlertsEnabled,
+        );
+      } catch (_) {}
     }
   }
 }

@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "module": "tarih_atlasi",
+  "capacity_note": "40 kaynaklı tarihî olay ve 6 kronoloji turu.",
+  "updated_at": "2026-12-08",
+  "events": [
+    {
+      "id": "ev_571",
+      "year": 571,
+      "year_label": "571",
+      "era": "Mekke Dönemi",
+      "title": "Velâdet-i Nebevî (Fil Yılı)",
+      "summary": "Hz. Muhammed (s.a.v.) Mekke'de Kureyş'in Hâşimoğulları kolundan dünyaya geldi.",
+      "source": "İbn Hişâm, es-Sîre, I, 158; TDV İslâm Ansiklopedisi, 'Muhammed' md."
+    },
+    {
+      "id": "ev_590",
+      "year": 590,
+      "year_label": "590",
+      "era": "Mekke Dönemi",
+      "title": "Hılfü'l-Fudûl (Erdemliler İttifakı)",
+      "summary": "Mekke'de mazlumların ve yabancı tüccarların hakkını savunmak için adalet sözleşmesi yapıldı.",
+      "source": "İbn Hişâm, es-Sîre, I, 133; Ahmed b. Hanbel, el-Müsned, I, 190"
+    },
+    {
+      "id": "ev_605",
+      "year": 605,
+      "year_label": "605",
+      "era": "Mekke Dönemi",
+      "title": "Kâbe Hakemliği ve Hacerülesved",
+      "summary": "Hz. Muhammed (s.a.v.), kabileler arası anlaşmazlığı Hacerülesved'i bir örtü üzerinde ortaklaşa taşıtarak çözdü.",
+      "source": "İbn Hişâm, es-Sîre, I, 196–197; TDV İslâm Ansiklopedisi, 'Hacerülesved' md."
+    },
+    {
+      "id": "ev_610",
+      "year": 610,
+      "year_label": "610",
+      "era": "Mekke Dönemi",
+      "title": "Hira Mağarası'nda İlk Vahiy",
+      "summary": "Ramazan ayında Alak Suresi'nin ilk beş ayeti nazil olarak risalet görevi başladı.",
+      "source": "Kur'an-ı Kerim, Alak Suresi, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-Vahy, 3"
+    },
+    {
+      "id": "ev_615",
+      "year": 615,
+      "year_label": "615",
+      "era": "Mekke Dönemi",
+      "title": "Habeşistan'a İlk Hicret",
+      "summary": "Baskı gören ilk Müslüman kafilesi adil hükümdar Necâşî'nin himayesine sığındı.",
+      "source": "İbn Hişâm, es-Sîre, I, 321–338; TDV İslâm Ansiklopedisi, 'Habeşistan' md."
+    },
+    {
+      "id": "ev_619",
+      "year": 619,
+      "year_label": "619",
+      "era": "Mekke Dönemi",
+      "title": "Hüzün Yılı (Âmü'l-Hüzn)",
+      "summary": "Hz. Hatîce (r.anhâ) ve Ebû Tâlib'in vefatı üzerine peygamberliğin en hüzünlü yılı yaşandı.",
+      "source": "İbn Hişâm, es-Sîre, II, 57; TDV İslâm Ansiklopedisi, 'Hüzün Yılı' md."
+    },
+    {
+      "id": "ev_620",
+      "year": 620,
+      "year_label": "620",
+      "era": "Mekke Dönemi",
+      "title": "İsrâ ve Mi'râc Mucizesi",
+      "summary": "Mescid-i Harâm'dan Mescid-i Aksâ'ya yürütülüş ve beş vakit namazın farz kılınışı gerçekleşti.",
+      "source": "Kur'an-ı Kerim, İsrâ Suresi, 17:1; Sahîh-i Buhârî, Salât, 1"
+    },
+    {
+      "id": "ev_621",
+      "year": 621,
+      "year_label": "621",
+      "era": "Mekke Dönemi",
+      "title": "Birinci Akabe Biatı",
+      "summary": "Medine'den gelen on iki kişi İslâm'ı kabul edip Mus'ab bin Umeyr'in rehberliğinde tebliğ başlattı.",
+      "source": "İbn Hişâm, es-Sîre, I, 431–434; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 43"
+    },
+    {
+      "id": "ev_622",
+      "year": 622,
+      "year_label": "622",
+      "era": "Medine Dönemi",
+      "title": "Medine'ye Hicret ve Hicrî Takvim Başlangıcı",
+      "summary": "Hz. Peygamber (s.a.v.) ve Hz. Ebû Bekir Sevr Mağarası'nın ardından Medine'ye ulaştı; Mescid-i Nebevî ve Medine Vesikası kuruldu.",
+      "source": "Kur'an-ı Kerim, Tevbe Suresi, 9:40; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 45"
+    },
+    {
+      "id": "ev_623",
+      "year": 623,
+      "year_label": "623",
+      "era": "Medine Dönemi",
+      "title": "Kıblenin Kâbe'ye Çevrilmesi",
+      "summary": "Hicretin ikinci yılında kıble Mescid-i Aksâ'dan Mescid-i Harâm'a (Kâbe) yöneltildi.",
+      "source": "Bakara Suresi, 2:144; Sahîh-i Buhârî, Salât, 31"
+    },
+    {
+      "id": "ev_624",
+      "year": 624,
+      "year_label": "624",
+      "era": "Medine Dönemi",
+      "title": "Bedir Gazvesi",
+      "summary": "İstişare ve sabırla kazanılan Bedir sonrası okuryazar esirler Medineli çocuklara okuma yazma öğreterek hürriyet kazandı.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:123; İbn Hişâm, es-Sîre, II, 272"
+    },
+    {
+      "id": "ev_625",
+      "year": 625,
+      "year_label": "625",
+      "era": "Medine Dönemi",
+      "title": "Uhud Gazvesi",
+      "summary": "Aynên (Okçular) Tepesi'nde disiplinin ve emre bağlılığın hayati önemi tarihe geçti.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:152; Sahîh-i Buhârî, Meğâzî, 17"
+    },
+    {
+      "id": "ev_627",
+      "year": 627,
+      "year_label": "627",
+      "era": "Medine Dönemi",
+      "title": "Hendek (Ahzâb) Savunması",
+      "summary": "Selmân-ı Fârisî'nin istişaredeki önerisiyle Medine çevresine savunma hendeği kazıldı.",
+      "source": "Kur'an-ı Kerim, Ahzâb Suresi, 33:9; Sahîh-i Buhârî, Meğâzî, 29"
+    },
+    {
+      "id": "ev_628",
+      "year": 628,
+      "year_label": "628",
+      "era": "Medine Dönemi",
+      "title": "Hudeybiye Barış Antlaşması",
+      "summary": "On yıllık barış ortamı tesis edilerek İslâm'ın barış içinde hızla yayılması sağlandı.",
+      "source": "Kur'an-ı Kerim, Fetih Suresi, 48:1; Sahîh-i Buhârî, Şurût, 15"
+    },
+    {
+      "id": "ev_629",
+      "year": 629,
+      "year_label": "629",
+      "era": "Medine Dönemi",
+      "title": "Mûte Seferi",
+      "summary": "Zeyd b. Hârise, Ca'fer b. Ebû Tâlib ve Abdullah b. Revâha'nın komuta ettiği, Hâlid b. Velîd'in 'Seyfullah' unvanını aldığı sefer.",
+      "source": "Sahîh-i Buhârî, Megâzî, 44; İbn Hişâm, es-Sîre, IV, 15"
+    },
+    {
+      "id": "ev_630",
+      "year": 630,
+      "year_label": "630",
+      "era": "Medine Dönemi",
+      "title": "Mekke'nin Fethi ve Genel Af",
+      "summary": "Mekke kansız biçimde fethedildi; Kâbe putlardan arındırıldı ve genel af ilan edildi.",
+      "source": "Kur'an-ı Kerim, Yûsuf, 12:92; Sahîh-i Müslim, Cihâd, 84"
+    },
+    {
+      "id": "ev_632",
+      "year": 632,
+      "year_label": "632",
+      "era": "Medine Dönemi",
+      "title": "Vedâ Haccı ve Vedâ Hutbesi",
+      "summary": "Arafat'ta insan hakları, eşitlik, emanet ve can-mal güvenliği evrensel ilkeler olarak duyuruldu.",
+      "source": "Sahîh-i Müslim, Hac, 147; Ahmed b. Hanbel, el-Müsned, V, 411"
+    },
+    {
+      "id": "ev_633",
+      "year": 633,
+      "year_label": "633",
+      "era": "Dört Halife",
+      "title": "Kur'an-ı Kerim'in Mushaf Hâline Getirilmesi",
+      "summary": "Hz. Ebû Bekir döneminde Zeyd bin Sâbit başkanlığındaki heyet tüm ayetleri iki şahit şartıyla tek ciltte topladı.",
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3"
+    },
+    {
+      "id": "ev_636",
+      "year": 636,
+      "year_label": "636",
+      "era": "Hulefâ-yi Râşidîn",
+      "title": "Yermük ve Kâdisiye Dönemi",
+      "summary": "Hz. Ömer (r.a.) döneminde Şam ve Irak coğrafyası İslâm medeniyetinin önemli merkezlerine dönüştü.",
+      "source": "Taberî, Târîh, III, 392; TDV İslâm Ansiklopedisi, 'Yermük' md."
+    },
+    {
+      "id": "ev_638",
+      "year": 638,
+      "year_label": "638",
+      "era": "Dört Halife",
+      "title": "Kudüs'ün Barışla Teslimi ve Hz. Ömer Emannâmesi",
+      "summary": "Hz. Ömer (r.a.) Kudüs halkına can, mal ve ibadethane özgürlüğünü garanti eden yazılı güvence verdi.",
+      "source": "Taberî, Târîhu'l-Ümem ve'l-Mülûk, III, 609; TDV İslâm Ansiklopedisi, 'Kudüs' md."
+    },
+    {
+      "id": "ev_641",
+      "year": 641,
+      "year_label": "641",
+      "era": "Hulefâ-yi Râşidîn",
+      "title": "Fustat Şehri ve Amr b. Âs Camii",
+      "summary": "Amr b. Âs tarafından Mısır'da Afrika kıtasının ilk büyük camisi ve Fustat şehri kuruldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Amr b. Âs Camii' ve 'Fustat' md."
+    },
+    {
+      "id": "ev_650",
+      "year": 650,
+      "year_label": "650",
+      "era": "Dört Halife",
+      "title": "Mushaf-ı Şerîf'in Çoğaltılması",
+      "summary": "Hz. Osman (r.a.) döneminde standart Mushaf nüshaları çoğaltılarak ana İslâm merkezlerine gönderildi.",
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3; TDV İslâm Ansiklopedisi, 'Mushaf' md."
+    },
+    {
+      "id": "ev_711",
+      "year": 711,
+      "year_label": "711",
+      "era": "Endülüs & Medeniyet",
+      "title": "Endülüs'ün Fethi",
+      "summary": "Târık b. Ziyâd öncülüğünde İber Yarımadası'nda sekiz asırlık Endülüs ilim ve sanat medeniyeti başladı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Endülüs' md.; İbnü'l-Esîr, el-Kâmil"
+    },
+    {
+      "id": "ev_751",
+      "year": 751,
+      "year_label": "751",
+      "era": "İlim & Medeniyet",
+      "title": "Semerkand'da Kâğıt Üretiminin Yayılması",
+      "summary": "Talas sonrası Semerkand'da kurulan imalathanelerle kâğıt üretimi Bağdat, Şam ve Endülüs üzerinden dünyaya yayıldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Kâğıt' md."
+    },
+    {
+      "id": "ev_785",
+      "year": 785,
+      "year_label": "785",
+      "era": "Endülüs & Medeniyet",
+      "title": "Kurtuba Ulu Camii'nin İnşasına Başlanması",
+      "summary": "I. Abdurrahman tarafından temeli atılan Kurtuba Camii, at nalı kemerleri ve ilim halkalarıyla Endülüs'ün simgesi oldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Kurtuba Ulucamii' md."
+    },
+    {
+      "id": "ev_830",
+      "year": 830,
+      "year_label": "830",
+      "era": "İslam Medeniyeti",
+      "title": "Bağdat Beytü'l-Hikme Akademisi",
+      "summary": "Hârizmî, Kindî ve pek çok âlimin cebir, astronomi ve tercüme çalışmaları yürüttüğü büyük ilim merkezi gelişti.",
+      "source": "TDV İslâm Ansiklopedisi, 'Beytülhikme' ve 'Hârizmî' md."
+    },
+    {
+      "id": "ev_846",
+      "year": 846,
+      "year_label": "846",
+      "era": "İlim & Medeniyet",
+      "title": "İmam Buhârî'nin Sahîh'ini Tamamlaması",
+      "summary": "On altı yıllık titiz yolculukların ardından en güvenilir hadis kaynağı el-Câmiu's-Sahîh ortaya kondu.",
+      "source": "TDV İslâm Ansiklopedisi, 'el-Câmiu's-Sahîh' md."
+    },
+    {
+      "id": "ev_859",
+      "year": 859,
+      "year_label": "859",
+      "era": "İslam Medeniyeti",
+      "title": "Fas Karaviyyîn Medresesi'nin Kuruluşu",
+      "summary": "Fâtıma el-Fihrî tarafından kurulan Karaviyyîn, dünyanın kesintisiz eğitim veren en eski yükseköğretim kurumu olarak kayda geçti.",
+      "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn Camii ve Üniversitesi' md."
+    },
+    {
+      "id": "ev_970",
+      "year": 970,
+      "year_label": "970",
+      "era": "İlim & Medeniyet",
+      "title": "Kahire Ezher Camii ve Medresesi",
+      "summary": "Kahire'de kurulan el-Ezher, asırlardır kesintisiz eğitim veren köklü İslâm ilim merkezlerinden biri oldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Ezher' md."
+    },
+    {
+      "id": "ev_1021",
+      "year": 1021,
+      "year_label": "1021",
+      "era": "İlim & Medeniyet",
+      "title": "İbnü'l-Heysem ve Kitâbü'l-Menâzır",
+      "summary": "Modern optik biliminin ve deneysel metodun temel eseri Kitâbü'l-Menâzır kaleme alındı.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md."
+    },
+    {
+      "id": "ev_1025",
+      "year": 1025,
+      "year_label": "1025",
+      "era": "İslam Medeniyeti",
+      "title": "İbn Sînâ ve el-Kânûn fi't-Tıb",
+      "summary": "Yüzyıllar boyunca hem İslâm dünyasında hem Avrupa tıp fakültelerinde temel ders kitabı olarak okutulan büyük tıp ansiklopedisi tamamlandı.",
+      "source": "TDV İslâm Ansiklopedisi, 'el-Kânûn fi't-Tıb' md."
+    },
+    {
+      "id": "ev_1067",
+      "year": 1067,
+      "year_label": "1067",
+      "era": "İslam Medeniyeti",
+      "title": "Bağdat Nizâmiye Medresesi",
+      "summary": "Vezir Nizâmülmülk tarafından vakıf ve burslu sistemle kurulan medrese, İmam Gazâlî gibi büyük âlimlere ev sahipliği yaptı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Nizâmiye Medresesi' md."
+    },
+    {
+      "id": "ev_1071",
+      "year": 1071,
+      "year_label": "1071",
+      "era": "Selçuklu & Anadolu",
+      "title": "Malazgirt Zaferi",
+      "summary": "Sultan Alparslan komutasındaki Selçuklu ordusuyla Anadolu'nun kapıları yeni bir medeniyet çağına açıldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Malazgirt Muharebesi' md."
+    },
+    {
+      "id": "ev_1187",
+      "year": 1187,
+      "year_label": "1187",
+      "era": "İslam Medeniyeti",
+      "title": "Selâhaddîn Eyyûbî'nin Kudüs'ü Fethi",
+      "summary": "Hıttîn zaferinin ardından Kudüs yeniden İslâm yönetimine geçti; şehirde merhamet ve eman hukuku uygulandı.",
+      "source": "İbn Şeddâd, en-Nevâdirü's-Sultâniyye; TDV İslâm Ansiklopedisi, 'Selâhaddîn-i Eyyûbî' md."
+    },
+    {
+      "id": "ev_1206",
+      "year": 1206,
+      "year_label": "1206",
+      "era": "Selçuklu & Anadolu",
+      "title": "El-Cezerî ve Gevher Nesîbe Şifâhânesi",
+      "summary": "Aynı yıl Cezerî sibernetik eserini tamamladı, Kayseri'de Anadolu'nun ilk uygulamalı tıp medresesi açıldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Cezerî' ve 'Gevher Nesîbe Şifâhânesi' md."
+    },
+    {
+      "id": "ev_1299",
+      "year": 1299,
+      "year_label": "1299",
+      "era": "Osmanlı Dönemi",
+      "title": "Osmanlı Beyliği'nin Kuruluşu",
+      "summary": "Osman Gazi öncülüğünde Söğüt merkezli beylik, altı asır sürecek bir adalet ve vakıf devletinin çekirdeği oldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Osmanlılar' md."
+    },
+    {
+      "id": "ev_1429",
+      "year": 1429,
+      "year_label": "1429",
+      "era": "İlim & Medeniyet",
+      "title": "Semerkand Uluğ Bey Rasathanesi",
+      "summary": "Uluğ Bey, Ali Kuşçu ve Kadızâde-i Rûmî öncülüğünde çağının en hassas yıldız kataloğu hazırlandı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Uluğ Bey' md."
+    },
+    {
+      "id": "ev_1453",
+      "year": 1453,
+      "year_label": "1453",
+      "era": "İslam Medeniyeti",
+      "title": "İstanbul'un Fethi",
+      "summary": "Fâtih Sultan Mehmed tarafından fethedilen İstanbul, vakıf, ilim ve sanat eserleriyle yeniden imar edildi.",
+      "source": "TDV İslâm Ansiklopedisi, 'İstanbul' ve 'Mehmed II' md."
+    },
+    {
+      "id": "ev_1557",
+      "year": 1557,
+      "year_label": "1557",
+      "era": "İslam Medeniyeti",
+      "title": "Süleymaniye Külliyesi'nin Tamamlanması",
+      "summary": "Mimar Sinan'ın inşa ettiği külliye; cami, tıp medresesi, dârüşşifâ, kütüphane ve imareti tek merkezde buluşturdu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Süleymaniye Camii ve Külliyesi' md."
+    },
+    {
+      "id": "ev_1574",
+      "year": 1574,
+      "year_label": "1574",
+      "era": "Osmanlı Dönemi",
+      "title": "Edirne Selimiye Camii'nin Tamamlanması",
+      "summary": "Mimar Sinan'ın 'ustalık eserim' dediği Selimiye Camii ibadete açıldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Selimiye Camii ve Külliyesi' md."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "peygamberler_tarihi",
+      "title": "Peygamberler Tarihi",
+      "period": "Hz. Âdem (a.s.) – Hz. Îsâ (a.s.)",
+      "summary": "Kur'an-ı Kerim'de adı anılan peygamberlerin tevhid ve sabır kıssaları.",
+      "source": "Kur'an-ı Kerim (Enbiyâ, Hûd, Yûsuf, İbrâhim Sureleri); TDV İslâm Ansiklopedisi",
+      "questions": [
+        {
+          "question": "Kur'an-ı Kerim'de kıssası 'ahsenü'l-kasas' (kıssaların en güzeli) olarak anılan peygamber kimdir?",
+          "options": [
+            "Hz. Yûsuf (a.s.)",
+            "Hz. Sâlih (a.s.)",
+            "Hz. Hûd (a.s.)"
+          ],
+          "correct_index": 0,
+          "note": "Yûsuf Suresi 3. ayette bu kıssa 'ahsenü'l-kasas' olarak nitelenir.",
+          "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:3"
+        },
+        {
+          "question": "Kâbe'nin temellerini oğlu Hz. İsmâil ile birlikte yükselten peygamber kimdir?",
+          "options": [
+            "Hz. Mûsâ (a.s.)",
+            "Hz. İbrâhim (a.s.)",
+            "Hz. Dâvûd (a.s.)"
+          ],
+          "correct_index": 1,
+          "note": "Bakara Suresi 127. ayette Hz. İbrâhim ve Hz. İsmâil'in Kâbe'nin temellerini yükselttikleri bildirilir.",
+          "source": "Kur'an-ı Kerim, Bakara Suresi, 2:127"
+        }
+      ]
+    },
+    {
+      "id": "asr_i_saadet",
+      "title": "Asr-ı Saâdet",
+      "period": "571 – 632",
+      "summary": "İlk vahiyden Hicret'e, Medine Vesikası'ndan Vedâ Hutbesi'ne Nebevî dönem.",
+      "source": "İbn Hişâm, es-Sîre; Sahîh-i Buhârî; Sahîh-i Müslim",
+      "questions": [
+        {
+          "question": "İlk vahiy olan Alak Suresi'nin ilk beş ayeti hangi mağarada nazil oldu?",
+          "options": [
+            "Sevr Mağarası",
+            "Hira Mağarası",
+            "Kehf Mağarası"
+          ],
+          "correct_index": 1,
+          "note": "İlk vahiy 610 yılı Ramazan ayında Nur Dağı'ndaki Hira Mağarası'nda nazil oldu.",
+          "source": "Kur'an-ı Kerim, Alak Suresi, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-Vahy, 3"
+        },
+        {
+          "question": "Medine'de Hendek kazılması fikrini istişarede sunan sahabî kimdir?",
+          "options": [
+            "Selmân-ı Fârisî (r.a.)",
+            "Bilâl-i Habeşî (r.a.)",
+            "Zeyd bin Hârise (r.a.)"
+          ],
+          "correct_index": 0,
+          "note": "Selmân-ı Fârisî (r.a.) savunma stratejisi olarak hendek kazılmasını önermiştir.",
+          "source": "İbn Hişâm, es-Sîre, III, 224; TDV İslâm Ansiklopedisi, 'Hendek Gazvesi' md."
+        }
+      ]
+    },
+    {
+      "id": "dort_halife",
+      "title": "Hulefâ-yi Râşidîn",
+      "period": "632 – 661",
+      "summary": "Mushaf'ın cem'i, adalet teşkilatı ve İslâm toplumunun kurumsallaşması.",
+      "source": "Sahîh-i Buhârî; Taberî, Târîh; TDV İslâm Ansiklopedisi",
+      "questions": [
+        {
+          "question": "Kur'an-ı Kerim'in iki kapak arasında ilk kez Mushaf hâline getirilmesi hangi halife döneminde oldu?",
+          "options": [
+            "Hz. Ebû Bekir (r.a.)",
+            "Hz. Ömer (r.a.)",
+            "Hz. Ali (r.a.)"
+          ],
+          "correct_index": 0,
+          "note": "Hz. Ömer'in teklifiyle Hz. Ebû Bekir döneminde Zeyd bin Sâbit başkanlığında cem edildi.",
+          "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3"
+        },
+        {
+          "question": "Hicrî takvimi resmî devlet takvimi olarak düzenleyen halife kimdir?",
+          "options": [
+            "Hz. Osman (r.a.)",
+            "Hz. Ömer (r.a.)",
+            "Hz. Ebû Bekir (r.a.)"
+          ],
+          "correct_index": 1,
+          "note": "Hz. Ömer (r.a.) sahabeyle istişare ederek 622 Hicret yılını takvim başlangıcı kabul etti.",
+          "source": "TDV İslâm Ansiklopedisi, 'Hicrî Takvim' md."
+        }
+      ]
+    },
+    {
+      "id": "islam_medeniyeti",
+      "title": "İslam Medeniyeti ve İlim",
+      "period": "8. – 16. Yüzyıl",
+      "summary": "Beytü'l-Hikme'den Karaviyyîn'e, İbn Sînâ'dan Mimar Sinan'a medeniyet mirası.",
+      "source": "TDV İslâm Ansiklopedisi (Beytülhikme, Karaviyyîn, İbn Sînâ, Mimar Sinan)",
+      "questions": [
+        {
+          "question": "Cebir ilmini müstakil bir disiplin olarak sistemleştiren 'el-Kitâbü'l-Muhtasar fî Hisâbi'l-Cebr' eseri kime aittir?",
+          "options": [
+            "Hârizmî",
+            "Fârâbî",
+            "Pîrî Reis"
+          ],
+          "correct_index": 0,
+          "note": "Muhammed bin Mûsâ el-Hârizmî'nin eseri 'algebra' ve 'algoritma' terimlerine kaynaklık etmiştir.",
+          "source": "TDV İslâm Ansiklopedisi, 'Hârizmî' md."
+        },
+        {
+          "question": "859 yılında Fas'ta Karaviyyîn Camii ve Medresesi'ni kuran hayırsever âlime kimdir?",
+          "options": [
+            "Fâtıma el-Fihrî",
+            "Râbia el-Adeviyye",
+            "Şifâ bint Abdullah"
+          ],
+          "correct_index": 0,
+          "note": "Fâtıma el-Fihrî, babasından kalan mirasla Karaviyyîn'i inşa ettirip vakfetmiştir.",
+          "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn Camii ve Üniversitesi' md."
+        }
+      ]
+    }
+  ],
+  "chronology_rounds": [
+    {
+      "id": "round_siyer",
+      "title": "Asr-ı Saâdet Kronolojisi",
+      "era_badge": "610 – 632",
+      "items": [
+        {
+          "year": 610,
+          "label": "Hira Mağarası'nda İlk Vahiy",
+          "source": "Sahîh-i Buhârî, Bed'ü'l-vahy, 3"
+        },
+        {
+          "year": 615,
+          "label": "Habeşistan'a İlk Hicret",
+          "source": "İbn Hişâm, es-Sîre, I, 321"
+        },
+        {
+          "year": 622,
+          "label": "Medine'ye Hicret",
+          "source": "Tevbe Suresi, 9:40; Sahîh-i Buhârî"
+        },
+        {
+          "year": 628,
+          "label": "Hudeybiye Barış Antlaşması",
+          "source": "Fetih Suresi, 48:1; Sahîh-i Buhârî"
+        },
+        {
+          "year": 630,
+          "label": "Mekke'nin Fethi ve Genel Af",
+          "source": "İbn Hişâm, es-Sîre, IV, 31"
+        }
+      ]
+    },
+    {
+      "id": "round_rasidin",
+      "title": "Hulefâ-yi Râşidîn ve İlk Asır",
+      "era_badge": "632 – 711",
+      "items": [
+        {
+          "year": 632,
+          "label": "Vedâ Haccı ve Vedâ Hutbesi",
+          "source": "Sahîh-i Müslim, Hac, 147"
+        },
+        {
+          "year": 633,
+          "label": "Kur'an'ın Mushaf Hâline Getirilmesi",
+          "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3"
+        },
+        {
+          "year": 638,
+          "label": "Kudüs'ün Barışla Teslimi (Emannâme)",
+          "source": "Taberî, Târîh, III, 609"
+        },
+        {
+          "year": 650,
+          "label": "Mushaf-ı Şerîf'in Çoğaltılması",
+          "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3"
+        },
+        {
+          "year": 711,
+          "label": "Endülüs'ün Fethi",
+          "source": "TDV İslâm Ansiklopedisi, 'Endülüs' md."
+        }
+      ]
+    },
+    {
+      "id": "round_medeniyet",
+      "title": "İlim ve Medeniyet Kurumları",
+      "era_badge": "785 – 1429",
+      "items": [
+        {
+          "year": 785,
+          "label": "Kurtuba Ulu Camii Temeli",
+          "source": "TDV İslâm Ansiklopedisi, 'Kurtuba Ulucamii' md."
+        },
+        {
+          "year": 830,
+          "label": "Bağdat Beytü'l-Hikme Akademisi",
+          "source": "TDV İslâm Ansiklopedisi, 'Beytülhikme' md."
+        },
+        {
+          "year": 859,
+          "label": "Fas Karaviyyîn Medresesi",
+          "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn' md."
+        },
+        {
+          "year": 1067,
+          "label": "Bağdat Nizâmiye Medresesi",
+          "source": "TDV İslâm Ansiklopedisi, 'Nizâmiye Medresesi' md."
+        },
+        {
+          "year": 1429,
+          "label": "Semerkand Uluğ Bey Rasathanesi",
+          "source": "TDV İslâm Ansiklopedisi, 'Uluğ Bey' md."
+        }
+      ]
+    },
+    {
+      "id": "round_bilim",
+      "title": "Büyük Bilim Eserleri",
+      "era_badge": "830 – 1377",
+      "items": [
+        {
+          "year": 830,
+          "label": "Hârizmî — Cebir Kitabı",
+          "source": "TDV İslâm Ansiklopedisi, 'Hârizmî' md."
+        },
+        {
+          "year": 1021,
+          "label": "İbnü'l-Heysem — Kitâbü'l-Menâzır",
+          "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md."
+        },
+        {
+          "year": 1025,
+          "label": "İbn Sînâ — el-Kânûn fi't-Tıb",
+          "source": "TDV İslâm Ansiklopedisi, 'İbn Sînâ' md."
+        },
+        {
+          "year": 1206,
+          "label": "El-Cezerî — Otomasyon Kitabı",
+          "source": "TDV İslâm Ansiklopedisi, 'Cezerî' md."
+        },
+        {
+          "year": 1377,
+          "label": "İbn Haldûn — Mukaddime",
+          "source": "TDV İslâm Ansiklopedisi, 'Mukaddime' md."
+        }
+      ]
+    },
+    {
+      "id": "round_anadolu",
+      "title": "Selçuklu ve Anadolu Mirası",
+      "era_badge": "1070 – 1273",
+      "items": [
+        {
+          "year": 1070,
+          "label": "Kutadgu Bilig'in Tamamlanması",
+          "source": "TDV İslâm Ansiklopedisi, 'Kutadgu Bilig' md."
+        },
+        {
+          "year": 1071,
+          "label": "Malazgirt Zaferi",
+          "source": "TDV İslâm Ansiklopedisi, 'Malazgirt Muharebesi' md."
+        },
+        {
+          "year": 1187,
+          "label": "Selâhaddîn Eyyûbî'nin Kudüs'ü Fethi",
+          "source": "TDV İslâm Ansiklopedisi, 'Selâhaddîn-i Eyyûbî' md."
+        },
+        {
+          "year": 1206,
+          "label": "Gevher Nesîbe Şifâhânesi",
+          "source": "TDV İslâm Ansiklopedisi, 'Gevher Nesîbe' md."
+        },
+        {
+          "year": 1273,
+          "label": "Mevlânâ'nın Şeb-i Arûs'u",
+          "source": "TDV İslâm Ansiklopedisi, 'Mevlânâ' md."
+        }
+      ]
+    },
+    {
+      "id": "round_osmanli",
+      "title": "Osmanlı ve Mimari Zirveler",
+      "era_badge": "1299 – 1574",
+      "items": [
+        {
+          "year": 1299,
+          "label": "Osmanlı Beyliği'nin Kuruluşu",
+          "source": "TDV İslâm Ansiklopedisi, 'Osmanlılar' md."
+        },
+        {
+          "year": 1453,
+          "label": "İstanbul'un Fethi",
+          "source": "TDV İslâm Ansiklopedisi, 'İstanbul' md."
+        },
+        {
+          "year": 1513,
+          "label": "Pîrî Reis Dünya Haritası",
+          "source": "TDV İslâm Ansiklopedisi, 'Pîrî Reis' md."
+        },
+        {
+          "year": 1557,
+          "label": "Süleymaniye Külliyesi'nin Açılışı",
+          "source": "TDV İslâm Ansiklopedisi, 'Süleymaniye Camii' md."
+        },
+        {
+          "year": 1574,
+          "label": "Edirne Selimiye Camii'nin Açılışı",
+          "source": "TDV İslâm Ansiklopedisi, 'Selimiye Camii' md."
+        }
+      ]
+    }
+  ]
+}

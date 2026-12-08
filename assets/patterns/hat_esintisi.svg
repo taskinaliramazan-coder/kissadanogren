@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" fill="none">
+  <!-- Sulus Hat Esintisi (Flowing Classical Thuluth Reed-Pen Calligraphy Motif) -->
+  <g stroke="#4F948A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14,48 C48,14 102,14 134,42 C156,60 132,88 94,76 C68,68 48,82 26,96" stroke-width="5.2" opacity="0.82"/>
+    <path d="M32,138 C64,104 114,106 146,132 C164,146 154,168 122,164 C96,160 80,144 62,154" stroke-width="4.6" opacity="0.78"/>
+    <path d="M114,22 C136,16 158,28 166,50" stroke-width="2.0" opacity="0.75"/>
+    <path d="M16,118 C42,106 72,114 96,134" stroke-width="1.8" opacity="0.72"/>
+  </g>
+  <g fill="#3E698C" opacity="0.85">
+    <polygon points="82,36 88,42 82,48 76,42"/>
+    <polygon points="96,42 101,47 96,52 91,47"/>
+    <polygon points="122,102 128,108 122,114 116,108"/>
+    <polygon points="48,150 53,155 48,160 43,155"/>
+    <polygon points="148,88 153,93 148,98 143,93"/>
+  </g>
+</svg>

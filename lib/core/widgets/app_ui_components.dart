@@ -1,3 +1,6 @@
+import 'dart:ui' show ImageFilter;
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_l10n.dart';
@@ -75,11 +78,166 @@ class SnackBarClearingNavigatorObserver extends NavigatorObserver {
   }
 }
 
-/// Faz 1 standart kart bileşeni:
-/// - `BorderRadius.circular(18)`
-/// - `padding`: varsayılan `EdgeInsets.all(16)` (veya `18`)
-/// - Light: `1px` `#DCE5E4` border + hafif gölge (`blurRadius: 16`, `offset: (0, 6)`, opaklık `0.05`)
-/// - Dark: `1px` `#1F3550` border
+/// Dokunulduğunda hafif ölçeklenme (`AnimatedScale`) ve `HapticFeedback.lightImpact()`
+/// üreten dokunsal etkileşim sarmalayıcısı.
+class AppTactileScale extends StatefulWidget {
+  const AppTactileScale({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.pressedScale = 0.968,
+    this.borderRadius = AppTheme.cardRadius,
+    this.enableHaptic = true,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final double pressedScale;
+  final double borderRadius;
+  final bool enableHaptic;
+
+  @override
+  State<AppTactileScale> createState() => _AppTactileScaleState();
+}
+
+class _AppTactileScaleState extends State<AppTactileScale> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (_pressed == value || !mounted) return;
+    setState(() => _pressed = value);
+  }
+
+  void _handleTap() {
+    if (widget.onTap == null) return;
+    if (widget.enableHaptic) {
+      HapticFeedback.lightImpact();
+    }
+    widget.onTap!();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.onTap == null) return widget.child;
+    return AnimatedScale(
+      scale: _pressed ? widget.pressedScale : 1.0,
+      duration: const Duration(milliseconds: 115),
+      curve: Curves.easeOutCubic,
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(widget.borderRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: _handleTap,
+          onHighlightChanged: _setPressed,
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// 0px kenarlıklı, buzlu cam etkili (`BackdropFilter`) yüzey kapsayıcısı.
+class AppFrostedSurface extends StatelessWidget {
+  const AppFrostedSurface({
+    super.key,
+    required this.child,
+    this.borderRadius = 22,
+    this.padding = EdgeInsets.zero,
+    this.blurSigma = 16,
+    this.color,
+    this.shadows,
+  });
+
+  final Widget child;
+  final double borderRadius;
+  final EdgeInsetsGeometry padding;
+  final double blurSigma;
+  final Color? color;
+  final List<BoxShadow>? shadows;
+
+  @override
+  Widget build(BuildContext context) {
+    final Brightness brightness = Theme.of(context).brightness;
+    final AppColorTokens tokens = AppColorTokens.of(context);
+    final Color fill = color ??
+        tokens.surface.withValues(
+          alpha: brightness == Brightness.dark ? 0.84 : 0.88,
+        );
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(borderRadius),
+        boxShadow: shadows ?? AppShadows.softCard(brightness),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+          child: Container(
+            padding: padding,
+            decoration: BoxDecoration(
+              color: fill,
+              borderRadius: BorderRadius.circular(borderRadius),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Menü ve araç kutucukları için çerçevesiz (0px), yumuşak yüzey tonlu ikon rozeti.
+class AppIconBadge extends StatelessWidget {
+  const AppIconBadge({
+    super.key,
+    required this.child,
+    required this.foreground,
+    required this.background,
+    this.size = 44,
+    this.borderRadius = 14,
+  });
+
+  final Widget child;
+  final Color foreground;
+  final Color background;
+  final double size;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: <Color>[
+            background,
+            Color.lerp(
+                  background,
+                  foreground,
+                  isDark ? 0.14 : 0.08,
+                ) ??
+                background,
+          ],
+        ),
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+      alignment: Alignment.center,
+      child: child,
+    );
+  }
+}
+
+/// 0px Çerçeve Kuralı standart kart bileşeni:
+/// - 1px parlak kenarlık yok; kart ayrımı yüzey tonu (`cardSurfaceA` / `cardSurfaceB`),
+///   ince üst ışık yansıması, yumuşak gölge ve isteğe bağlı düşük opaklıklı köşe motifiyle sağlanır.
+/// - Dokunulabilir kartlarda otomatik `AnimatedScale` + `HapticFeedback.lightImpact()`.
 class AppStandardCard extends StatelessWidget {
   const AppStandardCard({
     super.key,
@@ -89,6 +247,9 @@ class AppStandardCard extends StatelessWidget {
     this.borderColor,
     this.borderRadius = AppTheme.cardRadius,
     this.onTap,
+    this.tinted = false,
+    this.surfaceVariant = 0,
+    this.showCornerMotif = false,
   });
 
   final Widget child;
@@ -97,42 +258,220 @@ class AppStandardCard extends StatelessWidget {
   final Color? borderColor;
   final double borderRadius;
   final VoidCallback? onTap;
+  final bool tinted;
+
+  /// `0` -> `cardSurfaceA`, `1` -> `cardSurfaceB` (%3–5 komşu kart ton ayrımı).
+  final int surfaceVariant;
+
+  /// Kart köşesine gömülü `0.035–0.05` opaklıklı geometrik motif dokusu.
+  final bool showCornerMotif;
 
   @override
   Widget build(BuildContext context) {
     final Brightness brightness = Theme.of(context).brightness;
     final bool isDark = brightness == Brightness.dark;
-    final Color bg =
-        backgroundColor ?? (isDark ? AppColors.nightCard : AppColors.cardSurface);
-    final Color border =
-        borderColor ?? (isDark ? AppColors.darkLine : AppColors.lightLine);
+    final AppColorTokens tokens = AppColorTokens.of(context);
+    final Color baseBg = backgroundColor ??
+        (tinted
+            ? tokens.cardSurfaceB
+            : tokens.cardSurfaceForIndex(surfaceVariant));
 
-    final Widget content = Padding(padding: padding, child: child);
+    final Widget innerContent = Stack(
+      children: [
+        // İnce üst kenar ışık yansıması (çerçevesiz katman hissi)
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 1.4,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: <Color>[
+                    Colors.transparent,
+                    Colors.white.withValues(alpha: isDark ? 0.08 : 0.65),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (showCornerMotif)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _SubtleCardCornerMotifPainter(
+                  color: isDark ? tokens.textPrimary : tokens.accentStart,
+                  opacity: isDark ? 0.045 : 0.042,
+                ),
+              ),
+            ),
+          ),
+        Padding(padding: padding, child: child),
+      ],
+    );
 
-    return Container(
+    final Widget surface = DecoratedBox(
       decoration: BoxDecoration(
-        color: bg,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: border, width: 1),
         boxShadow: AppShadows.softCard(brightness),
       ),
       child: Material(
-        color: Colors.transparent,
+        color: baseBg,
         borderRadius: BorderRadius.circular(borderRadius),
         clipBehavior: Clip.antiAlias,
-        child: onTap != null
-            ? InkWell(
-                onTap: onTap,
-                borderRadius: BorderRadius.circular(borderRadius),
-                child: content,
-              )
-            : content,
+        child: innerContent,
+      ),
+    );
+
+    if (onTap == null) return surface;
+    return AppTactileScale(
+      onTap: onTap,
+      borderRadius: borderRadius,
+      child: surface,
+    );
+  }
+}
+
+class _SubtleCardCornerMotifPainter extends CustomPainter {
+  const _SubtleCardCornerMotifPainter({
+    required this.color,
+    required this.opacity,
+  });
+
+  final Color color;
+  final double opacity;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint stroke = Paint()
+      ..color = color.withValues(alpha: opacity.clamp(0.03, 0.06))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.85;
+    final Offset c = Offset(size.width - 10, size.height - 10);
+    const double r = 28;
+    canvas.drawCircle(c, r, stroke);
+    canvas.drawCircle(c, r * 0.56, stroke);
+    final Path p1 = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..lineTo(c.dx + r, c.dy)
+      ..lineTo(c.dx, c.dy + r)
+      ..lineTo(c.dx - r, c.dy)
+      ..close();
+    canvas.drawPath(p1, stroke);
+    final double d = r * 0.707;
+    final Path p2 = Path()
+      ..moveTo(c.dx - d, c.dy - d)
+      ..lineTo(c.dx + d, c.dy - d)
+      ..lineTo(c.dx + d, c.dy + d)
+      ..lineTo(c.dx - d, c.dy + d)
+      ..close();
+    canvas.drawPath(p2, stroke);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SubtleCardCornerMotifPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.opacity != opacity;
+}
+
+/// 0px kenarlıklı, yumuşak köşeli, yüzey tonlu, ikon rozetli ve dokunsal araç kutucuğu.
+class AppTactileTile extends StatelessWidget {
+  const AppTactileTile({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    required this.accent,
+    required this.onTap,
+    this.trailing,
+    this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    this.borderRadius = 18,
+  });
+
+  final Widget icon;
+  final String title;
+  final String? subtitle;
+  final ModuleAccent accent;
+  final VoidCallback onTap;
+  final Widget? trailing;
+  final EdgeInsetsGeometry padding;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final Brightness brightness = theme.brightness;
+    final bool isDark = brightness == Brightness.dark;
+    final Color fg = accent.foreground(brightness);
+    final Color tint = accent.tint(brightness);
+    final Color cardBg = isDark ? AppColors.nightCard : AppColors.cardSurface;
+
+    return AppTactileScale(
+      onTap: onTap,
+      borderRadius: borderRadius,
+      child: Container(
+        padding: padding,
+        decoration: BoxDecoration(
+          color: cardBg,
+          borderRadius: BorderRadius.circular(borderRadius),
+          boxShadow: AppShadows.softCard(brightness),
+        ),
+        child: Row(
+          children: [
+            AppIconBadge(
+              foreground: fg,
+              background: tint,
+              size: 42,
+              borderRadius: 13,
+              child: icon,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: isDark ? AppColors.darkInkText : AppColors.inkText,
+                    ),
+                  ),
+                  if (subtitle != null && subtitle!.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: isDark
+                            ? AppColors.darkMutedText
+                            : AppColors.lightMutedText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            trailing ??
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: fg.withValues(alpha: 0.85),
+                ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Faz 1 standart bölüm başlığı (RTL uyumlu, taşmasız).
+/// Standart bölüm başlığı (RTL uyumlu, taşmasız).
 class AppSectionHeader extends StatelessWidget {
   const AppSectionHeader({
     super.key,
@@ -182,8 +521,8 @@ class AppSectionHeader extends StatelessWidget {
   }
 }
 
-/// Faz 1 standart seçilebilir chip (`BorderRadius.circular(24)`, padding `14x8`).
-/// Aktifte `#1B6B68` + beyaz metin (Dark'ta `#2A8C87`), pasifte Soft Surface.
+/// Çerçevesiz seçilebilir hap (`BorderRadius.circular(24)`).
+/// Aktif durumda sakin adaçayı -> sisli mavi gradienti (`#4F948A -> #3E698C`) kullanır.
 class AppPillChip extends StatelessWidget {
   const AppPillChip({
     super.key,
@@ -202,62 +541,73 @@ class AppPillChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final bool isDark = theme.brightness == Brightness.dark;
-    final Color activeBg =
-        isDark ? AppColors.aegeanPetrolDark : AppColors.aegeanPetrol;
-    final Color activeFg =
-        isDark ? AppColors.darkInkText : AppColors.cardSurface;
     final Color idleBg =
-        isDark ? AppColors.darkSoftSurface : AppColors.lightSoftSurface;
-    final Color idleFg =
-        isDark ? AppColors.darkInkText : AppColors.inkText;
-    final Color idleBorder = isDark ? AppColors.darkLine : AppColors.lightLine;
+        isDark ? AppColors.darkSoftSurface : AppColors.cardSurface;
+    final Color idleFg = isDark ? AppColors.darkInkText : AppColors.inkText;
 
-    return Material(
-      color: selected ? activeBg : idleBg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTheme.chipRadius),
-        side: BorderSide(
-          color: selected ? activeBg : idleBorder,
-          width: 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (leadingIcon != null) ...[
-                Icon(
-                  leadingIcon,
-                  size: 16,
-                  color: selected ? activeFg : idleFg,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: selected ? activeFg : idleFg,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+    return AppTactileScale(
+      onTap: onTap,
+      borderRadius: AppTheme.chipRadius,
+      pressedScale: 0.955,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          gradient: selected
+              ? const LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: AppColors.primaryGradient,
+                )
+              : null,
+          color: selected ? null : idleBg,
+          borderRadius: BorderRadius.circular(AppTheme.chipRadius),
+          boxShadow: selected
+              ? <BoxShadow>[
+                  BoxShadow(
+                    color: AppColors.sagePrimary
+                        .withValues(alpha: isDark ? 0.28 : 0.20),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
+                ]
+              : AppShadows.softCard(theme.brightness),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (leadingIcon != null) ...[
+              Icon(
+                leadingIcon,
+                size: 16,
+                color: selected
+                    ? AppColors.cardSurface
+                    : (isDark
+                        ? AppColors.sageHighlight
+                        : AppColors.sagePrimary),
+              ),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: selected ? AppColors.cardSurface : idleFg,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Faz 1 standart Bottom Sheet kabuğu (`top radius 24`, üstte `36x4` drag handle).
-/// Not: `showModalBottomSheet(..., showDragHandle: false)` ile kullanıldığında çift tutamaç oluşmaz.
+/// Standart Bottom Sheet kabuğu (`top radius 24`, üstte `36x4` drag handle).
 class AppBottomSheetShell extends StatelessWidget {
   const AppBottomSheetShell({
     super.key,
@@ -294,13 +644,15 @@ class AppBottomSheetShell extends StatelessWidget {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 14),
                   decoration: BoxDecoration(
-                    color: isDark ? AppColors.darkLine : AppColors.lightLine,
+                    color: isDark
+                        ? AppColors.darkMutedText.withValues(alpha: 0.38)
+                        : AppColors.lightMutedText.withValues(alpha: 0.28),
                     borderRadius: BorderRadius.circular(99),
                   ),
                 ),
               ),
             ],
-            child,
+            Flexible(child: child),
           ],
         ),
       ),
@@ -308,7 +660,7 @@ class AppBottomSheetShell extends StatelessWidget {
   }
 }
 
-/// Boş beyaz/gri ekran yerine standart yükleniyor durumu.
+/// Standart yükleniyor durumu.
 class AppLoadingState extends StatelessWidget {
   const AppLoadingState({
     super.key,
