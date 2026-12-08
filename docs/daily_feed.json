@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-06T09:00:00Z",
+  "version": 2,
+  "updated_at": "2026-12-07T00:00:00Z",
   "ayetler": [
     {
       "id": "df_ayet_1",
@@ -8,11 +8,12 @@
       "title": "Güçlükle Beraber Kolaylık",
       "body": {
         "tr": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık vardır.",
-        "en": "For indeed, with hardship will be ease. Indeed, with hardship will be ease.",
-        "de": "Denn wahrlich, mit der Erschwernis ist Erleichterung. Wahrlich, mit der Erschwernis ist Erleichterung.",
+        "en": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık vardır.",
+        "de": "Elbette güçlükle beraber şüphesiz bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık vardır.",
         "ar": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا"
       },
-      "source_ref": "İnşirah Suresi, 94:5-6 (Diyanet Meali)"
+      "source_ref": "İnşirah Suresi, 94:5-6 (Diyanet Meali)",
+      "source": "İnşirah Suresi, 94:5-6 (Diyanet Meali)"
     },
     {
       "id": "df_ayet_2",
@@ -20,11 +21,12 @@
       "title": "Kalplerin Huzuru",
       "body": {
         "tr": "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
-        "en": "Unquestionably, by the remembrance of Allah hearts are assured.",
-        "de": "Wahrlich, im Gedenken Allahs finden die Herzen Ruhe.",
+        "en": "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
+        "de": "Dikkat edin, kalpler ancak Allah'ı anmakla huzura kavuşur.",
         "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
       },
-      "source_ref": "Ra'd Suresi, 13:28 (Diyanet Meali)"
+      "source_ref": "Ra'd Suresi, 13:28 (Diyanet Meali)",
+      "source": "Ra'd Suresi, 13:28 (Diyanet Meali)"
     },
     {
       "id": "df_ayet_3",
@@ -32,11 +34,12 @@
       "title": "Gücünün Yettiği Kadar",
       "body": {
         "tr": "Allah kişiye ancak gücünün yeteceği kadar yükler.",
-        "en": "Allah does not charge a soul except with that within its capacity.",
-        "de": "Allah erlegt keiner Seele mehr auf, als sie zu tragen vermag.",
+        "en": "Allah kişiye ancak gücünün yeteceği kadar yükler.",
+        "de": "Allah kişiye ancak gücünün yeteceği kadar yükler.",
         "ar": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا"
       },
-      "source_ref": "Bakara Suresi, 2:286 (Diyanet Meali)"
+      "source_ref": "Bakara Suresi, 2:286 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:286 (Diyanet Meali)"
     },
     {
       "id": "df_ayet_4",
@@ -44,11 +47,506 @@
       "title": "Tevekkülün Dayanağı",
       "body": {
         "tr": "Kim Allah'a dayanıp güvenirse, O kendisine yeter.",
-        "en": "And whoever relies upon Allah—then He is sufficient for him.",
-        "de": "Und wer auf Allah vertraut, dem ist Er Genüge.",
+        "en": "Kim Allah'a dayanıp güvenirse, O kendisine yeter.",
+        "de": "Kim Allah'a dayanıp güvenirse, O kendisine yeter.",
         "ar": "وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ"
       },
-      "source_ref": "Talâk Suresi, 65:3 (Diyanet Meali)"
+      "source_ref": "Talâk Suresi, 65:3 (Diyanet Meali)",
+      "source": "Talâk Suresi, 65:3 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_5",
+      "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+      "title": "Anmak ve Şükretmek",
+      "body": {
+        "tr": "Öyleyse siz Beni anın ki Ben de sizi anayım; Bana şükredin, nankörlük etmeyin.",
+        "en": "Öyleyse siz Beni anın ki Ben de sizi anayım; Bana şükredin, nankörlük etmeyin.",
+        "de": "Öyleyse siz Beni anın ki Ben de sizi anayım; Bana şükredin, nankörlük etmeyin.",
+        "ar": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ"
+      },
+      "source_ref": "Bakara Suresi, 2:152 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:152 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_6",
+      "arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+      "title": "Sabredenlerin Yanında",
+      "body": {
+        "tr": "Ey iman edenler! Sabır ve namazla Allah'tan yardım dileyin; şüphesiz Allah sabredenlerle beraberdir.",
+        "en": "Ey iman edenler! Sabır ve namazla Allah'tan yardım dileyin; şüphesiz Allah sabredenlerle beraberdir.",
+        "de": "Ey iman edenler! Sabır ve namazla Allah'tan yardım dileyin; şüphesiz Allah sabredenlerle beraberdir.",
+        "ar": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"
+      },
+      "source_ref": "Bakara Suresi, 2:153 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:153 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_7",
+      "arabic": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ",
+      "title": "Allah Kullarından Yakındır",
+      "body": {
+        "tr": "Kullarım sana Beni sorunca bilsinler ki Ben şüphesiz onlara yakınım; Bana dua ettiğinde dua edenin duasına karşılık veririm.",
+        "en": "Kullarım sana Beni sorunca bilsinler ki Ben şüphesiz onlara yakınım; Bana dua ettiğinde dua edenin duasına karşılık veririm.",
+        "de": "Kullarım sana Beni sorunca bilsinler ki Ben şüphesiz onlara yakınım; Bana dua ettiğinde dua edenin duasına karşılık veririm.",
+        "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ"
+      },
+      "source_ref": "Bakara Suresi, 2:186 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:186 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_8",
+      "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً",
+      "title": "İki Cihan Güzelliği",
+      "body": {
+        "tr": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "en": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "de": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً"
+      },
+      "source_ref": "Bakara Suresi, 2:201 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:201 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_9",
+      "arabic": "وَقُولُوا لِلنَّاسِ حُسْنًا",
+      "title": "İnsanlara Güzel Söz",
+      "body": {
+        "tr": "İnsanlara güzel söz söyleyin, namazı dosdoğru kılın ve zekâtı verin.",
+        "en": "İnsanlara güzel söz söyleyin, namazı dosdoğru kılın ve zekâtı verin.",
+        "de": "İnsanlara güzel söz söyleyin, namazı dosdoğru kılın ve zekâtı verin.",
+        "ar": "وَقُولُوا لِلنَّاسِ حُسْنًا"
+      },
+      "source_ref": "Bakara Suresi, 2:83 (Diyanet Meali)",
+      "source": "Bakara Suresi, 2:83 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_10",
+      "arabic": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ",
+      "title": "Ümitsizliğe Kapılma",
+      "body": {
+        "tr": "Gevşemeyin, hüzünlenmeyin; eğer gerçekten inanıyorsanız en üstün olan sizsiniz.",
+        "en": "Gevşemeyin, hüzünlenmeyin; eğer gerçekten inanıyorsanız en üstün olan sizsiniz.",
+        "de": "Gevşemeyin, hüzünlenmeyin; eğer gerçekten inanıyorsanız en üstün olan sizsiniz.",
+        "ar": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ"
+      },
+      "source_ref": "Âl-i İmrân Suresi, 3:139 (Diyanet Meali)",
+      "source": "Âl-i İmrân Suresi, 3:139 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_11",
+      "arabic": "فَبِمَا رَحْمَةٍ مِنَ اللَّهِ لِنْتَ لَهُمْ",
+      "title": "Yumuşak Huyluluk",
+      "body": {
+        "tr": "Allah'ın rahmeti sayesinde onlara yumuşak davrandın; eğer kaba ve katı yürekli olsaydın etrafından dağılır giderlerdi.",
+        "en": "Allah'ın rahmeti sayesinde onlara yumuşak davrandın; eğer kaba ve katı yürekli olsaydın etrafından dağılır giderlerdi.",
+        "de": "Allah'ın rahmeti sayesinde onlara yumuşak davrandın; eğer kaba ve katı yürekli olsaydın etrafından dağılır giderlerdi.",
+        "ar": "فَبِمَا رَحْمَةٍ مِنَ اللَّهِ لِنْتَ لَهُمْ"
+      },
+      "source_ref": "Âl-i İmrân Suresi, 3:159 (Diyanet Meali)",
+      "source": "Âl-i İmrân Suresi, 3:159 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_12",
+      "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+      "title": "En Güzel Vekil",
+      "body": {
+        "tr": "Allah bize yeter; O ne güzel vekildir!",
+        "en": "Allah bize yeter; O ne güzel vekildir!",
+        "de": "Allah bize yeter; O ne güzel vekildir!",
+        "ar": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ"
+      },
+      "source_ref": "Âl-i İmrân Suresi, 3:173 (Diyanet Meali)",
+      "source": "Âl-i İmrân Suresi, 3:173 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_13",
+      "arabic": "إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمَانَاتِ إِلَى أَهْلِهَا",
+      "title": "Emaneti Ehline Vermek",
+      "body": {
+        "tr": "Allah size emanetleri mutlaka ehline vermenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi emreder.",
+        "en": "Allah size emanetleri mutlaka ehline vermenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi emreder.",
+        "de": "Allah size emanetleri mutlaka ehline vermenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi emreder.",
+        "ar": "إِنَّ اللَّهَ يَأْمُرُكُمْ أَنْ تُؤَدُّوا الْأَمَانَاتِ إِلَى أَهْلِهَا"
+      },
+      "source_ref": "Nisâ Suresi, 4:58 (Diyanet Meali)",
+      "source": "Nisâ Suresi, 4:58 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_14",
+      "arabic": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى",
+      "title": "İyilikte Yardımlaşmak",
+      "body": {
+        "tr": "İyilik ve takva hususunda yardımlaşın; günah ve düşmanlık yolunda yardımlaşmayın.",
+        "en": "İyilik ve takva hususunda yardımlaşın; günah ve düşmanlık yolunda yardımlaşmayın.",
+        "de": "İyilik ve takva hususunda yardımlaşın; günah ve düşmanlık yolunda yardımlaşmayın.",
+        "ar": "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى"
+      },
+      "source_ref": "Mâide Suresi, 5:2 (Diyanet Meali)",
+      "source": "Mâide Suresi, 5:2 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_15",
+      "arabic": "وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ",
+      "title": "Her Şeyi Kuşatan Rahmet",
+      "body": {
+        "tr": "Rahmetim her şeyi kuşatmıştır; onu özellikle sakınanlara ve iyilik yapanlara yazacağım.",
+        "en": "Rahmetim her şeyi kuşatmıştır; onu özellikle sakınanlara ve iyilik yapanlara yazacağım.",
+        "de": "Rahmetim her şeyi kuşatmıştır; onu özellikle sakınanlara ve iyilik yapanlara yazacağım.",
+        "ar": "وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ"
+      },
+      "source_ref": "A'râf Suresi, 7:156 (Diyanet Meali)",
+      "source": "A'râf Suresi, 7:156 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_16",
+      "arabic": "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",
+      "title": "Sevr Tesellisi",
+      "body": {
+        "tr": "Üzülme, şüphesiz Allah bizimle beraberdir.",
+        "en": "Üzülme, şüphesiz Allah bizimle beraberdir.",
+        "de": "Üzülme, şüphesiz Allah bizimle beraberdir.",
+        "ar": "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا"
+      },
+      "source_ref": "Tevbe Suresi, 9:40 (Diyanet Meali)",
+      "source": "Tevbe Suresi, 9:40 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_17",
+      "arabic": "إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ",
+      "title": "İyilikler Kötülükleri Giderir",
+      "body": {
+        "tr": "Şüphesiz iyilikler kötülükleri giderir. Bu, öğüt alanlar için bir hatırlatmadır.",
+        "en": "Şüphesiz iyilikler kötülükleri giderir. Bu, öğüt alanlar için bir hatırlatmadır.",
+        "de": "Şüphesiz iyilikler kötülükleri giderir. Bu, öğüt alanlar için bir hatırlatmadır.",
+        "ar": "إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ"
+      },
+      "source_ref": "Hûd Suresi, 11:114 (Diyanet Meali)",
+      "source": "Hûd Suresi, 11:114 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_18",
+      "arabic": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",
+      "title": "Kederi Allah'a Arz Etmek",
+      "body": {
+        "tr": "Ben kederimi ve hüznümü yalnızca Allah'a arz ediyorum ve Allah katından sizin bilmediğiniz şeyleri biliyorum.",
+        "en": "Ben kederimi ve hüznümü yalnızca Allah'a arz ediyorum ve Allah katından sizin bilmediğiniz şeyleri biliyorum.",
+        "de": "Ben kederimi ve hüznümü yalnızca Allah'a arz ediyorum ve Allah katından sizin bilmediğiniz şeyleri biliyorum.",
+        "ar": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ"
+      },
+      "source_ref": "Yûsuf Suresi, 12:86 (Diyanet Meali)",
+      "source": "Yûsuf Suresi, 12:86 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_19",
+      "arabic": "وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ",
+      "title": "Allah'ın Rahmetinden Ümit Kesme",
+      "body": {
+        "tr": "Allah'ın rahmetinden asla ümit kesmeyin; çünkü kâfirler topluluğundan başkası Allah'ın rahmetinden ümit kesmez.",
+        "en": "Allah'ın rahmetinden asla ümit kesmeyin; çünkü kâfirler topluluğundan başkası Allah'ın rahmetinden ümit kesmez.",
+        "de": "Allah'ın rahmetinden asla ümit kesmeyin; çünkü kâfirler topluluğundan başkası Allah'ın rahmetinden ümit kesmez.",
+        "ar": "وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ"
+      },
+      "source_ref": "Yûsuf Suresi, 12:87 (Diyanet Meali)",
+      "source": "Yûsuf Suresi, 12:87 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_20",
+      "arabic": "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+      "title": "Şükrün Bereketi",
+      "body": {
+        "tr": "Andolsun, eğer şükrederseniz elbette size nimetimi artırırım.",
+        "en": "Andolsun, eğer şükrederseniz elbette size nimetimi artırırım.",
+        "de": "Andolsun, eğer şükrederseniz elbette size nimetimi artırırım.",
+        "ar": "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ"
+      },
+      "source_ref": "İbrâhîm Suresi, 14:7 (Diyanet Meali)",
+      "source": "İbrâhîm Suresi, 14:7 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_21",
+      "arabic": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ",
+      "title": "Adalet ve İhsan Emri",
+      "body": {
+        "tr": "Şüphesiz Allah adaleti, iyilik yapmayı ve yakınlara yardım etmeyi emreder.",
+        "en": "Şüphesiz Allah adaleti, iyilik yapmayı ve yakınlara yardım etmeyi emreder.",
+        "de": "Şüphesiz Allah adaleti, iyilik yapmayı ve yakınlara yardım etmeyi emreder.",
+        "ar": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ"
+      },
+      "source_ref": "Nahl Suresi, 16:90 (Diyanet Meali)",
+      "source": "Nahl Suresi, 16:90 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_22",
+      "arabic": "ادْعُ إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ",
+      "title": "Hikmet ve Güzel Öğüt",
+      "body": {
+        "tr": "Rabbinin yoluna hikmetle ve güzel öğütle davet et; onlarla en güzel şekilde mücadele et.",
+        "en": "Rabbinin yoluna hikmetle ve güzel öğütle davet et; onlarla en güzel şekilde mücadele et.",
+        "de": "Rabbinin yoluna hikmetle ve güzel öğütle davet et; onlarla en güzel şekilde mücadele et.",
+        "ar": "ادْعُ إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ"
+      },
+      "source_ref": "Nahl Suresi, 16:125 (Diyanet Meali)",
+      "source": "Nahl Suresi, 16:125 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_23",
+      "arabic": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا",
+      "title": "Anne ve Babaya İyilik",
+      "body": {
+        "tr": "Rabbin yalnızca kendisine kulluk etmenizi ve anne-babaya iyilikle davranmanızı kesin olarak emretti.",
+        "en": "Rabbin yalnızca kendisine kulluk etmenizi ve anne-babaya iyilikle davranmanızı kesin olarak emretti.",
+        "de": "Rabbin yalnızca kendisine kulluk etmenizi ve anne-babaya iyilikle davranmanızı kesin olarak emretti.",
+        "ar": "وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا"
+      },
+      "source_ref": "İsrâ Suresi, 17:23 (Diyanet Meali)",
+      "source": "İsrâ Suresi, 17:23 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_24",
+      "arabic": "وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا",
+      "title": "Tevazu ile Yürümek",
+      "body": {
+        "tr": "Yeryüzünde böbürlenerek yürüme; çünkü sen ne yeri yarabilir ne de boyca dağlara erişebilirsin.",
+        "en": "Yeryüzünde böbürlenerek yürüme; çünkü sen ne yeri yarabilir ne de boyca dağlara erişebilirsin.",
+        "de": "Yeryüzünde böbürlenerek yürüme; çünkü sen ne yeri yarabilir ne de boyca dağlara erişebilirsin.",
+        "ar": "وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا"
+      },
+      "source_ref": "İsrâ Suresi, 17:37 (Diyanet Meali)",
+      "source": "İsrâ Suresi, 17:37 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_25",
+      "arabic": "وَقُلْ رَبِّ زِدْنِي عِلْمًا",
+      "title": "İlim Artışı Duası",
+      "body": {
+        "tr": "De ki: Rabbim, ilmimi artır!",
+        "en": "De ki: Rabbim, ilmimi artır!",
+        "de": "De ki: Rabbim, ilmimi artır!",
+        "ar": "وَقُلْ رَبِّ زِدْنِي عِلْمًا"
+      },
+      "source_ref": "Tâhâ Suresi, 20:114 (Diyanet Meali)",
+      "source": "Tâhâ Suresi, 20:114 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_26",
+      "arabic": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ",
+      "title": "Âlemlere Rahmet",
+      "body": {
+        "tr": "Biz seni ancak âlemlere rahmet olarak gönderdik.",
+        "en": "Biz seni ancak âlemlere rahmet olarak gönderdik.",
+        "de": "Biz seni ancak âlemlere rahmet olarak gönderdik.",
+        "ar": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ"
+      },
+      "source_ref": "Enbiyâ Suresi, 21:107 (Diyanet Meali)",
+      "source": "Enbiyâ Suresi, 21:107 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_27",
+      "arabic": "قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ",
+      "title": "Huşû ile Kurtuluş",
+      "body": {
+        "tr": "Müminler gerçekten kurtuluşa ermiştir; onlar ki namazlarında derin bir saygı ve huşû içindedirler.",
+        "en": "Müminler gerçekten kurtuluşa ermiştir; onlar ki namazlarında derin bir saygı ve huşû içindedirler.",
+        "de": "Müminler gerçekten kurtuluşa ermiştir; onlar ki namazlarında derin bir saygı ve huşû içindedirler.",
+        "ar": "قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ"
+      },
+      "source_ref": "Mü'minûn Suresi, 23:1-2 (Diyanet Meali)",
+      "source": "Mü'minûn Suresi, 23:1-2 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_28",
+      "arabic": "وَعِبَادُ الرَّحْمٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا",
+      "title": "Rahmân'ın Kulları",
+      "body": {
+        "tr": "Rahmân'ın kulları yeryüzünde vakar ve tevazu ile yürürler; cahiller kendilerine laf attığında 'Selâm!' der geçerler.",
+        "en": "Rahmân'ın kulları yeryüzünde vakar ve tevazu ile yürürler; cahiller kendilerine laf attığında 'Selâm!' der geçerler.",
+        "de": "Rahmân'ın kulları yeryüzünde vakar ve tevazu ile yürürler; cahiller kendilerine laf attığında 'Selâm!' der geçerler.",
+        "ar": "وَعِبَادُ الرَّحْمٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا"
+      },
+      "source_ref": "Furkân Suresi, 25:63 (Diyanet Meali)",
+      "source": "Furkân Suresi, 25:63 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_29",
+      "arabic": "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا",
+      "title": "Gayret Edenin Yolu Açılır",
+      "body": {
+        "tr": "Bizim uğrumuzda çaba gösterenleri elbette kendi yollarımıza ulaştıracağız; Allah mutlaka iyilik edenlerle beraberdir.",
+        "en": "Bizim uğrumuzda çaba gösterenleri elbette kendi yollarımıza ulaştıracağız; Allah mutlaka iyilik edenlerle beraberdir.",
+        "de": "Bizim uğrumuzda çaba gösterenleri elbette kendi yollarımıza ulaştıracağız; Allah mutlaka iyilik edenlerle beraberdir.",
+        "ar": "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا"
+      },
+      "source_ref": "Ankebût Suresi, 29:69 (Diyanet Meali)",
+      "source": "Ankebût Suresi, 29:69 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_30",
+      "arabic": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ",
+      "title": "Lokman'ın Tevazu Öğüdü",
+      "body": {
+        "tr": "Küçümseyerek insanlardan yüz çevirme ve yeryüzünde böbürlenerek yürüme.",
+        "en": "Küçümseyerek insanlardan yüz çevirme ve yeryüzünde böbürlenerek yürüme.",
+        "de": "Küçümseyerek insanlardan yüz çevirme ve yeryüzünde böbürlenerek yürüme.",
+        "ar": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ"
+      },
+      "source_ref": "Lokmân Suresi, 31:18 (Diyanet Meali)",
+      "source": "Lokmân Suresi, 31:18 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_31",
+      "arabic": "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ",
+      "title": "Salât ve Selâm Emri",
+      "body": {
+        "tr": "Şüphesiz Allah ve melekleri Peygamber'e salât etmektedirler; ey iman edenler, siz de ona salât ve selâm getirin.",
+        "en": "Şüphesiz Allah ve melekleri Peygamber'e salât etmektedirler; ey iman edenler, siz de ona salât ve selâm getirin.",
+        "de": "Şüphesiz Allah ve melekleri Peygamber'e salât etmektedirler; ey iman edenler, siz de ona salât ve selâm getirin.",
+        "ar": "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ"
+      },
+      "source_ref": "Ahzâb Suresi, 33:56 (Diyanet Meali)",
+      "source": "Ahzâb Suresi, 33:56 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_32",
+      "arabic": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+      "title": "Bağışlanma Müjdesi",
+      "body": {
+        "tr": "De ki: Ey kendilerine karşı haddi aşan kullarım! Allah'ın rahmetinden ümit kesmeyin; şüphesiz Allah bütün günahları bağışlar.",
+        "en": "De ki: Ey kendilerine karşı haddi aşan kullarım! Allah'ın rahmetinden ümit kesmeyin; şüphesiz Allah bütün günahları bağışlar.",
+        "de": "De ki: Ey kendilerine karşı haddi aşan kullarım! Allah'ın rahmetinden ümit kesmeyin; şüphesiz Allah bütün günahları bağışlar.",
+        "ar": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ"
+      },
+      "source_ref": "Zümer Suresi, 39:53 (Diyanet Meali)",
+      "source": "Zümer Suresi, 39:53 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_33",
+      "arabic": "ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ",
+      "title": "Kötülüğü İyilikle Savmak",
+      "body": {
+        "tr": "İyilikle kötülük bir olmaz; sen kötülüğü en güzel olan davranışla sav.",
+        "en": "İyilikle kötülük bir olmaz; sen kötülüğü en güzel olan davranışla sav.",
+        "de": "İyilikle kötülük bir olmaz; sen kötülüğü en güzel olan davranışla sav.",
+        "ar": "ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ"
+      },
+      "source_ref": "Fussilet Suresi, 41:34 (Diyanet Meali)",
+      "source": "Fussilet Suresi, 41:34 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_34",
+      "arabic": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ",
+      "title": "Müminler Kardeştir",
+      "body": {
+        "tr": "Müminler ancak kardeştir; öyleyse kardeşlerinizin arasını düzeltin ve Allah'tan sakının ki merhamet olunasınız.",
+        "en": "Müminler ancak kardeştir; öyleyse kardeşlerinizin arasını düzeltin ve Allah'tan sakının ki merhamet olunasınız.",
+        "de": "Müminler ancak kardeştir; öyleyse kardeşlerinizin arasını düzeltin ve Allah'tan sakının ki merhamet olunasınız.",
+        "ar": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ"
+      },
+      "source_ref": "Hucurât Suresi, 49:10 (Diyanet Meali)",
+      "source": "Hucurât Suresi, 49:10 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_35",
+      "arabic": "إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ",
+      "title": "Üstünlük Ölçüsü Takvadır",
+      "body": {
+        "tr": "Şüphesiz Allah katında en değerli olanınız, O'na karşı gelmekten en çok sakınanınızdır.",
+        "en": "Şüphesiz Allah katında en değerli olanınız, O'na karşı gelmekten en çok sakınanınızdır.",
+        "de": "Şüphesiz Allah katında en değerli olanınız, O'na karşı gelmekten en çok sakınanınızdır.",
+        "ar": "إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ"
+      },
+      "source_ref": "Hucurât Suresi, 49:13 (Diyanet Meali)",
+      "source": "Hucurât Suresi, 49:13 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_36",
+      "arabic": "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى",
+      "title": "Emeğin Karşılığı",
+      "body": {
+        "tr": "İnsan için ancak kendi çalıştığının ve gayretinin karşılığı vardır.",
+        "en": "İnsan için ancak kendi çalıştığının ve gayretinin karşılığı vardır.",
+        "de": "İnsan için ancak kendi çalıştığının ve gayretinin karşılığı vardır.",
+        "ar": "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى"
+      },
+      "source_ref": "Necm Suresi, 53:39 (Diyanet Meali)",
+      "source": "Necm Suresi, 53:39 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_37",
+      "arabic": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ",
+      "title": "İyiliğin Karşılığı İyiliktir",
+      "body": {
+        "tr": "İyiliğin karşılığı iyilikten başka bir şey midir?",
+        "en": "İyiliğin karşılığı iyilikten başka bir şey midir?",
+        "de": "İyiliğin karşılığı iyilikten başka bir şey midir?",
+        "ar": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ"
+      },
+      "source_ref": "Rahmân Suresi, 55:60 (Diyanet Meali)",
+      "source": "Rahmân Suresi, 55:60 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_38",
+      "arabic": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",
+      "title": "Nerede Olursanız Olun",
+      "body": {
+        "tr": "Nerede olursanız olun O sizinle beraberdir; Allah yaptıklarınızı hakkıyla görmektedir.",
+        "en": "Nerede olursanız olun O sizinle beraberdir; Allah yaptıklarınızı hakkıyla görmektedir.",
+        "de": "Nerede olursanız olun O sizinle beraberdir; Allah yaptıklarınızı hakkıyla görmektedir.",
+        "ar": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ"
+      },
+      "source_ref": "Hadîd Suresi, 57:4 (Diyanet Meali)",
+      "source": "Hadîd Suresi, 57:4 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_39",
+      "arabic": "وَيُؤْثِرُونَ عَلَى أَنْفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ",
+      "title": "İsâr Fedakârlığı",
+      "body": {
+        "tr": "Kendileri ihtiyaç içinde olsalar bile kardeşlerini kendi nefislerine tercih ederler.",
+        "en": "Kendileri ihtiyaç içinde olsalar bile kardeşlerini kendi nefislerine tercih ederler.",
+        "de": "Kendileri ihtiyaç içinde olsalar bile kardeşlerini kendi nefislerine tercih ederler.",
+        "ar": "وَيُؤْثِرُونَ عَلَى أَنْفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ"
+      },
+      "source_ref": "Haşr Suresi, 59:9 (Diyanet Meali)",
+      "source": "Haşr Suresi, 59:9 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_40",
+      "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى",
+      "title": "Rabbin Seni Bırakmadı",
+      "body": {
+        "tr": "Rabbin seni terk etmedi ve sana darılmadı; elbette senin için sonu önünden daha hayırlı olacaktır.",
+        "en": "Rabbin seni terk etmedi ve sana darılmadı; elbette senin için sonu önünden daha hayırlı olacaktır.",
+        "de": "Rabbin seni terk etmedi ve sana darılmadı; elbette senin için sonu önünden daha hayırlı olacaktır.",
+        "ar": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَى"
+      },
+      "source_ref": "Duhâ Suresi, 93:3-4 (Diyanet Meali)",
+      "source": "Duhâ Suresi, 93:3-4 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_41",
+      "arabic": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+      "title": "Zerre Kadar İyilik",
+      "body": {
+        "tr": "Kim zerre ağırlığınca bir hayır işlerse onun karşılığını mutlaka görür.",
+        "en": "Kim zerre ağırlığınca bir hayır işlerse onun karşılığını mutlaka görür.",
+        "de": "Kim zerre ağırlığınca bir hayır işlerse onun karşılığını mutlaka görür.",
+        "ar": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ"
+      },
+      "source_ref": "Zilzâl Suresi, 99:7 (Diyanet Meali)",
+      "source": "Zilzâl Suresi, 99:7 (Diyanet Meali)"
+    },
+    {
+      "id": "df_ayet_42",
+      "arabic": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ",
+      "title": "Zaman ve Sabır Tavsiyesi",
+      "body": {
+        "tr": "Asra yemin olsun ki iman edenler, salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler dışında insan gerçekten ziyandadır.",
+        "en": "Asra yemin olsun ki iman edenler, salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler dışında insan gerçekten ziyandadır.",
+        "de": "Asra yemin olsun ki iman edenler, salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler dışında insan gerçekten ziyandadır.",
+        "ar": "وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ"
+      },
+      "source_ref": "Asr Suresi, 103:1-3 (Diyanet Meali)",
+      "source": "Asr Suresi, 103:1-3 (Diyanet Meali)"
     }
   ],
   "hadisler": [
@@ -57,74 +555,1094 @@
       "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
       "title": "Ameller Niyetlere Göredir",
       "body": {
-        "tr": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır.",
-        "en": "Actions are judged by intentions, and every person shall have what they intended.",
-        "de": "Die Taten werden nur nach den Absichten bewertet, und jedem steht zu, was er beabsichtigte.",
+        "tr": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır. Kimin hicreti Allah'a ve Resûlüne ise hicreti Allah'a ve Resûlünedir.",
+        "en": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır. Kimin hicreti Allah'a ve Resûlüne ise hicreti Allah'a ve Resûlünedir.",
+        "de": "Ameller ancak niyetlere göredir ve herkes için yalnızca niyet ettiği şey vardır. Kimin hicreti Allah'a ve Resûlüne ise hicreti Allah'a ve Resûlünedir.",
         "ar": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى"
       },
-      "source_ref": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1; Sahîh-i Müslim, İmâre, 155"
+      "source_ref": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1; Sahîh-i Müslim, İmâre, 155",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 1; Sahîh-i Müslim, İmâre, 155"
     },
     {
       "id": "df_hadis_2",
-      "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
-      "title": "Kardeşlik Ölçüsü",
+      "arabic": "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ",
+      "title": "İman, İslâm ve İhsan (Cibrîl Hadisi)",
       "body": {
-        "tr": "Sizden biriniz, kendisi için arzu edip sevdiğini kardeşi için de arzu edip sevmedikçe kâmil anlamda iman etmiş olmaz.",
-        "en": "None of you truly believes until he loves for his brother what he loves for himself.",
-        "de": "Keiner von euch glaubt wahrhaftig, bis er für seinen Bruder wünscht, was er für sich selbst wünscht.",
-        "ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"
+        "tr": "Cebrâil (a.s.) insan suretinde gelip imanı, İslâm'ı ve ihsanı sordu. Efendimiz (s.a.v.) ihsanı şöyle tanımladı: Allah'ı görüyormuşsun gibi O'na ibadet etmendir; sen O'nu görmesen de O seni görmektedir.",
+        "en": "Cebrâil (a.s.) insan suretinde gelip imanı, İslâm'ı ve ihsanı sordu. Efendimiz (s.a.v.) ihsanı şöyle tanımladı: Allah'ı görüyormuşsun gibi O'na ibadet etmendir; sen O'nu görmesen de O seni görmektedir.",
+        "de": "Cebrâil (a.s.) insan suretinde gelip imanı, İslâm'ı ve ihsanı sordu. Efendimiz (s.a.v.) ihsanı şöyle tanımladı: Allah'ı görüyormuşsun gibi O'na ibadet etmendir; sen O'nu görmesen de O seni görmektedir.",
+        "ar": "أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ"
       },
-      "source_ref": "Sahîh-i Buhârî, Îmân, 7; Sahîh-i Müslim, Îmân, 71"
+      "source_ref": "Sahîh-i Müslim, Îmân, 1; Sahîh-i Buhârî, Îmân, 37",
+      "source": "Sahîh-i Müslim, Îmân, 1; Sahîh-i Buhârî, Îmân, 37"
     },
     {
       "id": "df_hadis_3",
-      "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
-      "title": "Ya Hayır Söyle Ya Sus",
+      "arabic": "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ",
+      "title": "İslâm'ın Beş Temel Esası",
       "body": {
-        "tr": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun.",
-        "en": "Whoever believes in Allah and the Last Day should speak good or remain silent.",
-        "de": "Wer an Allah und den Jüngsten Tag glaubt, der spreche Gutes oder schweige.",
-        "ar": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ"
+        "tr": "İslâm beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in O'nun elçisi olduğuna şehadet etmek, namazı dosdoğru kılmak, zekâtı vermek, Kâbe'yi haccetmek ve Ramazan orucunu tutmak.",
+        "en": "İslâm beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in O'nun elçisi olduğuna şehadet etmek, namazı dosdoğru kılmak, zekâtı vermek, Kâbe'yi haccetmek ve Ramazan orucunu tutmak.",
+        "de": "İslâm beş temel üzerine kurulmuştur: Allah'tan başka ilah olmadığına ve Muhammed'in O'nun elçisi olduğuna şehadet etmek, namazı dosdoğru kılmak, zekâtı vermek, Kâbe'yi haccetmek ve Ramazan orucunu tutmak.",
+        "ar": "بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ"
       },
-      "source_ref": "Sahîh-i Buhârî, Edeb, 31; Sahîh-i Müslim, Îmân, 74"
+      "source_ref": "Sahîh-i Buhârî, Îmân, 2; Sahîh-i Müslim, Îmân, 21",
+      "source": "Sahîh-i Buhârî, Îmân, 2; Sahîh-i Müslim, Îmân, 21"
+    },
+    {
+      "id": "df_hadis_4",
+      "arabic": "إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا...",
+      "title": "İnsanın Yaratılış Evreleri ve İstikamet",
+      "body": {
+        "tr": "Her birinizin yaratılışı anne karnında kırkar günlük evrelerden geçer; ardından ruh üflenir ve rızkı, eceli, ameli yazılır. Kul, ömrünü hayır ve sebatla tamamlamaya gayret etmelidir.",
+        "en": "Her birinizin yaratılışı anne karnında kırkar günlük evrelerden geçer; ardından ruh üflenir ve rızkı, eceli, ameli yazılır. Kul, ömrünü hayır ve sebatla tamamlamaya gayret etmelidir.",
+        "de": "Her birinizin yaratılışı anne karnında kırkar günlük evrelerden geçer; ardından ruh üflenir ve rızkı, eceli, ameli yazılır. Kul, ömrünü hayır ve sebatla tamamlamaya gayret etmelidir.",
+        "ar": "إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا..."
+      },
+      "source_ref": "Sahîh-i Buhârî, Bed'ü'l-Halk, 6; Sahîh-i Müslim, Kader, 1",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Halk, 6; Sahîh-i Müslim, Kader, 1"
+    },
+    {
+      "id": "df_hadis_5",
+      "arabic": "مَنْ أَحْدَثَ فِي أَمْرِنَا هٰذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ",
+      "title": "Dinde Aslı Olmayan Bid'atlerden Sakınmak",
+      "body": {
+        "tr": "Kim bizim bu dinimizde ondan olmayan yeni bir şey icat ederse, o reddedilmiştir.",
+        "en": "Kim bizim bu dinimizde ondan olmayan yeni bir şey icat ederse, o reddedilmiştir.",
+        "de": "Kim bizim bu dinimizde ondan olmayan yeni bir şey icat ederse, o reddedilmiştir.",
+        "ar": "مَنْ أَحْدَثَ فِي أَمْرِنَا هٰذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Sulh, 5; Sahîh-i Müslim, Akdiye, 17",
+      "source": "Sahîh-i Buhârî, Sulh, 5; Sahîh-i Müslim, Akdiye, 17"
+    },
+    {
+      "id": "df_hadis_6",
+      "arabic": "إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ... أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ",
+      "title": "Helâl, Haram, Şüpheliler ve Kalbin Selâmeti",
+      "body": {
+        "tr": "Şüphesiz helâl apaçıktır, haram da apaçıktır; ikisi arasında şüpheli şeyler vardır. Şüphelilerden sakınan dinini ve onurunu korur. Dikkat edin, bedende bir et parçası vardır; o iyi olursa bütün beden iyi olur, o işte kalptir.",
+        "en": "Şüphesiz helâl apaçıktır, haram da apaçıktır; ikisi arasında şüpheli şeyler vardır. Şüphelilerden sakınan dinini ve onurunu korur. Dikkat edin, bedende bir et parçası vardır; o iyi olursa bütün beden iyi olur, o işte kalptir.",
+        "de": "Şüphesiz helâl apaçıktır, haram da apaçıktır; ikisi arasında şüpheli şeyler vardır. Şüphelilerden sakınan dinini ve onurunu korur. Dikkat edin, bedende bir et parçası vardır; o iyi olursa bütün beden iyi olur, o işte kalptir.",
+        "ar": "إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ... أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Îmân, 39; Sahîh-i Müslim, Müsâkât, 107",
+      "source": "Sahîh-i Buhârî, Îmân, 39; Sahîh-i Müslim, Müsâkât, 107"
+    },
+    {
+      "id": "df_hadis_7",
+      "arabic": "الدِّينُ النَّصِيحَةُ",
+      "title": "Din Samimiyettir",
+      "body": {
+        "tr": "Din samimiyettir (içtenlik ve hayırhahlıktır). 'Kime karşı ey Allah'ın Resûlü?' denilince: Allah'a, Kitabına, Resûlüne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı, buyurdu.",
+        "en": "Din samimiyettir (içtenlik ve hayırhahlıktır). 'Kime karşı ey Allah'ın Resûlü?' denilince: Allah'a, Kitabına, Resûlüne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı, buyurdu.",
+        "de": "Din samimiyettir (içtenlik ve hayırhahlıktır). 'Kime karşı ey Allah'ın Resûlü?' denilince: Allah'a, Kitabına, Resûlüne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı, buyurdu.",
+        "ar": "الدِّينُ النَّصِيحَةُ"
+      },
+      "source_ref": "Sahîh-i Müslim, Îmân, 95",
+      "source": "Sahîh-i Müslim, Îmân, 95"
+    },
+    {
+      "id": "df_hadis_8",
+      "arabic": "أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلٰهَ إِلَّا اللَّهُ... فَإِذَا فَعَلُوا ذٰلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ",
+      "title": "Can ve Mal Masuniyeti",
+      "body": {
+        "tr": "İslâm'ı kabul edip namaz kılan ve zekât veren kimselerin canları ve malları güvence altına alınır; kalplerinin gerçek hesabını ise yalnızca Allah görür.",
+        "en": "İslâm'ı kabul edip namaz kılan ve zekât veren kimselerin canları ve malları güvence altına alınır; kalplerinin gerçek hesabını ise yalnızca Allah görür.",
+        "de": "İslâm'ı kabul edip namaz kılan ve zekât veren kimselerin canları ve malları güvence altına alınır; kalplerinin gerçek hesabını ise yalnızca Allah görür.",
+        "ar": "أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلٰهَ إِلَّا اللَّهُ... فَإِذَا فَعَلُوا ذٰلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Îmân, 17; Sahîh-i Müslim, Îmân, 36",
+      "source": "Sahîh-i Buhârî, Îmân, 17; Sahîh-i Müslim, Îmân, 36"
+    },
+    {
+      "id": "df_hadis_9",
+      "arabic": "مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ",
+      "title": "Güç Yettiği Kadar Sorumluluk ve Aşırılıktan Kaçınmak",
+      "body": {
+        "tr": "Size yasakladığım şeylerden kaçının; emrettiğim şeyleri ise gücünüz yettiği ölçüde yerine getirin.",
+        "en": "Size yasakladığım şeylerden kaçının; emrettiğim şeyleri ise gücünüz yettiği ölçüde yerine getirin.",
+        "de": "Size yasakladığım şeylerden kaçının; emrettiğim şeyleri ise gücünüz yettiği ölçüde yerine getirin.",
+        "ar": "مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ"
+      },
+      "source_ref": "Sahîh-i Buhârî, İ'tisâm, 2; Sahîh-i Müslim, Hac, 412",
+      "source": "Sahîh-i Buhârî, İ'tisâm, 2; Sahîh-i Müslim, Hac, 412"
+    },
+    {
+      "id": "df_hadis_10",
+      "arabic": "إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا",
+      "title": "Helâl Lokma ve Duanın Kabulü",
+      "body": {
+        "tr": "Şüphesiz Allah temizdir ve ancak temiz olanı kabul eder. Allah peygamberlerine emrettiğini müminlere de emrederek helâl ve temiz rızıktan yemelerini, salih amel işlemelerini buyurmuştur.",
+        "en": "Şüphesiz Allah temizdir ve ancak temiz olanı kabul eder. Allah peygamberlerine emrettiğini müminlere de emrederek helâl ve temiz rızıktan yemelerini, salih amel işlemelerini buyurmuştur.",
+        "de": "Şüphesiz Allah temizdir ve ancak temiz olanı kabul eder. Allah peygamberlerine emrettiğini müminlere de emrederek helâl ve temiz rızıktan yemelerini, salih amel işlemelerini buyurmuştur.",
+        "ar": "إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا"
+      },
+      "source_ref": "Sahîh-i Müslim, Zekât, 65",
+      "source": "Sahîh-i Müslim, Zekât, 65"
+    },
+    {
+      "id": "df_hadis_11",
+      "arabic": "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ",
+      "title": "Şüpheli Olanı Bırakıp Açık Doğruya Yönelmek",
+      "body": {
+        "tr": "Sana şüphe veren şeyi bırak, şüphe vermeyen berrak doğruya yönel.",
+        "en": "Sana şüphe veren şeyi bırak, şüphe vermeyen berrak doğruya yönel.",
+        "de": "Sana şüphe veren şeyi bırak, şüphe vermeyen berrak doğruya yönel.",
+        "ar": "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60; Sünen-i Nesâî, Eşribe, 50",
+      "source": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 60; Sünen-i Nesâî, Eşribe, 50"
+    },
+    {
+      "id": "df_hadis_12",
+      "arabic": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+      "title": "Faydasız İşleri Terk Etmek",
+      "body": {
+        "tr": "Kişinin kendisini ilgilendirmeyen boş ve faydasız şeyleri terk etmesi, Müslümanlığının güzelliğindendir.",
+        "en": "Kişinin kendisini ilgilendirmeyen boş ve faydasız şeyleri terk etmesi, Müslümanlığının güzelliğindendir.",
+        "de": "Kişinin kendisini ilgilendirmeyen boş ve faydasız şeyleri terk etmesi, Müslümanlığının güzelliğindendir.",
+        "ar": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Zühd, 11; İbn Mâce, Fiten, 12",
+      "source": "Sünen-i Tirmizî, Zühd, 11; İbn Mâce, Fiten, 12"
+    },
+    {
+      "id": "df_hadis_13",
+      "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      "title": "Kardeşlik ve Empati Ölçüsü",
+      "body": {
+        "tr": "Sizden biriniz kendisi için arzu edip sevdiği hayrı din kardeşi için de istemedikçe kâmil anlamda iman etmiş olmaz.",
+        "en": "Sizden biriniz kendisi için arzu edip sevdiği hayrı din kardeşi için de istemedikçe kâmil anlamda iman etmiş olmaz.",
+        "de": "Sizden biriniz kendisi için arzu edip sevdiği hayrı din kardeşi için de istemedikçe kâmil anlamda iman etmiş olmaz.",
+        "ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Îmân, 7; Sahîh-i Müslim, Îmân, 71",
+      "source": "Sahîh-i Buhârî, Îmân, 7; Sahîh-i Müslim, Îmân, 71"
+    },
+    {
+      "id": "df_hadis_14",
+      "arabic": "لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ يَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنِّي رَسُولُ اللَّهِ إِلَّا بِإِحْدَى ثَلَاثٍ...",
+      "title": "İnsan Hayatının Dokunulmazlığı",
+      "body": {
+        "tr": "Allah'tan başka ilah olmadığına ve Muhammed'in elçisi olduğuna şehadet eden bir Müslümanın canı dokunulmazdır; hukuk dışı hiçbir saldırı meşru görülemez.",
+        "en": "Allah'tan başka ilah olmadığına ve Muhammed'in elçisi olduğuna şehadet eden bir Müslümanın canı dokunulmazdır; hukuk dışı hiçbir saldırı meşru görülemez.",
+        "de": "Allah'tan başka ilah olmadığına ve Muhammed'in elçisi olduğuna şehadet eden bir Müslümanın canı dokunulmazdır; hukuk dışı hiçbir saldırı meşru görülemez.",
+        "ar": "لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ يَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ وَأَنِّي رَسُولُ اللَّهِ إِلَّا بِإِحْدَى ثَلَاثٍ..."
+      },
+      "source_ref": "Sahîh-i Buhârî, Diyât, 6; Sahîh-i Müslim, Kasâme, 25",
+      "source": "Sahîh-i Buhârî, Diyât, 6; Sahîh-i Müslim, Kasâme, 25"
+    },
+    {
+      "id": "df_hadis_15",
+      "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ",
+      "title": "Güzel Söz, Komşu ve Misafir Hukuku",
+      "body": {
+        "tr": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun; komşusuna ikramda bulunsun ve misafirini güzelce ağırlasın.",
+        "en": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun; komşusuna ikramda bulunsun ve misafirini güzelce ağırlasın.",
+        "de": "Allah'a ve ahiret gününe iman eden kimse ya hayır söylesin ya da sussun; komşusuna ikramda bulunsun ve misafirini güzelce ağırlasın.",
+        "ar": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Edeb, 31; Sahîh-i Müslim, Îmân, 74",
+      "source": "Sahîh-i Buhârî, Edeb, 31; Sahîh-i Müslim, Îmân, 74"
+    },
+    {
+      "id": "df_hadis_16",
+      "arabic": "لَا تَغْضَبْ",
+      "title": "Öfkeye Hâkim Olmak",
+      "body": {
+        "tr": "Bir sahabî 'Bana nasihat et' deyince Peygamberimiz (s.a.v.) 'Öfkelenme!' buyurdu. Adam isteğini birkaç kez tekrarladı; Efendimiz (s.a.v.) her seferinde yine 'Öfkelenme!' buyurdu.",
+        "en": "Bir sahabî 'Bana nasihat et' deyince Peygamberimiz (s.a.v.) 'Öfkelenme!' buyurdu. Adam isteğini birkaç kez tekrarladı; Efendimiz (s.a.v.) her seferinde yine 'Öfkelenme!' buyurdu.",
+        "de": "Bir sahabî 'Bana nasihat et' deyince Peygamberimiz (s.a.v.) 'Öfkelenme!' buyurdu. Adam isteğini birkaç kez tekrarladı; Efendimiz (s.a.v.) her seferinde yine 'Öfkelenme!' buyurdu.",
+        "ar": "لَا تَغْضَبْ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Edeb, 76",
+      "source": "Sahîh-i Buhârî, Edeb, 76"
+    },
+    {
+      "id": "df_hadis_17",
+      "arabic": "إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ",
+      "title": "Her İşte İhsan ve Merhamet",
+      "body": {
+        "tr": "Şüphesiz Allah her şeyde ihsanı (işi en güzel ve merhametle yapmayı) farz kılmıştır; bir canlıya muamele ederken dahi eziyetten kaçınıp incelik gösterin.",
+        "en": "Şüphesiz Allah her şeyde ihsanı (işi en güzel ve merhametle yapmayı) farz kılmıştır; bir canlıya muamele ederken dahi eziyetten kaçınıp incelik gösterin.",
+        "de": "Şüphesiz Allah her şeyde ihsanı (işi en güzel ve merhametle yapmayı) farz kılmıştır; bir canlıya muamele ederken dahi eziyetten kaçınıp incelik gösterin.",
+        "ar": "إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ"
+      },
+      "source_ref": "Sahîh-i Müslim, Sayd, 57",
+      "source": "Sahîh-i Müslim, Sayd, 57"
+    },
+    {
+      "id": "df_hadis_18",
+      "arabic": "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+      "title": "Takva, Kötülüğü İyilikle Silmek ve Güzel Ahlâk",
+      "body": {
+        "tr": "Nerede olursan ol Allah'tan sakın; bir kötülük yaptığında hemen ardından onu silecek bir iyilik yap ve insanlara güzel ahlâkla davran.",
+        "en": "Nerede olursan ol Allah'tan sakın; bir kötülük yaptığında hemen ardından onu silecek bir iyilik yap ve insanlara güzel ahlâkla davran.",
+        "de": "Nerede olursan ol Allah'tan sakın; bir kötülük yaptığında hemen ardından onu silecek bir iyilik yap ve insanlara güzel ahlâkla davran.",
+        "ar": "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Birr, 55; Ahmed b. Hanbel, el-Müsned, V, 153",
+      "source": "Sünen-i Tirmizî, Birr, 55; Ahmed b. Hanbel, el-Müsned, V, 153"
+    },
+    {
+      "id": "df_hadis_19",
+      "arabic": "احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ",
+      "title": "Allah'ı Koru ki O da Seni Korusun (Gençlere Nasihat)",
+      "body": {
+        "tr": "Ey delikanlı! Allah'ın sınırlarını koru ki O da seni korusun. Allah'ı gözet ki O'nu hep yanında bulasın. Bir şey isteyeceğin zaman Allah'tan iste, yardım dileyeceğin zaman yalnız Allah'tan dile.",
+        "en": "Ey delikanlı! Allah'ın sınırlarını koru ki O da seni korusun. Allah'ı gözet ki O'nu hep yanında bulasın. Bir şey isteyeceğin zaman Allah'tan iste, yardım dileyeceğin zaman yalnız Allah'tan dile.",
+        "de": "Ey delikanlı! Allah'ın sınırlarını koru ki O da seni korusun. Allah'ı gözet ki O'nu hep yanında bulasın. Bir şey isteyeceğin zaman Allah'tan iste, yardım dileyeceğin zaman yalnız Allah'tan dile.",
+        "ar": "احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 59",
+      "source": "Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 59"
+    },
+    {
+      "id": "df_hadis_20",
+      "arabic": "إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى: إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ",
+      "title": "Hayâ Duygusu",
+      "body": {
+        "tr": "İnsanların ilk peygamberlik öğretilerinden beri bildikleri sözlerden biri şudur: Utanmadıktan sonra dilediğini yap!",
+        "en": "İnsanların ilk peygamberlik öğretilerinden beri bildikleri sözlerden biri şudur: Utanmadıktan sonra dilediğini yap!",
+        "de": "İnsanların ilk peygamberlik öğretilerinden beri bildikleri sözlerden biri şudur: Utanmadıktan sonra dilediğini yap!",
+        "ar": "إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى: إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Enbiyâ, 54; Edeb, 78",
+      "source": "Sahîh-i Buhârî, Enbiyâ, 54; Edeb, 78"
+    },
+    {
+      "id": "df_hadis_21",
+      "arabic": "قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ",
+      "title": "İman ve Dosdoğru İstikamet",
+      "body": {
+        "tr": "Süfyân bin Abdullah 'Bana İslâm hakkında öyle özlü bir söz söyle ki senden başka kimseye sormaya ihtiyacım kalmasın' dedi. Efendimiz (s.a.v.): 'Allah'a iman ettim de, sonra da dosdoğru ol!' buyurdu.",
+        "en": "Süfyân bin Abdullah 'Bana İslâm hakkında öyle özlü bir söz söyle ki senden başka kimseye sormaya ihtiyacım kalmasın' dedi. Efendimiz (s.a.v.): 'Allah'a iman ettim de, sonra da dosdoğru ol!' buyurdu.",
+        "de": "Süfyân bin Abdullah 'Bana İslâm hakkında öyle özlü bir söz söyle ki senden başka kimseye sormaya ihtiyacım kalmasın' dedi. Efendimiz (s.a.v.): 'Allah'a iman ettim de, sonra da dosdoğru ol!' buyurdu.",
+        "ar": "قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ"
+      },
+      "source_ref": "Sahîh-i Müslim, Îmân, 62",
+      "source": "Sahîh-i Müslim, Îmân, 62"
+    },
+    {
+      "id": "df_hadis_22",
+      "arabic": "أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ، وَصُمْتُ رَمَضَانَ، وَأَحْلَلْتُ الْحَلَالَ، وَحَرَّمْتُ الْحَرَامَ، أَأَدْخُلُ الْجَنَّةَ؟ قَالَ: نَعَمْ",
+      "title": "Cennete Götüren Sade Kulluk Yolu",
+      "body": {
+        "tr": "Bir sahabî 'Farz namazları kılsam, Ramazan orucunu tutsam, helâli helâl ve haramı haram bilsem cennete girer miyim?' diye sordu. Peygamberimiz (s.a.v.) 'Evet' buyurdu.",
+        "en": "Bir sahabî 'Farz namazları kılsam, Ramazan orucunu tutsam, helâli helâl ve haramı haram bilsem cennete girer miyim?' diye sordu. Peygamberimiz (s.a.v.) 'Evet' buyurdu.",
+        "de": "Bir sahabî 'Farz namazları kılsam, Ramazan orucunu tutsam, helâli helâl ve haramı haram bilsem cennete girer miyim?' diye sordu. Peygamberimiz (s.a.v.) 'Evet' buyurdu.",
+        "ar": "أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ، وَصُمْتُ رَمَضَانَ، وَأَحْلَلْتُ الْحَلَالَ، وَحَرَّمْتُ الْحَرَامَ، أَأَدْخُلُ الْجَنَّةَ؟ قَالَ: نَعَمْ"
+      },
+      "source_ref": "Sahîh-i Müslim, Îmân, 15",
+      "source": "Sahîh-i Müslim, Îmân, 15"
+    },
+    {
+      "id": "df_hadis_23",
+      "arabic": "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ... وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ",
+      "title": "Temizlik, Zikir, Sabır ve Kur'an Nurudur",
+      "body": {
+        "tr": "Temizlik imanın yarısıdır; Elhamdülillah mizanı doldurur. Namaz nur, sadaka delil, sabır ışık, Kur'an ise senin lehine veya aleyhine bir şahittir.",
+        "en": "Temizlik imanın yarısıdır; Elhamdülillah mizanı doldurur. Namaz nur, sadaka delil, sabır ışık, Kur'an ise senin lehine veya aleyhine bir şahittir.",
+        "de": "Temizlik imanın yarısıdır; Elhamdülillah mizanı doldurur. Namaz nur, sadaka delil, sabır ışık, Kur'an ise senin lehine veya aleyhine bir şahittir.",
+        "ar": "الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ... وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ"
+      },
+      "source_ref": "Sahîh-i Müslim, Tahâret, 1",
+      "source": "Sahîh-i Müslim, Tahâret, 1"
+    },
+    {
+      "id": "df_hadis_24",
+      "arabic": "يَا عِبَادِي إِنِّي حَرَّمْتُ الظُّلْمَ عَلَى نَفْسِي وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا فَلَا تَظَالَمُوا",
+      "title": "Zulüm Haramdır ve Allah'ın Rahmeti Geniştir (Kudsî Hadis)",
+      "body": {
+        "tr": "Ey kullarım! Ben zulmü kendime haram kıldım ve sizin aranızda da haram kıldım; öyleyse birbirinize zulmetmeyin. Hidayet, rızık ve bağışlanma dileyen herkese kapım açıktır.",
+        "en": "Ey kullarım! Ben zulmü kendime haram kıldım ve sizin aranızda da haram kıldım; öyleyse birbirinize zulmetmeyin. Hidayet, rızık ve bağışlanma dileyen herkese kapım açıktır.",
+        "de": "Ey kullarım! Ben zulmü kendime haram kıldım ve sizin aranızda da haram kıldım; öyleyse birbirinize zulmetmeyin. Hidayet, rızık ve bağışlanma dileyen herkese kapım açıktır.",
+        "ar": "يَا عِبَادِي إِنِّي حَرَّمْتُ الظُّلْمَ عَلَى نَفْسِي وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا فَلَا تَظَالَمُوا"
+      },
+      "source_ref": "Sahîh-i Müslim, Birr, 55",
+      "source": "Sahîh-i Müslim, Birr, 55"
+    },
+    {
+      "id": "df_hadis_25",
+      "arabic": "إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً...",
+      "title": "Her Zikir ve İyilik Bir Sadakadır",
+      "body": {
+        "tr": "Zenginlerin çok sadaka verip sevapta öne geçtiğini düşünen yoksul sahabilere Efendimiz (s.a.v.) şöyle müjdeledi: Her Sübhânallah, her Allâhu Ekber, her Elhamdülillah, iyiliği tavsiye etmek ve kötülükten sakındırmak birer sadakadır.",
+        "en": "Zenginlerin çok sadaka verip sevapta öne geçtiğini düşünen yoksul sahabilere Efendimiz (s.a.v.) şöyle müjdeledi: Her Sübhânallah, her Allâhu Ekber, her Elhamdülillah, iyiliği tavsiye etmek ve kötülükten sakındırmak birer sadakadır.",
+        "de": "Zenginlerin çok sadaka verip sevapta öne geçtiğini düşünen yoksul sahabilere Efendimiz (s.a.v.) şöyle müjdeledi: Her Sübhânallah, her Allâhu Ekber, her Elhamdülillah, iyiliği tavsiye etmek ve kötülükten sakındırmak birer sadakadır.",
+        "ar": "إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً..."
+      },
+      "source_ref": "Sahîh-i Müslim, Zekât, 53",
+      "source": "Sahîh-i Müslim, Zekât, 53"
+    },
+    {
+      "id": "df_hadis_26",
+      "arabic": "كُلُّ سُلَامَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ...",
+      "title": "Her Gün Her Eklem İçin İyilik Sadakası",
+      "body": {
+        "tr": "Güneşin doğduğu her gün insanın her bir eklemi için bir sadaka gerekir: İki kişinin arasını adaletle bulmak, birine bineğinde veya eşyasında yardım etmek, güzel söz söylemek, namaza yürümek ve yoldaki engeli kaldırmak sadakadır.",
+        "en": "Güneşin doğduğu her gün insanın her bir eklemi için bir sadaka gerekir: İki kişinin arasını adaletle bulmak, birine bineğinde veya eşyasında yardım etmek, güzel söz söylemek, namaza yürümek ve yoldaki engeli kaldırmak sadakadır.",
+        "de": "Güneşin doğduğu her gün insanın her bir eklemi için bir sadaka gerekir: İki kişinin arasını adaletle bulmak, birine bineğinde veya eşyasında yardım etmek, güzel söz söylemek, namaza yürümek ve yoldaki engeli kaldırmak sadakadır.",
+        "ar": "كُلُّ سُلَامَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ..."
+      },
+      "source_ref": "Sahîh-i Buhârî, Sulh, 11; Sahîh-i Müslim, Zekât, 56",
+      "source": "Sahîh-i Buhârî, Sulh, 11; Sahîh-i Müslim, Zekât, 56"
+    },
+    {
+      "id": "df_hadis_27",
+      "arabic": "الْبِرُّ حُسْنُ الْخُلُقِ، وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ",
+      "title": "İyilik Güzel Ahlâktır, Günah Kalbi Tırmalar",
+      "body": {
+        "tr": "İyilik güzel ahlâktır. Günah ise içini tırmalayan ve insanların bilmesinden hoşlanmadığın şeydir.",
+        "en": "İyilik güzel ahlâktır. Günah ise içini tırmalayan ve insanların bilmesinden hoşlanmadığın şeydir.",
+        "de": "İyilik güzel ahlâktır. Günah ise içini tırmalayan ve insanların bilmesinden hoşlanmadığın şeydir.",
+        "ar": "الْبِرُّ حُسْنُ الْخُلُقِ، وَالْإِثْمُ مَا حَاكَ فِي صَدْرِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ"
+      },
+      "source_ref": "Sahîh-i Müslim, Birr, 14–15; Ahmed b. Hanbel, el-Müsned, IV, 227",
+      "source": "Sahîh-i Müslim, Birr, 14–15; Ahmed b. Hanbel, el-Müsned, IV, 227"
+    },
+    {
+      "id": "df_hadis_28",
+      "arabic": "أُوصِيكُمْ بِتَقْوَى اللَّهِ وَالسَّمْعِ وَالطَّاعَةِ... فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ",
+      "title": "Takva, Sünnete Sarılmak ve Birlik",
+      "body": {
+        "tr": "Size Allah'a karşı takvalı olmanızı ve meşru düzeni gözetmenizi tavsiye ederim. Benden sonra ayrılıklar gördüğünüzde benim sünnetime ve doğru yol üzere olan Hulefâ-yi Râşidîn'in yoluna sıkıca sarılın.",
+        "en": "Size Allah'a karşı takvalı olmanızı ve meşru düzeni gözetmenizi tavsiye ederim. Benden sonra ayrılıklar gördüğünüzde benim sünnetime ve doğru yol üzere olan Hulefâ-yi Râşidîn'in yoluna sıkıca sarılın.",
+        "de": "Size Allah'a karşı takvalı olmanızı ve meşru düzeni gözetmenizi tavsiye ederim. Benden sonra ayrılıklar gördüğünüzde benim sünnetime ve doğru yol üzere olan Hulefâ-yi Râşidîn'in yoluna sıkıca sarılın.",
+        "ar": "أُوصِيكُمْ بِتَقْوَى اللَّهِ وَالسَّمْعِ وَالطَّاعَةِ... فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ"
+      },
+      "source_ref": "Sünen-i Ebû Dâvûd, Sünnet, 5; Sünen-i Tirmizî, İlim, 16",
+      "source": "Sünen-i Ebû Dâvûd, Sünnet, 5; Sünen-i Tirmizî, İlim, 16"
+    },
+    {
+      "id": "df_hadis_29",
+      "arabic": "أَلَا أَدُلُّكَ عَلَى أَبْوَابِ الْخَيْرِ: الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ... أَمْسِكْ عَلَيْكَ هٰذَا",
+      "title": "Hayır Kapıları ve Dilin Muhafazası",
+      "body": {
+        "tr": "Muâz bin Cebel'e hayır kapılarını anlatan Efendimiz (s.a.v.) orucun kalkan olduğunu, sadakanın hataları söndürdüğünü bildirdi; sonunda dilini tutarak: 'İşte bütün bunların başı şunu (dilini) korumandır' buyurdu.",
+        "en": "Muâz bin Cebel'e hayır kapılarını anlatan Efendimiz (s.a.v.) orucun kalkan olduğunu, sadakanın hataları söndürdüğünü bildirdi; sonunda dilini tutarak: 'İşte bütün bunların başı şunu (dilini) korumandır' buyurdu.",
+        "de": "Muâz bin Cebel'e hayır kapılarını anlatan Efendimiz (s.a.v.) orucun kalkan olduğunu, sadakanın hataları söndürdüğünü bildirdi; sonunda dilini tutarak: 'İşte bütün bunların başı şunu (dilini) korumandır' buyurdu.",
+        "ar": "أَلَا أَدُلُّكَ عَلَى أَبْوَابِ الْخَيْرِ: الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ... أَمْسِكْ عَلَيْكَ هٰذَا"
+      },
+      "source_ref": "Sünen-i Tirmizî, Îmân, 8; İbn Mâce, Fiten, 12",
+      "source": "Sünen-i Tirmizî, Îmân, 8; İbn Mâce, Fiten, 12"
+    },
+    {
+      "id": "df_hadis_30",
+      "arabic": "إِنَّ اللَّهَ فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا، وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا، وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا، وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا",
+      "title": "Allah'ın Sınırları ve Rahmetten Doğan Müsamaha",
+      "body": {
+        "tr": "Allah bazı şeyleri farz kıldı, onları zayi etmeyin; sınırlar koydu, onları aşmayın; bazı şeyleri haram kıldı, onları çiğnemeyin; bazı konularda ise unuttuğu için değil size merhametinden dolayı sükût etti, onları kurcalamayın.",
+        "en": "Allah bazı şeyleri farz kıldı, onları zayi etmeyin; sınırlar koydu, onları aşmayın; bazı şeyleri haram kıldı, onları çiğnemeyin; bazı konularda ise unuttuğu için değil size merhametinden dolayı sükût etti, onları kurcalamayın.",
+        "de": "Allah bazı şeyleri farz kıldı, onları zayi etmeyin; sınırlar koydu, onları aşmayın; bazı şeyleri haram kıldı, onları çiğnemeyin; bazı konularda ise unuttuğu için değil size merhametinden dolayı sükût etti, onları kurcalamayın.",
+        "ar": "إِنَّ اللَّهَ فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا، وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا، وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا، وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا"
+      },
+      "source_ref": "Dârekutnî, es-Sünen, IV, 184; Nevevî, el-Erbaûn, no. 30 (Hasen)",
+      "source": "Dârekutnî, es-Sünen, IV, 184; Nevevî, el-Erbaûn, no. 30 (Hasen)"
+    },
+    {
+      "id": "df_hadis_31",
+      "arabic": "ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّكَ النَّاسُ",
+      "title": "Gerçek Zühd ve İnsanların Sevgisi",
+      "body": {
+        "tr": "Dünya tutkusuna kapılma ki Allah seni sevsin; insanların elindekine göz dikme ki insanlar seni sevsin.",
+        "en": "Dünya tutkusuna kapılma ki Allah seni sevsin; insanların elindekine göz dikme ki insanlar seni sevsin.",
+        "de": "Dünya tutkusuna kapılma ki Allah seni sevsin; insanların elindekine göz dikme ki insanlar seni sevsin.",
+        "ar": "ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّكَ النَّاسُ"
+      },
+      "source_ref": "Sünen-i İbn Mâce, Zühd, 1; Hâkim, el-Müstedrek, IV, 313",
+      "source": "Sünen-i İbn Mâce, Zühd, 1; Hâkim, el-Müstedrek, IV, 313"
+    },
+    {
+      "id": "df_hadis_32",
+      "arabic": "لَا ضَرَرَ وَلَا ضِرَارَ",
+      "title": "Zarar Vermek ve Zarara Zararla Karşılık Vermek Yoktur",
+      "body": {
+        "tr": "İslâm'da ne doğrudan zarar vermek vardır, ne de zarara zarar ile karşılık vermek vardır.",
+        "en": "İslâm'da ne doğrudan zarar vermek vardır, ne de zarara zarar ile karşılık vermek vardır.",
+        "de": "İslâm'da ne doğrudan zarar vermek vardır, ne de zarara zarar ile karşılık vermek vardır.",
+        "ar": "لَا ضَرَرَ وَلَا ضِرَارَ"
+      },
+      "source_ref": "Sünen-i İbn Mâce, Ahkâm, 17; Muvatta', Akdiye, 31",
+      "source": "Sünen-i İbn Mâce, Ahkâm, 17; Muvatta', Akdiye, 31"
+    },
+    {
+      "id": "df_hadis_33",
+      "arabic": "الْبَيِّنَةُ عَلَى الْمُدَّعِي، وَالْيَمِينُ عَلَى مَنْ أَنْكَرَ",
+      "title": "İddia Sahibine Delil, İnkâr Edene Yemin Gerekir",
+      "body": {
+        "tr": "İnsanlara her iddiaları delilsiz verilseydi kimileri başkalarının malına ve canına göz dikerdi. Bu sebeple delil getirmek iddia sahibine, yemin ise inkâr edene düşer.",
+        "en": "İnsanlara her iddiaları delilsiz verilseydi kimileri başkalarının malına ve canına göz dikerdi. Bu sebeple delil getirmek iddia sahibine, yemin ise inkâr edene düşer.",
+        "de": "İnsanlara her iddiaları delilsiz verilseydi kimileri başkalarının malına ve canına göz dikerdi. Bu sebeple delil getirmek iddia sahibine, yemin ise inkâr edene düşer.",
+        "ar": "الْبَيِّنَةُ عَلَى الْمُدَّعِي، وَالْيَمِينُ عَلَى مَنْ أَنْكَرَ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Tefsîr 3/3; Sahîh-i Müslim, Akdiye, 1; Beyhakî, es-Sünenü'l-Kübrâ, X, 252",
+      "source": "Sahîh-i Buhârî, Tefsîr 3/3; Sahîh-i Müslim, Akdiye, 1; Beyhakî, es-Sünenü'l-Kübrâ, X, 252"
+    },
+    {
+      "id": "df_hadis_34",
+      "arabic": "مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ وَذٰلِكَ أَضْعَفُ الْإِيمَانِ",
+      "title": "Kötülüğü Hikmetle Düzeltme Ölçüsü",
+      "body": {
+        "tr": "Sizden kim bir kötülük görürse yetkisi dâhilinde onu eliyle düzeltsin; buna gücü yetmezse diliyle uyarsın; ona da gücü yetmezse kalbiyle buğzetsin ki bu imanın en asgari derecesidir.",
+        "en": "Sizden kim bir kötülük görürse yetkisi dâhilinde onu eliyle düzeltsin; buna gücü yetmezse diliyle uyarsın; ona da gücü yetmezse kalbiyle buğzetsin ki bu imanın en asgari derecesidir.",
+        "de": "Sizden kim bir kötülük görürse yetkisi dâhilinde onu eliyle düzeltsin; buna gücü yetmezse diliyle uyarsın; ona da gücü yetmezse kalbiyle buğzetsin ki bu imanın en asgari derecesidir.",
+        "ar": "مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ وَذٰلِكَ أَضْعَفُ الْإِيمَانِ"
+      },
+      "source_ref": "Sahîh-i Müslim, Îmân, 78",
+      "source": "Sahîh-i Müslim, Îmân, 78"
+    },
+    {
+      "id": "df_hadis_35",
+      "arabic": "لَا تَحَاسَدُوا، وَلَا تَنَاجَشُوا، وَلَا تَبَاغَضُوا، وَلَا تَدَابَرُوا... الْمُسْلِمُ أَخُو الْمُسْلِمِ لَا يَظْلِمُهُ وَلَا يَخْذُلُهُ وَلَا يَحْقِرُهُ، التَّقْوَى هٰهُنَا",
+      "title": "Müslüman Müslümanın Kardeşidir",
+      "body": {
+        "tr": "Birbirinize haset etmeyin, alışverişte aldatmayın, kin beslemeyin, sırt çevirmeyin. Müslüman Müslümanın kardeşidir; ona zulmetmez, onu yüzüstü bırakmaz ve küçük görmez. Takva işte buradadır (kalbini işaret etti).",
+        "en": "Birbirinize haset etmeyin, alışverişte aldatmayın, kin beslemeyin, sırt çevirmeyin. Müslüman Müslümanın kardeşidir; ona zulmetmez, onu yüzüstü bırakmaz ve küçük görmez. Takva işte buradadır (kalbini işaret etti).",
+        "de": "Birbirinize haset etmeyin, alışverişte aldatmayın, kin beslemeyin, sırt çevirmeyin. Müslüman Müslümanın kardeşidir; ona zulmetmez, onu yüzüstü bırakmaz ve küçük görmez. Takva işte buradadır (kalbini işaret etti).",
+        "ar": "لَا تَحَاسَدُوا، وَلَا تَنَاجَشُوا، وَلَا تَبَاغَضُوا، وَلَا تَدَابَرُوا... الْمُسْلِمُ أَخُو الْمُسْلِمِ لَا يَظْلِمُهُ وَلَا يَخْذُلُهُ وَلَا يَحْقِرُهُ، التَّقْوَى هٰهُنَا"
+      },
+      "source_ref": "Sahîh-i Müslim, Birr, 32",
+      "source": "Sahîh-i Müslim, Birr, 32"
+    },
+    {
+      "id": "df_hadis_36",
+      "arabic": "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ... وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+      "title": "Müminin Sıkıntısını Gidermek ve İlim Yolu",
+      "body": {
+        "tr": "Kim bir müminin dünyadaki bir sıkıntısını giderirse, Allah da onun kıyamet günündeki sıkıntılarından birini giderir. Kim ilim aramak için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.",
+        "en": "Kim bir müminin dünyadaki bir sıkıntısını giderirse, Allah da onun kıyamet günündeki sıkıntılarından birini giderir. Kim ilim aramak için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.",
+        "de": "Kim bir müminin dünyadaki bir sıkıntısını giderirse, Allah da onun kıyamet günündeki sıkıntılarından birini giderir. Kim ilim aramak için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.",
+        "ar": "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ... وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 38",
+      "source": "Sahîh-i Müslim, Zikir, 38"
+    },
+    {
+      "id": "df_hadis_37",
+      "arabic": "إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ... فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً",
+      "title": "İyiliklerin Katlanarak Yazılması",
+      "body": {
+        "tr": "Kim bir iyilik yapmaya niyet eder de yapamazsa Allah ona tam bir iyilik yazar; yaparsa on kattan yedi yüz kata kadar yazar. Kötülüğe niyet edip Allah korkusuyla vazgeçene de tam bir iyilik yazılır.",
+        "en": "Kim bir iyilik yapmaya niyet eder de yapamazsa Allah ona tam bir iyilik yazar; yaparsa on kattan yedi yüz kata kadar yazar. Kötülüğe niyet edip Allah korkusuyla vazgeçene de tam bir iyilik yazılır.",
+        "de": "Kim bir iyilik yapmaya niyet eder de yapamazsa Allah ona tam bir iyilik yazar; yaparsa on kattan yedi yüz kata kadar yazar. Kötülüğe niyet edip Allah korkusuyla vazgeçene de tam bir iyilik yazılır.",
+        "ar": "إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ... فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً"
+      },
+      "source_ref": "Sahîh-i Buhârî, Rikâk, 31; Sahîh-i Müslim, Îmân, 207",
+      "source": "Sahîh-i Buhârî, Rikâk, 31; Sahîh-i Müslim, Îmân, 207"
+    },
+    {
+      "id": "df_hadis_38",
+      "arabic": "وَمَا تَقَرَّبَ إِلَيَّ عَبْدِي بِشَيْءٍ أَحَبَّ إِلَيَّ مِمَّا افْتَرَضْتُ عَلَيْهِ، وَلَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ",
+      "title": "Farzlar ve Nafilelerle Allah'a Yakınlık (Kudsî Hadis)",
+      "body": {
+        "tr": "Kulum Bana, kendisine farz kıldığım ibadetlerden daha sevimli bir şeyle yaklaşamaz. Kulum nafile ibadetlerle de Bana yaklaşmaya devam eder; nihayet Ben onu severim.",
+        "en": "Kulum Bana, kendisine farz kıldığım ibadetlerden daha sevimli bir şeyle yaklaşamaz. Kulum nafile ibadetlerle de Bana yaklaşmaya devam eder; nihayet Ben onu severim.",
+        "de": "Kulum Bana, kendisine farz kıldığım ibadetlerden daha sevimli bir şeyle yaklaşamaz. Kulum nafile ibadetlerle de Bana yaklaşmaya devam eder; nihayet Ben onu severim.",
+        "ar": "وَمَا تَقَرَّبَ إِلَيَّ عَبْدِي بِشَيْءٍ أَحَبَّ إِلَيَّ مِمَّا افْتَرَضْتُ عَلَيْهِ، وَلَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Rikâk, 38",
+      "source": "Sahîh-i Buhârî, Rikâk, 38"
+    },
+    {
+      "id": "df_hadis_39",
+      "arabic": "إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ",
+      "title": "Hata, Unutma ve Zorlama Hâlinde Bağışlanma",
+      "body": {
+        "tr": "Şüphesiz Allah benim hatırıma ümmetimden kasıtsız hatayı, unutmayı ve zor altında bırakıldıkları şeylerin sorumluluğunu kaldırmıştır.",
+        "en": "Şüphesiz Allah benim hatırıma ümmetimden kasıtsız hatayı, unutmayı ve zor altında bırakıldıkları şeylerin sorumluluğunu kaldırmıştır.",
+        "de": "Şüphesiz Allah benim hatırıma ümmetimden kasıtsız hatayı, unutmayı ve zor altında bırakıldıkları şeylerin sorumluluğunu kaldırmıştır.",
+        "ar": "إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ"
+      },
+      "source_ref": "Sünen-i İbn Mâce, Talâk, 16; Beyhakî, es-Sünenü'l-Kübrâ, VII, 356",
+      "source": "Sünen-i İbn Mâce, Talâk, 16; Beyhakî, es-Sünenü'l-Kübrâ, VII, 356"
+    },
+    {
+      "id": "df_hadis_40",
+      "arabic": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+      "title": "Dünyada Yolcu Bilinciyle Yaşamak",
+      "body": {
+        "tr": "Dünyada bir garip yahut bir yolcu gibi ol! İbn Ömer (r.a.) şöyle derdi: Akşama erdiğinde sabahı bekleme, sabaha erdiğinde akşamı bekleme; sağlığından hastalığın için, hayatından ölümün için azık hazırla.",
+        "en": "Dünyada bir garip yahut bir yolcu gibi ol! İbn Ömer (r.a.) şöyle derdi: Akşama erdiğinde sabahı bekleme, sabaha erdiğinde akşamı bekleme; sağlığından hastalığın için, hayatından ölümün için azık hazırla.",
+        "de": "Dünyada bir garip yahut bir yolcu gibi ol! İbn Ömer (r.a.) şöyle derdi: Akşama erdiğinde sabahı bekleme, sabaha erdiğinde akşamı bekleme; sağlığından hastalığın için, hayatından ölümün için azık hazırla.",
+        "ar": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Rikâk, 3",
+      "source": "Sahîh-i Buhârî, Rikâk, 3"
+    },
+    {
+      "id": "df_hadis_41",
+      "arabic": "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",
+      "title": "İnsanların En Hayırlısı",
+      "body": {
+        "tr": "İnsanların en hayırlısı, insanlara en çok faydası dokunandır.",
+        "en": "İnsanların en hayırlısı, insanlara en çok faydası dokunandır.",
+        "de": "İnsanların en hayırlısı, insanlara en çok faydası dokunandır.",
+        "ar": "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ"
+      },
+      "source_ref": "Taberânî, el-Mu'cemü'l-Evsat, VI, 58; Süyûtî, el-Câmiu's-Sağîr, no. 4044",
+      "source": "Taberânî, el-Mu'cemü'l-Evsat, VI, 58; Süyûtî, el-Câmiu's-Sağîr, no. 4044"
+    },
+    {
+      "id": "df_hadis_42",
+      "arabic": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+      "title": "Tebessüm Sadakadır",
+      "body": {
+        "tr": "Din kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.",
+        "en": "Din kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.",
+        "de": "Din kardeşinin yüzüne tebessüm etmen senin için bir sadakadır.",
+        "ar": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Birr, 36",
+      "source": "Sünen-i Tirmizî, Birr, 36"
     }
   ],
   "dualar": [
     {
       "id": "df_dua_1",
       "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-      "title": "Dünya ve Ahiret İyiliği Duası",
+      "title": "Dünya ve Ahiret İyiliği",
       "body": {
         "tr": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
-        "en": "Our Lord, give us in this world that which is good and in the Hereafter that which is good, and protect us from the punishment of the Fire.",
-        "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.",
+        "en": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "de": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
         "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
       },
-      "source_ref": "Bakara Suresi, 2:201"
+      "source_ref": "Bakara Suresi, 2:201",
+      "source": "Bakara Suresi, 2:201"
     },
     {
       "id": "df_dua_2",
-      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
-      "title": "Af ve Afiyet Duası",
+      "arabic": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+      "title": "Göğüs Ferahlığı ve Kolaylık",
       "body": {
-        "tr": "Allah'ım! Senden dünya ve ahirette af ve afiyet dilerim.",
-        "en": "O Allah, I ask You for pardon and well-being in this life and the next.",
-        "de": "O Allah, ich bitte Dich um Vergebung und Wohlergehen im Diesseits und Jenseits.",
-        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ"
+        "tr": "Rabbim! Göğsüme genişlik ver, işimi kolaylaştır ve dilimdeki bağı çöz.",
+        "en": "Rabbim! Göğsüme genişlik ver, işimi kolaylaştır ve dilimdeki bağı çöz.",
+        "de": "Rabbim! Göğsüme genişlik ver, işimi kolaylaştır ve dilimdeki bağı çöz.",
+        "ar": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي"
       },
-      "source_ref": "Ebû Dâvûd, Edeb, 101; İbn Mâce, Dua, 14"
+      "source_ref": "Tâhâ Suresi, 20:25-27",
+      "source": "Tâhâ Suresi, 20:25-27"
     },
     {
       "id": "df_dua_3",
-      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
-      "title": "Uyku Öncesi Sahih Dua",
+      "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+      "title": "Zikir, Şükür ve Güzel Kulluk",
       "body": {
-        "tr": "Allah'ım! Senin adınla ölür (uyur) ve Senin adınla dirilirim (uyanırım).",
-        "en": "In Your Name, O Allah, I die (sleep) and I live (wake).",
-        "de": "In Deinem Namen, o Allah, sterbe (schlafe) ich und lebe (erwache) ich.",
-        "ar": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"
+        "tr": "Allah'ım! Seni anmakta, Sana şükretmekte ve Sana güzelce kulluk etmekte bana yardım eyle.",
+        "en": "Allah'ım! Seni anmakta, Sana şükretmekte ve Sana güzelce kulluk etmekte bana yardım eyle.",
+        "de": "Allah'ım! Seni anmakta, Sana şükretmekte ve Sana güzelce kulluk etmekte bana yardım eyle.",
+        "ar": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"
       },
-      "source_ref": "Sahîh-i Buhârî, Deavât, 7"
+      "source_ref": "Sünen-i Ebû Dâvûd, Vitir, 26; Nesâî, Sehiv, 60",
+      "source": "Sünen-i Ebû Dâvûd, Vitir, 26; Nesâî, Sehiv, 60"
+    },
+    {
+      "id": "df_dua_4",
+      "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً",
+      "title": "Kalbin Sabit Kalması",
+      "body": {
+        "tr": "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi eğriltme; katından bize rahmet bağışla.",
+        "en": "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi eğriltme; katından bize rahmet bağışla.",
+        "de": "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi eğriltme; katından bize rahmet bağışla.",
+        "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً"
+      },
+      "source_ref": "Âl-i İmrân Suresi, 3:8",
+      "source": "Âl-i İmrân Suresi, 3:8"
+    },
+    {
+      "id": "df_dua_5",
+      "arabic": "رَبِّ زِدْنِي عِلْمًا",
+      "title": "Faydalı İlim Duası",
+      "body": {
+        "tr": "Rabbim! İlmimi, anlayışımı ve hikmetimi artır.",
+        "en": "Rabbim! İlmimi, anlayışımı ve hikmetimi artır.",
+        "de": "Rabbim! İlmimi, anlayışımı ve hikmetimi artır.",
+        "ar": "رَبِّ زِدْنِي عِلْمًا"
+      },
+      "source_ref": "Tâhâ Suresi, 20:114",
+      "source": "Tâhâ Suresi, 20:114"
+    },
+    {
+      "id": "df_dua_6",
+      "arabic": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+      "title": "Hz. Âdem'in Tevbe Duası",
+      "body": {
+        "tr": "Rabbimiz! Biz kendimize zulmettik; eğer bizi bağışlamaz ve bize merhamet etmezsen elbette ziyana uğrayanlardan oluruz.",
+        "en": "Rabbimiz! Biz kendimize zulmettik; eğer bizi bağışlamaz ve bize merhamet etmezsen elbette ziyana uğrayanlardan oluruz.",
+        "de": "Rabbimiz! Biz kendimize zulmettik; eğer bizi bağışlamaz ve bize merhamet etmezsen elbette ziyana uğrayanlardan oluruz.",
+        "ar": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ"
+      },
+      "source_ref": "A'râf Suresi, 7:23",
+      "source": "A'râf Suresi, 7:23"
+    },
+    {
+      "id": "df_dua_7",
+      "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+      "title": "Hz. İbrâhim'in Namaz Duası",
+      "body": {
+        "tr": "Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle; Rabbimiz duamı kabul buyur.",
+        "en": "Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle; Rabbimiz duamı kabul buyur.",
+        "de": "Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle; Rabbimiz duamı kabul buyur.",
+        "ar": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ"
+      },
+      "source_ref": "İbrâhîm Suresi, 14:40",
+      "source": "İbrâhîm Suresi, 14:40"
+    },
+    {
+      "id": "df_dua_8",
+      "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+      "title": "Anne-Baba ve Müminlere Dua",
+      "body": {
+        "tr": "Rabbimiz! Hesap görülecek günde beni, anne-babamı ve bütün müminleri bağışla.",
+        "en": "Rabbimiz! Hesap görülecek günde beni, anne-babamı ve bütün müminleri bağışla.",
+        "de": "Rabbimiz! Hesap görülecek günde beni, anne-babamı ve bütün müminleri bağışla.",
+        "ar": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ"
+      },
+      "source_ref": "İbrâhîm Suresi, 14:41",
+      "source": "İbrâhîm Suresi, 14:41"
+    },
+    {
+      "id": "df_dua_9",
+      "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      "title": "Anne ve Babaya Merhamet",
+      "body": {
+        "tr": "Rabbim! Beni küçükken şefkatle yetiştirdikleri gibi Sen de onlara merhamet eyle.",
+        "en": "Rabbim! Beni küçükken şefkatle yetiştirdikleri gibi Sen de onlara merhamet eyle.",
+        "de": "Rabbim! Beni küçükken şefkatle yetiştirdikleri gibi Sen de onlara merhamet eyle.",
+        "ar": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"
+      },
+      "source_ref": "İsrâ Suresi, 17:24",
+      "source": "İsrâ Suresi, 17:24"
+    },
+    {
+      "id": "df_dua_10",
+      "arabic": "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ",
+      "title": "Doğruluk Girişi ve Çıkışı",
+      "body": {
+        "tr": "Rabbim! Beni gireceğim yere doğrulukla girdir, çıkacağım yerden doğrulukla çıkar ve katından destekçi bir güç ver.",
+        "en": "Rabbim! Beni gireceğim yere doğrulukla girdir, çıkacağım yerden doğrulukla çıkar ve katından destekçi bir güç ver.",
+        "de": "Rabbim! Beni gireceğim yere doğrulukla girdir, çıkacağım yerden doğrulukla çıkar ve katından destekçi bir güç ver.",
+        "ar": "رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ"
+      },
+      "source_ref": "İsrâ Suresi, 17:80",
+      "source": "İsrâ Suresi, 17:80"
+    },
+    {
+      "id": "df_dua_11",
+      "arabic": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+      "title": "Ashâb-ı Kehf Duası",
+      "body": {
+        "tr": "Rabbimiz! Bize katından bir rahmet ver ve içinde bulunduğumuz şu durumda bize doğruluk ve çıkış yolu hazırla.",
+        "en": "Rabbimiz! Bize katından bir rahmet ver ve içinde bulunduğumuz şu durumda bize doğruluk ve çıkış yolu hazırla.",
+        "de": "Rabbimiz! Bize katından bir rahmet ver ve içinde bulunduğumuz şu durumda bize doğruluk ve çıkış yolu hazırla.",
+        "ar": "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا"
+      },
+      "source_ref": "Kehf Suresi, 18:10",
+      "source": "Kehf Suresi, 18:10"
+    },
+    {
+      "id": "df_dua_12",
+      "arabic": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+      "title": "Hz. Yûnus'un Tesbih Duası",
+      "body": {
+        "tr": "Senden başka hiçbir ilah yoktur; Seni bütün eksikliklerden tenzih ederim; gerçekten ben kendine zulmedenlerden oldum.",
+        "en": "Senden başka hiçbir ilah yoktur; Seni bütün eksikliklerden tenzih ederim; gerçekten ben kendine zulmedenlerden oldum.",
+        "de": "Senden başka hiçbir ilah yoktur; Seni bütün eksikliklerden tenzih ederim; gerçekten ben kendine zulmedenlerden oldum.",
+        "ar": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"
+      },
+      "source_ref": "Enbiyâ Suresi, 21:87",
+      "source": "Enbiyâ Suresi, 21:87"
+    },
+    {
+      "id": "df_dua_13",
+      "arabic": "رَبِّ إِنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ",
+      "title": "Hz. Eyyûb'un Şifa Duası",
+      "body": {
+        "tr": "Rabbim! Bana zarar ve hastalık dokundu; Sen merhametlilerin en merhametlisisin.",
+        "en": "Rabbim! Bana zarar ve hastalık dokundu; Sen merhametlilerin en merhametlisisin.",
+        "de": "Rabbim! Bana zarar ve hastalık dokundu; Sen merhametlilerin en merhametlisisin.",
+        "ar": "رَبِّ إِنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ"
+      },
+      "source_ref": "Enbiyâ Suresi, 21:83",
+      "source": "Enbiyâ Suresi, 21:83"
+    },
+    {
+      "id": "df_dua_14",
+      "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+      "title": "Aile Huzuru Duası",
+      "body": {
+        "tr": "Rabbimiz! Bize eşlerimizden ve nesillerimizden göz aydınlığı ihsan eyle ve bizi takva sahiplerine öncü kıl.",
+        "en": "Rabbimiz! Bize eşlerimizden ve nesillerimizden göz aydınlığı ihsan eyle ve bizi takva sahiplerine öncü kıl.",
+        "de": "Rabbimiz! Bize eşlerimizden ve nesillerimizden göz aydınlığı ihsan eyle ve bizi takva sahiplerine öncü kıl.",
+        "ar": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ"
+      },
+      "source_ref": "Furkân Suresi, 25:74",
+      "source": "Furkân Suresi, 25:74"
+    },
+    {
+      "id": "df_dua_15",
+      "arabic": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+      "title": "Hz. Mûsâ'nın Niyazı",
+      "body": {
+        "tr": "Rabbim! Bana indireceğin her türlü hayra muhtacım.",
+        "en": "Rabbim! Bana indireceğin her türlü hayra muhtacım.",
+        "de": "Rabbim! Bana indireceğin her türlü hayra muhtacım.",
+        "ar": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ"
+      },
+      "source_ref": "Kasas Suresi, 28:24",
+      "source": "Kasas Suresi, 28:24"
+    },
+    {
+      "id": "df_dua_16",
+      "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ",
+      "title": "Şükür Bilinci Duası",
+      "body": {
+        "tr": "Rabbim! Bana ve anne-babama verdiğin nimetlere şükretmeyi ve hoşnut olacağın salih ameller işlemeyi nasip eyle.",
+        "en": "Rabbim! Bana ve anne-babama verdiğin nimetlere şükretmeyi ve hoşnut olacağın salih ameller işlemeyi nasip eyle.",
+        "de": "Rabbim! Bana ve anne-babama verdiğin nimetlere şükretmeyi ve hoşnut olacağın salih ameller işlemeyi nasip eyle.",
+        "ar": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ"
+      },
+      "source_ref": "Neml Suresi, 27:19; Ahkâf, 46:15",
+      "source": "Neml Suresi, 27:19; Ahkâf, 46:15"
+    },
+    {
+      "id": "df_dua_17",
+      "arabic": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",
+      "title": "Kin ve Hasetten Arınma",
+      "body": {
+        "tr": "Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla; kalplerimizde iman edenlere karşı hiçbir kin bırakma.",
+        "en": "Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla; kalplerimizde iman edenlere karşı hiçbir kin bırakma.",
+        "de": "Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla; kalplerimizde iman edenlere karşı hiçbir kin bırakma.",
+        "ar": "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ"
+      },
+      "source_ref": "Haşr Suresi, 59:10",
+      "source": "Haşr Suresi, 59:10"
+    },
+    {
+      "id": "df_dua_18",
+      "arabic": "رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ",
+      "title": "Tevekkül ve Yöneliş",
+      "body": {
+        "tr": "Rabbimiz! Yalnızca Sana tevekkül ettik, Sana yöneldik ve dönüş yalnız Sanadır.",
+        "en": "Rabbimiz! Yalnızca Sana tevekkül ettik, Sana yöneldik ve dönüş yalnız Sanadır.",
+        "de": "Rabbimiz! Yalnızca Sana tevekkül ettik, Sana yöneldik ve dönüş yalnız Sanadır.",
+        "ar": "رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ"
+      },
+      "source_ref": "Mümtehine Suresi, 60:4",
+      "source": "Mümtehine Suresi, 60:4"
+    },
+    {
+      "id": "df_dua_19",
+      "arabic": "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا",
+      "title": "Nurun Tamamlanması",
+      "body": {
+        "tr": "Rabbimiz! Nurumuzu bizim için tamamla ve bizi bağışla; şüphesiz Sen her şeye kadirsin.",
+        "en": "Rabbimiz! Nurumuzu bizim için tamamla ve bizi bağışla; şüphesiz Sen her şeye kadirsin.",
+        "de": "Rabbimiz! Nurumuzu bizim için tamamla ve bizi bağışla; şüphesiz Sen her şeye kadirsin.",
+        "ar": "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا"
+      },
+      "source_ref": "Tahrîm Suresi, 66:8",
+      "source": "Tahrîm Suresi, 66:8"
+    },
+    {
+      "id": "df_dua_20",
+      "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+      "title": "Kalbin Sebatı Duası",
+      "body": {
+        "tr": "Ey kalpleri hâlden hâle çeviren Allah'ım! Kalbimi dinin üzere sabit kıl.",
+        "en": "Ey kalpleri hâlden hâle çeviren Allah'ım! Kalbimi dinin üzere sabit kıl.",
+        "de": "Ey kalpleri hâlden hâle çeviren Allah'ım! Kalbimi dinin üzere sabit kıl.",
+        "ar": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Kader, 7",
+      "source": "Sünen-i Tirmizî, Kader, 7"
+    },
+    {
+      "id": "df_dua_21",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+      "title": "Hidayet, İffet ve Gönül Zenginliği",
+      "body": {
+        "tr": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.",
+        "en": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.",
+        "de": "Allah'ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.",
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 72",
+      "source": "Sahîh-i Müslim, Zikir, 72"
+    },
+    {
+      "id": "df_dua_22",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+      "title": "Sabah Bereket Duası",
+      "body": {
+        "tr": "Allah'ım! Senden faydalı ilim, helâl ve temiz rızık ve katında kabul görecek amel isterim.",
+        "en": "Allah'ım! Senden faydalı ilim, helâl ve temiz rızık ve katında kabul görecek amel isterim.",
+        "de": "Allah'ım! Senden faydalı ilim, helâl ve temiz rızık ve katında kabul görecek amel isterim.",
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا"
+      },
+      "source_ref": "Sünen-i İbn Mâce, İkâmet, 32",
+      "source": "Sünen-i İbn Mâce, İkâmet, 32"
+    },
+    {
+      "id": "df_dua_23",
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "title": "Kadir Gecesi ve Af Duası",
+      "body": {
+        "tr": "Allah'ım! Sen çok affedicisin, affetmeyi seversin; beni de affeyle.",
+        "en": "Allah'ım! Sen çok affedicisin, affetmeyi seversin; beni de affeyle.",
+        "de": "Allah'ım! Sen çok affedicisin, affetmeyi seversin; beni de affeyle.",
+        "ar": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"
+      },
+      "source_ref": "Sünen-i Tirmizî, Deavât, 84",
+      "source": "Sünen-i Tirmizî, Deavât, 84"
+    },
+    {
+      "id": "df_dua_24",
+      "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي",
+      "title": "Beden ve Duyu Afiyeti",
+      "body": {
+        "tr": "Allah'ım! Bedenime, kulağıma ve gözüme sağlık ve afiyet ver; Senden başka ilah yoktur.",
+        "en": "Allah'ım! Bedenime, kulağıma ve gözüme sağlık ve afiyet ver; Senden başka ilah yoktur.",
+        "de": "Allah'ım! Bedenime, kulağıma ve gözüme sağlık ve afiyet ver; Senden başka ilah yoktur.",
+        "ar": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي"
+      },
+      "source_ref": "Sünen-i Ebû Dâvûd, Edeb, 101",
+      "source": "Sünen-i Ebû Dâvûd, Edeb, 101"
+    },
+    {
+      "id": "df_dua_25",
+      "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ",
+      "title": "Keder ve Tembellikten Sığınma",
+      "body": {
+        "tr": "Allah'ım! Kaygıdan, hüzünden, acizlikten, tembellikten, cimrilikten ve borç yükünden Sana sığınırım.",
+        "en": "Allah'ım! Kaygıdan, hüzünden, acizlikten, tembellikten, cimrilikten ve borç yükünden Sana sığınırım.",
+        "de": "Allah'ım! Kaygıdan, hüzünden, acizlikten, tembellikten, cimrilikten ve borç yükünden Sana sığınırım.",
+        "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Deavât, 36",
+      "source": "Sahîh-i Buhârî, Deavât, 36"
+    },
+    {
+      "id": "df_dua_26",
+      "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+      "title": "Göz Açıp Kapayıncaya Kadar",
+      "body": {
+        "tr": "Allah'ım! Rahmetini umuyorum; beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma ve bütün işlerimi ıslah eyle.",
+        "en": "Allah'ım! Rahmetini umuyorum; beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma ve bütün işlerimi ıslah eyle.",
+        "de": "Allah'ım! Rahmetini umuyorum; beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma ve bütün işlerimi ıslah eyle.",
+        "ar": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ"
+      },
+      "source_ref": "Sünen-i Ebû Dâvûd, Edeb, 101",
+      "source": "Sünen-i Ebû Dâvûd, Edeb, 101"
+    },
+    {
+      "id": "df_dua_27",
+      "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا",
+      "title": "Zor İşlerin Kolaylaşması",
+      "body": {
+        "tr": "Allah'ım! Senin kolaylaştırdığından başka hiçbir kolay yoktur; Sen dilersen zor olanı da kolay kılarsın.",
+        "en": "Allah'ım! Senin kolaylaştırdığından başka hiçbir kolay yoktur; Sen dilersen zor olanı da kolay kılarsın.",
+        "de": "Allah'ım! Senin kolaylaştırdığından başka hiçbir kolay yoktur; Sen dilersen zor olanı da kolay kılarsın.",
+        "ar": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا"
+      },
+      "source_ref": "İbn Hibbân, es-Sahîh, no. 974",
+      "source": "İbn Hibbân, es-Sahîh, no. 974"
+    },
+    {
+      "id": "df_dua_28",
+      "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+      "title": "Helâl İle Yetinme Duası",
+      "body": {
+        "tr": "Allah'ım! Helâl kıldıklarınla beni haramlarından müstağni kıl ve lütfunla Senden başkasına muhtaç etme.",
+        "en": "Allah'ım! Helâl kıldıklarınla beni haramlarından müstağni kıl ve lütfunla Senden başkasına muhtaç etme.",
+        "de": "Allah'ım! Helâl kıldıklarınla beni haramlarından müstağni kıl ve lütfunla Senden başkasına muhtaç etme.",
+        "ar": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Deavât, 110",
+      "source": "Sünen-i Tirmizî, Deavât, 110"
+    },
+    {
+      "id": "df_dua_29",
+      "arabic": "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي",
+      "title": "Din, Dünya ve Ahiret Islahı",
+      "body": {
+        "tr": "Allah'ım! Bütün işlerimin dayanağı olan dinimi, içinde yaşadığım dünyamı ve döneceğim ahiretimi benim için güzelleştir.",
+        "en": "Allah'ım! Bütün işlerimin dayanağı olan dinimi, içinde yaşadığım dünyamı ve döneceğim ahiretimi benim için güzelleştir.",
+        "de": "Allah'ım! Bütün işlerimin dayanağı olan dinimi, içinde yaşadığım dünyamı ve döneceğim ahiretimi benim için güzelleştir.",
+        "ar": "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 71",
+      "source": "Sahîh-i Müslim, Zikir, 71"
+    },
+    {
+      "id": "df_dua_30",
+      "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",
+      "title": "Beşli Kuşatıcı Dua",
+      "body": {
+        "tr": "Allah'ım! Beni bağışla, bana merhamet et, beni doğru yola ilet, bana afiyet ve helâl rızık ver.",
+        "en": "Allah'ım! Beni bağışla, bana merhamet et, beni doğru yola ilet, bana afiyet ve helâl rızık ver.",
+        "de": "Allah'ım! Beni bağışla, bana merhamet et, beni doğru yola ilet, bana afiyet ve helâl rızık ver.",
+        "ar": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 35",
+      "source": "Sahîh-i Müslim, Zikir, 35"
+    },
+    {
+      "id": "df_dua_31",
+      "arabic": "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا",
+      "title": "Nefsin Arınması Duası",
+      "body": {
+        "tr": "Allah'ım! Nefsime takvasını ver ve onu arındır; onu en güzel arındıracak olan Sensin.",
+        "en": "Allah'ım! Nefsime takvasını ver ve onu arındır; onu en güzel arındıracak olan Sensin.",
+        "de": "Allah'ım! Nefsime takvasını ver ve onu arındır; onu en güzel arındıracak olan Sensin.",
+        "ar": "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 73",
+      "source": "Sahîh-i Müslim, Zikir, 73"
+    },
+    {
+      "id": "df_dua_32",
+      "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ",
+      "title": "Faydasız İlimden Sığınma",
+      "body": {
+        "tr": "Allah'ım! Fayda vermeyen ilimden, ürpermeyen kalpten, doymayan nefisten ve kabul olunmayan duadan Sana sığınırım.",
+        "en": "Allah'ım! Fayda vermeyen ilimden, ürpermeyen kalpten, doymayan nefisten ve kabul olunmayan duadan Sana sığınırım.",
+        "de": "Allah'ım! Fayda vermeyen ilimden, ürpermeyen kalpten, doymayan nefisten ve kabul olunmayan duadan Sana sığınırım.",
+        "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ"
+      },
+      "source_ref": "Sahîh-i Müslim, Zikir, 73",
+      "source": "Sahîh-i Müslim, Zikir, 73"
+    },
+    {
+      "id": "df_dua_33",
+      "arabic": "اللَّهُمَّ حَبِّبْ إِلَيْنَا الْإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا",
+      "title": "İmanı Kalbe Sevdirme",
+      "body": {
+        "tr": "Allah'ım! İmanı bize sevdir ve onu kalplerimizde süsle; kötülük ve isyanı bize çirkin göster.",
+        "en": "Allah'ım! İmanı bize sevdir ve onu kalplerimizde süsle; kötülük ve isyanı bize çirkin göster.",
+        "de": "Allah'ım! İmanı bize sevdir ve onu kalplerimizde süsle; kötülük ve isyanı bize çirkin göster.",
+        "ar": "اللَّهُمَّ حَبِّبْ إِلَيْنَا الْإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا"
+      },
+      "source_ref": "Ahmed b. Hanbel, el-Müsned, III, 424; Hucurât, 49:7",
+      "source": "Ahmed b. Hanbel, el-Müsned, III, 424; Hucurât, 49:7"
+    },
+    {
+      "id": "df_dua_34",
+      "arabic": "اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ",
+      "title": "En Güzel Ahlâk Duası",
+      "body": {
+        "tr": "Allah'ım! Beni ahlâkın en güzeline ulaştır; ahlâkın en güzeline ancak Sen ulaştırırsın.",
+        "en": "Allah'ım! Beni ahlâkın en güzeline ulaştır; ahlâkın en güzeline ancak Sen ulaştırırsın.",
+        "de": "Allah'ım! Beni ahlâkın en güzeline ulaştır; ahlâkın en güzeline ancak Sen ulaştırırsın.",
+        "ar": "اللَّهُمَّ اهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ"
+      },
+      "source_ref": "Sahîh-i Müslim, Müsâfirîn, 201",
+      "source": "Sahîh-i Müslim, Müsâfirîn, 201"
+    },
+    {
+      "id": "df_dua_35",
+      "arabic": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي لِسَانِي نُورًا",
+      "title": "Kalp ve Dil Nuru Duası",
+      "body": {
+        "tr": "Allah'ım! Kalbimde bir nur, dilimde bir nur, gözümde, kulağımda ve yolumda bir nur kıl.",
+        "en": "Allah'ım! Kalbimde bir nur, dilimde bir nur, gözümde, kulağımda ve yolumda bir nur kıl.",
+        "de": "Allah'ım! Kalbimde bir nur, dilimde bir nur, gözümde, kulağımda ve yolumda bir nur kıl.",
+        "ar": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي لِسَانِي نُورًا"
+      },
+      "source_ref": "Sahîh-i Buhârî, Deavât, 9; Sahîh-i Müslim, Müsâfirîn, 181",
+      "source": "Sahîh-i Buhârî, Deavât, 9; Sahîh-i Müslim, Müsâfirîn, 181"
+    },
+    {
+      "id": "df_dua_36",
+      "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي أَوْقَاتِنَا وَأَعْمَارِنَا",
+      "title": "Vakit ve Ömür Bereketi",
+      "body": {
+        "tr": "Allah'ım! Vakitlerimize, ömürlerimize ve helâl kazancımıza bereket ihsan eyle; bizi hayırlı işlerde daim kıl.",
+        "en": "Allah'ım! Vakitlerimize, ömürlerimize ve helâl kazancımıza bereket ihsan eyle; bizi hayırlı işlerde daim kıl.",
+        "de": "Allah'ım! Vakitlerimize, ömürlerimize ve helâl kazancımıza bereket ihsan eyle; bizi hayırlı işlerde daim kıl.",
+        "ar": "اللَّهُمَّ بَارِكْ لَنَا فِي أَوْقَاتِنَا وَأَعْمَارِنَا"
+      },
+      "source_ref": "Sahîh-i Buhârî, Deavât, 45 (Anlamca nebevî bereket duaları)",
+      "source": "Sahîh-i Buhârî, Deavât, 45 (Anlamca nebevî bereket duaları)"
+    },
+    {
+      "id": "df_dua_37",
+      "arabic": "اللَّهُمَّ اشْفِ مَرْضَانَا وَمَرْضَى الْمُسْلِمِينَ",
+      "title": "Hastalara Şifa Duası",
+      "body": {
+        "tr": "Ey insanların Rabbi olan Allah'ım! Sıkıntıyı gider, şifa ver; şifa veren yalnız Sensin; hiçbir hastalık bırakmayan bir şifa nasip eyle.",
+        "en": "Ey insanların Rabbi olan Allah'ım! Sıkıntıyı gider, şifa ver; şifa veren yalnız Sensin; hiçbir hastalık bırakmayan bir şifa nasip eyle.",
+        "de": "Ey insanların Rabbi olan Allah'ım! Sıkıntıyı gider, şifa ver; şifa veren yalnız Sensin; hiçbir hastalık bırakmayan bir şifa nasip eyle.",
+        "ar": "اللَّهُمَّ اشْفِ مَرْضَانَا وَمَرْضَى الْمُسْلِمِينَ"
+      },
+      "source_ref": "Sahîh-i Buhârî, Merdâ, 20; Sahîh-i Müslim, Selâm, 46",
+      "source": "Sahîh-i Buhârî, Merdâ, 20; Sahîh-i Müslim, Selâm, 46"
+    },
+    {
+      "id": "df_dua_38",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ",
+      "title": "Allah Sevgisi Duası",
+      "body": {
+        "tr": "Allah'ım! Senden Senin sevgini, Seni sevenlerin sevgisini ve beni Senin sevgine yaklaştıracak ameli dilerim.",
+        "en": "Allah'ım! Senden Senin sevgini, Seni sevenlerin sevgisini ve beni Senin sevgine yaklaştıracak ameli dilerim.",
+        "de": "Allah'ım! Senden Senin sevgini, Seni sevenlerin sevgisini ve beni Senin sevgine yaklaştıracak ameli dilerim.",
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Deavât, 72",
+      "source": "Sünen-i Tirmizî, Deavât, 72"
+    },
+    {
+      "id": "df_dua_39",
+      "arabic": "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا",
+      "title": "Gönülleri Birleştirme Duası",
+      "body": {
+        "tr": "Allah'ım! Kalplerimizi birbirine ısındır, aramızı düzelt ve bizi selâmet yollarına eriştir.",
+        "en": "Allah'ım! Kalplerimizi birbirine ısındır, aramızı düzelt ve bizi selâmet yollarına eriştir.",
+        "de": "Allah'ım! Kalplerimizi birbirine ısındır, aramızı düzelt ve bizi selâmet yollarına eriştir.",
+        "ar": "اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا"
+      },
+      "source_ref": "Sünen-i Ebû Dâvûd, Salât, 182",
+      "source": "Sünen-i Ebû Dâvûd, Salât, 182"
+    },
+    {
+      "id": "df_dua_40",
+      "arabic": "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا",
+      "title": "Güzel Akıbet Duası",
+      "body": {
+        "tr": "Allah'ım! Bütün işlerimizde sonumuzu hayırlı eyle; bizi dünya mahcubiyetinden ve ahiret azabından koru.",
+        "en": "Allah'ım! Bütün işlerimizde sonumuzu hayırlı eyle; bizi dünya mahcubiyetinden ve ahiret azabından koru.",
+        "de": "Allah'ım! Bütün işlerimizde sonumuzu hayırlı eyle; bizi dünya mahcubiyetinden ve ahiret azabından koru.",
+        "ar": "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا"
+      },
+      "source_ref": "Ahmed b. Hanbel, el-Müsned, IV, 181",
+      "source": "Ahmed b. Hanbel, el-Müsned, IV, 181"
+    },
+    {
+      "id": "df_dua_41",
+      "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+      "title": "Hayy ve Kayyûm Niyazı",
+      "body": {
+        "tr": "Ey diri ve her şeyi ayakta tutan Rabbim! Senin rahmetine sığınarak yardım diliyorum; bütün hâllerimi düzelt.",
+        "en": "Ey diri ve her şeyi ayakta tutan Rabbim! Senin rahmetine sığınarak yardım diliyorum; bütün hâllerimi düzelt.",
+        "de": "Ey diri ve her şeyi ayakta tutan Rabbim! Senin rahmetine sığınarak yardım diliyorum; bütün hâllerimi düzelt.",
+        "ar": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ"
+      },
+      "source_ref": "Sünen-i Tirmizî, Deavât, 90; Hâkim, el-Müstedrek, I, 545",
+      "source": "Sünen-i Tirmizî, Deavât, 90; Hâkim, el-Müstedrek, I, 545"
+    },
+    {
+      "id": "df_dua_42",
+      "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+      "title": "Salavât ve Selâm",
+      "body": {
+        "tr": "Allah'ım! Peygamberimiz Hz. Muhammed'e, âline ve ashabına salât, selâm ve bereket ihsan eyle.",
+        "en": "Allah'ım! Peygamberimiz Hz. Muhammed'e, âline ve ashabına salât, selâm ve bereket ihsan eyle.",
+        "de": "Allah'ım! Peygamberimiz Hz. Muhammed'e, âline ve ashabına salât, selâm ve bereket ihsan eyle.",
+        "ar": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"
+      },
+      "source_ref": "Ahzâb Suresi, 33:56; Sahîh-i Buhârî, Enbiyâ, 10",
+      "source": "Ahzâb Suresi, 33:56; Sahîh-i Buhârî, Enbiyâ, 10"
     }
   ],
   "mood_guide": [

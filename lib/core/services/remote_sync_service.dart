@@ -102,14 +102,74 @@ class RemoteSyncService {
   final SecureHttpClient _http;
   final AssetBundle _bundle;
 
-  /// Belirli bir modülün JSON haritasını (yerel önbellek → gömülü asset sırasıyla) çökmeden döndürür.
+  /// Uzak (veya önbellek) sürüm bilgisinin gömülü `assets/data/manifest.json`
+  /// sürümünden kesin olarak daha yeni olup olmadığını denetler (eski veri üzerine
+  /// yazma / downgrade koruması).
+  static bool isStampNewerThanBundled(
+    String candidateStamp,
+    Map<String, dynamic>? bundledMeta,
+  ) {
+    if (bundledMeta == null) return true;
+    final List<String> parts = candidateStamp.split('|');
+    final int candidateVer =
+        int.tryParse(parts.isNotEmpty ? parts[0].trim() : '') ?? 0;
+    final String candidateIso = parts.length > 1 ? parts[1].trim() : '';
+
+    final int bundledVer = (bundledMeta['version'] as num?)?.toInt() ?? 0;
+    final String bundledIso = (bundledMeta['updated_at'] ?? '').toString().trim();
+
+    if (candidateVer != bundledVer) {
+      return candidateVer > bundledVer;
+    }
+    final DateTime? candDate = DateTime.tryParse(candidateIso);
+    final DateTime? bundDate = DateTime.tryParse(bundledIso);
+    if (candDate != null && bundDate != null) {
+      return candDate.isAfter(bundDate);
+    }
+    return false;
+  }
+
+  /// Gömülü `assets/data/manifest.json` içindeki `files` haritasını okur.
+  static Future<Map<String, dynamic>> loadBundledManifestFiles(
+    AssetBundle bundle,
+  ) async {
+    try {
+      final ByteData bytes = await bundle.load('assets/data/manifest.json');
+      final String raw = utf8.decode(
+        bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+        allowMalformed: true,
+      );
+      final Object? decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        final Object? files = decoded['files'];
+        if (files is Map<String, dynamic>) return files;
+      }
+    } catch (_) {}
+    return const <String, dynamic>{};
+  }
+
+  /// Belirli bir modülün JSON haritasını (güncel yerel önbellek → gömülü asset sırasıyla) çökmeden döndürür.
   Future<Map<String, dynamic>> loadModuleJson(RemoteModuleKey module) async {
     try {
       final String? cached = await _db.getPreference(module.cachePrefKey);
       if (cached != null && cached.trim().isNotEmpty) {
-        final Object? decoded = jsonDecode(cached);
-        if (decoded is Map<String, dynamic>) {
-          return decoded;
+        final String? cachedStamp =
+            await _db.getPreference(module.versionPrefKey);
+        final Map<String, dynamic> bundledFiles =
+            await loadBundledManifestFiles(_bundle);
+        final Object? bundledMetaObj = bundledFiles[module.key];
+        final Map<String, dynamic>? bundledMeta =
+            bundledMetaObj is Map<String, dynamic> ? bundledMetaObj : null;
+        // Uygulama güncellemesiyle gelen daha yeni gömülü veriyi eski önbellek asla ezmesin.
+        final bool cacheIsFresh = cachedStamp == null ||
+            cachedStamp.trim().isEmpty ||
+            bundledMeta == null ||
+            isStampNewerThanBundled(cachedStamp, bundledMeta);
+        if (cacheIsFresh) {
+          final Object? decoded = jsonDecode(cached);
+          if (decoded is Map<String, dynamic>) {
+            return decoded;
+          }
         }
       }
     } catch (_) {
@@ -133,7 +193,8 @@ class RemoteSyncService {
     return const <String, dynamic>{};
   }
 
-  /// `manifest.json` sürüm tarihlerini kontrol edip yalnızca değişen modülleri indirir.
+  /// `manifest.json` sürüm tarihlerini kontrol edip yalnızca gömülü sürümden
+  /// kesin olarak daha yeni olan modülleri indirir.
   /// Güncellenen modül sayısını döndürür; ağ hatasında sessizce `0` döner.
   Future<int> syncChangedModules() async {
     try {
@@ -147,6 +208,9 @@ class RemoteSyncService {
       final Object? filesObj = decoded['files'];
       if (filesObj is! Map<String, dynamic>) return 0;
 
+      final Map<String, dynamic> bundledFiles =
+          await loadBundledManifestFiles(_bundle);
+
       int updatedCount = 0;
       for (final RemoteModuleKey module in RemoteModuleKey.values) {
         final Object? metaObj = filesObj[module.key];
@@ -154,6 +218,13 @@ class RemoteSyncService {
         final String remoteStamp =
             '${metaObj['version'] ?? ''}|${metaObj['updated_at'] ?? ''}';
         if (remoteStamp == '|') continue;
+
+        final Object? bundledMetaObj = bundledFiles[module.key];
+        final Map<String, dynamic>? bundledMeta =
+            bundledMetaObj is Map<String, dynamic> ? bundledMetaObj : null;
+        if (!isStampNewerThanBundled(remoteStamp, bundledMeta)) {
+          continue;
+        }
 
         final String? localStamp = await _db.getPreference(module.versionPrefKey);
         if (localStamp == remoteStamp) continue;

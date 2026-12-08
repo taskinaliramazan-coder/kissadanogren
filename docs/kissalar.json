@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-06T09:00:00Z",
+  "version": 2,
+  "updated_at": "2026-12-07T00:00:00Z",
   "categories": [
     {
       "id": "peygamberler",
@@ -119,7 +119,8 @@
           ],
           "correct_index": 1
         }
-      ]
+      ],
+      "source": "Sahîh-i Buhârî, Şirket, 6"
     },
     {
       "id": "kissa_02",
@@ -174,7 +175,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "source": "Sahîh-i Buhârî, Müsâkât, 1; Eşribe, 19"
     },
     {
       "id": "kissa_03",
@@ -230,7 +232,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "source": "Kur'an-ı Kerim, Enbiyâ Suresi, 83-84; Sâd Suresi, 41-44"
     },
     {
       "id": "kissa_04",
@@ -285,7 +288,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "source": "Kur'an-ı Kerim, Tevbe Suresi, 40; Sahîh-i Buhârî, Fezâilü's-Sahâbe, 2"
     },
     {
       "id": "kissa_05",
@@ -340,7 +344,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Buhârî' maddesi; İbn Hacer, Hedyü's-Sârî"
     },
     {
       "id": "kissa_06",
@@ -395,7 +400,8 @@
           ],
           "correct_index": 1
         }
-      ]
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Sadaka Taşı' maddesi"
     },
     {
       "id": "kissa_07",
@@ -450,7 +456,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "source": "Hikmet ve Temsil — Mevlânâ, Mesnevî, III. Cilt (Edebî Temsil)"
     },
     {
       "id": "kissa_08",
@@ -503,6 +510,1703 @@
             "Sahîh-i Buhârî ve Sahîh-i Müslim",
             "Anonim halk hikâyesi",
             "Sadece sözlü rivayet"
+          ],
+          "correct_index": 0
+        }
+      ],
+      "source": "Sahîh-i Buhârî, Mezâlim, 28; Sahîh-i Müslim, Birr, 127"
+    },
+    {
+      "id": "kissa_09",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Sabır",
+        "Tevekkül"
+      ],
+      "moods": [
+        "kaygili",
+        "yorgun"
+      ],
+      "read_minutes": 3,
+      "title": {
+        "tr": "Hz. İbrâhim ve Ateşin Serinliği",
+        "en": "Hz. İbrâhim ve Ateşin Serinliği",
+        "de": "Hz. İbrâhim ve Ateşin Serinliği",
+        "ar": "Hz. İbrâhim ve Ateşin Serinliği"
+      },
+      "body": {
+        "tr": "Hz. İbrâhim (a.s.) kavmini tevhide davet ettiğinde Nemrud ve çevresi onu büyük bir ateşe atmaya karar verdi. Mancınığa konulduğu anda bile kalbindeki tevekkülü hiç sarsılmadı ve 'Allah bana yeter; O ne güzel vekildir' dedi.\n\nKur'an-ı Kerim'in bildirdiği üzere Yüce Allah ateşe 'Ey ateş! İbrâhim için serin ve esenlik ol!' (Enbiyâ, 21:69) diye emretti. Alevler yakıcılığını kaybetti, imtihan sabır ve teslimiyetle selâmete döndü.",
+        "en": "Hz. İbrâhim (a.s.) kavmini tevhide davet ettiğinde Nemrud ve çevresi onu büyük bir ateşe atmaya karar verdi. Mancınığa konulduğu anda bile kalbindeki tevekkülü hiç sarsılmadı ve 'Allah bana yeter; O ne güzel vekildir' dedi.\n\nKur'an-ı Kerim'in bildirdiği üzere Yüce Allah ateşe 'Ey ateş! İbrâhim için serin ve esenlik ol!' (Enbiyâ, 21:69) diye emretti. Alevler yakıcılığını kaybetti, imtihan sabır ve teslimiyetle selâmete döndü.",
+        "de": "Hz. İbrâhim (a.s.) kavmini tevhide davet ettiğinde Nemrud ve çevresi onu büyük bir ateşe atmaya karar verdi. Mancınığa konulduğu anda bile kalbindeki tevekkülü hiç sarsılmadı ve 'Allah bana yeter; O ne güzel vekildir' dedi.\n\nKur'an-ı Kerim'in bildirdiği üzere Yüce Allah ateşe 'Ey ateş! İbrâhim için serin ve esenlik ol!' (Enbiyâ, 21:69) diye emretti. Alevler yakıcılığını kaybetti, imtihan sabır ve teslimiyetle selâmete döndü.",
+        "ar": "Hz. İbrâhim (a.s.) kavmini tevhide davet ettiğinde Nemrud ve çevresi onu büyük bir ateşe atmaya karar verdi. Mancınığa konulduğu anda bile kalbindeki tevekkülü hiç sarsılmadı ve 'Allah bana yeter; O ne güzel vekildir' dedi.\n\nKur'an-ı Kerim'in bildirdiği üzere Yüce Allah ateşe 'Ey ateş! İbrâhim için serin ve esenlik ol!' (Enbiyâ, 21:69) diye emretti. Alevler yakıcılığını kaybetti, imtihan sabır ve teslimiyetle selâmete döndü."
+      },
+      "source_ref": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:68–70; Sahîh-i Buhârî, Tefsîr 3/13",
+      "source": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:68–70; Sahîh-i Buhârî, Tefsîr 3/13",
+      "hisseler": [
+        "Zorlu imtihanlarda kulun en sağlam sığınağı 'Hasbünallâhu ve ni'me'l-vekîl' bilincidir.",
+        "Hakikati savunurken gösterilen sebat, beklenmedik yerden ilâhî kolaylık kapılarını açar.",
+        "Gerçek tevekkül, korkuya rağmen doğruluktan ayrılmamaktır."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. İbrâhim (a.s.) ateşe atılırken hangi sözü söylemiştir?",
+          "options": [
+            "Allah bana yeter, O ne güzel vekildir",
+            "Ben gidiyorum",
+            "Bana mühlet verin"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Kur'an'da ateşe verilen ilâhî emir hangi surede yer alır?",
+          "options": [
+            "Yâsîn",
+            "Enbiyâ Suresi",
+            "Mülk"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "kissa_10",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Sabır",
+        "Vefa"
+      ],
+      "moods": [
+        "huzursuz",
+        "yorgun"
+      ],
+      "read_minutes": 3,
+      "title": {
+        "tr": "Hz. Yûsuf'un Kuyudan Affa Uzanan Sabrı",
+        "en": "Hz. Yûsuf'un Kuyudan Affa Uzanan Sabrı",
+        "de": "Hz. Yûsuf'un Kuyudan Affa Uzanan Sabrı",
+        "ar": "Hz. Yûsuf'un Kuyudan Affa Uzanan Sabrı"
+      },
+      "body": {
+        "tr": "Kardeşleri kıskançlık yüzünden Hz. Yûsuf'u (a.s.) kuyuya attılar, ardından köle olarak satıldı ve iftiraya uğrayarak yıllarca zindanda kaldı. Bütün bu imtihanlara rağmen ne ümidini yitirdi ne de ahlâkından ödün verdi.\n\nMısır hazinelerinin başına geçip kardeşleri çaresizce huzuruna geldiğinde intikam yerine Kur'an'ın ölümsüzleştirdiği sözü söyledi: 'Bugün size hiçbir kınama yoktur; Allah sizi bağışlasın' (Yûsuf, 12:92).",
+        "en": "Kardeşleri kıskançlık yüzünden Hz. Yûsuf'u (a.s.) kuyuya attılar, ardından köle olarak satıldı ve iftiraya uğrayarak yıllarca zindanda kaldı. Bütün bu imtihanlara rağmen ne ümidini yitirdi ne de ahlâkından ödün verdi.\n\nMısır hazinelerinin başına geçip kardeşleri çaresizce huzuruna geldiğinde intikam yerine Kur'an'ın ölümsüzleştirdiği sözü söyledi: 'Bugün size hiçbir kınama yoktur; Allah sizi bağışlasın' (Yûsuf, 12:92).",
+        "de": "Kardeşleri kıskançlık yüzünden Hz. Yûsuf'u (a.s.) kuyuya attılar, ardından köle olarak satıldı ve iftiraya uğrayarak yıllarca zindanda kaldı. Bütün bu imtihanlara rağmen ne ümidini yitirdi ne de ahlâkından ödün verdi.\n\nMısır hazinelerinin başına geçip kardeşleri çaresizce huzuruna geldiğinde intikam yerine Kur'an'ın ölümsüzleştirdiği sözü söyledi: 'Bugün size hiçbir kınama yoktur; Allah sizi bağışlasın' (Yûsuf, 12:92).",
+        "ar": "Kardeşleri kıskançlık yüzünden Hz. Yûsuf'u (a.s.) kuyuya attılar, ardından köle olarak satıldı ve iftiraya uğrayarak yıllarca zindanda kaldı. Bütün bu imtihanlara rağmen ne ümidini yitirdi ne de ahlâkından ödün verdi.\n\nMısır hazinelerinin başına geçip kardeşleri çaresizce huzuruna geldiğinde intikam yerine Kur'an'ın ölümsüzleştirdiği sözü söyledi: 'Bugün size hiçbir kınama yoktur; Allah sizi bağışlasın' (Yûsuf, 12:92)."
+      },
+      "source_ref": "Kur'an-ı Kerim, Yûsuf Suresi, 12:87–92",
+      "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:87–92",
+      "hisseler": [
+        "Güç elde edildiğinde affedebilmek, öç almaktan çok daha yüksek bir erdemdir.",
+        "Haksızlıklar karşısında sabır ve iffet korunursa sonunda mutlaka genişlik doğar.",
+        "Mümin en karanlık anda bile Allah'ın rahmetinden ümidini kesmez."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Yûsuf (a.s.) yıllar sonra kardeşlerine nasıl karşılık vermiştir?",
+          "options": [
+            "Onları affetmiştir",
+            "Onları şehirden çıkarmıştır",
+            "Onları hapsetmiştir"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hz. Yûsuf kıssası Kur'an'da hangi isimle anılır?",
+          "options": [
+            "En kısa kıssa",
+            "Ahsenü'l-kasas (Kıssaların en güzeli)",
+            "Gece kıssası"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "kissa_11",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Sabır",
+        "Tevekkül"
+      ],
+      "moods": [
+        "yorgun",
+        "kaygili"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Eyyûb'un Sabır ve Edep Dolu Niyazı",
+        "en": "Hz. Eyyûb'un Sabır ve Edep Dolu Niyazı",
+        "de": "Hz. Eyyûb'un Sabır ve Edep Dolu Niyazı",
+        "ar": "Hz. Eyyûb'un Sabır ve Edep Dolu Niyazı"
+      },
+      "body": {
+        "tr": "Hz. Eyyûb (a.s.) uzun yıllar süren ağır hastalıklar ve kayıplarla imtihan edildi. Buna rağmen dilinden isyan ve şikâyet sözü çıkmadı; nimete şükrettiği yılları hatırlayarak sabrını korudu.\n\nSonunda son derece ince bir edeple Rabbine şöyle niyaz etti: 'Rabbim, bana zarar dokundu; Sen merhametlilerin en merhametlisisin' (Enbiyâ, 21:83). Allah ona hem şifa hem de kaybettiklerinin mislini ihsan etti.",
+        "en": "Hz. Eyyûb (a.s.) uzun yıllar süren ağır hastalıklar ve kayıplarla imtihan edildi. Buna rağmen dilinden isyan ve şikâyet sözü çıkmadı; nimete şükrettiği yılları hatırlayarak sabrını korudu.\n\nSonunda son derece ince bir edeple Rabbine şöyle niyaz etti: 'Rabbim, bana zarar dokundu; Sen merhametlilerin en merhametlisisin' (Enbiyâ, 21:83). Allah ona hem şifa hem de kaybettiklerinin mislini ihsan etti.",
+        "de": "Hz. Eyyûb (a.s.) uzun yıllar süren ağır hastalıklar ve kayıplarla imtihan edildi. Buna rağmen dilinden isyan ve şikâyet sözü çıkmadı; nimete şükrettiği yılları hatırlayarak sabrını korudu.\n\nSonunda son derece ince bir edeple Rabbine şöyle niyaz etti: 'Rabbim, bana zarar dokundu; Sen merhametlilerin en merhametlisisin' (Enbiyâ, 21:83). Allah ona hem şifa hem de kaybettiklerinin mislini ihsan etti.",
+        "ar": "Hz. Eyyûb (a.s.) uzun yıllar süren ağır hastalıklar ve kayıplarla imtihan edildi. Buna rağmen dilinden isyan ve şikâyet sözü çıkmadı; nimete şükrettiği yılları hatırlayarak sabrını korudu.\n\nSonunda son derece ince bir edeple Rabbine şöyle niyaz etti: 'Rabbim, bana zarar dokundu; Sen merhametlilerin en merhametlisisin' (Enbiyâ, 21:83). Allah ona hem şifa hem de kaybettiklerinin mislini ihsan etti."
+      },
+      "source_ref": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:83–84; Sâd Suresi, 38:41–44",
+      "source": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:83–84; Sâd Suresi, 38:41–44",
+      "hisseler": [
+        "Hastalık ve darlık anında şikâyet yerine edepli dua kalbi diri tutar.",
+        "Bolluk zamanındaki şükür, darlık zamanındaki sabrın temelidir.",
+        "Şifa ve ferahlık Allah'ın rahmetiyle umulmadık anda gelir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Eyyûb (a.s.) duasında Allah'ı hangi sıfatla anmıştır?",
+          "options": [
+            "Merhametlilerin en merhametlisi",
+            "En hızlı hesap gören",
+            "Yıldızların sahibi"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hz. Eyyûb kıssası özellikle hangi erdemle özdeşleşmiştir?",
+          "options": [
+            "Acelecilik",
+            "Sabır ve edep",
+            "Hırs"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "id": "kissa_12",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Tevekkül",
+        "Merhamet"
+      ],
+      "moods": [
+        "kaygili",
+        "huzursuz"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Mûsâ ve Medyen Kuyusundaki İyilik",
+        "en": "Hz. Mûsâ ve Medyen Kuyusundaki İyilik",
+        "de": "Hz. Mûsâ ve Medyen Kuyusundaki İyilik",
+        "ar": "Hz. Mûsâ ve Medyen Kuyusundaki İyilik"
+      },
+      "body": {
+        "tr": "Hz. Mûsâ (a.s.) Mısır'dan yorgun ve kimsesiz hâlde Medyen'e ulaştığında bir su kuyusunun başında bekleyen iki hanım gördü. Çobanların kalabalığı yüzünden sürülerini sulayamıyorlardı.\n\nKendi açlığına ve yorgunluğuna aldırmadan onların sürüsünü suladı, sonra gölgeye çekilip 'Rabbim, bana indireceğin her hayra muhtacım' diye dua etti. Karşılıksız yaptığı o iyilik kendisine hem güvenli bir yuva hem de yeni bir hayat kapısı açtı.",
+        "en": "Hz. Mûsâ (a.s.) Mısır'dan yorgun ve kimsesiz hâlde Medyen'e ulaştığında bir su kuyusunun başında bekleyen iki hanım gördü. Çobanların kalabalığı yüzünden sürülerini sulayamıyorlardı.\n\nKendi açlığına ve yorgunluğuna aldırmadan onların sürüsünü suladı, sonra gölgeye çekilip 'Rabbim, bana indireceğin her hayra muhtacım' diye dua etti. Karşılıksız yaptığı o iyilik kendisine hem güvenli bir yuva hem de yeni bir hayat kapısı açtı.",
+        "de": "Hz. Mûsâ (a.s.) Mısır'dan yorgun ve kimsesiz hâlde Medyen'e ulaştığında bir su kuyusunun başında bekleyen iki hanım gördü. Çobanların kalabalığı yüzünden sürülerini sulayamıyorlardı.\n\nKendi açlığına ve yorgunluğuna aldırmadan onların sürüsünü suladı, sonra gölgeye çekilip 'Rabbim, bana indireceğin her hayra muhtacım' diye dua etti. Karşılıksız yaptığı o iyilik kendisine hem güvenli bir yuva hem de yeni bir hayat kapısı açtı.",
+        "ar": "Hz. Mûsâ (a.s.) Mısır'dan yorgun ve kimsesiz hâlde Medyen'e ulaştığında bir su kuyusunun başında bekleyen iki hanım gördü. Çobanların kalabalığı yüzünden sürülerini sulayamıyorlardı.\n\nKendi açlığına ve yorgunluğuna aldırmadan onların sürüsünü suladı, sonra gölgeye çekilip 'Rabbim, bana indireceğin her hayra muhtacım' diye dua etti. Karşılıksız yaptığı o iyilik kendisine hem güvenli bir yuva hem de yeni bir hayat kapısı açtı."
+      },
+      "source_ref": "Kur'an-ı Kerim, Kasas Suresi, 28:23–28",
+      "source": "Kur'an-ı Kerim, Kasas Suresi, 28:23–28",
+      "hisseler": [
+        "Kendi darlığımız içindeyken başkasına yardım etmek ummadığımız kapıları açar.",
+        "İyilik karşılık beklemeden ve insan onurunu gözeterek yapılır.",
+        "Darda kalan kulun samimi duası cevapsız kalmaz."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Mûsâ (a.s.) Medyen'de kuyuda bekleyen iki hanıma ne yapmıştır?",
+          "options": [
+            "Sürülerini sulamıştır",
+            "Onlara yol sormuştur",
+            "Kuyuyu kapatmıştır"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hz. Mûsâ'nın gölgede yaptığı kısa dua hangi surede geçer?",
+          "options": [
+            "Kasas Suresi",
+            "Fîl Suresi",
+            "Kevser Suresi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_13",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Merhamet"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Süleyman ve Karıncanın Sesi",
+        "en": "Hz. Süleyman ve Karıncanın Sesi",
+        "de": "Hz. Süleyman ve Karıncanın Sesi",
+        "ar": "Hz. Süleyman ve Karıncanın Sesi"
+      },
+      "body": {
+        "tr": "Hz. Süleyman (a.s.) büyük ordusuyla bir vadiden geçerken bir karıncanın arkadaşlarına 'Yuvalarınıza girin ki Süleyman ve ordusu farkında olmadan sizi ezmesin!' dediğini işitti.\n\nBu söz üzerine gülümseyerek durdu ve kendisine verilen nimetlere şükredip salih amel işlemek için dua etti. Gücün zirvesindeyken bile en küçük canlıyı gözetmek nebevî bir incelikti.",
+        "en": "Hz. Süleyman (a.s.) büyük ordusuyla bir vadiden geçerken bir karıncanın arkadaşlarına 'Yuvalarınıza girin ki Süleyman ve ordusu farkında olmadan sizi ezmesin!' dediğini işitti.\n\nBu söz üzerine gülümseyerek durdu ve kendisine verilen nimetlere şükredip salih amel işlemek için dua etti. Gücün zirvesindeyken bile en küçük canlıyı gözetmek nebevî bir incelikti.",
+        "de": "Hz. Süleyman (a.s.) büyük ordusuyla bir vadiden geçerken bir karıncanın arkadaşlarına 'Yuvalarınıza girin ki Süleyman ve ordusu farkında olmadan sizi ezmesin!' dediğini işitti.\n\nBu söz üzerine gülümseyerek durdu ve kendisine verilen nimetlere şükredip salih amel işlemek için dua etti. Gücün zirvesindeyken bile en küçük canlıyı gözetmek nebevî bir incelikti.",
+        "ar": "Hz. Süleyman (a.s.) büyük ordusuyla bir vadiden geçerken bir karıncanın arkadaşlarına 'Yuvalarınıza girin ki Süleyman ve ordusu farkında olmadan sizi ezmesin!' dediğini işitti.\n\nBu söz üzerine gülümseyerek durdu ve kendisine verilen nimetlere şükredip salih amel işlemek için dua etti. Gücün zirvesindeyken bile en küçük canlıyı gözetmek nebevî bir incelikti."
+      },
+      "source_ref": "Kur'an-ı Kerim, Neml Suresi, 27:18–19",
+      "source": "Kur'an-ı Kerim, Neml Suresi, 27:18–19",
+      "hisseler": [
+        "Gerçek büyüklük, en güçsüz ve küçük canlıya dahi merhamet gösterebilmektir.",
+        "İmkân ve güç arttıkça şükür ve tevazu da aynı ölçüde derinleşmelidir.",
+        "Farkındalık, doğadaki her varlığa emanet gözüyle bakmayı gerektirir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Süleyman (a.s.) karıncanın uyarısını duyunca ne yapmıştır?",
+          "options": [
+            "Tebessüm edip şükür duası etmiştir",
+            "Yoluna hızla devam etmiştir",
+            "Vadiden ayrılmamıştır"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssa Kur'an-ı Kerim'de hangi surede anlatılır?",
+          "options": [
+            "Neml Suresi",
+            "Nâs Suresi",
+            "Kureyş Suresi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_14",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Tevekkül",
+        "Sabır"
+      ],
+      "moods": [
+        "kaygili",
+        "huzursuz"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Yûnus'un Karanlıklar İçindeki Tesbihi",
+        "en": "Hz. Yûnus'un Karanlıklar İçindeki Tesbihi",
+        "de": "Hz. Yûnus'un Karanlıklar İçindeki Tesbihi",
+        "ar": "Hz. Yûnus'un Karanlıklar İçindeki Tesbihi"
+      },
+      "body": {
+        "tr": "Hz. Yûnus (a.s.) kavminin inkârına üzülerek ilâhî izin gelmeden şehirden ayrıldı ve denizde fırtınaya yakalanıp büyük bir balığın karnında kaldı. Gecenin, denizin ve balığın karanlığı içinde hatasını kabul etti.\n\n'Senden başka ilah yoktur, Seni tenzih ederim; gerçekten ben kendine zulmedenlerden oldum' (Enbiyâ, 21:87) diyerek Rabbine yöneldi. Allah o samimi yönelişi kabul edip onu selâmete çıkardı ve 'Müminleri de işte böyle kurtarırız' buyurdu.",
+        "en": "Hz. Yûnus (a.s.) kavminin inkârına üzülerek ilâhî izin gelmeden şehirden ayrıldı ve denizde fırtınaya yakalanıp büyük bir balığın karnında kaldı. Gecenin, denizin ve balığın karanlığı içinde hatasını kabul etti.\n\n'Senden başka ilah yoktur, Seni tenzih ederim; gerçekten ben kendine zulmedenlerden oldum' (Enbiyâ, 21:87) diyerek Rabbine yöneldi. Allah o samimi yönelişi kabul edip onu selâmete çıkardı ve 'Müminleri de işte böyle kurtarırız' buyurdu.",
+        "de": "Hz. Yûnus (a.s.) kavminin inkârına üzülerek ilâhî izin gelmeden şehirden ayrıldı ve denizde fırtınaya yakalanıp büyük bir balığın karnında kaldı. Gecenin, denizin ve balığın karanlığı içinde hatasını kabul etti.\n\n'Senden başka ilah yoktur, Seni tenzih ederim; gerçekten ben kendine zulmedenlerden oldum' (Enbiyâ, 21:87) diyerek Rabbine yöneldi. Allah o samimi yönelişi kabul edip onu selâmete çıkardı ve 'Müminleri de işte böyle kurtarırız' buyurdu.",
+        "ar": "Hz. Yûnus (a.s.) kavminin inkârına üzülerek ilâhî izin gelmeden şehirden ayrıldı ve denizde fırtınaya yakalanıp büyük bir balığın karnında kaldı. Gecenin, denizin ve balığın karanlığı içinde hatasını kabul etti.\n\n'Senden başka ilah yoktur, Seni tenzih ederim; gerçekten ben kendine zulmedenlerden oldum' (Enbiyâ, 21:87) diyerek Rabbine yöneldi. Allah o samimi yönelişi kabul edip onu selâmete çıkardı ve 'Müminleri de işte böyle kurtarırız' buyurdu."
+      },
+      "source_ref": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:87–88; Sâffât, 37:139–148",
+      "source": "Kur'an-ı Kerim, Enbiyâ Suresi, 21:87–88; Sâffât, 37:139–148",
+      "hisseler": [
+        "Hatayı savunmak yerine içtenlikle kabullenmek kurtuluşun ilk adımıdır.",
+        "Üç kat karanlık içinde bile Allah'ı tesbih eden gönül sahipsiz kalmaz.",
+        "Acelecilik yerine sabırla beklemek insanı pişmanlıktan korur."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Yûnus'u (a.s.) selâmete ulaştıran temel tutum ne olmuştur?",
+          "options": [
+            "Hatayı kabul edip tesbihle yönelmesi",
+            "Sessizce beklemesi",
+            "Başkasını suçlaması"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Kur'an'da Hz. Yûnus'un duasının ardından hangi müjde verilir?",
+          "options": [
+            "Müminleri de böyle kurtarırız",
+            "Denizler kuruyacaktır",
+            "Artık sefer olmayacaktır"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_15",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "huzursuz",
+        "umutlu"
+      ],
+      "read_minutes": 3,
+      "title": {
+        "tr": "Hz. Mûsâ ile Salih Kulun İlim Yolculuğu",
+        "en": "Hz. Mûsâ ile Salih Kulun İlim Yolculuğu",
+        "de": "Hz. Mûsâ ile Salih Kulun İlim Yolculuğu",
+        "ar": "Hz. Mûsâ ile Salih Kulun İlim Yolculuğu"
+      },
+      "body": {
+        "tr": "Hz. Mûsâ (a.s.) kendisinden daha farklı bir hikmet bilgisine sahip salih bir kulla (Hızır) buluşmak için iki denizin birleştiği yere kadar uzun bir yolculuğa çıktı. Buluştuklarında ondan kendisine doğru yolu gösterecek ilmi öğretmesini nezaketle rica etti.\n\nYolculukta geminin delinmesi ve yıkılmak üzere olan duvarın ücretsiz onarılması gibi ilk bakışta anlaşılmayan hadiselerin ardındaki hikmeti öğrendi. Bu kıssa ilimde tevazu ve zahire bakıp acele hüküm vermemeyi öğretti.",
+        "en": "Hz. Mûsâ (a.s.) kendisinden daha farklı bir hikmet bilgisine sahip salih bir kulla (Hızır) buluşmak için iki denizin birleştiği yere kadar uzun bir yolculuğa çıktı. Buluştuklarında ondan kendisine doğru yolu gösterecek ilmi öğretmesini nezaketle rica etti.\n\nYolculukta geminin delinmesi ve yıkılmak üzere olan duvarın ücretsiz onarılması gibi ilk bakışta anlaşılmayan hadiselerin ardındaki hikmeti öğrendi. Bu kıssa ilimde tevazu ve zahire bakıp acele hüküm vermemeyi öğretti.",
+        "de": "Hz. Mûsâ (a.s.) kendisinden daha farklı bir hikmet bilgisine sahip salih bir kulla (Hızır) buluşmak için iki denizin birleştiği yere kadar uzun bir yolculuğa çıktı. Buluştuklarında ondan kendisine doğru yolu gösterecek ilmi öğretmesini nezaketle rica etti.\n\nYolculukta geminin delinmesi ve yıkılmak üzere olan duvarın ücretsiz onarılması gibi ilk bakışta anlaşılmayan hadiselerin ardındaki hikmeti öğrendi. Bu kıssa ilimde tevazu ve zahire bakıp acele hüküm vermemeyi öğretti.",
+        "ar": "Hz. Mûsâ (a.s.) kendisinden daha farklı bir hikmet bilgisine sahip salih bir kulla (Hızır) buluşmak için iki denizin birleştiği yere kadar uzun bir yolculuğa çıktı. Buluştuklarında ondan kendisine doğru yolu gösterecek ilmi öğretmesini nezaketle rica etti.\n\nYolculukta geminin delinmesi ve yıkılmak üzere olan duvarın ücretsiz onarılması gibi ilk bakışta anlaşılmayan hadiselerin ardındaki hikmeti öğrendi. Bu kıssa ilimde tevazu ve zahire bakıp acele hüküm vermemeyi öğretti."
+      },
+      "source_ref": "Kur'an-ı Kerim, Kehf Suresi, 18:60–82; Sahîh-i Buhârî, İlim, 16",
+      "source": "Kur'an-ı Kerim, Kehf Suresi, 18:60–82; Sahîh-i Buhârî, İlim, 16",
+      "hisseler": [
+        "İlimde ne kadar ilerlersek ilerleyelim tevazu ve öğrenme isteğini kaybetmemeliyiz.",
+        "Olayların yalnız dış yüzüne bakıp acele yargıda bulunmak yanıltıcı olabilir.",
+        "Yetimlerin ve güçsüzlerin hakkını karşılık beklemeden korumak büyük hikmettir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Mûsâ (a.s.) salih kulla nerede buluşmuştur?",
+          "options": [
+            "İki denizin birleştiği yerde",
+            "Tâif vadisinde",
+            "Kudüs kapısında"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssa Kur'an'da hangi surede yer alır?",
+          "options": [
+            "Kehf Suresi",
+            "Tîn Suresi",
+            "Alak Suresi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_16",
+      "category": "peygamberler",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "Tevekkül"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. İbrâhim ve Hz. İsmâil'in Kâbe'yi İnşası",
+        "en": "Hz. İbrâhim ve Hz. İsmâil'in Kâbe'yi İnşası",
+        "de": "Hz. İbrâhim ve Hz. İsmâil'in Kâbe'yi İnşası",
+        "ar": "Hz. İbrâhim ve Hz. İsmâil'in Kâbe'yi İnşası"
+      },
+      "body": {
+        "tr": "Hz. İbrâhim (a.s.) ile oğlu Hz. İsmâil (a.s.) Mekke vadisinde Kâbe'nin temellerini taş üstüne taş koyarak yükselttiler. Bu kutlu işi yaparken böbürlenmek yerine şu duayı tekrarlıyorlardı: 'Rabbimiz! Bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin.'\n\nBüyük bir hayra vesile olmanın ardından kulun görevi övünmek değil, yapılan işin Allah katında kabulü için tevazuyla dua etmektir.",
+        "en": "Hz. İbrâhim (a.s.) ile oğlu Hz. İsmâil (a.s.) Mekke vadisinde Kâbe'nin temellerini taş üstüne taş koyarak yükselttiler. Bu kutlu işi yaparken böbürlenmek yerine şu duayı tekrarlıyorlardı: 'Rabbimiz! Bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin.'\n\nBüyük bir hayra vesile olmanın ardından kulun görevi övünmek değil, yapılan işin Allah katında kabulü için tevazuyla dua etmektir.",
+        "de": "Hz. İbrâhim (a.s.) ile oğlu Hz. İsmâil (a.s.) Mekke vadisinde Kâbe'nin temellerini taş üstüne taş koyarak yükselttiler. Bu kutlu işi yaparken böbürlenmek yerine şu duayı tekrarlıyorlardı: 'Rabbimiz! Bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin.'\n\nBüyük bir hayra vesile olmanın ardından kulun görevi övünmek değil, yapılan işin Allah katında kabulü için tevazuyla dua etmektir.",
+        "ar": "Hz. İbrâhim (a.s.) ile oğlu Hz. İsmâil (a.s.) Mekke vadisinde Kâbe'nin temellerini taş üstüne taş koyarak yükselttiler. Bu kutlu işi yaparken böbürlenmek yerine şu duayı tekrarlıyorlardı: 'Rabbimiz! Bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin.'\n\nBüyük bir hayra vesile olmanın ardından kulun görevi övünmek değil, yapılan işin Allah katında kabulü için tevazuyla dua etmektir."
+      },
+      "source_ref": "Kur'an-ı Kerim, Bakara Suresi, 2:127–128",
+      "source": "Kur'an-ı Kerim, Bakara Suresi, 2:127–128",
+      "hisseler": [
+        "En büyük hayırlar bile 'Rabbimiz bizden kabul eyle' tevazusuyla taçlanır.",
+        "Ailece hayırlı bir amaç etrafında omuz omuza çalışmak bereketi büyütür.",
+        "Kalıcı eserler gösterişle değil samimi niyetle yükselir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. İbrâhim ve Hz. İsmâil Kâbe'yi yükseltirken ne diye dua etmişlerdir?",
+          "options": [
+            "Rabbimiz bizden kabul buyur",
+            "Bize saraylar ver",
+            "Yolumuzu kısalt"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Kâbe'nin temellerinin yükseltilmesi hangi surede zikredilir?",
+          "options": [
+            "Bakara Suresi, 127",
+            "İhlâs Suresi",
+            "Fecr Suresi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_17",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Adalet"
+      ],
+      "moods": [
+        "huzursuz",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Tâif Yolunda Merhamet Duası",
+        "en": "Tâif Yolunda Merhamet Duası",
+        "de": "Tâif Yolunda Merhamet Duası",
+        "ar": "Tâif Yolunda Merhamet Duası"
+      },
+      "body": {
+        "tr": "Mekke'nin en zorlu yılında Peygamber Efendimiz (s.a.v.) İslâm'ı tebliğ etmek için Tâif'e yürüdü. Şehir halkı sert tepki gösterip onu taşladı; mübarek ayakları kan içinde bir bağa sığındı.\n\nCebrâil (a.s.) ve dağlar meleği gelip dilerse iki dağı şehrin üzerine kapatabileceğini söylediğinde Efendimiz (s.a.v.): 'Hayır! Ben Allah'ın onların soyundan yalnız O'na kulluk eden nesiller çıkarmasını umuyorum' buyurarak beddua yerine ümit ve rahmeti seçti.",
+        "en": "Mekke'nin en zorlu yılında Peygamber Efendimiz (s.a.v.) İslâm'ı tebliğ etmek için Tâif'e yürüdü. Şehir halkı sert tepki gösterip onu taşladı; mübarek ayakları kan içinde bir bağa sığındı.\n\nCebrâil (a.s.) ve dağlar meleği gelip dilerse iki dağı şehrin üzerine kapatabileceğini söylediğinde Efendimiz (s.a.v.): 'Hayır! Ben Allah'ın onların soyundan yalnız O'na kulluk eden nesiller çıkarmasını umuyorum' buyurarak beddua yerine ümit ve rahmeti seçti.",
+        "de": "Mekke'nin en zorlu yılında Peygamber Efendimiz (s.a.v.) İslâm'ı tebliğ etmek için Tâif'e yürüdü. Şehir halkı sert tepki gösterip onu taşladı; mübarek ayakları kan içinde bir bağa sığındı.\n\nCebrâil (a.s.) ve dağlar meleği gelip dilerse iki dağı şehrin üzerine kapatabileceğini söylediğinde Efendimiz (s.a.v.): 'Hayır! Ben Allah'ın onların soyundan yalnız O'na kulluk eden nesiller çıkarmasını umuyorum' buyurarak beddua yerine ümit ve rahmeti seçti.",
+        "ar": "Mekke'nin en zorlu yılında Peygamber Efendimiz (s.a.v.) İslâm'ı tebliğ etmek için Tâif'e yürüdü. Şehir halkı sert tepki gösterip onu taşladı; mübarek ayakları kan içinde bir bağa sığındı.\n\nCebrâil (a.s.) ve dağlar meleği gelip dilerse iki dağı şehrin üzerine kapatabileceğini söylediğinde Efendimiz (s.a.v.): 'Hayır! Ben Allah'ın onların soyundan yalnız O'na kulluk eden nesiller çıkarmasını umuyorum' buyurarak beddua yerine ümit ve rahmeti seçti."
+      },
+      "source_ref": "Sahîh-i Buhârî, Bed'ü'l-Halk, 7; Sahîh-i Müslim, Cihâd, 111",
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Halk, 7; Sahîh-i Müslim, Cihâd, 111",
+      "hisseler": [
+        "Öfkenin haklı göründüğü anda dahi merhameti seçebilmek nebevî ahlâktır.",
+        "İnsanlara bugünkü hatalarıyla değil, yarınki hayır ihtimaliyle bakmak gerekir.",
+        "Gerçek güç, kırıcı tepkiye rahmetle karşılık verebilmektir."
+      ],
+      "quiz": [
+        {
+          "question": "Efendimiz (s.a.v.) Tâif halkı için nasıl bir tutum sergilemiştir?",
+          "options": [
+            "Soylarından iman edenler çıkmasını ummuştur",
+            "Beddua etmiştir",
+            "Şehri tamamen terk etmeyi emretmiştir"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Tâif dönüşünde Efendimiz'in sığındığı bağda yaşanan bu rivayet hangi kaynakta geçer?",
+          "options": [
+            "Sahîh-i Buhârî ve Müslim",
+            "Sadece sözlü anlatım",
+            "Yalnızca şiir kitapları"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_18",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "Merhamet"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Ensâr'ın Kandili Söndüren Misafirperverliği",
+        "en": "Ensâr'ın Kandili Söndüren Misafirperverliği",
+        "de": "Ensâr'ın Kandili Söndüren Misafirperverliği",
+        "ar": "Ensâr'ın Kandili Söndüren Misafirperverliği"
+      },
+      "body": {
+        "tr": "Bir akşam Mescid-i Nebevî'ye aç bir misafir geldi. Efendimiz'in evinde sudan başka yiyecek yoktu; bunun üzerine Ensâr'dan Ebû Talha (r.a.) misafiri evine götürdü. Evde yalnızca çocukların akşam yemeği kadar azık vardı.\n\nHanımı Ümmü Süleym ile anlaşarak çocukları erkenden uyuttular, sofraya yemeği koyup kandili düzeltir gibi yaparak söndürdüler. Kendileri karanlıkta yiyormuş gibi yaparak misafirin karnını doyurdular. Ertesi sabah Haşr Suresi'nin 'Kendileri ihtiyaç içinde olsalar bile kardeşlerini nefislerine tercih ederler' (59:9) ayeti nazil oldu.",
+        "en": "Bir akşam Mescid-i Nebevî'ye aç bir misafir geldi. Efendimiz'in evinde sudan başka yiyecek yoktu; bunun üzerine Ensâr'dan Ebû Talha (r.a.) misafiri evine götürdü. Evde yalnızca çocukların akşam yemeği kadar azık vardı.\n\nHanımı Ümmü Süleym ile anlaşarak çocukları erkenden uyuttular, sofraya yemeği koyup kandili düzeltir gibi yaparak söndürdüler. Kendileri karanlıkta yiyormuş gibi yaparak misafirin karnını doyurdular. Ertesi sabah Haşr Suresi'nin 'Kendileri ihtiyaç içinde olsalar bile kardeşlerini nefislerine tercih ederler' (59:9) ayeti nazil oldu.",
+        "de": "Bir akşam Mescid-i Nebevî'ye aç bir misafir geldi. Efendimiz'in evinde sudan başka yiyecek yoktu; bunun üzerine Ensâr'dan Ebû Talha (r.a.) misafiri evine götürdü. Evde yalnızca çocukların akşam yemeği kadar azık vardı.\n\nHanımı Ümmü Süleym ile anlaşarak çocukları erkenden uyuttular, sofraya yemeği koyup kandili düzeltir gibi yaparak söndürdüler. Kendileri karanlıkta yiyormuş gibi yaparak misafirin karnını doyurdular. Ertesi sabah Haşr Suresi'nin 'Kendileri ihtiyaç içinde olsalar bile kardeşlerini nefislerine tercih ederler' (59:9) ayeti nazil oldu.",
+        "ar": "Bir akşam Mescid-i Nebevî'ye aç bir misafir geldi. Efendimiz'in evinde sudan başka yiyecek yoktu; bunun üzerine Ensâr'dan Ebû Talha (r.a.) misafiri evine götürdü. Evde yalnızca çocukların akşam yemeği kadar azık vardı.\n\nHanımı Ümmü Süleym ile anlaşarak çocukları erkenden uyuttular, sofraya yemeği koyup kandili düzeltir gibi yaparak söndürdüler. Kendileri karanlıkta yiyormuş gibi yaparak misafirin karnını doyurdular. Ertesi sabah Haşr Suresi'nin 'Kendileri ihtiyaç içinde olsalar bile kardeşlerini nefislerine tercih ederler' (59:9) ayeti nazil oldu."
+      },
+      "source_ref": "Kur'an-ı Kerim, Haşr Suresi, 59:9; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 10",
+      "source": "Kur'an-ı Kerim, Haşr Suresi, 59:9; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 10",
+      "hisseler": [
+        "Gerçek ikram, misafiri mahcup etmeden ve kendi payından feragat ederek yapılır.",
+        "İsâr (diğerkâmlık), kardeşliğin en zarif ve yüksek derecesidir.",
+        "Eşlerin iyilikte gönül birliği etmesi haneye ilâhî övgü ve bereket getirir."
+      ],
+      "quiz": [
+        {
+          "question": "Ensâr ailesi sofrada kandili neden söndürmüştür?",
+          "options": [
+            "Misafir onların yemediğini fark edip mahcup olmasın diye",
+            "Yağ bittiği için",
+            "Gece rüzgârından dolayı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu eşsiz fedakârlık hangi surede övülmüştür?",
+          "options": [
+            "Haşr Suresi, 9",
+            "Kevser Suresi",
+            "Fîl Suresi"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_19",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Vefa"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Ömer'in Adalet ve Sırtında Un Taşıması",
+        "en": "Hz. Ömer'in Adalet ve Sırtında Un Taşıması",
+        "de": "Hz. Ömer'in Adalet ve Sırtında Un Taşıması",
+        "ar": "Hz. Ömer'in Adalet ve Sırtında Un Taşıması"
+      },
+      "body": {
+        "tr": "Halife Hz. Ömer (r.a.) gece Medine çevresini dolaşırken bir çadırda ağlayan çocuklar ve ocakta kaynayan bir tencere gördü. Yaklaştığında annenin çocukları oyalamak için tencerede taş ve su kaynattığını öğrenince gözyaşlarına hâkim olamadı.\n\nHemen Beytülmâl ambarına dönüp sırtına bir çuval un ve yağ yüklendi. Yardımcısı Eslem 'Ben taşıyayım' deyince 'Kıyamet günü benim yükümü de sen mi taşıyacaksın?' dedi. Yemeği bizzat pişirip çocukların yüzünün güldüğünü görmeden oradan ayrılmadı.",
+        "en": "Halife Hz. Ömer (r.a.) gece Medine çevresini dolaşırken bir çadırda ağlayan çocuklar ve ocakta kaynayan bir tencere gördü. Yaklaştığında annenin çocukları oyalamak için tencerede taş ve su kaynattığını öğrenince gözyaşlarına hâkim olamadı.\n\nHemen Beytülmâl ambarına dönüp sırtına bir çuval un ve yağ yüklendi. Yardımcısı Eslem 'Ben taşıyayım' deyince 'Kıyamet günü benim yükümü de sen mi taşıyacaksın?' dedi. Yemeği bizzat pişirip çocukların yüzünün güldüğünü görmeden oradan ayrılmadı.",
+        "de": "Halife Hz. Ömer (r.a.) gece Medine çevresini dolaşırken bir çadırda ağlayan çocuklar ve ocakta kaynayan bir tencere gördü. Yaklaştığında annenin çocukları oyalamak için tencerede taş ve su kaynattığını öğrenince gözyaşlarına hâkim olamadı.\n\nHemen Beytülmâl ambarına dönüp sırtına bir çuval un ve yağ yüklendi. Yardımcısı Eslem 'Ben taşıyayım' deyince 'Kıyamet günü benim yükümü de sen mi taşıyacaksın?' dedi. Yemeği bizzat pişirip çocukların yüzünün güldüğünü görmeden oradan ayrılmadı.",
+        "ar": "Halife Hz. Ömer (r.a.) gece Medine çevresini dolaşırken bir çadırda ağlayan çocuklar ve ocakta kaynayan bir tencere gördü. Yaklaştığında annenin çocukları oyalamak için tencerede taş ve su kaynattığını öğrenince gözyaşlarına hâkim olamadı.\n\nHemen Beytülmâl ambarına dönüp sırtına bir çuval un ve yağ yüklendi. Yardımcısı Eslem 'Ben taşıyayım' deyince 'Kıyamet günü benim yükümü de sen mi taşıyacaksın?' dedi. Yemeği bizzat pişirip çocukların yüzünün güldüğünü görmeden oradan ayrılmadı."
+      },
+      "source_ref": "Taberî, Târîhu'l-Ümem ve'l-Mülûk, IV, 206; İbnü'l-Cevzî, Menâkıbu Emîri'l-Mü'minîn Ömer, s. 96",
+      "source": "Taberî, Târîhu'l-Ümem ve'l-Mülûk, IV, 206; İbnü'l-Cevzî, Menâkıbu Emîri'l-Mü'minîn Ömer, s. 96",
+      "hisseler": [
+        "Yöneticilik bir ayrıcalık değil, mazlumun ve açın derdini bizzat omuzlamaktır.",
+        "Hizmeti başkasına havale etmek yerine sorumluluğu doğrudan üstlenmek gerçek adalettir.",
+        "Bir çocuğun gözyaşını dindirmek, makamların en yüce görevidir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Ömer (r.a.) yardımcısının çuvalı taşıma teklifine ne cevap vermiştir?",
+          "options": [
+            "Kıyamet günü yükümü sen mi taşıyacaksın?",
+            "Yarısını sen al",
+            "Sabah getirelim"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Çadırda annenin tencerede taş kaynatmasının sebebi neydi?",
+          "options": [
+            "Aç çocukları uyuyana kadar oyalamak",
+            "Su ısıtmak",
+            "Çorba denemek"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_20",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "Merhamet"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Osman ve Rûme Kuyusu Vakfı",
+        "en": "Hz. Osman ve Rûme Kuyusu Vakfı",
+        "de": "Hz. Osman ve Rûme Kuyusu Vakfı",
+        "ar": "Hz. Osman ve Rûme Kuyusu Vakfı"
+      },
+      "body": {
+        "tr": "Müslümanlar Medine'ye hicret ettiklerinde tatlı su sıkıntısı yaşanıyordu. Rûme Kuyusu'nun sahibi suyu yüksek ücretle satıyordu. Peygamber Efendimiz (s.a.v.) 'Kim Rûme Kuyusu'nu satın alıp Müslümanlara vakfederse ona cennette daha hayırlısı vardır' buyurdu.\n\nHz. Osman (r.a.) önce kuyunun yarı hissesini, ardından tamamını yüksek bedelle satın alıp tüm şehir halkının ücretsiz kullanımına vakfetti. Bu hayır, İslâm vakıf medeniyetinin ilk ve en kalıcı örneklerinden biri oldu.",
+        "en": "Müslümanlar Medine'ye hicret ettiklerinde tatlı su sıkıntısı yaşanıyordu. Rûme Kuyusu'nun sahibi suyu yüksek ücretle satıyordu. Peygamber Efendimiz (s.a.v.) 'Kim Rûme Kuyusu'nu satın alıp Müslümanlara vakfederse ona cennette daha hayırlısı vardır' buyurdu.\n\nHz. Osman (r.a.) önce kuyunun yarı hissesini, ardından tamamını yüksek bedelle satın alıp tüm şehir halkının ücretsiz kullanımına vakfetti. Bu hayır, İslâm vakıf medeniyetinin ilk ve en kalıcı örneklerinden biri oldu.",
+        "de": "Müslümanlar Medine'ye hicret ettiklerinde tatlı su sıkıntısı yaşanıyordu. Rûme Kuyusu'nun sahibi suyu yüksek ücretle satıyordu. Peygamber Efendimiz (s.a.v.) 'Kim Rûme Kuyusu'nu satın alıp Müslümanlara vakfederse ona cennette daha hayırlısı vardır' buyurdu.\n\nHz. Osman (r.a.) önce kuyunun yarı hissesini, ardından tamamını yüksek bedelle satın alıp tüm şehir halkının ücretsiz kullanımına vakfetti. Bu hayır, İslâm vakıf medeniyetinin ilk ve en kalıcı örneklerinden biri oldu.",
+        "ar": "Müslümanlar Medine'ye hicret ettiklerinde tatlı su sıkıntısı yaşanıyordu. Rûme Kuyusu'nun sahibi suyu yüksek ücretle satıyordu. Peygamber Efendimiz (s.a.v.) 'Kim Rûme Kuyusu'nu satın alıp Müslümanlara vakfederse ona cennette daha hayırlısı vardır' buyurdu.\n\nHz. Osman (r.a.) önce kuyunun yarı hissesini, ardından tamamını yüksek bedelle satın alıp tüm şehir halkının ücretsiz kullanımına vakfetti. Bu hayır, İslâm vakıf medeniyetinin ilk ve en kalıcı örneklerinden biri oldu."
+      },
+      "source_ref": "Sahîh-i Buhârî, Müsâkât, 1; Sünen-i Tirmizî, Menâkıb, 18",
+      "source": "Sahîh-i Buhârî, Müsâkât, 1; Sünen-i Tirmizî, Menâkıb, 18",
+      "hisseler": [
+        "Toplumun temel bir ihtiyacını kalıcı biçimde çözmek sadaka-i câriyedir.",
+        "İmkânı olanın serveti, hayır vakıflarıyla yüzlerce yıl yaşamaya devam eder.",
+        "Su ikram etmek İslâm'da en faziletli sadakalardan biridir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Osman (r.a.) Medine'de hangi hayır eserini satın alıp vakfetmiştir?",
+          "options": [
+            "Rûme Kuyusu",
+            "Bir kervansaray",
+            "Taş köprü"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İnsanların uzun yıllar faydalandığı kalıcı hayırlara ne ad verilir?",
+          "options": [
+            "Sadaka-i câriye",
+            "Kefaret",
+            "Fidye"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_21",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "İlim"
+      ],
+      "moods": [
+        "huzursuz",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Ali'nin Kayıp Zırhı ve Kadı Şüreyh",
+        "en": "Hz. Ali'nin Kayıp Zırhı ve Kadı Şüreyh",
+        "de": "Hz. Ali'nin Kayıp Zırhı ve Kadı Şüreyh",
+        "ar": "Hz. Ali'nin Kayıp Zırhı ve Kadı Şüreyh"
+      },
+      "body": {
+        "tr": "Halife Hz. Ali'nin (r.a.) kıymetli zırhı kaybolmuş ve bir süre sonra Kûfe çarşısında gayrimüslim bir vatandaşın elinde görülmüştü. Halife olmasına rağmen gücünü kullanmak yerine konuyu Kadı Şüreyh'in mahkemesine götürdü.\n\nKadı Şüreyh, Hz. Ali'nin oğlu Hz. Hasan'ın şahitliğini yakınlık sebebiyle usul gereği kabul etmedi ve yeterli haricî şahit bulunmadığından zırhın davalıda kalmasına hükmetti. Bu eşsiz hukuk üstünlüğüne hayran kalan davalı, zırhın gerçekten Hz. Ali'ye ait olduğunu itiraf edip İslâm'ı kabul etti.",
+        "en": "Halife Hz. Ali'nin (r.a.) kıymetli zırhı kaybolmuş ve bir süre sonra Kûfe çarşısında gayrimüslim bir vatandaşın elinde görülmüştü. Halife olmasına rağmen gücünü kullanmak yerine konuyu Kadı Şüreyh'in mahkemesine götürdü.\n\nKadı Şüreyh, Hz. Ali'nin oğlu Hz. Hasan'ın şahitliğini yakınlık sebebiyle usul gereği kabul etmedi ve yeterli haricî şahit bulunmadığından zırhın davalıda kalmasına hükmetti. Bu eşsiz hukuk üstünlüğüne hayran kalan davalı, zırhın gerçekten Hz. Ali'ye ait olduğunu itiraf edip İslâm'ı kabul etti.",
+        "de": "Halife Hz. Ali'nin (r.a.) kıymetli zırhı kaybolmuş ve bir süre sonra Kûfe çarşısında gayrimüslim bir vatandaşın elinde görülmüştü. Halife olmasına rağmen gücünü kullanmak yerine konuyu Kadı Şüreyh'in mahkemesine götürdü.\n\nKadı Şüreyh, Hz. Ali'nin oğlu Hz. Hasan'ın şahitliğini yakınlık sebebiyle usul gereği kabul etmedi ve yeterli haricî şahit bulunmadığından zırhın davalıda kalmasına hükmetti. Bu eşsiz hukuk üstünlüğüne hayran kalan davalı, zırhın gerçekten Hz. Ali'ye ait olduğunu itiraf edip İslâm'ı kabul etti.",
+        "ar": "Halife Hz. Ali'nin (r.a.) kıymetli zırhı kaybolmuş ve bir süre sonra Kûfe çarşısında gayrimüslim bir vatandaşın elinde görülmüştü. Halife olmasına rağmen gücünü kullanmak yerine konuyu Kadı Şüreyh'in mahkemesine götürdü.\n\nKadı Şüreyh, Hz. Ali'nin oğlu Hz. Hasan'ın şahitliğini yakınlık sebebiyle usul gereği kabul etmedi ve yeterli haricî şahit bulunmadığından zırhın davalıda kalmasına hükmetti. Bu eşsiz hukuk üstünlüğüne hayran kalan davalı, zırhın gerçekten Hz. Ali'ye ait olduğunu itiraf edip İslâm'ı kabul etti."
+      },
+      "source_ref": "Ebû Nuaym, Hilyetü'l-Evliyâ, IV, 139; TDV İslâm Ansiklopedisi, 'Şüreyh' md.",
+      "source": "Ebû Nuaym, Hilyetü'l-Evliyâ, IV, 139; TDV İslâm Ansiklopedisi, 'Şüreyh' md.",
+      "hisseler": [
+        "Hukuk önünde devlet başkanı ile sıradan bir vatandaş tamamen eşittir.",
+        "Adaletin fiilen yaşanması, en uzun konuşmalardan daha güçlü bir davettir.",
+        "Usul ve delil titizliği, toplumsal güvenin en sağlam teminatıdır."
+      ],
+      "quiz": [
+        {
+          "question": "Kadı Şüreyh, Halife Hz. Ali'nin davasında nasıl bir karar vermiştir?",
+          "options": [
+            "Usul gereği delil yetersizliğinden davalı lehine hükmetmiştir",
+            "Halifeye ayrıcalık tanımıştır",
+            "Davayı ertelemiştir"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssanın en güçlü mesajı nedir?",
+          "options": [
+            "Hukukun üstünlüğü ve adalet",
+            "Savaş stratejisi",
+            "Ticaret kazancı"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_22",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Sabır"
+      ],
+      "moods": [
+        "huzursuz",
+        "kaygili"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Mescidde Nezaketli Uyarı",
+        "en": "Mescidde Nezaketli Uyarı",
+        "de": "Mescidde Nezaketli Uyarı",
+        "ar": "Mescidde Nezaketli Uyarı"
+      },
+      "body": {
+        "tr": "Bir bedevî Mescid-i Nebevî'ye girip adap bilmediği için mescidin bir köşesini kirletti. Sahabiler öfkeyle üzerine yürümek isteyince Peygamber Efendimiz (s.a.v.) hemen onları durdurdu: 'Onu kendi hâline bırakın, kirlettiği yere de bir kova su dökün! Çünkü siz zorlaştırıcı değil, kolaylaştırıcı olarak gönderildiniz.'\n\nArdından adamı yanına çağırıp mescitlerin ibadet ve zikir mekânları olduğunu yumuşak bir dille anlattı. Bu şefkatli yaklaşım adamın kalbini fethetti.",
+        "en": "Bir bedevî Mescid-i Nebevî'ye girip adap bilmediği için mescidin bir köşesini kirletti. Sahabiler öfkeyle üzerine yürümek isteyince Peygamber Efendimiz (s.a.v.) hemen onları durdurdu: 'Onu kendi hâline bırakın, kirlettiği yere de bir kova su dökün! Çünkü siz zorlaştırıcı değil, kolaylaştırıcı olarak gönderildiniz.'\n\nArdından adamı yanına çağırıp mescitlerin ibadet ve zikir mekânları olduğunu yumuşak bir dille anlattı. Bu şefkatli yaklaşım adamın kalbini fethetti.",
+        "de": "Bir bedevî Mescid-i Nebevî'ye girip adap bilmediği için mescidin bir köşesini kirletti. Sahabiler öfkeyle üzerine yürümek isteyince Peygamber Efendimiz (s.a.v.) hemen onları durdurdu: 'Onu kendi hâline bırakın, kirlettiği yere de bir kova su dökün! Çünkü siz zorlaştırıcı değil, kolaylaştırıcı olarak gönderildiniz.'\n\nArdından adamı yanına çağırıp mescitlerin ibadet ve zikir mekânları olduğunu yumuşak bir dille anlattı. Bu şefkatli yaklaşım adamın kalbini fethetti.",
+        "ar": "Bir bedevî Mescid-i Nebevî'ye girip adap bilmediği için mescidin bir köşesini kirletti. Sahabiler öfkeyle üzerine yürümek isteyince Peygamber Efendimiz (s.a.v.) hemen onları durdurdu: 'Onu kendi hâline bırakın, kirlettiği yere de bir kova su dökün! Çünkü siz zorlaştırıcı değil, kolaylaştırıcı olarak gönderildiniz.'\n\nArdından adamı yanına çağırıp mescitlerin ibadet ve zikir mekânları olduğunu yumuşak bir dille anlattı. Bu şefkatli yaklaşım adamın kalbini fethetti."
+      },
+      "source_ref": "Sahîh-i Buhârî, Vudû, 58; Edeb, 80; Sahîh-i Müslim, Tahâret, 99",
+      "source": "Sahîh-i Buhârî, Vudû, 58; Edeb, 80; Sahîh-i Müslim, Tahâret, 99",
+      "hisseler": [
+        "Hata yapanı azarlamak yerine şefkatle eğitmek kalıcı düzelme sağlar.",
+        "Öfke sorunu büyütür, hikmet ve yumuşaklık sorunu kolayca çözer.",
+        "Tebliğ ve eğitimde temel ilke kolaylaştırmak ve sevdirmektir."
+      ],
+      "quiz": [
+        {
+          "question": "Efendimiz (s.a.v.) mescidde hata yapan bedevîye nasıl davranmıştır?",
+          "options": [
+            "Sahabileri sakinleştirip ona yumuşakça anlatmıştır",
+            "Mescidden çıkarmıştır",
+            "Ceza vermiştir"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Efendimiz bu olayda ümmetin temel görevini nasıl tanımlamıştır?",
+          "options": [
+            "Kolaylaştırıcı olarak gönderildiniz",
+            "Sessiz kalıcı olarak",
+            "Sert uyarıcı olarak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_23",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "Merhamet"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Mekke'nin Fethinde Genel Af",
+        "en": "Mekke'nin Fethinde Genel Af",
+        "de": "Mekke'nin Fethinde Genel Af",
+        "ar": "Mekke'nin Fethinde Genel Af"
+      },
+      "body": {
+        "tr": "Peygamber Efendimiz (s.a.v.) yıllarca işkence görüp yurtlarından çıkarıldıkları Mekke'ye sekiz yıl sonra güçlü bir orduyla girdi. Kâbe avlusunda endişeyle bekleyen Mekkelilere 'Size bugün ne yapacağımı sanıyorsunuz?' diye sordu.\n\n'Sen kerem sahibi bir kardeşsin' cevabını alınca Hz. Yûsuf'un sözüyle mukabele etti: 'Bugün size hiçbir kınama yoktur; gidiniz, hepiniz serbestsiniz!' Zafer gününde başını tevazuyla eğmesi ve genel af ilanı tarihe altın harflerle geçti.",
+        "en": "Peygamber Efendimiz (s.a.v.) yıllarca işkence görüp yurtlarından çıkarıldıkları Mekke'ye sekiz yıl sonra güçlü bir orduyla girdi. Kâbe avlusunda endişeyle bekleyen Mekkelilere 'Size bugün ne yapacağımı sanıyorsunuz?' diye sordu.\n\n'Sen kerem sahibi bir kardeşsin' cevabını alınca Hz. Yûsuf'un sözüyle mukabele etti: 'Bugün size hiçbir kınama yoktur; gidiniz, hepiniz serbestsiniz!' Zafer gününde başını tevazuyla eğmesi ve genel af ilanı tarihe altın harflerle geçti.",
+        "de": "Peygamber Efendimiz (s.a.v.) yıllarca işkence görüp yurtlarından çıkarıldıkları Mekke'ye sekiz yıl sonra güçlü bir orduyla girdi. Kâbe avlusunda endişeyle bekleyen Mekkelilere 'Size bugün ne yapacağımı sanıyorsunuz?' diye sordu.\n\n'Sen kerem sahibi bir kardeşsin' cevabını alınca Hz. Yûsuf'un sözüyle mukabele etti: 'Bugün size hiçbir kınama yoktur; gidiniz, hepiniz serbestsiniz!' Zafer gününde başını tevazuyla eğmesi ve genel af ilanı tarihe altın harflerle geçti.",
+        "ar": "Peygamber Efendimiz (s.a.v.) yıllarca işkence görüp yurtlarından çıkarıldıkları Mekke'ye sekiz yıl sonra güçlü bir orduyla girdi. Kâbe avlusunda endişeyle bekleyen Mekkelilere 'Size bugün ne yapacağımı sanıyorsunuz?' diye sordu.\n\n'Sen kerem sahibi bir kardeşsin' cevabını alınca Hz. Yûsuf'un sözüyle mukabele etti: 'Bugün size hiçbir kınama yoktur; gidiniz, hepiniz serbestsiniz!' Zafer gününde başını tevazuyla eğmesi ve genel af ilanı tarihe altın harflerle geçti."
+      },
+      "source_ref": "İbn Hişâm, es-Sîre, IV, 54–55; TDV İslâm Ansiklopedisi, 'Mekke' md.",
+      "source": "İbn Hişâm, es-Sîre, IV, 54–55; TDV İslâm Ansiklopedisi, 'Mekke' md.",
+      "hisseler": [
+        "Zafer anında kibre kapılmamak, tevazu ve merhametle hareket etmek asıl üstünlüktür.",
+        "Affetmek, düşmanlıkları kalıcı kardeşliğe dönüştüren en güçlü anahtardır.",
+        "Mümin gücü eline geçirdiğinde intikam değil adalet ve rahmet taşır."
+      ],
+      "quiz": [
+        {
+          "question": "Efendimiz (s.a.v.) Mekke'nin fethinde Kâbe avlusundakilere ne buyurmuştur?",
+          "options": [
+            "Gidiniz, hepiniz serbestsiniz",
+            "Şehirden çıkın",
+            "Vergi ödeyin"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Fetih günü Efendimiz'in şehre giriş hâli nasıldı?",
+          "options": [
+            "Derin bir tevazuyla başı eğik",
+            "Gösterişli bir törenle",
+            "Gece gizlice"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_24",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "yorgun",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Mus'ab bin Umeyr'in Medine Öğretmenliği",
+        "en": "Mus'ab bin Umeyr'in Medine Öğretmenliği",
+        "de": "Mus'ab bin Umeyr'in Medine Öğretmenliği",
+        "ar": "Mus'ab bin Umeyr'in Medine Öğretmenliği"
+      },
+      "body": {
+        "tr": "Mekke'nin en varlıklı ailelerinden birinde büyüyen genç Mus'ab bin Umeyr (r.a.), İslâm'ı seçtikten sonra tüm refahını geride bırakarak sade bir hayata razı oldu. Peygamberimiz (s.a.v.) onu Birinci Akabe'nin ardından Medine'ye ilk muallim olarak gönderdi.\n\nMus'ab, kılıçla değil; Kur'an'ın duru mesajı, nezaketi ve sabırlı sohbetleriyle Medine'deki pek çok hanenin gönlünü fethetti. Hicret yurdunun manevî zemini onun sakin öğretmenliğiyle hazırlandı.",
+        "en": "Mekke'nin en varlıklı ailelerinden birinde büyüyen genç Mus'ab bin Umeyr (r.a.), İslâm'ı seçtikten sonra tüm refahını geride bırakarak sade bir hayata razı oldu. Peygamberimiz (s.a.v.) onu Birinci Akabe'nin ardından Medine'ye ilk muallim olarak gönderdi.\n\nMus'ab, kılıçla değil; Kur'an'ın duru mesajı, nezaketi ve sabırlı sohbetleriyle Medine'deki pek çok hanenin gönlünü fethetti. Hicret yurdunun manevî zemini onun sakin öğretmenliğiyle hazırlandı.",
+        "de": "Mekke'nin en varlıklı ailelerinden birinde büyüyen genç Mus'ab bin Umeyr (r.a.), İslâm'ı seçtikten sonra tüm refahını geride bırakarak sade bir hayata razı oldu. Peygamberimiz (s.a.v.) onu Birinci Akabe'nin ardından Medine'ye ilk muallim olarak gönderdi.\n\nMus'ab, kılıçla değil; Kur'an'ın duru mesajı, nezaketi ve sabırlı sohbetleriyle Medine'deki pek çok hanenin gönlünü fethetti. Hicret yurdunun manevî zemini onun sakin öğretmenliğiyle hazırlandı.",
+        "ar": "Mekke'nin en varlıklı ailelerinden birinde büyüyen genç Mus'ab bin Umeyr (r.a.), İslâm'ı seçtikten sonra tüm refahını geride bırakarak sade bir hayata razı oldu. Peygamberimiz (s.a.v.) onu Birinci Akabe'nin ardından Medine'ye ilk muallim olarak gönderdi.\n\nMus'ab, kılıçla değil; Kur'an'ın duru mesajı, nezaketi ve sabırlı sohbetleriyle Medine'deki pek çok hanenin gönlünü fethetti. Hicret yurdunun manevî zemini onun sakin öğretmenliğiyle hazırlandı."
+      },
+      "source_ref": "İbn Sa'd, et-Tabakâtü'l-Kübrâ, III, 116–122; TDV İslâm Ansiklopedisi, 'Mus'ab b. Umeyr' md.",
+      "source": "İbn Sa'd, et-Tabakâtü'l-Kübrâ, III, 116–122; TDV İslâm Ansiklopedisi, 'Mus'ab b. Umeyr' md.",
+      "hisseler": [
+        "Gönüller baskıyla değil, nezaket, ilim ve güzel örneklikle kazanılır.",
+        "Genç yaşta büyük sorumluluklar taşımak, samimiyet ve adanmışlıkla mümkündür.",
+        "Dünya konforunu hakikat uğruna geride bırakabilmek yüksek bir karakter göstergesidir."
+      ],
+      "quiz": [
+        {
+          "question": "Mus'ab bin Umeyr (r.a.) Hicret öncesinde hangi görevle Medine'ye gönderilmiştir?",
+          "options": [
+            "İlk Kur'an ve İslâm muallimi",
+            "Ticaret elçisi",
+            "Komutan"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Mus'ab'ın Medine'deki davet üslubu nasıldı?",
+          "options": [
+            "Nezaket, sabır ve güzel söz",
+            "Sert tartışma",
+            "Maddî vaatler"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_25",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "Merhamet"
+      ],
+      "moods": [
+        "huzursuz",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Bilâl-i Habeşî ve İlk Ezan",
+        "en": "Bilâl-i Habeşî ve İlk Ezan",
+        "de": "Bilâl-i Habeşî ve İlk Ezan",
+        "ar": "Bilâl-i Habeşî ve İlk Ezan"
+      },
+      "body": {
+        "tr": "Mekke'nin kızgın kumlarında ağır kayalar altında işkence görürken dahi 'Ehad! Ehad! (Allah birdir)' diyerek imanından dönmeyen Bilâl-i Habeşî (r.a.), Hz. Ebû Bekir tarafından özgürlüğüne kavuşturuldu.\n\nMedine'de ezan meşru kılındığında Peygamber Efendimiz (s.a.v.) bu şerefli görevi Bilâl'e verdi. Kölelikten İslâm'ın ilk müezzinliğine uzanan bu hayat, İslâm'ın ırk ve statü farkını nasıl ortadan kaldırdığının canlı şahidi oldu.",
+        "en": "Mekke'nin kızgın kumlarında ağır kayalar altında işkence görürken dahi 'Ehad! Ehad! (Allah birdir)' diyerek imanından dönmeyen Bilâl-i Habeşî (r.a.), Hz. Ebû Bekir tarafından özgürlüğüne kavuşturuldu.\n\nMedine'de ezan meşru kılındığında Peygamber Efendimiz (s.a.v.) bu şerefli görevi Bilâl'e verdi. Kölelikten İslâm'ın ilk müezzinliğine uzanan bu hayat, İslâm'ın ırk ve statü farkını nasıl ortadan kaldırdığının canlı şahidi oldu.",
+        "de": "Mekke'nin kızgın kumlarında ağır kayalar altında işkence görürken dahi 'Ehad! Ehad! (Allah birdir)' diyerek imanından dönmeyen Bilâl-i Habeşî (r.a.), Hz. Ebû Bekir tarafından özgürlüğüne kavuşturuldu.\n\nMedine'de ezan meşru kılındığında Peygamber Efendimiz (s.a.v.) bu şerefli görevi Bilâl'e verdi. Kölelikten İslâm'ın ilk müezzinliğine uzanan bu hayat, İslâm'ın ırk ve statü farkını nasıl ortadan kaldırdığının canlı şahidi oldu.",
+        "ar": "Mekke'nin kızgın kumlarında ağır kayalar altında işkence görürken dahi 'Ehad! Ehad! (Allah birdir)' diyerek imanından dönmeyen Bilâl-i Habeşî (r.a.), Hz. Ebû Bekir tarafından özgürlüğüne kavuşturuldu.\n\nMedine'de ezan meşru kılındığında Peygamber Efendimiz (s.a.v.) bu şerefli görevi Bilâl'e verdi. Kölelikten İslâm'ın ilk müezzinliğine uzanan bu hayat, İslâm'ın ırk ve statü farkını nasıl ortadan kaldırdığının canlı şahidi oldu."
+      },
+      "source_ref": "İbn Hişâm, es-Sîre, I, 317; Sahîh-i Buhârî, Ezân, 1; TDV İslâm Ansiklopedisi, 'Bilâl-i Habeşî' md.",
+      "source": "İbn Hişâm, es-Sîre, I, 317; Sahîh-i Buhârî, Ezân, 1; TDV İslâm Ansiklopedisi, 'Bilâl-i Habeşî' md.",
+      "hisseler": [
+        "İslâm'da insanın değeri soyu, rengi veya servetiyle değil takvasıyla ölçülür.",
+        "Zorluklar karşısında sebat gösterenler en şerefli makamlara erişir.",
+        "Ezan, tevhidin ve insan eşitliğinin her gün beş kez yükselen sesidir."
+      ],
+      "quiz": [
+        {
+          "question": "Bilâl-i Habeşî (r.a.) işkence altında hangi sözü tekrarlıyordu?",
+          "options": [
+            "Ehad! Ehad! (Allah birdir)",
+            "Beni bırakın",
+            "Mekke'ye dönelim"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bilâl-i Habeşî İslâm tarihinde hangi öncü görevle anılır?",
+          "options": [
+            "İslâm'ın ilk müezzini",
+            "İlk kadı",
+            "İlk kâtip"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_26",
+      "category": "asr_i_saadet",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Vefa"
+      ],
+      "moods": [
+        "kaygili",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Hz. Ebû Bekir'in İlk Hutbesindeki Hesap Verebilirlik",
+        "en": "Hz. Ebû Bekir'in İlk Hutbesindeki Hesap Verebilirlik",
+        "de": "Hz. Ebû Bekir'in İlk Hutbesindeki Hesap Verebilirlik",
+        "ar": "Hz. Ebû Bekir'in İlk Hutbesindeki Hesap Verebilirlik"
+      },
+      "body": {
+        "tr": "Hz. Ebû Bekir (r.a.) halife seçildiğinde minbere çıkıp tarihe geçen kısa ama derin bir konuşma yaptı: 'Ey insanlar! Sizin en hayırlınız olmadığım hâlde başınıza getirildim. İyilik edersem bana yardım edin, hata edersem beni düzeltin!'\n\nDevamında 'Doğruluk emanet, yalan ise hıyanettir. İçinizdeki güçsüz, hakkını alıncaya kadar benim yanımda güçlüdür; güçlü olan da ondan hak alınıncaya kadar benim yanımda güçsüzdür' diyerek yönetim ahlâkının ölçüsünü ilan etti.",
+        "en": "Hz. Ebû Bekir (r.a.) halife seçildiğinde minbere çıkıp tarihe geçen kısa ama derin bir konuşma yaptı: 'Ey insanlar! Sizin en hayırlınız olmadığım hâlde başınıza getirildim. İyilik edersem bana yardım edin, hata edersem beni düzeltin!'\n\nDevamında 'Doğruluk emanet, yalan ise hıyanettir. İçinizdeki güçsüz, hakkını alıncaya kadar benim yanımda güçlüdür; güçlü olan da ondan hak alınıncaya kadar benim yanımda güçsüzdür' diyerek yönetim ahlâkının ölçüsünü ilan etti.",
+        "de": "Hz. Ebû Bekir (r.a.) halife seçildiğinde minbere çıkıp tarihe geçen kısa ama derin bir konuşma yaptı: 'Ey insanlar! Sizin en hayırlınız olmadığım hâlde başınıza getirildim. İyilik edersem bana yardım edin, hata edersem beni düzeltin!'\n\nDevamında 'Doğruluk emanet, yalan ise hıyanettir. İçinizdeki güçsüz, hakkını alıncaya kadar benim yanımda güçlüdür; güçlü olan da ondan hak alınıncaya kadar benim yanımda güçsüzdür' diyerek yönetim ahlâkının ölçüsünü ilan etti.",
+        "ar": "Hz. Ebû Bekir (r.a.) halife seçildiğinde minbere çıkıp tarihe geçen kısa ama derin bir konuşma yaptı: 'Ey insanlar! Sizin en hayırlınız olmadığım hâlde başınıza getirildim. İyilik edersem bana yardım edin, hata edersem beni düzeltin!'\n\nDevamında 'Doğruluk emanet, yalan ise hıyanettir. İçinizdeki güçsüz, hakkını alıncaya kadar benim yanımda güçlüdür; güçlü olan da ondan hak alınıncaya kadar benim yanımda güçsüzdür' diyerek yönetim ahlâkının ölçüsünü ilan etti."
+      },
+      "source_ref": "İbn Hişâm, es-Sîre, IV, 311; Taberî, Târîh, III, 210",
+      "source": "İbn Hişâm, es-Sîre, IV, 311; Taberî, Târîh, III, 210",
+      "hisseler": [
+        "Gerçek liderlik eleştiriye açık olmak ve halkına hesap verebilmektir.",
+        "Adalet, güçlünün değil haklının yanında durmakla ayakta kalır.",
+        "Doğruluk bir toplumun en kıymetli ortak emanetidir."
+      ],
+      "quiz": [
+        {
+          "question": "Hz. Ebû Bekir (r.a.) ilk hutbesinde hata yaparsa halktan ne istemiştir?",
+          "options": [
+            "Kendisini düzeltmelerini",
+            "Sessiz kalmalarını",
+            "Uzaklaşmalarını"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Hutbede doğruluk ne olarak tanımlanmıştır?",
+          "options": [
+            "Emanet",
+            "Gelenek",
+            "Ayrıcalık"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_27",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "İlim"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "İmâm-ı Âzam'ın Kusurlu Kumaş Hassasiyeti",
+        "en": "İmâm-ı Âzam'ın Kusurlu Kumaş Hassasiyeti",
+        "de": "İmâm-ı Âzam'ın Kusurlu Kumaş Hassasiyeti",
+        "ar": "İmâm-ı Âzam'ın Kusurlu Kumaş Hassasiyeti"
+      },
+      "body": {
+        "tr": "Büyük müçtehit İmâm-ı Âzam Ebû Hanîfe, ilmin yanında kumaş ticaretiyle geçimini sağlardı. Bir gün ortağına kusurlu bir top kumaşı satarken müşteriye mutlaka ayıbını göstermesini sıkıca tembihledi.\n\nOrtağı satarken bunu unutunca Ebû Hanîfe müşteriye ulaşamadı ve helâl kazancına şüphe karışmaması için o satıştan elde edilen bütün geliri sadaka olarak dağıttı. İlimde olduğu kadar ticaretteki dürüstlüğüyle de asırlara örnek oldu.",
+        "en": "Büyük müçtehit İmâm-ı Âzam Ebû Hanîfe, ilmin yanında kumaş ticaretiyle geçimini sağlardı. Bir gün ortağına kusurlu bir top kumaşı satarken müşteriye mutlaka ayıbını göstermesini sıkıca tembihledi.\n\nOrtağı satarken bunu unutunca Ebû Hanîfe müşteriye ulaşamadı ve helâl kazancına şüphe karışmaması için o satıştan elde edilen bütün geliri sadaka olarak dağıttı. İlimde olduğu kadar ticaretteki dürüstlüğüyle de asırlara örnek oldu.",
+        "de": "Büyük müçtehit İmâm-ı Âzam Ebû Hanîfe, ilmin yanında kumaş ticaretiyle geçimini sağlardı. Bir gün ortağına kusurlu bir top kumaşı satarken müşteriye mutlaka ayıbını göstermesini sıkıca tembihledi.\n\nOrtağı satarken bunu unutunca Ebû Hanîfe müşteriye ulaşamadı ve helâl kazancına şüphe karışmaması için o satıştan elde edilen bütün geliri sadaka olarak dağıttı. İlimde olduğu kadar ticaretteki dürüstlüğüyle de asırlara örnek oldu.",
+        "ar": "Büyük müçtehit İmâm-ı Âzam Ebû Hanîfe, ilmin yanında kumaş ticaretiyle geçimini sağlardı. Bir gün ortağına kusurlu bir top kumaşı satarken müşteriye mutlaka ayıbını göstermesini sıkıca tembihledi.\n\nOrtağı satarken bunu unutunca Ebû Hanîfe müşteriye ulaşamadı ve helâl kazancına şüphe karışmaması için o satıştan elde edilen bütün geliri sadaka olarak dağıttı. İlimde olduğu kadar ticaretteki dürüstlüğüyle de asırlara örnek oldu."
+      },
+      "source_ref": "Hatîb el-Bağdâdî, Târîhu Bağdâd, XV, 456; TDV İslâm Ansiklopedisi, 'Ebû Hanîfe' md.",
+      "source": "Hatîb el-Bağdâdî, Târîhu Bağdâd, XV, 456; TDV İslâm Ansiklopedisi, 'Ebû Hanîfe' md.",
+      "hisseler": [
+        "Ticarette malın kusurunu gizlemek kul hakkıdır; dürüstlük kazancın bereketidir.",
+        "Gerçek âlim, öğrettiği ahlâkı önce kendi günlük işlerinde yaşar.",
+        "Şüpheli kazançtan vazgeçebilmek, gönül huzurunu korur."
+      ],
+      "quiz": [
+        {
+          "question": "İmâm-ı Âzam, kusuru söylenmeden satılan kumaşın geliri için ne yapmıştır?",
+          "options": [
+            "Tamamını sadaka olarak dağıtmıştır",
+            "Kârını ayırmıştır",
+            "Ertesi güne saklamıştır"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Ebû Hanîfe'nin bu hassasiyeti hangi ilkeyi temsil eder?",
+          "options": [
+            "Ticaret ahlâkı ve helâl kazanç",
+            "Hızlı satış",
+            "Rekabet"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_28",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "yorgun",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "İmam Buhârî'nin Tek Bir Hadis İçin Yolculuğu",
+        "en": "İmam Buhârî'nin Tek Bir Hadis İçin Yolculuğu",
+        "de": "İmam Buhârî'nin Tek Bir Hadis İçin Yolculuğu",
+        "ar": "İmam Buhârî'nin Tek Bir Hadis İçin Yolculuğu"
+      },
+      "body": {
+        "tr": "Büyük hadis âlimi İmam Buhârî, rivayetleri derlerken yalnız metni değil, râvilerin günlük dürüstlüğünü de titizlikle araştırırdı. Bir gün uzak bir beldede hadis bildiği söylenen bir zatın yanına uzun yolculuktan sonra ulaştı.\n\nO kişinin kaçan atını boş yem torbasını sallayarak kandırıp yakaladığını görünce geri döndü: 'Hayvanı aldatan kimsenin Peygamber sözünde güvenilir olacağından emin olamam' dedi. Bu hassasiyet, Sahîh-i Buhârî'nin güvenilirliğini asırlar boyu korudu.",
+        "en": "Büyük hadis âlimi İmam Buhârî, rivayetleri derlerken yalnız metni değil, râvilerin günlük dürüstlüğünü de titizlikle araştırırdı. Bir gün uzak bir beldede hadis bildiği söylenen bir zatın yanına uzun yolculuktan sonra ulaştı.\n\nO kişinin kaçan atını boş yem torbasını sallayarak kandırıp yakaladığını görünce geri döndü: 'Hayvanı aldatan kimsenin Peygamber sözünde güvenilir olacağından emin olamam' dedi. Bu hassasiyet, Sahîh-i Buhârî'nin güvenilirliğini asırlar boyu korudu.",
+        "de": "Büyük hadis âlimi İmam Buhârî, rivayetleri derlerken yalnız metni değil, râvilerin günlük dürüstlüğünü de titizlikle araştırırdı. Bir gün uzak bir beldede hadis bildiği söylenen bir zatın yanına uzun yolculuktan sonra ulaştı.\n\nO kişinin kaçan atını boş yem torbasını sallayarak kandırıp yakaladığını görünce geri döndü: 'Hayvanı aldatan kimsenin Peygamber sözünde güvenilir olacağından emin olamam' dedi. Bu hassasiyet, Sahîh-i Buhârî'nin güvenilirliğini asırlar boyu korudu.",
+        "ar": "Büyük hadis âlimi İmam Buhârî, rivayetleri derlerken yalnız metni değil, râvilerin günlük dürüstlüğünü de titizlikle araştırırdı. Bir gün uzak bir beldede hadis bildiği söylenen bir zatın yanına uzun yolculuktan sonra ulaştı.\n\nO kişinin kaçan atını boş yem torbasını sallayarak kandırıp yakaladığını görünce geri döndü: 'Hayvanı aldatan kimsenin Peygamber sözünde güvenilir olacağından emin olamam' dedi. Bu hassasiyet, Sahîh-i Buhârî'nin güvenilirliğini asırlar boyu korudu."
+      },
+      "source_ref": "Hatîb el-Bağdâdî, el-Kifâye, s. 137; TDV İslâm Ansiklopedisi, 'Buhârî' md.",
+      "source": "Hatîb el-Bağdâdî, el-Kifâye, s. 137; TDV İslâm Ansiklopedisi, 'Buhârî' md.",
+      "hisseler": [
+        "Bilgi ve haber aktarımında kaynağın dürüstlüğü her şeyden önce gelir.",
+        "Küçük görünen bir aldatma bile insanın güvenilirliğini zedeler.",
+        "İlimde titizlik, nesillere sağlam miras bırakmanın temel şartıdır."
+      ],
+      "quiz": [
+        {
+          "question": "İmam Buhârî uzak yoldan gittiği kişiden hadis almaktan neden vazgeçmiştir?",
+          "options": [
+            "Boş torbayla atı kandırdığını gördüğü için",
+            "Vakti kalmadığı için",
+            "Evi bulamadığı için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssa günümüz dünyası için en çok hangi ilkeyi hatırlatır?",
+          "options": [
+            "Kaynak doğrulama ve güvenilirlik",
+            "Hızlı paylaşım",
+            "Ezber"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_29",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Tevekkül"
+      ],
+      "moods": [
+        "kaygili",
+        "huzursuz"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "İmam Gazâlî'nin Niyet Muhasebesi",
+        "en": "İmam Gazâlî'nin Niyet Muhasebesi",
+        "de": "İmam Gazâlî'nin Niyet Muhasebesi",
+        "ar": "İmam Gazâlî'nin Niyet Muhasebesi"
+      },
+      "body": {
+        "tr": "Nizâmiye Medresesi'nde yüzlerce talebeye ders veren ve büyük bir şöhrete ulaşan İmam Gazâlî, bir dönem kendi kalbini derin bir muhasebeye çekti. Derslerinin ve itibarının ne kadarının Allah rızası, ne kadarının makam sevgisi için olduğunu sorguladı.\n\nŞöhretin kalbi yoran cazibesini geride bırakıp yıllar süren bir tefekkür ve arınma yolculuğuna çıktı; bu derin muhasebenin ardından İhyâu Ulûmi'd-Dîn gibi kalplere şifa olan eserlerini kaleme aldı.",
+        "en": "Nizâmiye Medresesi'nde yüzlerce talebeye ders veren ve büyük bir şöhrete ulaşan İmam Gazâlî, bir dönem kendi kalbini derin bir muhasebeye çekti. Derslerinin ve itibarının ne kadarının Allah rızası, ne kadarının makam sevgisi için olduğunu sorguladı.\n\nŞöhretin kalbi yoran cazibesini geride bırakıp yıllar süren bir tefekkür ve arınma yolculuğuna çıktı; bu derin muhasebenin ardından İhyâu Ulûmi'd-Dîn gibi kalplere şifa olan eserlerini kaleme aldı.",
+        "de": "Nizâmiye Medresesi'nde yüzlerce talebeye ders veren ve büyük bir şöhrete ulaşan İmam Gazâlî, bir dönem kendi kalbini derin bir muhasebeye çekti. Derslerinin ve itibarının ne kadarının Allah rızası, ne kadarının makam sevgisi için olduğunu sorguladı.\n\nŞöhretin kalbi yoran cazibesini geride bırakıp yıllar süren bir tefekkür ve arınma yolculuğuna çıktı; bu derin muhasebenin ardından İhyâu Ulûmi'd-Dîn gibi kalplere şifa olan eserlerini kaleme aldı.",
+        "ar": "Nizâmiye Medresesi'nde yüzlerce talebeye ders veren ve büyük bir şöhrete ulaşan İmam Gazâlî, bir dönem kendi kalbini derin bir muhasebeye çekti. Derslerinin ve itibarının ne kadarının Allah rızası, ne kadarının makam sevgisi için olduğunu sorguladı.\n\nŞöhretin kalbi yoran cazibesini geride bırakıp yıllar süren bir tefekkür ve arınma yolculuğuna çıktı; bu derin muhasebenin ardından İhyâu Ulûmi'd-Dîn gibi kalplere şifa olan eserlerini kaleme aldı."
+      },
+      "source_ref": "İmam Gazâlî, el-Münkız mine'd-Dalâl, s. 131–138; TDV İslâm Ansiklopedisi, 'Gazzâlî' md.",
+      "source": "İmam Gazâlî, el-Münkız mine'd-Dalâl, s. 131–138; TDV İslâm Ansiklopedisi, 'Gazzâlî' md.",
+      "hisseler": [
+        "Başarı ve şöhretin ortasında bile zaman zaman durup niyeti tazelemek gerekir.",
+        "İlim, kalbi arındırıp amele dönüşmedikçe gerçek gayesine ulaşmaz.",
+        "Kendini dürüstçe sorgulayabilen insan hakiki olgunluğa yürür."
+      ],
+      "quiz": [
+        {
+          "question": "İmam Gazâlî'nin kendi iç yolculuğunu anlattığı meşhur eseri hangisidir?",
+          "options": [
+            "el-Münkız mine'd-Dalâl",
+            "Dîvânu Lugâti't-Türk",
+            "Kitâbü'l-Menâzır"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Gazâlî'nin bu muhasebesi hangi erdemi öne çıkarır?",
+          "options": [
+            "İhlâs ve niyet temizliği",
+            "Makam tutkusu",
+            "Rekabet"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_30",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Vefa",
+        "İlim"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Yunus Emre'nin Dergâha Düzgün Odun Taşıması",
+        "en": "Yunus Emre'nin Dergâha Düzgün Odun Taşıması",
+        "de": "Yunus Emre'nin Dergâha Düzgün Odun Taşıması",
+        "ar": "Yunus Emre'nin Dergâha Düzgün Odun Taşıması"
+      },
+      "body": {
+        "tr": "Rivayete göre Yunus Emre, hocası Taptuk Emre'nin dergâhında kırk yıl boyunca dağdan odun taşıdı. Bu uzun hizmet yıllarında dergâh kapısından tek bir eğri odun bile içeri sokmadı.\n\nHocası bunun sebebini sorduğunda Yunus'un cevabı edep tarihine kazındı: 'Bu kapıya eğrilik yakışmaz; odunun bile eğrisi girmesin istedim.'",
+        "en": "Rivayete göre Yunus Emre, hocası Taptuk Emre'nin dergâhında kırk yıl boyunca dağdan odun taşıdı. Bu uzun hizmet yıllarında dergâh kapısından tek bir eğri odun bile içeri sokmadı.\n\nHocası bunun sebebini sorduğunda Yunus'un cevabı edep tarihine kazındı: 'Bu kapıya eğrilik yakışmaz; odunun bile eğrisi girmesin istedim.'",
+        "de": "Rivayete göre Yunus Emre, hocası Taptuk Emre'nin dergâhında kırk yıl boyunca dağdan odun taşıdı. Bu uzun hizmet yıllarında dergâh kapısından tek bir eğri odun bile içeri sokmadı.\n\nHocası bunun sebebini sorduğunda Yunus'un cevabı edep tarihine kazındı: 'Bu kapıya eğrilik yakışmaz; odunun bile eğrisi girmesin istedim.'",
+        "ar": "Rivayete göre Yunus Emre, hocası Taptuk Emre'nin dergâhında kırk yıl boyunca dağdan odun taşıdı. Bu uzun hizmet yıllarında dergâh kapısından tek bir eğri odun bile içeri sokmadı.\n\nHocası bunun sebebini sorduğunda Yunus'un cevabı edep tarihine kazındı: 'Bu kapıya eğrilik yakışmaz; odunun bile eğrisi girmesin istedim.'"
+      },
+      "source_ref": "Fuad Köprülü, Türk Edebiyatında İlk Mutasavvıflar; TDV İslâm Ansiklopedisi, 'Yûnus Emre' md.",
+      "source": "Fuad Köprülü, Türk Edebiyatında İlk Mutasavvıflar; TDV İslâm Ansiklopedisi, 'Yûnus Emre' md.",
+      "hisseler": [
+        "Yapılan iş ne kadar mütevazı görünürse görünsün, özen ve doğrulukla yapılmalıdır.",
+        "Edep ve istikamet, büyük sözlerden değil gündelik küçük hassasiyetlerden belli olur.",
+        "Sabırlı emek, gönlü olgunlaştıran en bereketli mekteptir."
+      ],
+      "quiz": [
+        {
+          "question": "Yunus Emre dergâha neden hiç eğri odun getirmemiştir?",
+          "options": [
+            "Bu kapıya eğrilik yakışmaz düşüncesiyle",
+            "Daha hafif olduğu için",
+            "Yakması kolay olduğu için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Yunus Emre'nin hocası kimdir?",
+          "options": [
+            "Taptuk Emre",
+            "İbn Sînâ",
+            "Fârâbî"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_31",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "yorgun",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "İbnü'l-Heysem'in Karanlık Oda Sabrı",
+        "en": "İbnü'l-Heysem'in Karanlık Oda Sabrı",
+        "de": "İbnü'l-Heysem'in Karanlık Oda Sabrı",
+        "ar": "İbnü'l-Heysem'in Karanlık Oda Sabrı"
+      },
+      "body": {
+        "tr": "Modern optik biliminin öncüsü İbnü'l-Heysem, ışığın doğrusal yayıldığını ve görmenin gözden çıkan ışınla değil, cisimlerden göze gelen ışıkla gerçekleştiğini sabırlı deneylerle ispatladı.\n\nKitâbü'l-Menâzır'da 'Hakikati arayan kişi, önceki âlimlerin sözlerini körü körüne kabul etmez; onları akıl ve deneyle sınar, kendi düşüncelerine karşı da tarafsız kalır' diyerek bilimsel ahlâkın temelini koydu.",
+        "en": "Modern optik biliminin öncüsü İbnü'l-Heysem, ışığın doğrusal yayıldığını ve görmenin gözden çıkan ışınla değil, cisimlerden göze gelen ışıkla gerçekleştiğini sabırlı deneylerle ispatladı.\n\nKitâbü'l-Menâzır'da 'Hakikati arayan kişi, önceki âlimlerin sözlerini körü körüne kabul etmez; onları akıl ve deneyle sınar, kendi düşüncelerine karşı da tarafsız kalır' diyerek bilimsel ahlâkın temelini koydu.",
+        "de": "Modern optik biliminin öncüsü İbnü'l-Heysem, ışığın doğrusal yayıldığını ve görmenin gözden çıkan ışınla değil, cisimlerden göze gelen ışıkla gerçekleştiğini sabırlı deneylerle ispatladı.\n\nKitâbü'l-Menâzır'da 'Hakikati arayan kişi, önceki âlimlerin sözlerini körü körüne kabul etmez; onları akıl ve deneyle sınar, kendi düşüncelerine karşı da tarafsız kalır' diyerek bilimsel ahlâkın temelini koydu.",
+        "ar": "Modern optik biliminin öncüsü İbnü'l-Heysem, ışığın doğrusal yayıldığını ve görmenin gözden çıkan ışınla değil, cisimlerden göze gelen ışıkla gerçekleştiğini sabırlı deneylerle ispatladı.\n\nKitâbü'l-Menâzır'da 'Hakikati arayan kişi, önceki âlimlerin sözlerini körü körüne kabul etmez; onları akıl ve deneyle sınar, kendi düşüncelerine karşı da tarafsız kalır' diyerek bilimsel ahlâkın temelini koydu."
+      },
+      "source_ref": "İbnü'l-Heysem, eş-Şükûk alâ Batlamyûs; TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md.",
+      "source": "İbnü'l-Heysem, eş-Şükûk alâ Batlamyûs; TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md.",
+      "hisseler": [
+        "İslâm ilim geleneği taklidi değil; gözlem, delil ve hakikat aşkını teşvik eder.",
+        "İnsanın kendi kanaatlerine karşı dahi adil ve özeleştirel olabilmesi ilim ahlâkıdır.",
+        "Sabırlı araştırma, asırları aydınlatan kalıcı keşifler doğurur."
+      ],
+      "quiz": [
+        {
+          "question": "İbnü'l-Heysem'in optik alanındaki meşhur eseri hangisidir?",
+          "options": [
+            "Kitâbü'l-Menâzır",
+            "Mukaddime",
+            "Mesnevî"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İbnü'l-Heysem görme olayını nasıl açıklamıştır?",
+          "options": [
+            "Cisimlerden göze gelen ışıkla",
+            "Gözden çıkan ışınla",
+            "Ses dalgalarıyla"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_32",
+      "category": "alim_arif",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Vefa"
+      ],
+      "moods": [
+        "huzursuz",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Ömer bin Abdülazîz'in İki Kandili",
+        "en": "Ömer bin Abdülazîz'in İki Kandili",
+        "de": "Ömer bin Abdülazîz'in İki Kandili",
+        "ar": "Ömer bin Abdülazîz'in İki Kandili"
+      },
+      "body": {
+        "tr": "Âdil yönetimiyle beşinci râşid halife sayılan Ömer bin Abdülazîz, gece devlet işlerini görürken Beytülmâl'e ait kandili yakardı. Bir akşam arkadaşı gelip hâl hatır sormaya başlayınca hemen o kandili söndürüp kendi parasıyla aldığı mumu yaktı.\n\nŞaşıran dostuna 'Az önce ümmetin işini konuşuyorduk; şimdi şahsî sohbetimize geçtik. Kamu malının ışığını özel sohbetimde kullanamam' dedi.",
+        "en": "Âdil yönetimiyle beşinci râşid halife sayılan Ömer bin Abdülazîz, gece devlet işlerini görürken Beytülmâl'e ait kandili yakardı. Bir akşam arkadaşı gelip hâl hatır sormaya başlayınca hemen o kandili söndürüp kendi parasıyla aldığı mumu yaktı.\n\nŞaşıran dostuna 'Az önce ümmetin işini konuşuyorduk; şimdi şahsî sohbetimize geçtik. Kamu malının ışığını özel sohbetimde kullanamam' dedi.",
+        "de": "Âdil yönetimiyle beşinci râşid halife sayılan Ömer bin Abdülazîz, gece devlet işlerini görürken Beytülmâl'e ait kandili yakardı. Bir akşam arkadaşı gelip hâl hatır sormaya başlayınca hemen o kandili söndürüp kendi parasıyla aldığı mumu yaktı.\n\nŞaşıran dostuna 'Az önce ümmetin işini konuşuyorduk; şimdi şahsî sohbetimize geçtik. Kamu malının ışığını özel sohbetimde kullanamam' dedi.",
+        "ar": "Âdil yönetimiyle beşinci râşid halife sayılan Ömer bin Abdülazîz, gece devlet işlerini görürken Beytülmâl'e ait kandili yakardı. Bir akşam arkadaşı gelip hâl hatır sormaya başlayınca hemen o kandili söndürüp kendi parasıyla aldığı mumu yaktı.\n\nŞaşıran dostuna 'Az önce ümmetin işini konuşuyorduk; şimdi şahsî sohbetimize geçtik. Kamu malının ışığını özel sohbetimde kullanamam' dedi."
+      },
+      "source_ref": "İbnü'l-Cevzî, Sîretü Ömer b. Abdilazîz, s. 136; TDV İslâm Ansiklopedisi, 'Ömer b. Abdülazîz' md.",
+      "source": "İbnü'l-Cevzî, Sîretü Ömer b. Abdilazîz, s. 136; TDV İslâm Ansiklopedisi, 'Ömer b. Abdülazîz' md.",
+      "hisseler": [
+        "Kamu malında en küçük bir kuruş veya dakika dahi emanet bilinciyle korunmalıdır.",
+        "Ahlâk, kimsenin görmediği anda gösterilen titizlikle ölçülür.",
+        "Devlet ve kurum güveni, yöneticilerin şahsî örneklikleriyle yükselir."
+      ],
+      "quiz": [
+        {
+          "question": "Ömer bin Abdülazîz özel sohbete geçince neden kandili değiştirmiştir?",
+          "options": [
+            "Kamu malının ışığını şahsî işinde kullanmamak için",
+            "Işık fazla parlak olduğu için",
+            "Yağı azaldığı için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Ömer bin Abdülazîz tarihte hangi vasıfla anılır?",
+          "options": [
+            "Âdil yönetimiyle",
+            "Büyük deniz seferleriyle",
+            "Şairliğiyle"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_33",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Merhamet"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Şeyh Edebali'nin Osman Gazi'ye Nasihati",
+        "en": "Şeyh Edebali'nin Osman Gazi'ye Nasihati",
+        "de": "Şeyh Edebali'nin Osman Gazi'ye Nasihati",
+        "ar": "Şeyh Edebali'nin Osman Gazi'ye Nasihati"
+      },
+      "body": {
+        "tr": "Osmanlı'nın kuruluş arifesinde Şeyh Edebali, Osman Gazi'ye asırlar boyu devlet ve insan ahlâkının manifestosu olan şu nasihati verdi: 'Ey oğul! Beysin! Bundan sonra öfke bize, uysallık sana; güceniklik bize, gönül almak sana; acizlik ve yanılgı bize, hoş görmek sana!'\n\nNasihatini evrensel bir ilkeyle mühürledi: 'İnsanı yaşat ki devlet yaşasın!'",
+        "en": "Osmanlı'nın kuruluş arifesinde Şeyh Edebali, Osman Gazi'ye asırlar boyu devlet ve insan ahlâkının manifestosu olan şu nasihati verdi: 'Ey oğul! Beysin! Bundan sonra öfke bize, uysallık sana; güceniklik bize, gönül almak sana; acizlik ve yanılgı bize, hoş görmek sana!'\n\nNasihatini evrensel bir ilkeyle mühürledi: 'İnsanı yaşat ki devlet yaşasın!'",
+        "de": "Osmanlı'nın kuruluş arifesinde Şeyh Edebali, Osman Gazi'ye asırlar boyu devlet ve insan ahlâkının manifestosu olan şu nasihati verdi: 'Ey oğul! Beysin! Bundan sonra öfke bize, uysallık sana; güceniklik bize, gönül almak sana; acizlik ve yanılgı bize, hoş görmek sana!'\n\nNasihatini evrensel bir ilkeyle mühürledi: 'İnsanı yaşat ki devlet yaşasın!'",
+        "ar": "Osmanlı'nın kuruluş arifesinde Şeyh Edebali, Osman Gazi'ye asırlar boyu devlet ve insan ahlâkının manifestosu olan şu nasihati verdi: 'Ey oğul! Beysin! Bundan sonra öfke bize, uysallık sana; güceniklik bize, gönül almak sana; acizlik ve yanılgı bize, hoş görmek sana!'\n\nNasihatini evrensel bir ilkeyle mühürledi: 'İnsanı yaşat ki devlet yaşasın!'"
+      },
+      "source_ref": "Âşıkpaşazâde, Tevârîh-i Âl-i Osmân; TDV İslâm Ansiklopedisi, 'Edebâli' md.",
+      "source": "Âşıkpaşazâde, Tevârîh-i Âl-i Osmân; TDV İslâm Ansiklopedisi, 'Edebâli' md.",
+      "hisseler": [
+        "Sorumluluk arttıkça öfke değil sabır ve gönül alma inceliği büyümeli.",
+        "Her türlü düzenin ve medeniyetin gayesi insan onurunu yaşatmaktır.",
+        "Geçmişini bilmeyen ve istişare etmeyen kimse geleceğini sağlam kuramaz."
+      ],
+      "quiz": [
+        {
+          "question": "Şeyh Edebali'nin nasihatinin en meşhur cümlesi hangisidir?",
+          "options": [
+            "İnsanı yaşat ki devlet yaşasın",
+            "Her zaman hızlı karar ver",
+            "Yalnız kendi fikrini dinle"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Nasihatte liderin öfke ve güceniklik karşısındaki görevi nedir?",
+          "options": [
+            "Uysallık ve gönül almak",
+            "Sert karşılık vermek",
+            "Uzaklaşmak"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_34",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Vefa"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Osmanlı'da Sadaka Taşları",
+        "en": "Osmanlı'da Sadaka Taşları",
+        "de": "Osmanlı'da Sadaka Taşları",
+        "ar": "Osmanlı'da Sadaka Taşları"
+      },
+      "body": {
+        "tr": "Osmanlı şehirlerinde cami avlularının sakin köşelerine üstü oyuk zarif sadaka taşları konurdu. Hali vakti yerinde olanlar gece kimseye görünmeden bu oyuğa para bırakır, ihtiyaç sahipleri de yalnızca o günlük ihtiyacı kadarını alırdı.\n\nBöylece veren kibre düşmez, alan da kimsenin karşısında mahcup olmazdı. Yardımlaşma, insan onurunu incitmeden sessiz bir zarafete dönüşürdü.",
+        "en": "Osmanlı şehirlerinde cami avlularının sakin köşelerine üstü oyuk zarif sadaka taşları konurdu. Hali vakti yerinde olanlar gece kimseye görünmeden bu oyuğa para bırakır, ihtiyaç sahipleri de yalnızca o günlük ihtiyacı kadarını alırdı.\n\nBöylece veren kibre düşmez, alan da kimsenin karşısında mahcup olmazdı. Yardımlaşma, insan onurunu incitmeden sessiz bir zarafete dönüşürdü.",
+        "de": "Osmanlı şehirlerinde cami avlularının sakin köşelerine üstü oyuk zarif sadaka taşları konurdu. Hali vakti yerinde olanlar gece kimseye görünmeden bu oyuğa para bırakır, ihtiyaç sahipleri de yalnızca o günlük ihtiyacı kadarını alırdı.\n\nBöylece veren kibre düşmez, alan da kimsenin karşısında mahcup olmazdı. Yardımlaşma, insan onurunu incitmeden sessiz bir zarafete dönüşürdü.",
+        "ar": "Osmanlı şehirlerinde cami avlularının sakin köşelerine üstü oyuk zarif sadaka taşları konurdu. Hali vakti yerinde olanlar gece kimseye görünmeden bu oyuğa para bırakır, ihtiyaç sahipleri de yalnızca o günlük ihtiyacı kadarını alırdı.\n\nBöylece veren kibre düşmez, alan da kimsenin karşısında mahcup olmazdı. Yardımlaşma, insan onurunu incitmeden sessiz bir zarafete dönüşürdü."
+      },
+      "source_ref": "TDV İslâm Ansiklopedisi, 'Sadaka Taşı' md., XXXV, 385–386",
+      "source": "TDV İslâm Ansiklopedisi, 'Sadaka Taşı' md., XXXV, 385–386",
+      "hisseler": [
+        "En kıymetli iyilik, ihtiyaç sahibinin onurunu incitmeden gizlice yapılandır.",
+        "Kanaat kültürü, başkasının ihtiyacını da gözeterek yetinebilmektir.",
+        "Medeniyetimiz merhameti taşa bile zarafetle işlemiştir."
+      ],
+      "quiz": [
+        {
+          "question": "Sadaka taşlarının en önemli ahlâkî gayesi neydi?",
+          "options": [
+            "Verenle alanı karşılaştırmadan insan onurunu korumak",
+            "Vergi toplamak",
+            "Yol işareti olmak"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "İhtiyaç sahipleri sadaka taşından ne kadar alırdı?",
+          "options": [
+            "Yalnızca o günlük ihtiyacı kadarını",
+            "Hepsini",
+            "Hiç almazdı"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_35",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Vefa"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Zimem Defteri ve Sessiz Borç Silme",
+        "en": "Zimem Defteri ve Sessiz Borç Silme",
+        "de": "Zimem Defteri ve Sessiz Borç Silme",
+        "ar": "Zimem Defteri ve Sessiz Borç Silme"
+      },
+      "body": {
+        "tr": "Ramazan aylarında varlıklı kimseler hiç tanımadıkları mahallelerin bakkallarına gider, veresiye kayıtlarının tutulduğu zimem defterini isterlerdi. Baştan, ortadan ve sondan rastgele sayfaların hesabını kapatıp 'Allah kabul etsin' diyerek ayrılırlardı.\n\nBorcu silinen kimin ödediğini bilmez, ödeyen de kime yardım ettiğini tanımazdı. Bu gelenek, gösterişten uzak saf kardeşliğin somut bir hatırası oldu.",
+        "en": "Ramazan aylarında varlıklı kimseler hiç tanımadıkları mahallelerin bakkallarına gider, veresiye kayıtlarının tutulduğu zimem defterini isterlerdi. Baştan, ortadan ve sondan rastgele sayfaların hesabını kapatıp 'Allah kabul etsin' diyerek ayrılırlardı.\n\nBorcu silinen kimin ödediğini bilmez, ödeyen de kime yardım ettiğini tanımazdı. Bu gelenek, gösterişten uzak saf kardeşliğin somut bir hatırası oldu.",
+        "de": "Ramazan aylarında varlıklı kimseler hiç tanımadıkları mahallelerin bakkallarına gider, veresiye kayıtlarının tutulduğu zimem defterini isterlerdi. Baştan, ortadan ve sondan rastgele sayfaların hesabını kapatıp 'Allah kabul etsin' diyerek ayrılırlardı.\n\nBorcu silinen kimin ödediğini bilmez, ödeyen de kime yardım ettiğini tanımazdı. Bu gelenek, gösterişten uzak saf kardeşliğin somut bir hatırası oldu.",
+        "ar": "Ramazan aylarında varlıklı kimseler hiç tanımadıkları mahallelerin bakkallarına gider, veresiye kayıtlarının tutulduğu zimem defterini isterlerdi. Baştan, ortadan ve sondan rastgele sayfaların hesabını kapatıp 'Allah kabul etsin' diyerek ayrılırlardı.\n\nBorcu silinen kimin ödediğini bilmez, ödeyen de kime yardım ettiğini tanımazdı. Bu gelenek, gösterişten uzak saf kardeşliğin somut bir hatırası oldu."
+      },
+      "source_ref": "TDV İslâm Ansiklopedisi, 'Zimem Defteri' ve 'Ramazan' maddeleri",
+      "source": "TDV İslâm Ansiklopedisi, 'Zimem Defteri' ve 'Ramazan' maddeleri",
+      "hisseler": [
+        "Gizli yapılan infak, hem riyadan korur hem de toplumdaki gönül bağını güçlendirir.",
+        "Zor durumdaki borçluya nefes aldırmak büyük bir sadaka ve rahmettir.",
+        "İyiliği reklam etmemek, kalbin samimiyetini diri tutar."
+      ],
+      "quiz": [
+        {
+          "question": "Zimem defteri geleneğinde hayırseverler ne yapardı?",
+          "options": [
+            "Tanımadıkları kimselerin bakkal borçlarını gizlice öderlerdi",
+            "Yeni defter hediye ederlerdi",
+            "Fiyat listesi yazarlardı"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu geleneğin temel ruhu hangi kavramla örtüşür?",
+          "options": [
+            "Gizli infak ve ihlâs",
+            "Reklam",
+            "Borç erteleme"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_36",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Adalet"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Göçmen Leylekler İçin Gurabahâne-i Laklakan",
+        "en": "Göçmen Leylekler İçin Gurabahâne-i Laklakan",
+        "de": "Göçmen Leylekler İçin Gurabahâne-i Laklakan",
+        "ar": "Göçmen Leylekler İçin Gurabahâne-i Laklakan"
+      },
+      "body": {
+        "tr": "Osmanlı vakıf geleneği yalnızca insanları değil, sahipsiz ve yaralı hayvanları da şefkatle kuşatmıştı. 19. yüzyılda Bursa'da kurulan Gurabahâne-i Laklakan, göç sırasında yorgun düşen veya kanadı kırılan leylek ve kuşların tedavi edilip beslendiği dünyanın ilk kuş hastanelerinden biri oldu.\n\nKışın kuşların aç kalmaması için kurulan yem vakıfları ve cami duvarlarına yapılan zarif kuş evleri, merhametin bütün yaratılmışlara uzandığını gösterdi.",
+        "en": "Osmanlı vakıf geleneği yalnızca insanları değil, sahipsiz ve yaralı hayvanları da şefkatle kuşatmıştı. 19. yüzyılda Bursa'da kurulan Gurabahâne-i Laklakan, göç sırasında yorgun düşen veya kanadı kırılan leylek ve kuşların tedavi edilip beslendiği dünyanın ilk kuş hastanelerinden biri oldu.\n\nKışın kuşların aç kalmaması için kurulan yem vakıfları ve cami duvarlarına yapılan zarif kuş evleri, merhametin bütün yaratılmışlara uzandığını gösterdi.",
+        "de": "Osmanlı vakıf geleneği yalnızca insanları değil, sahipsiz ve yaralı hayvanları da şefkatle kuşatmıştı. 19. yüzyılda Bursa'da kurulan Gurabahâne-i Laklakan, göç sırasında yorgun düşen veya kanadı kırılan leylek ve kuşların tedavi edilip beslendiği dünyanın ilk kuş hastanelerinden biri oldu.\n\nKışın kuşların aç kalmaması için kurulan yem vakıfları ve cami duvarlarına yapılan zarif kuş evleri, merhametin bütün yaratılmışlara uzandığını gösterdi.",
+        "ar": "Osmanlı vakıf geleneği yalnızca insanları değil, sahipsiz ve yaralı hayvanları da şefkatle kuşatmıştı. 19. yüzyılda Bursa'da kurulan Gurabahâne-i Laklakan, göç sırasında yorgun düşen veya kanadı kırılan leylek ve kuşların tedavi edilip beslendiği dünyanın ilk kuş hastanelerinden biri oldu.\n\nKışın kuşların aç kalmaması için kurulan yem vakıfları ve cami duvarlarına yapılan zarif kuş evleri, merhametin bütün yaratılmışlara uzandığını gösterdi."
+      },
+      "source_ref": "TDV İslâm Ansiklopedisi, 'Hayvan Hakları' ve 'Vakıf' maddeleri; Bursa Vakıf Kayıtları",
+      "source": "TDV İslâm Ansiklopedisi, 'Hayvan Hakları' ve 'Vakıf' maddeleri; Bursa Vakıf Kayıtları",
+      "hisseler": [
+        "Merhamet yalnız insanlarla sınırlı değil, her canlıya şefkatle yaklaşmaktır.",
+        "Vakıf ruhu, sesi çıkmayan canlıların hakkını dahi kurumsal güvenceye almaktır.",
+        "Estetik ve merhamet birleştiğinde medeniyet ortaya çıkar."
+      ],
+      "quiz": [
+        {
+          "question": "Bursa'daki Gurabahâne-i Laklakan ne için kurulmuştur?",
+          "options": [
+            "Yaralı ve yorgun göçmen kuşların tedavisi için",
+            "Kervan konaklaması için",
+            "Kitap kopyalamak için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Cami duvarlarına yapılan kuş evleri hangi anlayışı yansıtır?",
+          "options": [
+            "Tüm canlılara şefkat ve emanet bilinci",
+            "Yalnızca süsleme",
+            "Güvenlik"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_37",
+      "category": "islam_osmanli",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Adalet",
+        "Merhamet"
+      ],
+      "moods": [
+        "umutlu",
+        "sukurlu"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Selâhaddin Eyyûbî'nin Kudüs'teki Merhameti",
+        "en": "Selâhaddin Eyyûbî'nin Kudüs'teki Merhameti",
+        "de": "Selâhaddin Eyyûbî'nin Kudüs'teki Merhameti",
+        "ar": "Selâhaddin Eyyûbî'nin Kudüs'teki Merhameti"
+      },
+      "body": {
+        "tr": "Selâhaddin Eyyûbî, 1187 yılında Kudüs'ü barışçıl bir anlaşmayla fethettiğinde seksen sekiz yıl önceki kanlı işgalin aksine tek bir sivilin incitilmesine izin vermedi. Fidyesini ödeyemeyen binlerce yoksul aile ve yaşlı için kendi hazinesinden destek sağlayarak özgürce ayrılmalarına imkân tanıdı.\n\nŞehirdeki tüm kutsal mekânların güvenliğini koruma altına aldı. Bu yüksek ahlâk, yalnız Müslüman tarihçilerin değil, dönemin Avrupalı kronikçilerinin de takdirini kazandı.",
+        "en": "Selâhaddin Eyyûbî, 1187 yılında Kudüs'ü barışçıl bir anlaşmayla fethettiğinde seksen sekiz yıl önceki kanlı işgalin aksine tek bir sivilin incitilmesine izin vermedi. Fidyesini ödeyemeyen binlerce yoksul aile ve yaşlı için kendi hazinesinden destek sağlayarak özgürce ayrılmalarına imkân tanıdı.\n\nŞehirdeki tüm kutsal mekânların güvenliğini koruma altına aldı. Bu yüksek ahlâk, yalnız Müslüman tarihçilerin değil, dönemin Avrupalı kronikçilerinin de takdirini kazandı.",
+        "de": "Selâhaddin Eyyûbî, 1187 yılında Kudüs'ü barışçıl bir anlaşmayla fethettiğinde seksen sekiz yıl önceki kanlı işgalin aksine tek bir sivilin incitilmesine izin vermedi. Fidyesini ödeyemeyen binlerce yoksul aile ve yaşlı için kendi hazinesinden destek sağlayarak özgürce ayrılmalarına imkân tanıdı.\n\nŞehirdeki tüm kutsal mekânların güvenliğini koruma altına aldı. Bu yüksek ahlâk, yalnız Müslüman tarihçilerin değil, dönemin Avrupalı kronikçilerinin de takdirini kazandı.",
+        "ar": "Selâhaddin Eyyûbî, 1187 yılında Kudüs'ü barışçıl bir anlaşmayla fethettiğinde seksen sekiz yıl önceki kanlı işgalin aksine tek bir sivilin incitilmesine izin vermedi. Fidyesini ödeyemeyen binlerce yoksul aile ve yaşlı için kendi hazinesinden destek sağlayarak özgürce ayrılmalarına imkân tanıdı.\n\nŞehirdeki tüm kutsal mekânların güvenliğini koruma altına aldı. Bu yüksek ahlâk, yalnız Müslüman tarihçilerin değil, dönemin Avrupalı kronikçilerinin de takdirini kazandı."
+      },
+      "source_ref": "İbn Şeddâd, en-Nevâdirü's-Sultâniyye; TDV İslâm Ansiklopedisi, 'Selâhaddîn-i Eyyûbî' md.",
+      "source": "İbn Şeddâd, en-Nevâdirü's-Sultâniyye; TDV İslâm Ansiklopedisi, 'Selâhaddîn-i Eyyûbî' md.",
+      "hisseler": [
+        "Haklı bir zaferin gerçek ölçüsü, güç eldeyken gösterilen merhamet ve adalettir.",
+        "Zulme zulümle değil, hukuk ve insan onuruyla karşılık verilir.",
+        "Asil ahlâk, rakibin dahi saygısını kazanır."
+      ],
+      "quiz": [
+        {
+          "question": "Selâhaddin Eyyûbî 1187'de Kudüs'ü fethettiğinde halka nasıl davranmıştır?",
+          "options": [
+            "Can güvenliği ve merhametle muamele etmiştir",
+            "Şehri yıkmıştır",
+            "Kutsal yerleri kapatmıştır"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Selâhaddin Eyyûbî yoksul aileler için ne yapmıştır?",
+          "options": [
+            "Kendi imkânlarıyla özgürce ayrılmalarına destek olmuştur",
+            "Sürgün etmiştir",
+            "Vergi artırmıştır"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_38",
+      "category": "mesnevi_hikmet",
+      "classification": "Hikmet ve Temsil",
+      "topics": [
+        "İlim",
+        "Sabır"
+      ],
+      "moods": [
+        "huzursuz",
+        "kaygili"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Karanlıkta Fil ve Bütünü Görmek",
+        "en": "Karanlıkta Fil ve Bütünü Görmek",
+        "de": "Karanlıkta Fil ve Bütünü Görmek",
+        "ar": "Karanlıkta Fil ve Bütünü Görmek"
+      },
+      "body": {
+        "tr": "Mevlânâ Celâleddîn-i Rûmî'nin Mesnevî'de anlattığı temsilde, karanlık bir ahıra getirilen fili görmek için insanlar içeri girer. Işık olmadığı için herkes eliyle yoklar: Hortumunu tutan onu oluğa, kulağını tutan yelpazeye, bacağını tutan direğe, sırtını tutan ise geniş bir tahta benzetir.\n\nHer biri kendi dokunduğu parçayı hakikatin tamamı sandığı için tartışmaya başlar. Oysa ellerinde bir mum olsaydı, bütünü görüp ayrılıktan kurtulacaklardı.",
+        "en": "Mevlânâ Celâleddîn-i Rûmî'nin Mesnevî'de anlattığı temsilde, karanlık bir ahıra getirilen fili görmek için insanlar içeri girer. Işık olmadığı için herkes eliyle yoklar: Hortumunu tutan onu oluğa, kulağını tutan yelpazeye, bacağını tutan direğe, sırtını tutan ise geniş bir tahta benzetir.\n\nHer biri kendi dokunduğu parçayı hakikatin tamamı sandığı için tartışmaya başlar. Oysa ellerinde bir mum olsaydı, bütünü görüp ayrılıktan kurtulacaklardı.",
+        "de": "Mevlânâ Celâleddîn-i Rûmî'nin Mesnevî'de anlattığı temsilde, karanlık bir ahıra getirilen fili görmek için insanlar içeri girer. Işık olmadığı için herkes eliyle yoklar: Hortumunu tutan onu oluğa, kulağını tutan yelpazeye, bacağını tutan direğe, sırtını tutan ise geniş bir tahta benzetir.\n\nHer biri kendi dokunduğu parçayı hakikatin tamamı sandığı için tartışmaya başlar. Oysa ellerinde bir mum olsaydı, bütünü görüp ayrılıktan kurtulacaklardı.",
+        "ar": "Mevlânâ Celâleddîn-i Rûmî'nin Mesnevî'de anlattığı temsilde, karanlık bir ahıra getirilen fili görmek için insanlar içeri girer. Işık olmadığı için herkes eliyle yoklar: Hortumunu tutan onu oluğa, kulağını tutan yelpazeye, bacağını tutan direğe, sırtını tutan ise geniş bir tahta benzetir.\n\nHer biri kendi dokunduğu parçayı hakikatin tamamı sandığı için tartışmaya başlar. Oysa ellerinde bir mum olsaydı, bütünü görüp ayrılıktan kurtulacaklardı."
+      },
+      "source_ref": "Mevlânâ Celâleddîn-i Rûmî, Mesnevî-i Şerîf, III, 1259–1268 (Hikmet ve Temsil)",
+      "source": "Mevlânâ Celâleddîn-i Rûmî, Mesnevî-i Şerîf, III, 1259–1268 (Hikmet ve Temsil)",
+      "hisseler": [
+        "Parçayı bütün sanmak insanları gereksiz önyargı ve tartışmalara sürükler.",
+        "Başkalarının bakış açısını dinlemek, hakikati daha berrak görmemizi sağlar.",
+        "İlim ve hikmet ışığı olmadan yapılan acele hükümler eksiktir."
+      ],
+      "quiz": [
+        {
+          "question": "Mesnevî'deki bu temsilde insanlar fili neden farklı tarif etmiştir?",
+          "options": [
+            "Karanlıkta yalnızca dokundukları parçayı bütünü sandıkları için",
+            "Fil hareket ettiği için",
+            "Birbirlerini duymadıkları için"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu temsilde 'mum' neyi sembolize eder?",
+          "options": [
+            "İlim, basiret ve bütüncül bakışı",
+            "Sadece ateşi",
+            "Korkuyu"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_39",
+      "category": "mesnevi_hikmet",
+      "classification": "Hikmet ve Temsil",
+      "topics": [
+        "Tevekkül",
+        "Sabır"
+      ],
+      "moods": [
+        "kaygili",
+        "yorgun"
+      ],
+      "read_minutes": 2,
+      "title": {
+        "tr": "Bahçedeki Ceviz Ağacı ve Hikmet",
+        "en": "Bahçedeki Ceviz Ağacı ve Hikmet",
+        "de": "Bahçedeki Ceviz Ağacı ve Hikmet",
+        "ar": "Bahçedeki Ceviz Ağacı ve Hikmet"
+      },
+      "body": {
+        "tr": "Bir yolcu sıcak bir günde kocaman bir ceviz ağacının gölgesinde dinlenirken yanındaki incecik kabak filizinde kocaman kabaklar görünce kendi kendine söylendi: 'Şu dev ağacın meyvesi küçücük, ince filizin meyvesi ise koca kabak!'\n\nTam o sırada daldan düşen bir ceviz alnına çarpıverdi. Yolcu tebessümle toparlanıp 'Eğer şu dalda kabak olsaydı hâlim nice olurdu! Her yaratılışta bizim ilk anda göremediğimiz bir hikmet varmış' diyerek şükretti.",
+        "en": "Bir yolcu sıcak bir günde kocaman bir ceviz ağacının gölgesinde dinlenirken yanındaki incecik kabak filizinde kocaman kabaklar görünce kendi kendine söylendi: 'Şu dev ağacın meyvesi küçücük, ince filizin meyvesi ise koca kabak!'\n\nTam o sırada daldan düşen bir ceviz alnına çarpıverdi. Yolcu tebessümle toparlanıp 'Eğer şu dalda kabak olsaydı hâlim nice olurdu! Her yaratılışta bizim ilk anda göremediğimiz bir hikmet varmış' diyerek şükretti.",
+        "de": "Bir yolcu sıcak bir günde kocaman bir ceviz ağacının gölgesinde dinlenirken yanındaki incecik kabak filizinde kocaman kabaklar görünce kendi kendine söylendi: 'Şu dev ağacın meyvesi küçücük, ince filizin meyvesi ise koca kabak!'\n\nTam o sırada daldan düşen bir ceviz alnına çarpıverdi. Yolcu tebessümle toparlanıp 'Eğer şu dalda kabak olsaydı hâlim nice olurdu! Her yaratılışta bizim ilk anda göremediğimiz bir hikmet varmış' diyerek şükretti.",
+        "ar": "Bir yolcu sıcak bir günde kocaman bir ceviz ağacının gölgesinde dinlenirken yanındaki incecik kabak filizinde kocaman kabaklar görünce kendi kendine söylendi: 'Şu dev ağacın meyvesi küçücük, ince filizin meyvesi ise koca kabak!'\n\nTam o sırada daldan düşen bir ceviz alnına çarpıverdi. Yolcu tebessümle toparlanıp 'Eğer şu dalda kabak olsaydı hâlim nice olurdu! Her yaratılışta bizim ilk anda göremediğimiz bir hikmet varmış' diyerek şükretti."
+      },
+      "source_ref": "Klasik Anadolu Hikmet Geleneği (Hikmet ve Temsil)",
+      "source": "Klasik Anadolu Hikmet Geleneği (Hikmet ve Temsil)",
+      "hisseler": [
+        "İlk bakışta anlam veremediğimiz düzenin ardında ince bir hikmet gizlidir.",
+        "İtiraz etmek yerine tefekkürle bakmak kalbe şükür ve huzur kazandırır.",
+        "Tabiattaki ölçü ve denge, insanı derin bir hayranlığa davet eder."
+      ],
+      "quiz": [
+        {
+          "question": "Yolcu ceviz başına düşünce hangi hakikati fark etmiştir?",
+          "options": [
+            "Her yaratılışta ince bir hikmet ve ölçü bulunduğunu",
+            "Ağaç altında oturmaması gerektiğini",
+            "Kabakların daha lezzetli olduğunu"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu kıssanın ana mesajı nedir?",
+          "options": [
+            "Tefekkür ve yaratılıştaki hikmet",
+            "Tarım tekniği",
+            "Yolculuk hızı"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "id": "kissa_40",
+      "category": "bir_dakikalik",
+      "classification": "Sahih Kaynak",
+      "topics": [
+        "Merhamet",
+        "Vefa"
+      ],
+      "moods": [
+        "sukurlu",
+        "umutlu"
+      ],
+      "read_minutes": 1,
+      "title": {
+        "tr": "Yoldaki Diken Dalı ve Bağışlanma",
+        "en": "Yoldaki Diken Dalı ve Bağışlanma",
+        "de": "Yoldaki Diken Dalı ve Bağışlanma",
+        "ar": "Yoldaki Diken Dalı ve Bağışlanma"
+      },
+      "body": {
+        "tr": "Peygamber Efendimiz (s.a.v.) bir adamın yoldan geçerken insanların ayağına takılan dikenli bir dalı kenara çektiğini anlattı. Kimseye görünmeden, küçük ama samimi bir iyilik yapmıştı.\n\nEfendimiz (s.a.v.) şöyle müjdeledi: 'Allah onun bu davranışından hoşnut oldu ve onu bağışladı.' Bazen küçük sandığımız bir nezaket, Allah katında çok büyük bir değer taşır.",
+        "en": "Peygamber Efendimiz (s.a.v.) bir adamın yoldan geçerken insanların ayağına takılan dikenli bir dalı kenara çektiğini anlattı. Kimseye görünmeden, küçük ama samimi bir iyilik yapmıştı.\n\nEfendimiz (s.a.v.) şöyle müjdeledi: 'Allah onun bu davranışından hoşnut oldu ve onu bağışladı.' Bazen küçük sandığımız bir nezaket, Allah katında çok büyük bir değer taşır.",
+        "de": "Peygamber Efendimiz (s.a.v.) bir adamın yoldan geçerken insanların ayağına takılan dikenli bir dalı kenara çektiğini anlattı. Kimseye görünmeden, küçük ama samimi bir iyilik yapmıştı.\n\nEfendimiz (s.a.v.) şöyle müjdeledi: 'Allah onun bu davranışından hoşnut oldu ve onu bağışladı.' Bazen küçük sandığımız bir nezaket, Allah katında çok büyük bir değer taşır.",
+        "ar": "Peygamber Efendimiz (s.a.v.) bir adamın yoldan geçerken insanların ayağına takılan dikenli bir dalı kenara çektiğini anlattı. Kimseye görünmeden, küçük ama samimi bir iyilik yapmıştı.\n\nEfendimiz (s.a.v.) şöyle müjdeledi: 'Allah onun bu davranışından hoşnut oldu ve onu bağışladı.' Bazen küçük sandığımız bir nezaket, Allah katında çok büyük bir değer taşır."
+      },
+      "source_ref": "Sahîh-i Buhârî, Ezân, 32; Sahîh-i Müslim, Birr, 128",
+      "source": "Sahîh-i Buhârî, Ezân, 32; Sahîh-i Müslim, Birr, 128",
+      "hisseler": [
+        "Hiçbir iyiliği küçük görmemek gerekir; samimi bir dokunuş büyük rahmete vesile olur.",
+        "Ortak yaşam alanlarını temiz ve güvenli tutmak imanın bir şubesidir.",
+        "İyilik için büyük imkânlar değil, duyarlı bir kalp yeterlidir."
+      ],
+      "quiz": [
+        {
+          "question": "Hadisteki adam hangi davranışı sebebiyle bağışlanmıştır?",
+          "options": [
+            "Yoldaki dikenli dalı kenara çekmesiyle",
+            "Büyük bir bina yapmasıyla",
+            "Uzun bir yolculukla"
+          ],
+          "correct_index": 0
+        },
+        {
+          "question": "Bu rivayet hangi sahih hadis kaynaklarında yer alır?",
+          "options": [
+            "Sahîh-i Buhârî ve Sahîh-i Müslim",
+            "Yalnızca masal kitapları",
+            "Anonim notlar"
           ],
           "correct_index": 0
         }

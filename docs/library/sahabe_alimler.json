@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "module": "sahabe_alimler",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "items": [
+    {
+      "id": "sahabe_01",
+      "era": "Aşere-i Mübeşşere · Hulefâ-yi Râşidîn",
+      "title": "Hz. Ebû Bekir es-Sıddîk (r.a.)",
+      "summary": "İlk erkek Müslüman, Hicret yoldaşı ve İslâm'ın ilk halifesi; sadakati, infakı ve vakarlı liderliğiyle tanınır.",
+      "body": "İsrâ ve Mi'râc haberini hiç tereddüt etmeden tasdik ettiği için 'es-Sıddîk' unvanını aldı. Kendi imkânlarıyla Bilâl-i Habeşî başta olmak üzere işkence gören pek çok köleyi özgürlüğüne kavuşturdu. Hicret yolculuğunda Sevr Mağarası'ndaki yol arkadaşlığı Kur'an-ı Kerim'de övüldü; halifeliği döneminde Kur'an'ın sahifeler hâlinde tek Mushaf'ta toplanmasını başlattı.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:40; Sahîh-i Buhârî, Fedâilü'l-Kur'ân, 3; TDV İslâm Ansiklopedisi, 'Ebû Bekir' md."
+    },
+    {
+      "id": "sahabe_02",
+      "era": "Aşere-i Mübeşşere · Hulefâ-yi Râşidîn",
+      "title": "Hz. Ömer el-Fârûk (r.a.)",
+      "summary": "Adaleti, devlet teşkilatı kuruculuğu ve Hicrî takvimi resmîleştirmesiyle tanınan ikinci halife.",
+      "body": "Hak ile bâtılı ayırdığı için 'el-Fârûk' lakabını aldı. Kamu malı (Beytülmâl) hassasiyeti, kadılık ve divan teşkilatının kurulması, şehir planlaması ve geceleri halkın durumunu bizzat kontrol etmesi İslâm yönetim ahlâkının zirve örnekleri arasında yer aldı. Kudüs'ün fethinde bizzat şehre gelerek emannâme yayımladı.",
+      "source": "İbn Sa'd, et-Tabakâtü'l-Kübrâ, III, 265–334; TDV İslâm Ansiklopedisi, 'Ömer' md."
+    },
+    {
+      "id": "sahabe_03",
+      "era": "Aşere-i Mübeşşere · Hulefâ-yi Râşidîn",
+      "title": "Hz. Osman Zinnûreyn (r.a.)",
+      "summary": "Hayâsı, cömertliği ve Kur'an-ı Kerim nüshalarını çoğaltıp İslâm merkezlerine göndermesiyle bilinen üçüncü halife.",
+      "body": "Peygamber Efendimiz'in (s.a.v.) iki kızıyla evlendiği için 'Zinnûreyn' (iki nur sahibi) unvanını aldı. Medine'de Müslümanların su sıkıntısını gidermek için Rûme Kuyusu'nu satın alıp vakfetti; Tebük Seferi'nin hazırlanmasında büyük infakta bulundu. Halifeliği sırasında Kur'an-ı Kerim'in Kureyş lehçesi üzere istinsah edilerek ana merkezlere gönderilmesini sağladı.",
+      "source": "Sahîh-i Buhârî, Fedâilü'l-Kur'ân, 3; Müsâkât, 1; TDV İslâm Ansiklopedisi, 'Osman' md."
+    },
+    {
+      "id": "sahabe_04",
+      "era": "Aşere-i Mübeşşere · Hulefâ-yi Râşidîn",
+      "title": "Hz. Ali el-Murtazâ (r.a.)",
+      "summary": "Çocuk yaşta İslâm'ı kabul eden, derin fıkıh bilgisi, hikmetli sözleri ve cesaretiyle anılan dördüncü halife.",
+      "body": "Peygamber Efendimiz'in (s.a.v.) hanesinde büyüdü; Hicret gecesi Mekkelilerin emanetlerini iade etmek üzere canı pahasına Mekke'de kaldı. Bedir, Uhud, Hendek ve Hayber'de büyük kahramanlık gösterdi. Kur'an tefsiri, kaza (yargı) ve hitabet alanlarındaki derinliği sebebiyle sahabenin en önde gelen âlimleri arasında yer aldı.",
+      "source": "İbn Hişâm, es-Sîre, II, 95; TDV İslâm Ansiklopedisi, 'Ali' md."
+    },
+    {
+      "id": "sahabe_05",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Talha b. Ubeydullah (r.a.)",
+      "summary": "Uhud günü Peygamber Efendimiz'e (s.a.v.) vücudunu siper eden ve cömertliğiyle 'Talhatü'l-Hayr' diye anılan sahabî.",
+      "body": "Hz. Ebû Bekir vesilesiyle İslâm'ın ilk yıllarında mümin oldu. Uhud Gazvesi'nde Resûlullah'a (s.a.v.) yönelen oklara elini ve bedenini siper ederek ağır yaralar aldı. Ticaretle elde ettiği büyük kazancı yoksullara ve borçlulara dağıttığı için 'Talhatü'l-Cûd' ve 'Talhatü'l-Feyyâz' lakaplarıyla anıldı.",
+      "source": "Sahîh-i Buhârî, Fedâilü Ashâbi'n-Nebî, 16; TDV İslâm Ansiklopedisi, 'Talha b. Ubeydullah' md."
+    },
+    {
+      "id": "sahabe_06",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Zübeyr b. Avvâm (r.a.)",
+      "summary": "Peygamber Efendimiz'in (s.a.v.) 'Benim havârim' diye taltif ettiği ilk müminlerden cesur sahabî.",
+      "body": "Henüz genç yaşta İslâm'a girdi ve Allah yolunda ilk kılıç çeken sahabîlerden biri oldu. Habeşistan ve Medine hicretlerinin ikisine de katıldı; Hendek Gazvesi'nde keşif görevini üstlenince Resûlullah (s.a.v.) onun hakkında 'Her peygamberin bir havârisi vardır; benim havârim de Zübeyr'dir' buyurdu. Güvenilirliği sebebiyle pek çok sahabî mallarını ona emanet ederdi.",
+      "source": "Sahîh-i Buhârî, Cihâd, 40–41; TDV İslâm Ansiklopedisi, 'Zübeyr b. Avvâm' md."
+    },
+    {
+      "id": "sahabe_07",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Abdurrahman b. Avf (r.a.)",
+      "summary": "Helâl ticaret ahlâkı, yüksek infakı ve Medine çarşısında kendi emeğiyle ayağa kalkışıyla örnek sahabî.",
+      "body": "Medine'ye hicret ettiğinde Ensâr'dan kardeşi Sa'd b. Rebî'in malının yarısını paylaşma teklifini nezaketle reddedip 'Bana çarşının yolunu göster' demesiyle İslâm çalışma ahlâkının sembolü oldu. Ticarette dürüstlüğü ve peşin-açık alışveriş ilkesiyle büyük servet kazandı; orduların teçhizi ve Medine fukarası için binlerce altın ve kervanlar bağışladı.",
+      "source": "Sahîh-i Buhârî, Büyû', 1; TDV İslâm Ansiklopedisi, 'Abdurrahman b. Avf' md."
+    },
+    {
+      "id": "sahabe_08",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Sa'd b. Ebî Vakkās (r.a.)",
+      "summary": "İslâm uğrunda ilk ok atan sahabî, Kādisiye fatihi ve Kûfe şehrinin kurucusu.",
+      "body": "Henüz on yedi yaşındayken İslâm'ı kabul etti; annesinin dininden dönmesi yönündeki ağır baskılarına rağmen imanından taviz vermeyip ona iyilikle muamele etmeyi sürdürdü. Uhud'da maharetli okçuluğuyla Resûlullah'ın (s.a.v.) özel iltifatına mazhar oldu. Hz. Ömer döneminde Irak cephesinin başkomutanı olarak Kādisiye zaferini kazandı.",
+      "source": "Sahîh-i Buhârî, Fedâilü Ashâbi'n-Nebî, 15; TDV İslâm Ansiklopedisi, 'Sa'd b. Ebî Vakkās' md."
+    },
+    {
+      "id": "sahabe_09",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Saîd b. Zeyd (r.a.)",
+      "summary": "Hanîf inancına bağlı bir ailede yetişen ve Hz. Ömer'in İslâm'a girişine vesile olan ilk müminlerden.",
+      "body": "Babası Zeyd b. Amr putlara tapmayı reddeden hanîflerden biriydi. Eşi Fâtıma bint Hattâb ile birlikte İslâm'ın ilk günlerinde iman etti; evlerinde Tâhâ Suresi'nin okunması Hz. Ömer'in kalbinin yumuşamasına ve Müslüman olmasına vesile oldu. Şam bölgesinin fethinde görev aldı ve zühdüyle tanındı.",
+      "source": "Sünen-i Ebû Dâvûd, Sünnet, 8; TDV İslâm Ansiklopedisi, 'Saîd b. Zeyd' md."
+    },
+    {
+      "id": "sahabe_10",
+      "era": "Aşere-i Mübeşşere",
+      "title": "Hz. Ebû Ubeyde b. Cerrâh (r.a.)",
+      "summary": "Peygamber Efendimiz'in (s.a.v.) 'Bu ümmetin emini' buyurduğu mütevazı komutan ve devlet adamı.",
+      "body": "Necran heyeti kendilerine İslâm'ı öğretecek güvenilir bir kimse istediğinde Resûlullah (s.a.v.) Ebû Ubeyde'yi görevlendirdi. Şam cephesinde başkomutanlık yaparken son derece sade bir evde yaşadı; Hz. Ömer evini ziyaret ettiğinde yalnızca bir kılıç, bir kalkan ve bir su kabı görünce gözyaşlarına hâkim olamadı. Amvâs vebasında halkını terk etmeyerek şehit oldu.",
+      "source": "Sahîh-i Buhârî, Megāzî, 72; TDV İslâm Ansiklopedisi, 'Ebû Ubeyde b. Cerrâh' md."
+    },
+    {
+      "id": "sahabe_11",
+      "era": "Ümmehâtü'l-Mü'minîn",
+      "title": "Hz. Hatice el-Kübrâ (r.anhâ)",
+      "summary": "İlk iman eden kişi; zorlu Mekke yıllarında malı, vakarı ve kalbî desteğiyle risaletin en büyük dayanağı.",
+      "body": "Ticaretle uğraşan, itibarlı ve basiretli bir hanımdı. Hira'dan ilk vahiyle dönen Peygamber Efendimiz'e (s.a.v.) gösterdiği derin güven ve teselli, müminler için ebedî bir aile ve vefa örneği oldu. Şi'b-i Ebî Tâlib muhâsarası yıllarında tüm servetini Müslümanların ihtiyaçları için harcadı ve Cebrâil (a.s.) vasıtasıyla Allah'ın selâmıyla müjdelendi.",
+      "source": "Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 20; TDV İslâm Ansiklopedisi, 'Hatice' md."
+    },
+    {
+      "id": "sahabe_12",
+      "era": "Ümmehâtü'l-Mü'minîn",
+      "title": "Hz. Âişe es-Sıddîka (r.anhâ)",
+      "summary": "2.210 hadis rivayeti, fıkıh ve tefsir derinliğiyle İslâm ilim geleneğinin en büyük hanım âlimlerinden.",
+      "body": "Güçlü hafızası, keskin fıkıh muhakemesi ve hitabetiyle yalnız hanımlara değil, sahabenin önde gelen isimlerine de ders ve fetva verdi. Hadis metinlerini Kur'an bütünlüğü içinde değerlendiren tenkit yaklaşımıyla ilim tarihinde seçkin bir yer edindi; Medine'deki hanesi âdeta bir ilim medresesi gibi hizmet gördü.",
+      "source": "İbn Hacer, el-İsâbe, VIII, 231; TDV İslâm Ansiklopedisi, 'Âişe' md."
+    },
+    {
+      "id": "sahabe_13",
+      "era": "Ehl-i Beyt",
+      "title": "Hz. Fâtıma ez-Zehrâ (r.anhâ)",
+      "summary": "Peygamber Efendimiz'in (s.a.v.) 'Benden bir parçadır' buyurduğu kızı; kanaat, iffet ve merhamet timsali.",
+      "body": "Mekke'nin en çetin günlerinde babasının yanında bulundu; Kâbe'de yapılan eziyetleri gözyaşlarıyla temizledi. Hz. Ali ile sade ve muhabbet dolu bir yuva kurdu; Hz. Hasan ve Hz. Hüseyin'i yetiştirdi. Peygamber Efendimiz'e (s.a.v.) yürüyüşü, konuşması ve ahlâkıyla en çok benzeyen kişi olarak anıldı.",
+      "source": "Sahîh-i Buhârî, Fedâilü Ashâbi'n-Nebî, 12, 29; TDV İslâm Ansiklopedisi, 'Fâtıma' md."
+    },
+    {
+      "id": "sahabe_14",
+      "era": "Ümmehâtü'l-Mü'minîn",
+      "title": "Hz. Ümmü Seleme (r.anhâ)",
+      "summary": "Hudeybiye'deki hikmetli istişaresi ve 378 hadis rivayetiyle tanınan basiretli anne.",
+      "body": "Hem Habeşistan hem Medine hicretinin çilelerini yaşadı. Hudeybiye Antlaşması sonrasında hüzünlü olan sahabilerin ihramdan çıkmakta tereddüt ettiği kritik anda Resûlullah'a (s.a.v.) sunduğu hikmetli görüş, krizin sükûnetle aşılmasını sağladı. Fıkıh ve hadis ilminde başvuru mercii oldu.",
+      "source": "Sahîh-i Buhârî, Şürût, 15; TDV İslâm Ansiklopedisi, 'Ümmü Seleme' md."
+    },
+    {
+      "id": "sahabe_15",
+      "era": "Hanım Sahabiler",
+      "title": "Hz. Esmâ bint Ebî Bekir (r.anhâ)",
+      "summary": "Hicret günlerinde Sevr Mağarası'na azık taşıyarak 'Zâtü'n-Nitâkayn' unvanını alan cesur hanım sahabî.",
+      "body": "Babası Hz. Ebû Bekir ve Peygamber Efendimiz (s.a.v.) Sevr Mağarası'ndayken, kuşağını ikiye bölüp bir parçasıyla azık kesesini bağlayarak büyük tehlikeye rağmen dağa yemek ve haber ulaştırdı. Yüz yaşına kadar dirayetini, zekâsını ve hak sözü söyleme cesaretini korudu.",
+      "source": "Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 45; TDV İslâm Ansiklopedisi, 'Esmâ bint Ebû Bekir' md."
+    },
+    {
+      "id": "sahabe_16",
+      "era": "Hanım Sahabiler",
+      "title": "Hz. Nesîbe bint Kâ'b · Ümmü Umâre (r.anhâ)",
+      "summary": "Akabe biatına katılan ve Uhud'da yaralılara su taşırken Resûlullah'ı (s.a.v.) bizzat koruyan kahraman sahabî.",
+      "body": "İkinci Akabe Biatı'nda Peygamber Efendimiz'e (s.a.v.) söz veren iki Medineli hanımdan biriydi. Uhud Gazvesi'nde safların dağıldığı anlarda eşi ve oğullarıyla birlikte Efendimiz'in önünde kalkan oldu ve pek çok yara aldı. Resûlullah (s.a.v.), 'Uhud günü sağıma soluma baktığımda hep Ümmü Umâre'nin benim önümde çarpıştığını gördüm' buyurdu.",
+      "source": "İbn Sa'd, et-Tabakâtü'l-Kübrâ, VIII, 412–416; TDV İslâm Ansiklopedisi, 'Ümmü Umâre' md."
+    },
+    {
+      "id": "sahabe_17",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Bilâl-i Habeşî (r.a.)",
+      "summary": "İslâm'ın ilk müezzini; kızgın kumlar altında 'Ehad, Ehad!' diyerek tevhide sadakatin sembolü.",
+      "body": "Mekke'de ağır işkencelere rağmen imanından dönmedi ve Hz. Ebû Bekir tarafından azat edildi. Medine'de ezan meşrû kılınınca gür ve yanık sesiyle İslâm'ın ilk müezzini oldu. Mekke'nin fethinde Kâbe'nin damına çıkıp ezan okuması, İslâm'da üstünlüğün soy değil takva ile olduğunun tarihî ilanıydı.",
+      "source": "İbn Hişâm, es-Sîre, I, 317; TDV İslâm Ansiklopedisi, 'Bilâl-i Habeşî' md."
+    },
+    {
+      "id": "sahabe_18",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Selmân-ı Fârisî (r.a.)",
+      "summary": "Hakikati bulmak için diyar diyar dolaşan, Hendek fikrini sunan ve 'Ehl-i Beyt'ten' sayılan hikmetli sahabî.",
+      "body": "İsfahan'dan Şam'a ve Medine'ye uzanan uzun bir arayış sonunda Resûlullah'a (s.a.v.) ulaştı. Hendek Gazvesi'nde şehri savunmak için hendek kazılması fikrini ortaya koydu. Medâin valisi iken dahi maaşını muhtaçlara dağıtıp hurma yapraklarından sepet örerek geçimini kendi alın teriyle sağladı.",
+      "source": "İbn Hişâm, es-Sîre, III, 224; TDV İslâm Ansiklopedisi, 'Selmân-ı Fârisî' md."
+    },
+    {
+      "id": "sahabe_19",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Mus'ab b. Umeyr (r.a.)",
+      "summary": "İslâm'ın ilk muallimi ve elçisi; Mekke'nin refahını bırakıp Medine'yi Hicret'e hazırlayan genç davetçi.",
+      "body": "Mekke'nin en varlıklı ailelerinden birinin gözde evladı iken imanı seçtiği için tüm imkânlardan vazgeçti. Birinci Akabe Biatı'nın ardından Medine'ye öğretmen olarak gönderildi; nezaketi, hikmetli dili ve Kur'an tilavetiyle şehrin ileri gelenlerinin İslâm'ı kabul etmesine vesile oldu. Uhud'da sancağı korurken şehit düştü.",
+      "source": "Sahîh-i Buhârî, Cenâiz, 27; TDV İslâm Ansiklopedisi, 'Mus'ab b. Umeyr' md."
+    },
+    {
+      "id": "sahabe_20",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Muâz b. Cebel (r.a.)",
+      "summary": "Helâl ve haramı en iyi bilen sahabî; Yemen'e kadı ve muallim olarak gönderilen fıkıh öncüsü.",
+      "body": "Genç yaşında İslâm'ı kabul edip Medine'de ilimle temayüz etti. Yemen'e giderken Resûlullah'ın (s.a.v.) 'Ne ile hükmedeceksin?' sorusuna önce Kur'an, sonra Sünnet, bulamazsa re'y ile içtihat cevabını vermesi İslâm hukuk metodolojisinin temel taşı kabul edildi. Efendimiz'in 'Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz' tavsiyesine bizzat muhatap oldu.",
+      "source": "Sünen-i Ebû Dâvûd, Akdiye, 11; TDV İslâm Ansiklopedisi, 'Muâz b. Cebel' md."
+    },
+    {
+      "id": "sahabe_21",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Abdullah b. Abbâs (r.a.)",
+      "summary": "'Tercümânü'l-Kur'ân' ve 'Hıbrü'l-Ümme' unvanlarıyla anılan büyük sahabî müfessir.",
+      "body": "Peygamber Efendimiz (s.a.v.) çocukluğunda onu bağrına basıp 'Allah'ım, ona dinde derin anlayış (fıkıh) ve Kur'an'ın tevilini öğret' diye dua etti. İlim öğrenmek için sahabilerin kapılarında sabırla bekledi; tefsir, hadis, fıkıh ve Arap edebiyatında Mekke ilim mektebinin kurucusu oldu.",
+      "source": "Sahîh-i Buhârî, Vudû', 10; İlim, 17; TDV İslâm Ansiklopedisi, 'Abdullah b. Abbâs' md."
+    },
+    {
+      "id": "sahabe_22",
+      "era": "Seçkin Sahabiler",
+      "title": "Hz. Hâlid b. Velîd (r.a.)",
+      "summary": "Mûte'de orduyu kuşatmadan kurtararak 'Seyfullah' unvanını alan üstün strateji sahibi komutan.",
+      "body": "Hicretin 8. yılında Medine'ye gelerek İslâm'ı kabul etti. Mûte Seferi'nde üç komutan şehit olunca sancağı devraldı ve parlak taktik manevrasıyla Müslüman birliğini güvenle geri çekti. İslâm'a girdikten sonra katıldığı hiçbir muharebeyi kaybetmedi; komutadan alınması gerektiğinde nefsini geride bırakarak bir nefer gibi hizmete devam etti.",
+      "source": "Sahîh-i Buhârî, Fedâilü Ashâbi'n-Nebî, 25; TDV İslâm Ansiklopedisi, 'Hâlid b. Velîd' md."
+    },
+    {
+      "id": "sahabe_23",
+      "era": "Dört Mezhep İmamı",
+      "title": "İmâm-ı Âzam Ebû Hanîfe (699–767)",
+      "summary": "Hanefî mezhebinin kurucusu; fıkhı istişare halkasıyla sistematikleştiren büyük müçtehit.",
+      "body": "Kûfe'de ticaretteki dürüstlüğüyle örnek bir şahsiyet olmasının yanında, önde gelen talebeleriyle (Ebû Yûsuf, Muhammed eş-Şeybânî, Züfer) meseleleri ortak ilim meclisinde tartışarak fıkhı sistemleştirdi. İlmin bağımsızlığını ve vicdan hürriyetini her türlü makamın üstünde tuttu; itikad alanındaki el-Fıkhu'l-Ekber eseri asırlarca okutuldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Ebû Hanîfe' md., X, 131–138"
+    },
+    {
+      "id": "sahabe_24",
+      "era": "Dört Mezhep İmamı",
+      "title": "İmâm Mâlik b. Enes (712–795)",
+      "summary": "Mâlikî mezhebinin kurucusu, Medine ilim geleneğinin önderi ve el-Muvatta' müellifi.",
+      "body": "Bütün ömrünü Medine-i Münevvere'de geçirdi; Peygamber Efendimiz'e (s.a.v.) duyduğu derin saygı sebebiyle Medine sokaklarında binek üstünde dolaşmaktan kaçındı. Hadis ve fıkhı bir araya getiren el-Muvatta' adlı eseri, günümüze ulaşan en eski temel hadis-fıkıh derlemelerinden biridir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mâlik b. Enes' md., XXVII, 506–513"
+    },
+    {
+      "id": "sahabe_25",
+      "era": "Dört Mezhep İmamı",
+      "title": "İmâm eş-Şâfiî (767–820)",
+      "summary": "Şâfiî mezhebinin kurucusu ve er-Risâle eseriyle fıkıh usulü ilmini sistematikleştiren âlim.",
+      "body": "Gazze'de doğup Mekke'de yetişti; Medine'de İmâm Mâlik'ten, Irak'ta İmâm Muhammed'den ilim tahsil ederek Hicaz ve Irak fıkıh ekollerini sentezledi. er-Risâle adlı eseriyle İslâm hukuk metodolojisinin (usûl-i fıkıh) ilk müstakil temel kitabını kaleme aldı; el-Ümm eseriyle derin fıkıh mirası bıraktı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Şâfiî' md., XXXVIII, 223–233"
+    },
+    {
+      "id": "sahabe_26",
+      "era": "Dört Mezhep İmamı",
+      "title": "İmâm Ahmed b. Hanbel (780–855)",
+      "summary": "Hanbelî mezhebinin kurucusu, yaklaşık 30.000 rivayetlik el-Müsned'in müellifi ve sebat örneği muhaddis.",
+      "body": "Bağdat başta olmak üzere Kûfe, Basra, Mekke, Medine, Şam ve Yemen'e ilim yolculukları yaparak devrinin en büyük hadis hafızlarından biri oldu. Mihne sürecinde ağır baskılara rağmen ilmî kanaatinden taviz vermedi; el-Müsned eseri sahabe adlarına göre düzenlenmiş en hacimli temel hadis kaynaklarındandır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Ahmed b. Hanbel' md., II, 75–80"
+    },
+    {
+      "id": "sahabe_27",
+      "era": "Muhaddis & İslâm Âlimleri",
+      "title": "İmâm Buhârî (810–870)",
+      "summary": "el-Câmiu's-Sahîh adlı eseriyle hadis ilminde titiz doğrulama yöntemini zirveye taşıyan muhaddis.",
+      "body": "Buhara'dan Mekke, Medine, Şam, Mısır ve Bağdat'a uzanan ilim yolculuklarında yüz binlerce rivayeti sened ve metin yönünden inceleyerek en sıkı sıhhat şartlarına uyan hadisleri el-Câmiu's-Sahîh'te derledi. Ahlâk hadislerini topladığı el-Edebü'l-Müfred eseri de İslâm terbiye klasikleri arasındadır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Buhârî, Muhammed b. İsmâil' md., VI, 368–372"
+    },
+    {
+      "id": "sahabe_28",
+      "era": "Muhaddis & İslâm Âlimleri",
+      "title": "İmâm Müslim (821–875)",
+      "summary": "Sahîh-i Müslim'in müellifi; hadisleri konu bütünlüğü ve tüm tarikleriyle sistematik biçimde tasnif eden âlim.",
+      "body": "Nîşâbur'da doğdu ve İmâm Buhârî'nin seçkin talebelerinden biri oldu. Bir hadisin farklı rivayet zincirlerini tek başlık altında toplaması ve sened tenkidine dair yazdığı mukaddimesi, hadis metodolojisi bakımından eşsiz bir titizlik örneğidir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Müslim b. Haccâc' md., XXXII, 93–95"
+    },
+    {
+      "id": "sahabe_29",
+      "era": "Muhaddis & İslâm Âlimleri",
+      "title": "İmâm Tirmizî (824–892)",
+      "summary": "Kütüb-i Sitte'den es-Sünen'in ve Peygamber Efendimiz'i (s.a.v.) tanıtan eş-Şemâil'in müellifi.",
+      "body": "Hadislerin sıhhat derecelerini (sahih, hasen, garîb) ve mezhep imamlarının ilgili fıkhî görüşlerini rivayetlerin hemen peşinden kaydetmesiyle ilmî kullanım kolaylığı sağladı. eş-Şemâilü'l-Muhammediyye eseri, Efendimiz'in (s.a.v.) günlük hayatını ve nezaketini en canlı biçimde aktaran temel kaynaktır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tirmizî' md., XLI, 202–204"
+    },
+    {
+      "id": "sahabe_30",
+      "era": "Muhaddis & İslâm Âlimleri",
+      "title": "İmâm Nevevî (1233–1277)",
+      "summary": "Riyâzü's-Sâlihîn, Kırk Hadis ve Sahîh-i Müslim şerhiyle İslâm dünyasının en çok okunan âlimlerinden.",
+      "body": "Kırk beş yıllık kısa fakat son derece bereketli ömründe fıkıh, hadis ve ahlâk alanlarında temel başvuru eserleri kaleme aldı. Şam'da son derece mütevazı bir hayat yaşadı; zamanını ilme, talebe yetiştirmeye ve mazlumların hakkını savunmaya adadı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Nevevî' md., XXXIII, 45–49"
+    },
+    {
+      "id": "sahabe_31",
+      "era": "İslâm Mütefekkirleri",
+      "title": "İmâm Gazâlî (1058–1111)",
+      "summary": "İhyâu Ulûmi'd-Dîn ve Eyyühe'l-Veled eserleriyle fıkıh, ahlâk ve kalp terbiyesini birleştiren mütefekkir.",
+      "body": "Bağdat Nizâmiye Medresesi'ndeki yüksek ilim kürsüsünün ardından derin bir nefis muhasebesi ve uzlet dönemine girerek ilmin ancak samimi amel ve güzel ahlâkla dirileceğini ortaya koydu. Eserleri hem İslâm dünyasında hem Orta Çağ Avrupa düşüncesinde derin izler bıraktı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Gazzâlî' md., XIII, 489–505"
+    },
+    {
+      "id": "sahabe_32",
+      "era": "İslâm Mütefekkirleri",
+      "title": "İmâm Mâtürîdî (853–944)",
+      "summary": "Akıl ile vahiy arasındaki uyumu temellendiren Mâtürîdî kelâm ekolünün kurucusu ve büyük müfessir.",
+      "body": "Semerkant'ta yetişerek Kitâbü't-Tevhîd ve Te'vîlâtü'l-Kur'ân gibi abidevî eserler kaleme aldı. İnsanın aklî sorumluluğunu, cüz'î iradesini ve Allah'ın hikmetini merkeze alan yaklaşımı, Anadolu ve Orta Asya İslâm düşüncesinin ana omurgasını oluşturdu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Mâtürîdî' md., XXVIII, 146–151"
+    },
+    {
+      "id": "sahabe_33",
+      "era": "İslâm Bilim Öncüleri",
+      "title": "İbn Sînâ (980–1037)",
+      "summary": "el-Kânûn fi't-Tıb eseri asırlarca Doğu ve Batı üniversitelerinde okutulan hekim ve filozof.",
+      "body": "Buhara'da genç yaşta tıp, mantık, astronomi ve felsefe alanlarında derinleşti. Gözleme ve deneyime dayalı klinik tıp yaklaşımı, bulaşıcı hastalıkların karantina yöntemleri ve el-Kânûn fi't-Tıb ansiklopedisi, İslâm bilim mirasının evrensel katkıları arasında yer alır.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbn Sînâ' md., XX, 319–322"
+    },
+    {
+      "id": "sahabe_34",
+      "era": "İslâm Bilim Öncüleri",
+      "title": "Muhammed b. Mûsâ el-Hârizmî (780–850)",
+      "summary": "Cebir ilminin kurucusu ve adı modern 'algoritma' kavramına kaynaklık eden matematikçi ve astronom.",
+      "body": "Bağdat'taki Beytü'l-Hikme'de çalışmalar yürüttü; el-Kitâbü'l-Muhtasar fî Hisâbi'l-Cebr ve'l-Mukābele adlı eseriyle cebri bağımsız bir bilim dalı hâline getirdi. Sıfır rakamını ve ondalık konum sistemini tanıtan eseri, dünya matematiğinin ve modern hesaplamanın temelini attı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Hârizmî, Muhammed b. Mûsâ' md., XVI, 224–227"
+    },
+    {
+      "id": "sahabe_35",
+      "era": "İslâm Bilim Öncüleri",
+      "title": "Ebû Reyhân el-Bîrûnî (973–1048)",
+      "summary": "Yerkürenin yarıçapını şaşırtıcı isabetle hesaplayan astronom, coğrafyacı ve karşılaştırmalı kültür araştırmacısı.",
+      "body": "Astronomi, jeodezi, trigonometri, eczacılık ve tarih alanlarında yüzü aşkın eser kaleme aldı. Bir dağın yüksekliğini ve ufuk eğimini ölçerek dünyanın çevresini modern değere çok yakın biçimde hesapladı; tarafsız gözlem yöntemiyle bilim tarihine örnek oldu.",
+      "source": "TDV İslâm Ansiklopedisi, 'Bîrûnî' md., VI, 206–215"
+    },
+    {
+      "id": "sahabe_36",
+      "era": "İslâm Bilim Öncüleri",
+      "title": "İbnü'l-Heysem (965–1040)",
+      "summary": "Kitâbü'l-Menâzır eseriyle modern optik bilimini ve kontrollü deney yöntemini kuran fizikçi.",
+      "body": "Basra'da doğup Kahire'de önemli çalışmalar yaptı; görme olayının gözden çıkan ışınlarla değil, cisimlerden yansıyıp göze ulaşan ışıkla gerçekleştiğini karanlık oda (kamera obskura) deneyleriyle ispatladı. Gözlem, hipotez ve tekrarlanabilir deney yaklaşımıyla modern bilimsel yöntemin öncülerinden sayıldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md., XXI, 81–87"
+    }
+  ]
+}

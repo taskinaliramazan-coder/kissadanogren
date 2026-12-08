@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "module": "ilmihal",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "items": [
+    {
+      "id": "ilmihal_01",
+      "category": "İtikad",
+      "title": "İmanın 6 Esası (Âmentü)",
+      "summary": "Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere iman İslâm inancının temelidir.",
+      "body": "Amentü esasları olarak bilinen bu altı ilke, Bakara Suresi 285. ayette ve Cibrîl hadisinde bizzat Peygamber Efendimiz (s.a.v.) tarafından açıklanmıştır. İman, kalp ile kesin tasdik ve dil ile ikrarla bütünleşir; ibadetler ve güzel ahlâkla kemâle erer.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:285; Sahîh-i Müslim, Îmân, 1; Diyanet İslam İlmihali, I, 73"
+    },
+    {
+      "id": "ilmihal_02",
+      "category": "İtikad",
+      "title": "Tevhid ve Esmâ-i Hüsnâ Bilinci",
+      "summary": "Allah'ın zatında, sıfatlarında ve ibadete layık oluşunda tek olduğuna inanmak bütün dinin özüdür.",
+      "body": "İhlâs Suresi tevhid inancını en berrak biçimde ortaya koyar. Allah'ın güzel isimlerini (Esmâ-i Hüsnâ) öğrenmek yalnız zihinsel bir bilgi değil; Rahmân, Adl, Kerîm ve Hafîz isimlerinin gölgesinde merhametli, adil ve güvenilir bir kul olmaya çalışmaktır.",
+      "source": "Kur'an-ı Kerim, İhlâs, 112:1–4; A'râf, 7:180; Diyanet İslam İlmihali, I, 88"
+    },
+    {
+      "id": "ilmihal_03",
+      "category": "İtikad",
+      "title": "Peygamberler ve İlâhî Kitaplara İman",
+      "summary": "Allah'ın insanlığa rehber olarak gönderdiği tüm peygamberlere ve vahiylere ayrım yapmaksızın inanmak imanın şartıdır.",
+      "body": "Peygamberler sıdk (doğruluk), emanet (güvenilirlik), fetânet (üstün akıl), ismet (günahtan korunmuşluk) ve tebliğ sıfatlarıyla donatılmıştır. Dört büyük kitap Tevrat, Zebûr, İncil ve son ilâhî mesaj olarak kıyamete dek korunmuş olan Kur'an-ı Kerim'dir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:285; Hicr, 15:9; Diyanet İslam İlmihali, I, 108"
+    },
+    {
+      "id": "ilmihal_04",
+      "category": "İtikad",
+      "title": "Kader, Kaza ve İnsan İradesi Dengesi",
+      "summary": "Kader, Allah'ın ezeli ilmiyle her şeyi bir ölçü ve düzen içinde takdir etmesi; kaza ise bunun zamanı gelince gerçekleşmesidir.",
+      "body": "İslâm itikadında kader, insanın seçme özgürlüğünü ve sorumluluğunu ortadan kaldırmaz. İnsan aklı ve cüz'î iradesiyle iyiyi veya kötüyü tercih eder; bu sebeple tedbir almak, çalışmak ve dua etmek kader inancının bizzat gereğidir.",
+      "source": "Kur'an-ı Kerim, Kamer, 54:49; İnsân, 76:3; Diyanet İslam İlmihali, I, 127"
+    },
+    {
+      "id": "ilmihal_05",
+      "category": "Taharet",
+      "title": "Abdestin 4 Farzı ve Sünnetleri",
+      "summary": "Yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın en az dörtte birini meshetmek ve ayakları topuklarla yıkamak farzdır.",
+      "body": "Mâide Suresi'nin 6. ayetinde abdestin dört farzı açıkça bildirilir. Besmele çekmek, niyet etmek, elleri bileklere kadar yıkamak, ağza ve burna su vermek, kulakları ve enseyi meshetmek, sıraya (tertib) ve ara vermemeye (muvâlât) riayet etmek abdestin başlıca sünnetlerindendir. Su israfından kaçınmak nebevî bir hassasiyettir.",
+      "source": "Kur'an-ı Kerim, Mâide, 5:6; Diyanet İslam İlmihali, I, 189–196"
+    },
+    {
+      "id": "ilmihal_06",
+      "category": "Taharet",
+      "title": "Abdesti Bozan ve Bozmayan Durumlar",
+      "summary": "İdrar-dışkı yollarından çıkış, yellenme, ağız dolusu kusma, vücuttan kan-irin akması ve uzanarak derin uyku abdesti bozar.",
+      "body": "Hanefî mezhebine göre yerinden çıkıp etrafına yayılmayan küçük kan damlası, gözden yaş gelmesi, tırnak kesmek veya namaz dışında gülmek abdesti bozmaz. Namazda iken yanındakinin duyacağı kadar sesli gülmek ise hem namazı hem abdesti bozar; tebessüm bozmaz.",
+      "source": "Diyanet İslam İlmihali, I, 197–200; TDV İslâm Ansiklopedisi, 'Abdest' md."
+    },
+    {
+      "id": "ilmihal_07",
+      "category": "Taharet",
+      "title": "Gusül (Boy Abdesti) ve 3 Farzı",
+      "summary": "Ağza su alıp çalkalamak (mazmaza), burna su çekip temizlemek (istinşak) ve bütün bedeni kuru yer kalmayacak şekilde yıkamaktır.",
+      "body": "Gusle besmele ve niyetle başlanır; önce eller ve avret mahalli yıkanır, ardından namaz abdesti alınır ve başa, sağ omuza, sol omuza üçer defa su dökülerek tüm beden ovulur. Diş dolgusu veya kaplama gusle engel değildir.",
+      "source": "Kur'an-ı Kerim, Mâide, 5:6; Sahîh-i Buhârî, Gusül, 1; Diyanet İslam İlmihali, I, 201"
+    },
+    {
+      "id": "ilmihal_08",
+      "category": "Taharet",
+      "title": "Teyemmüm ve Kolaylık İlkesi",
+      "summary": "Su bulunamadığında veya su kullanmaya sağlık engeli olduğunda temiz toprak ya da toprak cinsinden yüzeye el sürülerek yapılır.",
+      "body": "Teyemmümün iki farzı vardır: ibadet için niyet etmek ve elleri temiz toprağa iki kez vurup ilkinde yüzün tamamını, ikincisinde dirseklerle birlikte kolları meshetmek. İslâm'da ibadetler güçlük değil kolaylık ve merhamet esasına dayanır.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:43; Mâide, 5:6; Diyanet İslam İlmihali, I, 206"
+    },
+    {
+      "id": "ilmihal_09",
+      "category": "Taharet",
+      "title": "Mest ve Sargı Üzerine Mesh Hükümleri",
+      "summary": "Abdestli olarak giyilen ve şartlarına uyan mestler üzerine mukîm için 24 saat, yolcu için 72 saat mesh yapılabilir.",
+      "body": "Mesh süresi mestin giyildiği andan değil, abdestin ilk bozulduğu andan itibaren başlar; elin en az üç parmağıyla ayak parmaklarından yukarı doğru çekilerek yapılır. Yara üzerindeki sargı veya alçıyı çözmek zarar veriyorsa üzerine bir kez mesh etmek yeterlidir.",
+      "source": "Sahîh-i Müslim, Tahâret, 85; Diyanet İslam İlmihali, I, 211–216"
+    },
+    {
+      "id": "ilmihal_10",
+      "category": "Namaz",
+      "title": "Namazın 12 Farzı (Şartlar ve Rükünler)",
+      "summary": "Namazın dışından 6 şartı ve içinden 6 rüknü bulunur; her biri huşû ve tadîl-i erkânla yerine getirilir.",
+      "body": "Dışındaki şartlar: Hadesten taharet, necasetten taharet, setr-i avret, istikbâl-i kıble, vakit ve niyet. İçindeki rükünler: İftitah tekbiri, kıyam (ayakta durmak), kıraat (Kur'an okumak), rükû, secde ve ka'de-i ahîre (son oturuş).",
+      "source": "Diyanet İslam İlmihali, I, 241–258; TDV İslâm Ansiklopedisi, 'Namaz' md."
+    },
+    {
+      "id": "ilmihal_11",
+      "category": "Namaz",
+      "title": "Beş Vakit Namazın Rekâtları ve Sünnetleri",
+      "summary": "Günlük beş vakit namaz farz, sünnet ve vacip vitir ile birlikte düzenli bir ruh terbiyesi ve vakit disiplini kurar.",
+      "body": "Sabah: 2 sünnet + 2 farz (4). Öğle: 4 ilk sünnet + 4 farz + 2 son sünnet (10). İkindi: 4 gayr-i müekked sünnet + 4 farz (8). Akşam: 3 farz + 2 son sünnet (5). Yatsı: 4 ilk sünnet + 4 farz + 2 son sünnet + 3 vacip vitir (13). Toplamda 40 rekâtlık dengeli bir kulluk ritmidir.",
+      "source": "Sahîh-i Müslim, Müsâfirîn, 103; Diyanet İslam İlmihali, I, 259–272"
+    },
+    {
+      "id": "ilmihal_12",
+      "category": "Namaz",
+      "title": "Tadîl-i Erkân ve Namazı Bozan Durumlar",
+      "summary": "Namazın rükünlerini acele etmeden, her duruşta uzuvlar sükûnete erinceye kadar dinginlikle yerine getirmeye tadîl-i erkân denir.",
+      "body": "Namazda konuşmak, bir şey yemek-içmek, kıbleden göğsü çevirmek, iki elle peş peşe namaz dışı hareket (amel-i kesîr) yapmak, sesli gülmek ve abdestin bozulması namazı bozar. Kıraatte manayı bozmayan ufak dil sürçmeleri namazı bozmaz.",
+      "source": "Sahîh-i Buhârî, Ezân, 95; Diyanet İslam İlmihali, I, 279–288"
+    },
+    {
+      "id": "ilmihal_13",
+      "category": "Namaz",
+      "title": "Sehiv Secdesi Ne Zaman ve Nasıl Yapılır?",
+      "summary": "Namazda vaciplerden biri unutularak terk edilir veya geciktirilirse namazın sonunda iki secde ile telafi edilir.",
+      "body": "Örneğin ilk oturuşu unutmak, Fâtiha'yı veya zamm-ı sureyi terk etmek yahut Kunut duasını unutmak sehiv secdesi gerektirir. Son oturuşta yalnız Ettehiyyâtü okunup sağa selâm verilir, iki secde yapılıp tekrar oturulur; Tahiyyat, Salli-Bârik ve Rabbena duaları okunarak iki tarafa selâm verilir.",
+      "source": "Sahîh-i Buhârî, Sehiv, 1–5; Diyanet İslam İlmihali, I, 294"
+    },
+    {
+      "id": "ilmihal_14",
+      "category": "Namaz",
+      "title": "Vitir Namazı ve Kunut Duaları",
+      "summary": "Yatsı namazından sonra kılınan 3 rekâtlı vitir namazı Hanefî mezhebine göre vacip, diğer mezheplere göre kuvvetli sünnettir.",
+      "body": "Üçüncü rekâtta Fâtiha ve sure okunduktan sonra eller kaldırılıp tekbir alınır, tekrar bağlanarak Kunut duaları okunur. Kunut dualarını henüz ezberlememiş kişi 'Rabbenâ âtinâ...' duasını okuyarak namazını sahih biçimde tamamlayabilir.",
+      "source": "Sünen-i Ebû Dâvûd, Vitir, 2; Diyanet İslam İlmihali, I, 299"
+    },
+    {
+      "id": "ilmihal_15",
+      "category": "Namaz",
+      "title": "Cuma Namazının Farziyeti ve Âdâbı",
+      "summary": "Cuma namazı şartlarını taşıyan her ergen ve mukîm Müslüman erkeğe farz-ı ayındır; cemaatle kılınır.",
+      "body": "Cuma günü gusül almak, temiz giyinmek, güzel koku sürünmek, hutbeyi tam bir sükûnetle dinlemek ve çokça salavat getirmek nebevî sünnettir. Cuma namazı 4 ilk sünnet, 2 farz ve 4 son sünnetten oluşur.",
+      "source": "Kur'an-ı Kerim, Cum'a, 62:9; Sahîh-i Buhârî, Cum'a, 2; Diyanet İslam İlmihali, I, 310"
+    },
+    {
+      "id": "ilmihal_16",
+      "category": "Namaz",
+      "title": "Cemaatle Namaz ve İmama Uyma (Mesbûk) Kuralları",
+      "summary": "Cemaatle kılınan namazın sevabı tek başına kılınan namazdan yirmi yedi derece daha fazladır.",
+      "body": "İmama rükûda yetişen kişi o rekâta yetişmiş sayılır. İmama sonradan katılan (mesbûk) kimse, imam selâm verdikten sonra selâm vermeden ayağa kalkar ve kaçırdığı rekâtları tek başına tamamlar.",
+      "source": "Sahîh-i Buhârî, Ezân, 30; Diyanet İslam İlmihali, I, 302–308"
+    },
+    {
+      "id": "ilmihal_17",
+      "category": "Namaz",
+      "title": "Yolculukta (Seferîlik) Namaz Kolaylıkları",
+      "summary": "En az 90 km mesafeye gidip orada 15 günden az kalmaya niyet eden yolcu, dört rekâtlı farzları iki rekât olarak kılar.",
+      "body": "Hanefî mezhebinde seferî kimsenin dört rekâtlı farzları (öğle, ikindi, yatsı) iki rekât kılması azîmettir; sabah, akşam ve vitir namazları kısaltılmaz. Yolcu, mukîm bir imama uyarsa dört rekâtı tam kılar.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:101; Diyanet İslam İlmihali, I, 319–323"
+    },
+    {
+      "id": "ilmihal_18",
+      "category": "Namaz",
+      "title": "Kaza Namazları Nasıl Hesaplanır ve Kılınır?",
+      "summary": "Vaktinde kılınamayan farz namazlar ile vitir namazının daha sonra kaza edilmesi gerekir; sünnetler kaza edilmez.",
+      "body": "Kaza namazı güneşin doğuşu, tam tepede oluşu ve batışı (kerahat vakitleri) dışındaki her vakitte kılınabilir. Birden fazla kazası olan kişi 'Vaktine yetişip kılamadığım ilk (veya son) öğle namazının kazasına' diye niyet ederek düzenli bir planla borçlarını öder.",
+      "source": "Sahîh-i Buhârî, Mevâkīt, 37; Diyanet İslam İlmihali, I, 326"
+    },
+    {
+      "id": "ilmihal_19",
+      "category": "Namaz",
+      "title": "Bayram, Teravih ve Cenaze Namazları",
+      "summary": "Bayram namazları yılda iki kez cemaatle kılınan vacip namazlar, teravih Ramazan gecelerinin sünneti, cenaze namazı ise farz-ı kifâyedir.",
+      "body": "Cenaze namazı rükûsuz ve secdesiz olup dört tekbirden oluşan bir dua ibadetidir: ilk tekbirden sonra Sübhâneke, ikinciden sonra Salli-Bârik, üçüncüden sonra cenaze duası okunur ve dördüncü tekbirden sonra selâm verilir.",
+      "source": "Diyanet İslam İlmihali, I, 333–356; TDV İslâm Ansiklopedisi, 'Cenaze' md."
+    },
+    {
+      "id": "ilmihal_20",
+      "category": "Oruç",
+      "title": "Oruç ve Ramazan Âdâbı",
+      "summary": "İmsak vaktinden akşam güneş batımına kadar yeme, içme ve orucu bozan davranışlardan ibadet niyetiyle uzak durmaktır.",
+      "body": "Oruç yalnız midenin değil; gözün, dilin ve kalbin de kötülükten korunmasıdır. Sahura kalkmak bereketli bir sünnettir; iftarı vakit girince geciktirmemek, Kur'an mukabelesi okumak ve muhtaçları gözetmek Ramazan'ın ruhunu diriltir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:183–185; Sahîh-i Buhârî, Savm, 20"
+    },
+    {
+      "id": "ilmihal_21",
+      "category": "Oruç",
+      "title": "Orucu Bozan ve Bozmayan Durumlar",
+      "summary": "Unutarak yemek-içmek orucu bozmaz; hatırlayınca hemen ağzı temizleyip oruca devam edilir.",
+      "body": "Diyanet Din İşleri Yüksek Kurulu kararlarına göre gıda ve keyif verici olmayan göz damlası, kulak damlası, astım spreyi, kan vermek, misvak veya su yutmadan diş fırçalamak orucu bozmaz. Besleyici serum, sigara ve bilerek yutulan gıda-ilaç ise orucu bozar.",
+      "source": "Sahîh-i Buhârî, Savm, 26; Diyanet Din İşleri Yüksek Kurulu Fetvaları, s. 245–254"
+    },
+    {
+      "id": "ilmihal_22",
+      "category": "Oruç",
+      "title": "Oruçta Kaza, Keffâret ve Fidye Hükümleri",
+      "summary": "Hastalık, yolculuk veya mazeret sebebiyle tutulamayan oruçlar gününe gün kaza edilir; iyileşme ümidi olmayan yaşlı ve kronik hastalar fidye verir.",
+      "body": "Ramazan orucunu hiçbir geçerli mazeret olmadan kasten bozmak hem kaza hem de keffâret (peş peşe 60 gün oruç veya 60 yoksulu doyurma) gerektirir. Bir günlük fidye miktarı, o yılın bir fitre bedeline eşittir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:184; Diyanet İslam İlmihali, I, 396–404"
+    },
+    {
+      "id": "ilmihal_23",
+      "category": "Oruç",
+      "title": "İtikâf, Kadir Gecesi ve Nafile Oruçlar",
+      "summary": "Ramazan dışındaki Pazartesi-Perşembe, Eyyâm-ı Bîd (kamerî 13-14-15), Arefe ve Şevval'in 6 günü oruçları nebevî sünnetlerdir.",
+      "body": "Ramazan bayramının birinci günü ile Kurban bayramının dört gününde oruç tutmak yasaktır. Kadir Gecesi'nin özellikle Ramazan'ın son on tek gecelerinde aranması ve 'Allahümme inneke afüvvün...' duasıyla ihyâ edilmesi tavsiye edilir.",
+      "source": "Sahîh-i Müslim, Sıyâm, 204; Sünen-i Tirmizî, Deavât, 84"
+    },
+    {
+      "id": "ilmihal_24",
+      "category": "Zekât",
+      "title": "Zekât, Nisap ve Sadaka-i Fıtır (Fitre)",
+      "summary": "Temel ihtiyaçlar ve borçlar dışında nisap miktarına (80,18 gr altın veya karşılığı) ulaşıp üzerinden bir kamerî yıl geçen maldan %2,5 (1/40) zekât verilir.",
+      "body": "Zekât malı eksiltmez, bilakis arındırır ve toplumsal adaleti güçlendirir. Fitre (sadaka-i fıtır) ise Ramazan bayramına ulaşan nisap sahibi her Müslümanın kendisi ve bakmakla yükümlü olduğu küçük çocukları için bayram namazından önce verdiği vacip bir yardımdır.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:60; Diyanet İslam İlmihali, I, 421–454"
+    },
+    {
+      "id": "ilmihal_25",
+      "category": "Zekât",
+      "title": "Zekât Kimlere Verilir, Kimlere Verilmez?",
+      "summary": "Tevbe Suresi 60. ayete göre zekât; fakirler, miskinler, borçlular, yolda kalmışlar ve Allah yolundakiler başta olmak üzere 8 sınıfa verilir.",
+      "body": "Kişi anne-babasına, dede-ninesine, çocuklarına, torunlarına ve eşine zekât veremez; çünkü onların geçimi zaten kendi sorumluluğundadır. Kardeş, amca, dayı, hala, teyze ve komşular ihtiyaç sahibi iseler zekâtı öncelikle onlara vermek daha faziletlidir.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:60; Diyanet İslam İlmihali, I, 444–449"
+    },
+    {
+      "id": "ilmihal_26",
+      "category": "Zekât",
+      "title": "Altın, Döviz, Ticaret Malı ve Hisse Zekâtı",
+      "summary": "Nakit para, döviz, altın-gümüş, ticaret emtiası ve kâr amaçlı borsa hisseleri zekâta tâbi varlıklardır.",
+      "body": "Oturulan tek ev, şahsi kullanım aracı ve mesleki demirbaş aletler temel ihtiyaç (havâic-i asliyye) sayıldığından zekâta dahil edilmez. Zekât hesabı yapılırken vadesi gelmiş kısa vadeli borçlar düşülür, kalan net birikim nisabı aşıyorsa 1/40 oranı ödenir.",
+      "source": "Diyanet Din İşleri Yüksek Kurulu Fetvaları, s. 285–302"
+    },
+    {
+      "id": "ilmihal_27",
+      "category": "Kurban",
+      "title": "Kurban İbadeti ve Paylaşma Ölçüleri",
+      "summary": "Temel ihtiyaçları ve borçları dışında nisap miktarı mala sahip olan mukîm Müslümanın Kurban Bayramı'nda kurban kesmesi Hanefîlere göre vaciptir.",
+      "body": "Koyun ve keçi bir kişi, sığır ve deve ise en fazla yedi ortak için kesilebilir. Kesilen kurbanın etini üçe bölüp bir payını muhtaçlara, bir payını akraba ve komşulara, bir payını da aileye ayırmak güzel bir sünnettir; hayvana eziyet etmemek temel sorumluluktur.",
+      "source": "Kur'an-ı Kerim, Hac, 22:37; Diyanet İslam İlmihali, II, 1–20"
+    },
+    {
+      "id": "ilmihal_28",
+      "category": "Hac & Umre",
+      "title": "Haccın 3 Farzı ve Vacipleri",
+      "summary": "İhrama girmek, Arafat'ta vakfe yapmak ve Kâbe'yi ziyaret (ifâza) tavafı etmek haccın üç temel farzıdır.",
+      "body": "Müzdelife vakfesi, Safâ ile Merve arasında sa'y, şeytan taşlama, tıraş olup ihramdan çıkma ve vedâ tavafı haccın başlıca vaciplerindendir. Hac, imkânı ve sağlığı elveren her Müslümana ömürde bir kez farzdır.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:97; Diyanet İslam İlmihali, I, 513–548"
+    },
+    {
+      "id": "ilmihal_29",
+      "category": "Hac & Umre",
+      "title": "İhram Bilinci, Yasakları ve Telbiye",
+      "summary": "İhram, dünya makam ve ayrımlarını geride bırakıp tüm müminlerin Allah huzurunda eşitliğini temsil eden manevî arınma hâlidir.",
+      "body": "İhramlı iken koku sürünmek, tırnak ve saç kesmek, bitki koparmak, avlanmak, tartışma ve kötü söz söylemek yasaktır; erkekler dikişli elbise giymez. 'Lebbeyk Allahümme lebbeyk' telbiyesi ihramın kalbî dilidir.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:197; Diyanet İslam İlmihali, I, 521–527"
+    },
+    {
+      "id": "ilmihal_30",
+      "category": "Hac & Umre",
+      "title": "Umre İbadeti ve Mîkât Sınırları",
+      "summary": "Hac günleri dışında yılın her zamanında ihrama girip Kâbe'yi tavaf ve Safâ-Merve arasında sa'y yaparak tıraş olmak suretiyle eda edilen müekked sünnettir.",
+      "body": "Mekke çevresinde belirlenmiş mîkât sınırları ihrama girmeden geçilmez. Umre ibadeti insana gönül yenilenmesi, kulluk tefekkürü ve ümmet bilinci kazandırır.",
+      "source": "Sahîh-i Buhârî, Umre, 1; Diyanet İslam İlmihali, I, 558–563"
+    },
+    {
+      "id": "ilmihal_31",
+      "category": "Muamelât",
+      "title": "Helâl Kazanç ve Kul Hakkı Hassasiyeti",
+      "summary": "Ölçü ve tartıda doğruluk, sözünde durma ve başkasının hakkına riayet ibadetlerin ruhunu korur.",
+      "body": "İslâm fıkhında borçların zamanında ödenmesi, işçinin emeğinin karşılığının alın teri kurumadan verilmesi ve ayıplı malı gizlemeden ticaret yapmak temel farzlar arasında yer alır. Kul hakkı ancak hak sahibinin rızası ve helâlleşmeyle ödenir.",
+      "source": "Kur'an-ı Kerim, Mutaffifîn, 83:1–3; Sahîh-i Buhârî, Mezâlim, 10"
+    },
+    {
+      "id": "ilmihal_32",
+      "category": "Muamelât",
+      "title": "Borç, Emanet ve Sözleşme Hukuku",
+      "summary": "Kur'an-ı Kerim'in en uzun ayeti olan Bakara 282, vadeli borçların şahitli ve yazılı olarak kayıt altına alınmasını öğütler.",
+      "body": "Yazılı sözleşme güvensizlik değil, ileride doğabilecek unutma ve anlaşmazlıkları önleyen adalet tedbiridir. Faiz (ribâ), kumar ve haksız kazanç yolları kesin olarak yasaklanmıştır; imkânı olanın darda kalan borçluya mühlet vermesi büyük sadaka sayılmıştır.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:275, 280, 282; Diyanet İslam İlmihali, II, 377"
+    },
+    {
+      "id": "ilmihal_33",
+      "category": "Muamelât",
+      "title": "Yemin, Adak (Nezir) ve Keffâret Esasları",
+      "summary": "Meşrû bir konuda Allah adına yapılan yemine sadık kalmak esastır; bozulan yemin için keffâret gerekir.",
+      "body": "Yemin keffâreti; 10 yoksulu doyurmak veya giydirmek, buna imkânı yoksa peş peşe 3 gün oruç tutmaktır. Adak (nezir) ise ibadet cinsinden bir şeyi Allah rızası için üstlenmektir; şart gerçekleştiğinde yerine getirilmesi vaciptir.",
+      "source": "Kur'an-ı Kerim, Mâide, 5:89; Diyanet İslam İlmihali, II, 31–44"
+    },
+    {
+      "id": "ilmihal_34",
+      "category": "Aile & Ahlâk",
+      "title": "Aile Hukuku ve Anne-Baba Hakkı",
+      "summary": "İslâm'da aile sevgi (meveddet), merhamet ve karşılıklı hakkaniyet üzere kurulur; anne-babaya iyilik tevhidden hemen sonra zikredilir.",
+      "body": "İsrâ Suresi 23. ayette anne-babaya 'öf' bile dememek, onlara güzel söz söylemek ve tevazu kanadını germek emredilir. Eşler arasında istişare, nezaket ve sorumluluk paylaşımı huzurlu bir yuvanın temelidir.",
+      "source": "Kur'an-ı Kerim, İsrâ, 17:23–24; Rûm, 30:21; Diyanet İslam İlmihali, II, 229"
+    },
+    {
+      "id": "ilmihal_35",
+      "category": "Aile & Ahlâk",
+      "title": "Komşuluk, Misafirlik ve Selâm Âdâbı",
+      "summary": "Peygamber Efendimiz (s.a.v.) Allah'a ve ahiret gününe inanan kimsenin komşusuna eziyet etmemesini ve misafirine ikram etmesini emretmiştir.",
+      "body": "Gürültü, temizlik ve mahremiyet konularında komşu hakkını gözetmek güncel şehir hayatında büyük önem taşır. Selâmı yaymak, izinsiz başkasının özel alanına girmemek ve verilen selâmı daha güzeliyle almak Kur'anî edeptir.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:86; Sahîh-i Buhârî, Edeb, 31"
+    },
+    {
+      "id": "ilmihal_36",
+      "category": "Aile & Ahlâk",
+      "title": "Helâl-Haram Ölçüsü ve Şüpheli Şeylerden Sakınma",
+      "summary": "Eşyada asıl olan mübahlık (helâllik), ibadetlerde ise delile bağlılıktır; haramlar açıkça bildirilmiş, şüpheli alanlarda tedbir tavsiye edilmiştir.",
+      "body": "Yeme-içmede temiz ve helâl (helâlen tayyiben) olanı tercih etmek hem beden sağlığını hem duaların kabulünü etkiler. İsraf etmemek, emeğe saygı duymak ve çevreye zarar vermemek helâl yaşam bilincinin ayrılmaz parçalarıdır.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:168; A'râf, 7:31; Sahîh-i Buhârî, Îmân, 39"
+    }
+  ]
+}

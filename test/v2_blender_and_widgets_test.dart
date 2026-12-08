@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kissadan_ogren/core/l10n/app_l10n.dart';
 import 'package:kissadan_ogren/core/navigation/deep_link_router.dart';
 import 'package:kissadan_ogren/core/services/home_widget_service.dart';
+import 'package:kissadan_ogren/core/services/remote_sync_service.dart';
 import 'package:kissadan_ogren/core/theme/app_theme.dart';
 import 'package:kissadan_ogren/core/widgets/safe_3d_asset.dart';
 import 'package:kissadan_ogren/features/settings/settings_screen.dart';
@@ -139,6 +140,44 @@ void main() {
       expect(manifest, contains('.WidgetRefreshReceiver'));
       expect(manifest, contains('ACTION_CYCLE_EDITORIAL'));
       expect(manifest, contains('ACTION_INCREMENT_TASBIH'));
+      // Kullanılmayan SCHEDULE_EXACT_ALARM izni Android 14+ Play Store sürtünmesi için kaldırılmış olmalı
+      expect(manifest, isNot(contains('SCHEDULE_EXACT_ALARM')));
+    });
+
+    test('RemoteSyncService downgrade guard blocks older/equal remote manifests',
+        () {
+      const Map<String, dynamic> bundled = <String, dynamic>{
+        'version': 2,
+        'updated_at': '2026-12-08T09:00:00Z',
+      };
+      expect(
+        RemoteSyncService.isStampNewerThanBundled(
+          '1|2026-12-06T09:00:00Z',
+          bundled,
+        ),
+        isFalse,
+      );
+      expect(
+        RemoteSyncService.isStampNewerThanBundled(
+          '2|2026-12-08T09:00:00Z',
+          bundled,
+        ),
+        isFalse,
+      );
+      expect(
+        RemoteSyncService.isStampNewerThanBundled(
+          '2|2026-12-09T09:00:00Z',
+          bundled,
+        ),
+        isTrue,
+      );
+      expect(
+        RemoteSyncService.isStampNewerThanBundled(
+          '3|2026-12-08T09:00:00Z',
+          bundled,
+        ),
+        isTrue,
+      );
     });
   });
 

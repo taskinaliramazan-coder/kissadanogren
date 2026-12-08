@@ -1,0 +1,1699 @@
+{
+  "schema_version": 2,
+  "module": "kelam_kavram",
+  "title": "Kelâm & Kavram — Kaynaklı İslami Kavram Destesi",
+  "capacity_note": "200+ kaynaklı kavrama hazır modüler şema (GitHub Pages canlı senkron uyumlu)",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "cards": [
+    {
+      "id": "p01",
+      "category": "Peygamberler",
+      "word": "Hz. Âdem",
+      "forbidden": [
+        "İlk insan",
+        "Havva",
+        "Cennet",
+        "Toprak",
+        "Yasak meyve"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:30–37"
+    },
+    {
+      "id": "p02",
+      "category": "Peygamberler",
+      "word": "Hz. Nûh",
+      "forbidden": [
+        "Gemi",
+        "Tufan",
+        "Çift",
+        "Yağmur",
+        "Cûdî"
+      ],
+      "source": "Kur'an-ı Kerim, Hûd, 11:25–48"
+    },
+    {
+      "id": "p03",
+      "category": "Peygamberler",
+      "word": "Hz. İbrâhim",
+      "forbidden": [
+        "Ateş",
+        "Nemrut",
+        "Kâbe",
+        "İsmail",
+        "Halîlullah"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:124–129; Enbiyâ, 21:69"
+    },
+    {
+      "id": "p04",
+      "category": "Peygamberler",
+      "word": "Hz. İsmâil",
+      "forbidden": [
+        "Kurban",
+        "Zemzem",
+        "Hâcer",
+        "İbrahim",
+        "Kâbe"
+      ],
+      "source": "Kur'an-ı Kerim, Sâffât, 37:102–107; Bakara, 2:127"
+    },
+    {
+      "id": "p05",
+      "category": "Peygamberler",
+      "word": "Hz. Yûsuf",
+      "forbidden": [
+        "Kuyu",
+        "Gömlek",
+        "Rüya",
+        "Mısır",
+        "Yakup"
+      ],
+      "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:1–101"
+    },
+    {
+      "id": "p06",
+      "category": "Peygamberler",
+      "word": "Hz. Ya’kûb",
+      "forbidden": [
+        "Yusuf",
+        "Sabır",
+        "Göz",
+        "Kör",
+        "Gömlek"
+      ],
+      "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:18, 84–96"
+    },
+    {
+      "id": "p07",
+      "category": "Peygamberler",
+      "word": "Hz. Mûsâ",
+      "forbidden": [
+        "Asa",
+        "Firavun",
+        "Kızıldeniz",
+        "Tur",
+        "Tevrat"
+      ],
+      "source": "Kur'an-ı Kerim, Tâhâ, 20:9–79; Şuarâ, 26:63"
+    },
+    {
+      "id": "p08",
+      "category": "Peygamberler",
+      "word": "Hz. Hârûn",
+      "forbidden": [
+        "Musa",
+        "Kardeş",
+        "Yardımcı",
+        "Buzağı",
+        "Sâmirî"
+      ],
+      "source": "Kur'an-ı Kerim, Tâhâ, 20:29–36, 90–94"
+    },
+    {
+      "id": "p09",
+      "category": "Peygamberler",
+      "word": "Hz. Dâvûd",
+      "forbidden": [
+        "Zebur",
+        "Demir",
+        "Ses",
+        "Câlût",
+        "Süleyman"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:251; Sebe, 34:10–11"
+    },
+    {
+      "id": "p10",
+      "category": "Peygamberler",
+      "word": "Hz. Süleyman",
+      "forbidden": [
+        "Karınca",
+        "Hüdhüd",
+        "Belkıs",
+        "Rüzgâr",
+        "Cin"
+      ],
+      "source": "Kur'an-ı Kerim, Neml Suresi, 27:16–44"
+    },
+    {
+      "id": "p11",
+      "category": "Peygamberler",
+      "word": "Hz. Eyyûb",
+      "forbidden": [
+        "Sabır",
+        "Hastalık",
+        "Şifa",
+        "Dert",
+        "Su"
+      ],
+      "source": "Kur'an-ı Kerim, Enbiyâ, 21:83–84; Sâd, 38:41–44"
+    },
+    {
+      "id": "p12",
+      "category": "Peygamberler",
+      "word": "Hz. Yûnus",
+      "forbidden": [
+        "Balık",
+        "Deniz",
+        "Karanlık",
+        "Ninova",
+        "Tesbih"
+      ],
+      "source": "Kur'an-ı Kerim, Enbiyâ, 21:87–88; Sâffât, 37:139–148"
+    },
+    {
+      "id": "p13",
+      "category": "Peygamberler",
+      "word": "Hz. Zekeriyyâ",
+      "forbidden": [
+        "Yahya",
+        "Meryem",
+        "Mihrap",
+        "Yaşlı",
+        "Dua"
+      ],
+      "source": "Kur'an-ı Kerim, Meryem, 19:2–11; Âl-i İmrân, 3:38–41"
+    },
+    {
+      "id": "p14",
+      "category": "Peygamberler",
+      "word": "Hz. Yahyâ",
+      "forbidden": [
+        "Zekeriyya",
+        "İsrail",
+        "Şehit",
+        "İffet",
+        "Tevrat"
+      ],
+      "source": "Kur'an-ı Kerim, Meryem, 19:12–15; Âl-i İmrân, 3:39"
+    },
+    {
+      "id": "p15",
+      "category": "Peygamberler",
+      "word": "Hz. Îsâ",
+      "forbidden": [
+        "İncil",
+        "Meryem",
+        "Beşik",
+        "Havari",
+        "Mucize"
+      ],
+      "source": "Kur'an-ı Kerim, Meryem, 19:16–36; Âl-i İmrân, 3:45–52"
+    },
+    {
+      "id": "p16",
+      "category": "Peygamberler",
+      "word": "Hz. Sâlih",
+      "forbidden": [
+        "Deve",
+        "Semûd",
+        "Kaya",
+        "Su",
+        "Kavim"
+      ],
+      "source": "Kur'an-ı Kerim, A'râf, 7:73–79; Hûd, 11:61–68"
+    },
+    {
+      "id": "p17",
+      "category": "Peygamberler",
+      "word": "Hz. Hûd",
+      "forbidden": [
+        "Âd",
+        "Rüzgâr",
+        "Fırtına",
+        "İrem",
+        "Kavim"
+      ],
+      "source": "Kur'an-ı Kerim, A'râf, 7:65–72; Ahkâf, 46:21–25"
+    },
+    {
+      "id": "p18",
+      "category": "Peygamberler",
+      "word": "Hz. Şuayb",
+      "forbidden": [
+        "Medyen",
+        "Ölçü",
+        "Tartı",
+        "Hile",
+        "Musa"
+      ],
+      "source": "Kur'an-ı Kerim, A'râf, 7:85–93; Hûd, 11:84–95"
+    },
+    {
+      "id": "p19",
+      "category": "Peygamberler",
+      "word": "Hz. İdrîs",
+      "forbidden": [
+        "Kalem",
+        "Terzi",
+        "Yazı",
+        "Gök",
+        "Dikmek"
+      ],
+      "source": "Kur'an-ı Kerim, Meryem, 19:56–57; Enbiyâ, 21:85"
+    },
+    {
+      "id": "p20",
+      "category": "Peygamberler",
+      "word": "Hz. İshâk",
+      "forbidden": [
+        "İbrahim",
+        "Sâre",
+        "Yakup",
+        "Müjde",
+        "Kardeş"
+      ],
+      "source": "Kur'an-ı Kerim, Hûd, 11:71; Sâffât, 37:112–113"
+    },
+    {
+      "id": "p21",
+      "category": "Peygamberler",
+      "word": "Hz. Muhammed (s.a.v.)",
+      "forbidden": [
+        "Son peygamber",
+        "Mekke",
+        "Medine",
+        "Kur'an",
+        "Hira"
+      ],
+      "source": "Kur'an-ı Kerim, Ahzâb, 33:40; İbn Hişâm, es-Sîre"
+    },
+    {
+      "id": "s01",
+      "category": "Sahabeler",
+      "word": "Hz. Ebû Bekir",
+      "forbidden": [
+        "Sıddık",
+        "Halife",
+        "Mağara",
+        "Hicret",
+        "Sevr"
+      ],
+      "source": "Kur'an-ı Kerim, Tevbe, 9:40; Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 5"
+    },
+    {
+      "id": "s02",
+      "category": "Sahabeler",
+      "word": "Hz. Ömer",
+      "forbidden": [
+        "Adalet",
+        "Fârûk",
+        "Halife",
+        "Kudüs",
+        "İkinci"
+      ],
+      "source": "İbn Sa'd, et-Tabakât, III, 270; TDV İslâm Ansiklopedisi, 'Ömer' md."
+    },
+    {
+      "id": "s03",
+      "category": "Sahabeler",
+      "word": "Hz. Osman",
+      "forbidden": [
+        "Zinnûreyn",
+        "Mushaf",
+        "Hayâ",
+        "Kuyu",
+        "Üçüncü"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3; TDV İslâm Ansiklopedisi, 'Osman' md."
+    },
+    {
+      "id": "s04",
+      "category": "Sahabeler",
+      "word": "Hz. Ali",
+      "forbidden": [
+        "Zülfikar",
+        "Fatıma",
+        "İlim",
+        "Hayber",
+        "Dördüncü"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 9; TDV İslâm Ansiklopedisi, 'Ali' md."
+    },
+    {
+      "id": "s05",
+      "category": "Sahabeler",
+      "word": "Hz. Hatice",
+      "forbidden": [
+        "İlk eş",
+        "Ticaret",
+        "Mekke",
+        "Vahiy",
+        "Müslüman"
+      ],
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 3; TDV İslâm Ansiklopedisi, 'Hatice' md."
+    },
+    {
+      "id": "s06",
+      "category": "Sahabeler",
+      "word": "Hz. Âişe",
+      "forbidden": [
+        "Hadis",
+        "Ebû Bekir",
+        "Fıkıh",
+        "Müminlerin annesi",
+        "İlim"
+      ],
+      "source": "Sahîh-i Buhârî, İlim, 36; TDV İslâm Ansiklopedisi, 'Âişe' md."
+    },
+    {
+      "id": "s07",
+      "category": "Sahabeler",
+      "word": "Hz. Fâtıma",
+      "forbidden": [
+        "Kızı",
+        "Ali",
+        "Hasan",
+        "Hüseyin",
+        "Zehrâ"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 12; TDV İslâm Ansiklopedisi, 'Fâtıma' md."
+    },
+    {
+      "id": "s08",
+      "category": "Sahabeler",
+      "word": "Bilâl-i Habeşî",
+      "forbidden": [
+        "Ezan",
+        "Müezzin",
+        "Kaya",
+        "Ehad",
+        "Köle"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 23; İbn Sa'd, III, 232"
+    },
+    {
+      "id": "s09",
+      "category": "Sahabeler",
+      "word": "Selmân-ı Fârisî",
+      "forbidden": [
+        "Hendek",
+        "İran",
+        "Çukur",
+        "Kazmak",
+        "Medine"
+      ],
+      "source": "İbn Hişâm, es-Sîre, III, 224; TDV İslâm Ansiklopedisi, 'Selmân-ı Fârisî' md."
+    },
+    {
+      "id": "s10",
+      "category": "Sahabeler",
+      "word": "Mus’ab bin Umeyr",
+      "forbidden": [
+        "Öğretmen",
+        "Medine",
+        "Sancak",
+        "Uhud",
+        "Akabe"
+      ],
+      "source": "İbn Hişâm, es-Sîre, I, 434; TDV İslâm Ansiklopedisi, 'Mus'ab b. Umeyr' md."
+    },
+    {
+      "id": "s11",
+      "category": "Sahabeler",
+      "word": "Hâlid bin Velîd",
+      "forbidden": [
+        "Seyfullah",
+        "Kılıç",
+        "Komutan",
+        "Mute",
+        "Savaş"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 25; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "s12",
+      "category": "Sahabeler",
+      "word": "Ebû Hüreyre",
+      "forbidden": [
+        "Hadis",
+        "Kedi",
+        "Suffe",
+        "Hafıza",
+        "Rivayet"
+      ],
+      "source": "Sahîh-i Buhârî, İlim, 42; TDV İslâm Ansiklopedisi, 'Ebû Hüreyre' md."
+    },
+    {
+      "id": "s13",
+      "category": "Sahabeler",
+      "word": "Zeyd bin Sâbit",
+      "forbidden": [
+        "Vahiy kâtibi",
+        "Mushaf",
+        "Kur'an",
+        "Derleme",
+        "Dil"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "s14",
+      "category": "Sahabeler",
+      "word": "Hz. Hamza",
+      "forbidden": [
+        "Amca",
+        "Uhud",
+        "Aslan",
+        "Şehit",
+        "Efendi"
+      ],
+      "source": "Sahîh-i Buhârî, Meğâzî, 23; TDV İslâm Ansiklopedisi, 'Hamza' md."
+    },
+    {
+      "id": "s15",
+      "category": "Sahabeler",
+      "word": "Enes bin Mâlik",
+      "forbidden": [
+        "Hizmet",
+        "On yıl",
+        "Hadis",
+        "Çocuk",
+        "Medine"
+      ],
+      "source": "Sahîh-i Müslim, Fezâil, 51; TDV İslâm Ansiklopedisi, 'Enes b. Mâlik' md."
+    },
+    {
+      "id": "s16",
+      "category": "Sahabeler",
+      "word": "Abdullah bin Mes’ûd",
+      "forbidden": [
+        "Kıraat",
+        "Kur'an",
+        "Fıkıh",
+        "Kûfe",
+        "Çoban"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 27; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "s17",
+      "category": "Sahabeler",
+      "word": "Ebû Eyyûb el-Ensârî",
+      "forbidden": [
+        "İstanbul",
+        "Eyüp",
+        "Misafir",
+        "Deve",
+        "Ensar"
+      ],
+      "source": "İbn Sa'd, et-Tabakât, III, 484; TDV İslâm Ansiklopedisi, 'Ebû Eyyûb' md."
+    },
+    {
+      "id": "s18",
+      "category": "Sahabeler",
+      "word": "Muâz bin Cebel",
+      "forbidden": [
+        "Yemen",
+        "İçtihat",
+        "Vali",
+        "Helal",
+        "Haram"
+      ],
+      "source": "Ebû Dâvûd, Akdıye, 11; Tirmizî, Ahkâm, 3"
+    },
+    {
+      "id": "s19",
+      "category": "Sahabeler",
+      "word": "Abdurrahman bin Avf",
+      "forbidden": [
+        "Zengin",
+        "Çarşı",
+        "Ticaret",
+        "İnfak",
+        "Cennet"
+      ],
+      "source": "Sahîh-i Buhârî, Büyû', 1; TDV İslâm Ansiklopedisi, 'Abdurrahman b. Avf' md."
+    },
+    {
+      "id": "s20",
+      "category": "Sahabeler",
+      "word": "Sa’d bin Ebî Vakkâs",
+      "forbidden": [
+        "Ok",
+        "Kadisiye",
+        "Dua",
+        "Komutan",
+        "Aşere"
+      ],
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 15; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "s21",
+      "category": "Sahabeler",
+      "word": "Ammâr bin Yâsir",
+      "forbidden": [
+        "Sümeyye",
+        "İşkence",
+        "İlk şehit",
+        "Mescit",
+        "Sabır"
+      ],
+      "source": "İbn Sa'd, et-Tabakât, III, 246; TDV İslâm Ansiklopedisi, 'Ammâr b. Yâsir' md."
+    },
+    {
+      "id": "i01",
+      "category": "İbadetler",
+      "word": "Abdest",
+      "forbidden": [
+        "Su",
+        "Yıkamak",
+        "Namaz",
+        "Mesh",
+        "Temizlik"
+      ],
+      "source": "Kur'an-ı Kerim, Mâide Suresi, 5:6; Diyanet İslam İlmihali"
+    },
+    {
+      "id": "i02",
+      "category": "İbadetler",
+      "word": "Teyemmüm",
+      "forbidden": [
+        "Toprak",
+        "Su yok",
+        "Abdest",
+        "Kol",
+        "Yüz"
+      ],
+      "source": "Kur'an-ı Kerim, Nisâ, 4:43; Mâide, 5:6"
+    },
+    {
+      "id": "i03",
+      "category": "İbadetler",
+      "word": "Namaz",
+      "forbidden": [
+        "Secde",
+        "Rükû",
+        "Beş vakit",
+        "Kıble",
+        "Farz"
+      ],
+      "source": "Kur'an-ı Kerim, Nisâ, 4:103; Sahîh-i Buhârî, Salât, 1"
+    },
+    {
+      "id": "i04",
+      "category": "İbadetler",
+      "word": "Oruç",
+      "forbidden": [
+        "Ramazan",
+        "Sahur",
+        "İftar",
+        "Açlık",
+        "İmsak"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:183–187; Sahîh-i Buhârî, Savm, 1"
+    },
+    {
+      "id": "i05",
+      "category": "İbadetler",
+      "word": "Zekât",
+      "forbidden": [
+        "Kırkta bir",
+        "Nisap",
+        "Fakir",
+        "Mal",
+        "Zengin"
+      ],
+      "source": "Kur'an-ı Kerim, Tevbe, 9:60; Ebû Dâvûd, Zekât, 5"
+    },
+    {
+      "id": "i06",
+      "category": "İbadetler",
+      "word": "Hac",
+      "forbidden": [
+        "Kâbe",
+        "Arafat",
+        "İhram",
+        "Tavaf",
+        "Mekke"
+      ],
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:97; Sahîh-i Müslim, Hac, 147"
+    },
+    {
+      "id": "i07",
+      "category": "İbadetler",
+      "word": "Umre",
+      "forbidden": [
+        "Tavaf",
+        "Sa'y",
+        "İhram",
+        "Hac",
+        "Safa"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:196; Sahîh-i Buhârî, Umre, 1"
+    },
+    {
+      "id": "i08",
+      "category": "İbadetler",
+      "word": "Terâvih",
+      "forbidden": [
+        "Ramazan",
+        "Yatsı",
+        "Yirmi rekât",
+        "Gece",
+        "Cemaat"
+      ],
+      "source": "Sahîh-i Buhârî, Salâtü't-Terâvîh, 1; Diyanet İslam İlmihali"
+    },
+    {
+      "id": "i09",
+      "category": "İbadetler",
+      "word": "Teheccüd",
+      "forbidden": [
+        "Gece",
+        "Uyku",
+        "Nafile",
+        "Seher",
+        "Namaz"
+      ],
+      "source": "Kur'an-ı Kerim, İsrâ, 17:79; Sahîh-i Buhârî, Teheccüd, 1"
+    },
+    {
+      "id": "i10",
+      "category": "İbadetler",
+      "word": "Cuma Namazı",
+      "forbidden": [
+        "Hutbe",
+        "Öğle",
+        "Cemaat",
+        "Minber",
+        "Hafta"
+      ],
+      "source": "Kur'an-ı Kerim, Cuma Suresi, 62:9; Sahîh-i Buhârî, Cuma, 1"
+    },
+    {
+      "id": "i11",
+      "category": "İbadetler",
+      "word": "Vitir Namazı",
+      "forbidden": [
+        "Kunut",
+        "Yatsı",
+        "Üç rekât",
+        "Vacip",
+        "Tek"
+      ],
+      "source": "Ebû Dâvûd, Vitr, 2; Diyanet İslam İlmihali, I, 260"
+    },
+    {
+      "id": "i12",
+      "category": "İbadetler",
+      "word": "İtikâf",
+      "forbidden": [
+        "Mescit",
+        "Son on gün",
+        "Ramazan",
+        "Kapanmak",
+        "İbadet"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:187; Sahîh-i Buhârî, İ'tikâf, 1"
+    },
+    {
+      "id": "i13",
+      "category": "İbadetler",
+      "word": "Fitre",
+      "forbidden": [
+        "Sadaka-i fıtır",
+        "Bayram",
+        "Ramazan",
+        "Fakir",
+        "Verilmek"
+      ],
+      "source": "Sahîh-i Buhârî, Zekât, 70; Diyanet İslam İlmihali"
+    },
+    {
+      "id": "i14",
+      "category": "İbadetler",
+      "word": "Kurban",
+      "forbidden": [
+        "Bayram",
+        "Kesmek",
+        "İbrahim",
+        "Et",
+        "Paylaşmak"
+      ],
+      "source": "Kur'an-ı Kerim, Kevser, 108:2; Hac, 22:36–37"
+    },
+    {
+      "id": "i15",
+      "category": "İbadetler",
+      "word": "Tavaf",
+      "forbidden": [
+        "Kâbe",
+        "Yedi",
+        "Dönmek",
+        "Hacerülesved",
+        "Şavt"
+      ],
+      "source": "Kur'an-ı Kerim, Hac, 22:29; Sahîh-i Müslim, Hac, 147"
+    },
+    {
+      "id": "i16",
+      "category": "İbadetler",
+      "word": "Sa’y",
+      "forbidden": [
+        "Safa",
+        "Merve",
+        "Hâcer",
+        "Yürümek",
+        "Yedi"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:158; Sahîh-i Müslim, Hac, 147"
+    },
+    {
+      "id": "i17",
+      "category": "İbadetler",
+      "word": "Sehiv Secdesi",
+      "forbidden": [
+        "Unutmak",
+        "Yanılmak",
+        "Namaz",
+        "Son",
+        "İki secde"
+      ],
+      "source": "Sahîh-i Buhârî, Sehv, 1–5; Diyanet İslam İlmihali, I, 289"
+    },
+    {
+      "id": "i18",
+      "category": "İbadetler",
+      "word": "Tilâvet Secdesi",
+      "forbidden": [
+        "Kur'an",
+        "Okumak",
+        "On dört",
+        "Ayet",
+        "Vacip"
+      ],
+      "source": "Sahîh-i Buhârî, Sücûdü'l-Kur'ân, 1; Diyanet İslam İlmihali"
+    },
+    {
+      "id": "i19",
+      "category": "İbadetler",
+      "word": "Sadaka-i Câriye",
+      "forbidden": [
+        "Kesintisiz",
+        "Çeşme",
+        "Ölüm",
+        "Sevap",
+        "Hayır"
+      ],
+      "source": "Sahîh-i Müslim, Vasiyyet, 14"
+    },
+    {
+      "id": "i20",
+      "category": "İbadetler",
+      "word": "İstiğfar",
+      "forbidden": [
+        "Tövbe",
+        "Estağfirullah",
+        "Günah",
+        "Affetmek",
+        "Bağışlanma"
+      ],
+      "source": "Kur'an-ı Kerim, Nûh, 71:10; Sahîh-i Buhârî, Deavât, 3"
+    },
+    {
+      "id": "i21",
+      "category": "İbadetler",
+      "word": "Salavât",
+      "forbidden": [
+        "Peygamber",
+        "Salli",
+        "Bârik",
+        "Cuma",
+        "Dua"
+      ],
+      "source": "Kur'an-ı Kerim, Ahzâb, 33:56; Sahîh-i Müslim, Salât, 70"
+    },
+    {
+      "id": "k01",
+      "category": "Kavramlar",
+      "word": "Tevekkül",
+      "forbidden": [
+        "Güvenmek",
+        "Tedbir",
+        "Allah",
+        "Dayanmak",
+        "Sonuç"
+      ],
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:159; Tirmizî, Kıyâmet, 60"
+    },
+    {
+      "id": "k02",
+      "category": "Kavramlar",
+      "word": "İhlâs",
+      "forbidden": [
+        "Samimiyet",
+        "Riya",
+        "Rıza",
+        "Sure",
+        "Niyet"
+      ],
+      "source": "Kur'an-ı Kerim, Beyyine, 98:5; Sahîh-i Buhârî, Bed'ü'l-Vahy, 1"
+    },
+    {
+      "id": "k03",
+      "category": "Kavramlar",
+      "word": "Takvâ",
+      "forbidden": [
+        "Sakınmak",
+        "Günah",
+        "Bilinç",
+        "Üstünlük",
+        "Korku"
+      ],
+      "source": "Kur'an-ı Kerim, Hucurât, 49:13; TDV İslâm Ansiklopedisi, 'Takvâ' md."
+    },
+    {
+      "id": "k04",
+      "category": "Kavramlar",
+      "word": "İhsan",
+      "forbidden": [
+        "Görüyormuş gibi",
+        "Güzellik",
+        "İyilik",
+        "Cibril",
+        "Kulluk"
+      ],
+      "source": "Sahîh-i Müslim, Îmân, 1; TDV İslâm Ansiklopedisi, 'İhsan' md."
+    },
+    {
+      "id": "k05",
+      "category": "Kavramlar",
+      "word": "Kanaat",
+      "forbidden": [
+        "Yetinmek",
+        "Az",
+        "Şükür",
+        "Hırs",
+        "Hazine"
+      ],
+      "source": "Sahîh-i Buhârî, Rikâk, 15; Sahîh-i Müslim, Zekât, 120"
+    },
+    {
+      "id": "k06",
+      "category": "Kavramlar",
+      "word": "Sıla-i Rahim",
+      "forbidden": [
+        "Akraba",
+        "Ziyaret",
+        "Bağ",
+        "Rızık",
+        "Ömür"
+      ],
+      "source": "Kur'an-ı Kerim, Nisâ, 4:1; Sahîh-i Buhârî, Edeb, 12"
+    },
+    {
+      "id": "k07",
+      "category": "Kavramlar",
+      "word": "Emanet",
+      "forbidden": [
+        "Korumak",
+        "Güven",
+        "Teslim",
+        "Hıyanet",
+        "Sahip"
+      ],
+      "source": "Kur'an-ı Kerim, Nisâ, 4:58; Ahzâb, 33:72"
+    },
+    {
+      "id": "k08",
+      "category": "Kavramlar",
+      "word": "Hüsn-i Zan",
+      "forbidden": [
+        "İyi düşünmek",
+        "Suizan",
+        "Niyet",
+        "Yargı",
+        "Kalp"
+      ],
+      "source": "Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Buhârî, Edeb, 57"
+    },
+    {
+      "id": "k09",
+      "category": "Kavramlar",
+      "word": "Gıybet",
+      "forbidden": [
+        "Arkasından",
+        "Konuşmak",
+        "Dedikodu",
+        "Ölü eti",
+        "Günah"
+      ],
+      "source": "Kur'an-ı Kerim, Hucurât, 49:12; Sahîh-i Müslim, Birr, 70"
+    },
+    {
+      "id": "k10",
+      "category": "Kavramlar",
+      "word": "İnfak",
+      "forbidden": [
+        "Harcamak",
+        "Paylaşmak",
+        "Sadaka",
+        "Yoksul",
+        "Mal"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:261–267; Âl-i İmrân, 3:92"
+    },
+    {
+      "id": "k11",
+      "category": "Kavramlar",
+      "word": "İsâr",
+      "forbidden": [
+        "Tercih",
+        "Kardeş",
+        "Fedakârlık",
+        "Ensar",
+        "Öncelik"
+      ],
+      "source": "Kur'an-ı Kerim, Haşr Suresi, 59:9; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 10"
+    },
+    {
+      "id": "k12",
+      "category": "Kavramlar",
+      "word": "Tevâzu",
+      "forbidden": [
+        "Alçakgönüllü",
+        "Kibir",
+        "Büyüklenme",
+        "Toprak",
+        "Ahlak"
+      ],
+      "source": "Kur'an-ı Kerim, Furkân, 25:63; Sahîh-i Müslim, Birr, 69"
+    },
+    {
+      "id": "k13",
+      "category": "Kavramlar",
+      "word": "Tefekkür",
+      "forbidden": [
+        "Düşünmek",
+        "Kâinat",
+        "İbret",
+        "Derin",
+        "Akıl"
+      ],
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:190–191; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "k14",
+      "category": "Kavramlar",
+      "word": "Riyâ",
+      "forbidden": [
+        "Gösteriş",
+        "İhlas",
+        "İbadet",
+        "Başkaları",
+        "Gizli şirk"
+      ],
+      "source": "Kur'an-ı Kerim, Mâûn, 107:6; Ahmed b. Hanbel, el-Müsned, V, 428"
+    },
+    {
+      "id": "k15",
+      "category": "Kavramlar",
+      "word": "İstişâre",
+      "forbidden": [
+        "Danışmak",
+        "Fikir",
+        "Karar",
+        "Sormak",
+        "Meclis"
+      ],
+      "source": "Kur'an-ı Kerim, Şûrâ, 42:38; Âl-i İmrân, 3:159"
+    },
+    {
+      "id": "k16",
+      "category": "Kavramlar",
+      "word": "Kul Hakkı",
+      "forbidden": [
+        "Helallik",
+        "Borç",
+        "Affetmek",
+        "İnsan",
+        "Zulüm"
+      ],
+      "source": "Sahîh-i Buhârî, Mezâlim, 10; Sahîh-i Müslim, Birr, 59"
+    },
+    {
+      "id": "k17",
+      "category": "Kavramlar",
+      "word": "Bereket",
+      "forbidden": [
+        "Artmak",
+        "Bolluk",
+        "Hayır",
+        "Rızık",
+        "Sofra"
+      ],
+      "source": "Kur'an-ı Kerim, A'râf, 7:96; Sahîh-i Buhârî, Büyû', 19"
+    },
+    {
+      "id": "k18",
+      "category": "Kavramlar",
+      "word": "Hayâ",
+      "forbidden": [
+        "Utanmak",
+        "Edep",
+        "İman",
+        "Şube",
+        "Osman"
+      ],
+      "source": "Sahîh-i Buhârî, Îmân, 3; Sahîh-i Müslim, Îmân, 58"
+    },
+    {
+      "id": "k19",
+      "category": "Kavramlar",
+      "word": "Şükür",
+      "forbidden": [
+        "Nimet",
+        "Teşekkür",
+        "Elhamdülillah",
+        "Artmak",
+        "Hamdetmek"
+      ],
+      "source": "Kur'an-ı Kerim, İbrâhim, 14:7; Bakara, 2:152"
+    },
+    {
+      "id": "k20",
+      "category": "Kavramlar",
+      "word": "Fıtrat",
+      "forbidden": [
+        "Yaratılış",
+        "Doğa",
+        "Temiz",
+        "Bebek",
+        "Öz"
+      ],
+      "source": "Kur'an-ı Kerim, Rûm, 30:30; Sahîh-i Buhârî, Cenâiz, 92"
+    },
+    {
+      "id": "k21",
+      "category": "Kavramlar",
+      "word": "İstikâmet",
+      "forbidden": [
+        "Doğruluk",
+        "Yol",
+        "Dosdoğru",
+        "Hûd",
+        "Denge"
+      ],
+      "source": "Kur'an-ı Kerim, Hûd, 11:112; Sahîh-i Müslim, Îmân, 62"
+    },
+    {
+      "id": "q01",
+      "category": "Kıssalar",
+      "word": "Ashâb-ı Kehf",
+      "forbidden": [
+        "Mağara",
+        "Uyku",
+        "Köpek",
+        "Kıtmir",
+        "Gençler"
+      ],
+      "source": "Kur'an-ı Kerim, Kehf Suresi, 18:9–26"
+    },
+    {
+      "id": "q02",
+      "category": "Kıssalar",
+      "word": "Fil Vakası",
+      "forbidden": [
+        "Ebrehe",
+        "Ebâbil",
+        "Kâbe",
+        "Taş",
+        "Kuş"
+      ],
+      "source": "Kur'an-ı Kerim, Fil Suresi, 105:1–5; İbn Hişâm, I, 43"
+    },
+    {
+      "id": "q03",
+      "category": "Kıssalar",
+      "word": "Hicret",
+      "forbidden": [
+        "Mekke",
+        "Medine",
+        "Göç",
+        "Sevr",
+        "Ebû Bekir"
+      ],
+      "source": "Kur'an-ı Kerim, Tevbe, 9:40; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 45"
+    },
+    {
+      "id": "q04",
+      "category": "Kıssalar",
+      "word": "İsrâ ve Miraç",
+      "forbidden": [
+        "Kudüs",
+        "Mescid-i Aksâ",
+        "Burak",
+        "Beş vakit",
+        "Gece"
+      ],
+      "source": "Kur'an-ı Kerim, İsrâ, 17:1; Sahîh-i Buhârî, Salât, 1"
+    },
+    {
+      "id": "q05",
+      "category": "Kıssalar",
+      "word": "Bedir Gazvesi",
+      "forbidden": [
+        "İlk savaş",
+        "Üç yüz",
+        "Melekler",
+        "Kuyu",
+        "Zafer"
+      ],
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:123; Enfâl, 8:9"
+    },
+    {
+      "id": "q06",
+      "category": "Kıssalar",
+      "word": "Uhud Gazvesi",
+      "forbidden": [
+        "Okçular",
+        "Tepe",
+        "Hamza",
+        "Dağ",
+        "Ganimet"
+      ],
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:152; Sahîh-i Buhârî, Meğâzî, 17"
+    },
+    {
+      "id": "q07",
+      "category": "Kıssalar",
+      "word": "Hendek Gazvesi",
+      "forbidden": [
+        "Çukur",
+        "Selman",
+        "Medine",
+        "Kazmak",
+        "Ahzâb"
+      ],
+      "source": "Kur'an-ı Kerim, Ahzâb, 33:9; Sahîh-i Buhârî, Meğâzî, 29"
+    },
+    {
+      "id": "q08",
+      "category": "Kıssalar",
+      "word": "Hudeybiye Antlaşması",
+      "forbidden": [
+        "Barış",
+        "Fetih",
+        "Umre",
+        "On yıl",
+        "Kureyş"
+      ],
+      "source": "Kur'an-ı Kerim, Fetih, 48:1; Sahîh-i Buhârî, Şurût, 15"
+    },
+    {
+      "id": "q09",
+      "category": "Kıssalar",
+      "word": "Mekke’nin Fethi",
+      "forbidden": [
+        "Af",
+        "Putlar",
+        "Kâbe",
+        "Kansız",
+        "Giriş"
+      ],
+      "source": "Kur'an-ı Kerim, Nasr, 110:1–3; Sahîh-i Müslim, Cihâd, 84"
+    },
+    {
+      "id": "q10",
+      "category": "Kıssalar",
+      "word": "Veda Hutbesi",
+      "forbidden": [
+        "Arafat",
+        "Emanet",
+        "Eşitlik",
+        "Son hac",
+        "Konuşma"
+      ],
+      "source": "Sahîh-i Müslim, Hac, 147; Ahmed b. Hanbel, el-Müsned, V, 411"
+    },
+    {
+      "id": "q11",
+      "category": "Kıssalar",
+      "word": "Ashâb-ı Suffe",
+      "forbidden": [
+        "Mescid-i Nebevî",
+        "İlim",
+        "Gölgelik",
+        "Öğrenci",
+        "Fakir"
+      ],
+      "source": "Sahîh-i Buhârî, Rikâk, 17; TDV İslâm Ansiklopedisi, 'Suffe' md."
+    },
+    {
+      "id": "q12",
+      "category": "Kıssalar",
+      "word": "Kâbe Hakemliği",
+      "forbidden": [
+        "Hacerülesved",
+        "Örtü",
+        "Kabile",
+        "El-Emîn",
+        "Taş"
+      ],
+      "source": "İbn Hişâm, es-Sîre, I, 196–197; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "q13",
+      "category": "Kıssalar",
+      "word": "İlk Vahiy",
+      "forbidden": [
+        "Hira",
+        "Oku",
+        "Cebrâil",
+        "Alak",
+        "Mağara"
+      ],
+      "source": "Kur'an-ı Kerim, Alak, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-Vahy, 3"
+    },
+    {
+      "id": "q14",
+      "category": "Kıssalar",
+      "word": "Taif Yolculuğu",
+      "forbidden": [
+        "Taş",
+        "Dua",
+        "Zeyd",
+        "Üzüm",
+        "Addâs"
+      ],
+      "source": "İbn Hişâm, es-Sîre, II, 60–63; Sahîh-i Buhârî, Bed'ü'l-Halk, 7"
+    },
+    {
+      "id": "q15",
+      "category": "Kıssalar",
+      "word": "Hz. Mûsâ ve Hızır",
+      "forbidden": [
+        "Gemi",
+        "Duvar",
+        "İlim",
+        "Sabır",
+        "Balık"
+      ],
+      "source": "Kur'an-ı Kerim, Kehf Suresi, 18:60–82; Sahîh-i Buhârî, İlim, 44"
+    },
+    {
+      "id": "q16",
+      "category": "Kıssalar",
+      "word": "Zülkarneyn",
+      "forbidden": [
+        "Sed",
+        "Ye'cüc",
+        "Demir",
+        "Bakır",
+        "Kehf"
+      ],
+      "source": "Kur'an-ı Kerim, Kehf Suresi, 18:83–98"
+    },
+    {
+      "id": "q17",
+      "category": "Kıssalar",
+      "word": "Lokman’ın Öğütleri",
+      "forbidden": [
+        "Oğul",
+        "Şirk",
+        "Anne baba",
+        "Ses",
+        "Kibir"
+      ],
+      "source": "Kur'an-ı Kerim, Lokmân Suresi, 31:12–19"
+    },
+    {
+      "id": "q18",
+      "category": "Kıssalar",
+      "word": "Kârûn Kıssası",
+      "forbidden": [
+        "Hazine",
+        "Anahtar",
+        "Kibir",
+        "Yerin dibi",
+        "Zenginlik"
+      ],
+      "source": "Kur'an-ı Kerim, Kasas Suresi, 28:76–82"
+    },
+    {
+      "id": "q19",
+      "category": "Kıssalar",
+      "word": "Aynı Gemideyiz",
+      "forbidden": [
+        "Delmek",
+        "Su",
+        "İki kat",
+        "Buhârî",
+        "Sorumluluk"
+      ],
+      "source": "Sahîh-i Buhârî, Şirket, 6; Şehâdât, 30"
+    },
+    {
+      "id": "q20",
+      "category": "Kıssalar",
+      "word": "Ensar ve Muhâcir",
+      "forbidden": [
+        "Kardeşlik",
+        "Medine",
+        "Mekke",
+        "Paylaşmak",
+        "Muâhât"
+      ],
+      "source": "Kur'an-ı Kerim, Haşr, 59:9; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 1"
+    },
+    {
+      "id": "q21",
+      "category": "Kıssalar",
+      "word": "Üç Kişi ve Mağara",
+      "forbidden": [
+        "Kaya",
+        "Kapanmak",
+        "İhlas",
+        "Anne baba",
+        "Dua"
+      ],
+      "source": "Sahîh-i Buhârî, İcâre, 12; Sahîh-i Müslim, Zikir, 100"
+    },
+    {
+      "id": "k22",
+      "category": "Kavramlar",
+      "word": "Sekînet",
+      "forbidden": [
+        "Huzur",
+        "Kalp",
+        "Sükûnet",
+        "İnmek",
+        "Güven"
+      ],
+      "source": "Kur'an-ı Kerim, Fetih Suresi, 48:4; Tevbe, 9:40"
+    },
+    {
+      "id": "k23",
+      "category": "Kavramlar",
+      "word": "Hikmet",
+      "forbidden": [
+        "İlim",
+        "Bilgelik",
+        "Lokman",
+        "İsabet",
+        "Anlayış"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara Suresi, 2:269; Lokmân, 31:12"
+    },
+    {
+      "id": "k24",
+      "category": "Kavramlar",
+      "word": "Vefa",
+      "forbidden": [
+        "Söz",
+        "Sadakat",
+        "Ahit",
+        "Unutmamak",
+        "Dostluk"
+      ],
+      "source": "Kur'an-ı Kerim, İsrâ, 17:34; Mâide, 5:1"
+    },
+    {
+      "id": "k25",
+      "category": "Kavramlar",
+      "word": "Hilm",
+      "forbidden": [
+        "Yumuşak",
+        "Öfke",
+        "Sabır",
+        "Ağırbaşlı",
+        "Hoşgörü"
+      ],
+      "source": "Sahîh-i Müslim, Îmân, 25; TDV İslâm Ansiklopedisi, 'Hilim' md."
+    },
+    {
+      "id": "k26",
+      "category": "Kavramlar",
+      "word": "Basîret",
+      "forbidden": [
+        "Kalp gözü",
+        "Farkındalık",
+        "Görmek",
+        "Anlayış",
+        "İdrak"
+      ],
+      "source": "Kur'an-ı Kerim, Yûsuf Suresi, 12:108; TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "k27",
+      "category": "Kavramlar",
+      "word": "İtidal",
+      "forbidden": [
+        "Denge",
+        "Ölçü",
+        "Orta yol",
+        "Aşırılık",
+        "İfrat"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:143; Furkân, 25:67"
+    },
+    {
+      "id": "k28",
+      "category": "Kavramlar",
+      "word": "Muhâsebe",
+      "forbidden": [
+        "Hesap",
+        "Nefis",
+        "Sorgulama",
+        "Gece",
+        "Ömer"
+      ],
+      "source": "Kur'an-ı Kerim, Haşr, 59:18; Tirmizî, Kıyâmet, 25"
+    },
+    {
+      "id": "k29",
+      "category": "Kavramlar",
+      "word": "Rıfk",
+      "forbidden": [
+        "Nezaket",
+        "Yumuşaklık",
+        "Şefkat",
+        "Sertlik",
+        "Güzel"
+      ],
+      "source": "Sahîh-i Müslim, Birr, 77–78"
+    },
+    {
+      "id": "k30",
+      "category": "Kavramlar",
+      "word": "Şefkat",
+      "forbidden": [
+        "Merhamet",
+        "Acımak",
+        "Anne",
+        "Koruma",
+        "Sevgi"
+      ],
+      "source": "Sahîh-i Buhârî, Edeb, 18; Sahîh-i Müslim, Tevbe, 22"
+    },
+    {
+      "id": "k31",
+      "category": "Kavramlar",
+      "word": "Adalet",
+      "forbidden": [
+        "Eşitlik",
+        "Hak",
+        "Terazi",
+        "Zulüm",
+        "Ömer"
+      ],
+      "source": "Kur'an-ı Kerim, Nahl, 16:90; Nisâ, 4:58"
+    },
+    {
+      "id": "k32",
+      "category": "Kavramlar",
+      "word": "Tevbe",
+      "forbidden": [
+        "Pişmanlık",
+        "Dönmek",
+        "Günah",
+        "Af",
+        "Nasuh"
+      ],
+      "source": "Kur'an-ı Kerim, Tahrîm, 66:8; Zümer, 39:53"
+    },
+    {
+      "id": "k33",
+      "category": "Kavramlar",
+      "word": "İffet",
+      "forbidden": [
+        "Temizlik",
+        "Namus",
+        "Haram",
+        "Yusuf",
+        "Korunmak"
+      ],
+      "source": "Kur'an-ı Kerim, Nûr, 24:33; Sahîh-i Müslim, Zikir, 73"
+    },
+    {
+      "id": "k34",
+      "category": "Kavramlar",
+      "word": "Cömertlik",
+      "forbidden": [
+        "Vermek",
+        "İkram",
+        "Cimrilik",
+        "Paylaşmak",
+        "Sehâvet"
+      ],
+      "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 5; Tirmizî, Birr, 40"
+    },
+    {
+      "id": "k35",
+      "category": "Kavramlar",
+      "word": "İlim",
+      "forbidden": [
+        "Bilgi",
+        "Okumak",
+        "Âlim",
+        "Öğrenmek",
+        "Farz"
+      ],
+      "source": "Kur'an-ı Kerim, Zümer, 39:9; İbn Mâce, Mukaddime, 17"
+    },
+    {
+      "id": "k36",
+      "category": "Kavramlar",
+      "word": "Sabır",
+      "forbidden": [
+        "Dayanmak",
+        "Eyyûb",
+        "Acele",
+        "Zorluk",
+        "Tahammül"
+      ],
+      "source": "Kur'an-ı Kerim, Bakara, 2:153; Zümer, 39:10"
+    },
+    {
+      "id": "m01",
+      "category": "Medeniyet",
+      "word": "Beytü'l-Hikme",
+      "forbidden": [
+        "Bağdat",
+        "Tercüme",
+        "Kütüphane",
+        "Abbâsî",
+        "İlim"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Beytülhikme' md."
+    },
+    {
+      "id": "m02",
+      "category": "Medeniyet",
+      "word": "Vakıf",
+      "forbidden": [
+        "Hayır",
+        "Sebil",
+        "Mülk",
+        "Sadaka",
+        "Hizmet"
+      ],
+      "source": "Sahîh-i Buhârî, Vesâyâ, 22; TDV İslâm Ansiklopedisi, 'Vakıf' md."
+    },
+    {
+      "id": "m03",
+      "category": "Medeniyet",
+      "word": "Usturlap",
+      "forbidden": [
+        "Yıldız",
+        "Astronomi",
+        "Gökyüzü",
+        "Ölçüm",
+        "Kıble"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Usturlap' md."
+    },
+    {
+      "id": "m04",
+      "category": "Medeniyet",
+      "word": "Hârizmî",
+      "forbidden": [
+        "Cebir",
+        "Algoritma",
+        "Matematik",
+        "Sıfır",
+        "Bağdat"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Hârizmî' md."
+    },
+    {
+      "id": "m05",
+      "category": "Medeniyet",
+      "word": "İbn Sînâ",
+      "forbidden": [
+        "Tıp",
+        "Kânûn",
+        "Hekim",
+        "Şifa",
+        "Buhara"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'İbn Sînâ' md."
+    },
+    {
+      "id": "m06",
+      "category": "Medeniyet",
+      "word": "İbnü'l-Heysem",
+      "forbidden": [
+        "Optik",
+        "Işık",
+        "Göz",
+        "Deney",
+        "Menâzır"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md."
+    },
+    {
+      "id": "m07",
+      "category": "Medeniyet",
+      "word": "Mimar Sinan",
+      "forbidden": [
+        "Süleymaniye",
+        "Selimiye",
+        "Kubbe",
+        "Cami",
+        "Koca"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Sinan' md."
+    },
+    {
+      "id": "m08",
+      "category": "Medeniyet",
+      "word": "El-Cezerî",
+      "forbidden": [
+        "Su saati",
+        "Robot",
+        "Mekanik",
+        "Artuklu",
+        "Çark"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Cezerî' md."
+    },
+    {
+      "id": "m09",
+      "category": "Medeniyet",
+      "word": "Karaviyyîn",
+      "forbidden": [
+        "Fas",
+        "Üniversite",
+        "Fâtıma",
+        "Medrese",
+        "Eski"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn' md."
+    },
+    {
+      "id": "m10",
+      "category": "Medeniyet",
+      "word": "Dârüşşifâ",
+      "forbidden": [
+        "Hastane",
+        "Tedavi",
+        "Hekim",
+        "Müzik",
+        "Vakıf"
+      ],
+      "source": "TDV İslâm Ansiklopedisi, 'Dârüşşifâ' md."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "module": "menzil_hikmet",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "questions": [
+    {
+      "id": "mh_01",
+      "category": "İman & İbadet",
+      "question": "Kur'an-ı Kerim'de ilk nazil olan ayet hangi emirle başlar?",
+      "options": [
+        "Oku",
+        "Yaz",
+        "Yürü"
+      ],
+      "correct_index": 0,
+      "explanation": "Alak Suresi 1. ayet 'Yaratan Rabbinin adıyla oku!' hitabıyla başlar.",
+      "source": "Kur'an-ı Kerim, Alak Suresi, 96:1",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_02",
+      "category": "Kur'an",
+      "question": "Besmele ile başlamayan tek sure hangisidir?",
+      "options": [
+        "Fâtiha Suresi",
+        "Tevbe Suresi",
+        "İhlâs Suresi"
+      ],
+      "correct_index": 1,
+      "explanation": "Tevbe Suresi'nin başında Besmele bulunmaz.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tevbe Suresi' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_03",
+      "category": "Siyer",
+      "question": "Hicrî takvimin başlangıcı kabul edilen tarihî olay hangisidir?",
+      "options": [
+        "Bedir Gazvesi",
+        "Medine'ye Hicret",
+        "Mekke'nin Fethi"
+      ],
+      "correct_index": 1,
+      "explanation": "622 yılındaki Medine'ye Hicret, Hz. Ömer döneminde Hicrî takvimin başlangıcı kabul edildi.",
+      "source": "TDV İslâm Ansiklopedisi, 'Hicrî Takvim' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_04",
+      "category": "Fıkıh",
+      "question": "İslâm'ın beş şartından biri olan zekâtın nakit ve altında oranı nedir?",
+      "options": [
+        "Kırkta bir (%2,5)",
+        "Onda bir (%10)",
+        "Beşte bir (%20)"
+      ],
+      "correct_index": 0,
+      "explanation": "Nisaba ulaşan ve üzerinden bir yıl geçen nakit ve altından kırkta bir (%2,5) zekât verilir.",
+      "source": "Ebû Dâvûd, Zekât, 5; Diyanet İslam İlmihali",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_05",
+      "category": "Siyer",
+      "question": "İlk ezanı okuyan sahabî kimdir?",
+      "options": [
+        "Bilâl-i Habeşî (r.a.)",
+        "Zeyd bin Hârise (r.a.)",
+        "Enes bin Mâlik (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Bilâl-i Habeşî (r.a.) İslâm'ın ilk müezzinidir.",
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 23",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_06",
+      "category": "Kur'an",
+      "question": "Kur'an-ı Kerim'de toplam kaç sure vardır?",
+      "options": [
+        "110",
+        "114",
+        "124"
+      ],
+      "correct_index": 1,
+      "explanation": "Fâtiha'dan Nâs'a kadar toplam 114 sure bulunur.",
+      "source": "Diyanet İşleri Başkanlığı Kur'an-ı Kerim Mushafı",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_07",
+      "category": "Ahlâk",
+      "question": "İnsanın elinden geleni yaptıktan sonra neticeyi Allah'a bırakmasına ne denir?",
+      "options": [
+        "Tevekkül",
+        "Gıybet",
+        "Riyâ"
+      ],
+      "correct_index": 0,
+      "explanation": "Tevekkül; tedbiri terk etmeden kalple yalnız Allah'a güvenmektir.",
+      "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:159; Tirmizî, Kıyâmet, 60",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_08",
+      "category": "Ahlâk",
+      "question": "Cibrîl hadisinde 'Allah'ı görüyormuş gibi kulluk etmek' hangi kavramla açıklanır?",
+      "options": [
+        "İhsan",
+        "Kanaat",
+        "İsâr"
+      ],
+      "correct_index": 0,
+      "explanation": "İhsan, sen O'nu görmesen de O'nun seni gördüğü bilinciyle kulluk etmektir.",
+      "source": "Sahîh-i Müslim, Îmân, 1",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_09",
+      "category": "Siyer",
+      "question": "Mescid-i Nebevî'de ilim öğrenen sahabelerin toplandığı gölgeliğe ne ad verilir?",
+      "options": [
+        "Suffe",
+        "Merve",
+        "Mina"
+      ],
+      "correct_index": 0,
+      "explanation": "Ashâb-ı Suffe, Mescid-i Nebevî'nin ilk ilim meclisini oluşturmuştur.",
+      "source": "Sahîh-i Buhârî, Rikâk, 17; TDV İslâm Ansiklopedisi, 'Suffe' md.",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_10",
+      "category": "Kur'an",
+      "question": "'Şüphesiz güçlükle beraber bir kolaylık vardır' ayeti hangi surededir?",
+      "options": [
+        "İnşirah Suresi",
+        "Fil Suresi",
+        "Asr Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "İnşirah Suresi 5. ve 6. ayetler zorlukla birlikte kolaylığı müjdeler.",
+      "source": "Kur'an-ı Kerim, İnşirah Suresi, 94:5–6",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_11",
+      "category": "Sahabe",
+      "question": "Hendek Gazvesi'nde hendek kazma stratejisini öneren sahabî kimdir?",
+      "options": [
+        "Selmân-ı Fârisî (r.a.)",
+        "Ebû Hüreyre (r.a.)",
+        "Muâz bin Cebel (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Selmân-ı Fârisî (r.a.) istişarede Medine'yi savunmak için hendek kazılmasını önerdi.",
+      "source": "İbn Hişâm, es-Sîre, III, 224",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_12",
+      "category": "Fıkıh",
+      "question": "Abdestin Kur'an'da bildirilen farzları kaç tanedir?",
+      "options": [
+        "3",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "explanation": "Yüz, dirseklerle kollar, başın meshi ve topuklarla ayaklar abdestin 4 farzıdır.",
+      "source": "Kur'an-ı Kerim, Mâide Suresi, 5:6",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_13",
+      "category": "İslam Medeniyeti",
+      "question": "Cebir ilminin öncüsü sayılan büyük İslâm matematikçisi kimdir?",
+      "options": [
+        "Hârizmî",
+        "Mimar Sinan",
+        "İbn Battûta"
+      ],
+      "correct_index": 0,
+      "explanation": "Hârizmî'nin cebir ve hesap üzerine eserleri matematik tarihine yön verdi.",
+      "source": "TDV İslâm Ansiklopedisi, 'Hârizmî' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_14",
+      "category": "Siyer",
+      "question": "Hicret sırasında Hz. Peygamber (s.a.v.) ile Hz. Ebû Bekir hangi mağarada kaldı?",
+      "options": [
+        "Sevr Mağarası",
+        "Hira Mağarası",
+        "Nur Mağarası"
+      ],
+      "correct_index": 0,
+      "explanation": "Sevr Mağarası'nda üç gün kaldıktan sonra Medine'ye doğru yola çıktılar.",
+      "source": "Kur'an-ı Kerim, Tevbe, 9:40; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 45",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_15",
+      "category": "Ahlâk",
+      "question": "Kendi ihtiyacı olduğu hâlde din kardeşini kendine tercih etme erdemine ne ad verilir?",
+      "options": [
+        "İsâr",
+        "İsrâf",
+        "Kibir"
+      ],
+      "correct_index": 0,
+      "explanation": "Haşr Suresi 9. ayet Ensâr'ın bu yüce fedakârlığını (îsâr) över.",
+      "source": "Kur'an-ı Kerim, Haşr Suresi, 59:9",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "mh_16",
+      "category": "Kur'an",
+      "question": "Kadir Gecesi'nin bin aydan hayırlı olduğunu bildiren sure hangisidir?",
+      "options": [
+        "Kadir Suresi",
+        "Kevser Suresi",
+        "Fecr Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "Kadir Suresi 3. ayette bu mübarek gecenin bin aydan hayırlı olduğu bildirilir.",
+      "source": "Kur'an-ı Kerim, Kadir Suresi, 97:3",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "mh_senaryo_01",
+      "category": "Ahlak & İmtihan",
+      "question_type": "senaryo",
+      "question": "Çarşıda alışveriş yaparken satıcının para üstünü yanlışlıkla fazla verdiğini fark ettin. En doğru İslami tavır nedir?",
+      "options": [
+        "Fazla tutarı hemen ve nezaketle satıcıya iade etmek",
+        "Sessizce ayrılmak",
+        "Sonra başka dükkândan harcamak"
+      ],
+      "correct_index": 0,
+      "explanation": "Helal kazanç ve emanet bilinci, başkasının hakkını fark edildiği an sahibine iade etmeyi gerektirir.",
+      "source": "Kur'an-ı Kerim, Nisâ 4:29 · Sahîh-i Müslim, Îmân 164"
+    },
+    {
+      "id": "mh_senaryo_02",
+      "category": "Ahlak & İmtihan",
+      "question_type": "senaryo",
+      "question": "Sosyal medyada doğruluğundan emin olmadığın heyecan verici bir haber gördün. Paylaşmadan önce Kur'an'ın hangi ölçüsüne uymalısın?",
+      "options": [
+        "Haberin doğruluğunu güvenilir kaynaklardan araştırmak (tebeyyün)",
+        "Hemen herkese iletmek",
+        "Sadece başlığına bakıp yorum yapmak"
+      ],
+      "correct_index": 0,
+      "explanation": "Hucurât Suresi 6. ayet, bir haber ulaştığında bilmeden başkalarına zarar vermemek için mutlaka araştırılmasını emreder.",
+      "source": "Kur'an-ı Kerim, Hucurât Suresi, 49:6 (Diyanet Meali)"
+    },
+    {
+      "id": "mh_bosluk_01",
+      "category": "İman & İbadet",
+      "question_type": "bosluk_doldurma",
+      "question": "Boşluk Doldurma: 'İnsanların en hayırlısı, insanlara en çok _____ olandır.'",
+      "options": [
+        "faydalı",
+        "uzak",
+        "sessiz"
+      ],
+      "correct_index": 0,
+      "explanation": "Müslüman, yaşadığı topluma ilim, hayır eserleri ve güzel ahlakla fayda sunan insandır.",
+      "source": "Taberânî, el-Mu'cemü'l-Evsat, 5787 · Süyûtî, el-Câmiu's-Sağîr"
+    },
+    {
+      "id": "mh_dy_01",
+      "category": "Medeniyet",
+      "question_type": "dogru_yanlis",
+      "question": "Doğru / Yanlış: İslam medeniyetinde vakıflar yalnız camiler için değil, şifahâneler, sebiller, kütüphaneler ve kuş evleri için de kurulmuştur.",
+      "options": [
+        "Doğru",
+        "Yanlış"
+      ],
+      "correct_index": 0,
+      "explanation": "Vakıf medeniyeti insanlara, öğrencilere, yolculara ve hatta göçmen kuşlara kadar geniş bir merhamet ağı kurmuştur.",
+      "source": "TDV İslâm Ansiklopedisi, 'Vakıf' md."
+    },
+    {
+      "id": "mh_kimdir_01",
+      "category": "Medeniyet",
+      "question_type": "kimdir_olay",
+      "question": "Büyük Selçuklu döneminde Bağdat başta olmak üzere birçok şehirde sistemli yükseköğretim kurumları (Nizâmiye Medreseleri) kuran vezir kimdir?",
+      "options": [
+        "Nizâmülmülk",
+        "Târık bin Ziyâd",
+        "Mimar Sinan"
+      ],
+      "correct_index": 0,
+      "explanation": "Vezir Nizâmülmülk, XI. yüzyılda vakıf destekli burslu Nizâmiye Medreselerini kurarak ilim hayatına büyük ivme kazandırdı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Nizâmiye Medresesi' md."
+    },
+    {
+      "id": "mh_kavram_01",
+      "category": "Ahlak & İmtihan",
+      "question_type": "kavram_kaynak",
+      "question": "Kavram: Bir kimsenin ölümünden sonra da insanlara faydası süren çeşme, kütüphane, faydalı ilim gibi kalıcı hayırlara ne ad verilir?",
+      "options": [
+        "Sadaka-i Câriye",
+        "Fidye",
+        "Kefaret"
+      ],
+      "correct_index": 0,
+      "explanation": "Hadis-i şerifte kalıcı hayır eseri, faydalanılan ilim ve hayırlı evladın sevabının kesilmeden süreceği müjdelenir.",
+      "source": "Sahîh-i Müslim, Vasiyyet 14"
+    }
+  ]
+}

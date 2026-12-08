@@ -550,15 +550,28 @@ class ContentRepository {
   final SecureHttpClient _http;
   final AssetBundle _bundle;
 
-  /// Belirli modülü önce Drift önbelleğinden, yoksa gömülü `assets/data/`'dan okur.
+  /// Belirli modülü önce güncel Drift önbelleğinden, yoksa gömülü `assets/data/`'dan okur.
   Future<Map<String, dynamic>> loadRawModule(ContentModuleKey module) async {
     try {
       final String? cached = await _db.getPreference(module.cachePrefKey);
       if (cached != null && cached.trim().isNotEmpty) {
-        final Object? decoded = jsonDecode(cached);
-        if (decoded is Map<String, dynamic> &&
-            hasStrictSourceIntegrity(decoded, module.collectionField)) {
-          return decoded;
+        final String? cachedStamp =
+            await _db.getPreference(module.versionPrefKey);
+        final Map<String, dynamic> bundledFiles =
+            await RemoteSyncService.loadBundledManifestFiles(_bundle);
+        final Object? bundledMetaObj = bundledFiles[module.key];
+        final Map<String, dynamic>? bundledMeta =
+            bundledMetaObj is Map<String, dynamic> ? bundledMetaObj : null;
+        final bool cacheIsFresh = cachedStamp == null ||
+            cachedStamp.trim().isEmpty ||
+            bundledMeta == null ||
+            RemoteSyncService.isStampNewerThanBundled(cachedStamp, bundledMeta);
+        if (cacheIsFresh) {
+          final Object? decoded = jsonDecode(cached);
+          if (decoded is Map<String, dynamic> &&
+              hasStrictSourceIntegrity(decoded, module.collectionField)) {
+            return decoded;
+          }
         }
       }
     } catch (_) {
@@ -776,6 +789,9 @@ class ContentRepository {
       final Object? filesObj = decoded['files'];
       if (filesObj is! Map<String, dynamic>) return 0;
 
+      final Map<String, dynamic> bundledFiles =
+          await RemoteSyncService.loadBundledManifestFiles(_bundle);
+
       int updated = 0;
       for (final ContentModuleKey module in ContentModuleKey.values) {
         final Object? metaObj = filesObj[module.key];
@@ -783,6 +799,16 @@ class ContentRepository {
         final String remoteStamp =
             '${metaObj['version'] ?? ''}|${metaObj['updated_at'] ?? ''}';
         if (remoteStamp == '|') continue;
+
+        final Object? bundledMetaObj = bundledFiles[module.key];
+        final Map<String, dynamic>? bundledMeta =
+            bundledMetaObj is Map<String, dynamic> ? bundledMetaObj : null;
+        if (!RemoteSyncService.isStampNewerThanBundled(
+          remoteStamp,
+          bundledMeta,
+        )) {
+          continue;
+        }
 
         final String? localStamp =
             await _db.getPreference(module.versionPrefKey);

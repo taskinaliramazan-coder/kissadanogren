@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "module": "klasik_kitaplar",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "books": [
+    {
+      "id": "klasik_kirk_hadis",
+      "title": "Kırk Hadis Risalesi (el-Erbaûn)",
+      "author": "İmâm Yahyâ b. Şeref en-Nevevî (1233–1277)",
+      "era": "XIII. Yüzyıl · Klasik Hadis",
+      "category": "Hadis & Şerh",
+      "summary": "İslâm'ın iman, ibadet, helâl-haram ve ahlâk omurgasını özetleyen telifsiz klasik eserden tematik fasıllar ve özgün sade açıklamalar.",
+      "source": "İmâm Nevevî, el-Erbaûne'n-Neveviyye (Kamu Malı Klasik Eser); TDV İslâm Ansiklopedisi, 'Erbaîn' md.",
+      "chapters": [
+        {
+          "id": "klasik_kirk_hadis_ch1",
+          "number": 1,
+          "title": "Mukaddime ve Niyetin Esası",
+          "arabic": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+          "body": "İmâm Nevevî eserine 'Ameller ancak niyetlere göredir; herkes için niyet ettiği şey vardır' hadisiyle başlar. Bu ilke, bir davranışa manevî değerini kazandıran şeyin dış görünüşünden önce kalpteki samimi yöneliş olduğunu öğretir. Günlük çalışma, ilim öğrenme ve aileye emek verme dahi Allah rızası gözetildiğinde ibadete dönüşür.",
+          "source": "İmâm Nevevî, el-Erbaûn, 1. Hadis; Sahîh-i Buhârî, Bed'ü'l-Vahy, 1"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch2",
+          "number": 2,
+          "title": "İslâm, İman ve İhsan Bütünlüğü (Cibrîl Hadisi)",
+          "arabic": "أَنْ تَعْبُدَ اللهَ كَأَنَّكَ تَرَاهُ",
+          "body": "Cibrîl (a.s.) insan suretinde meclise gelerek İslâm'ı, imanı ve ihsanı sormuş; Resûlullah (s.a.v.) dinin dış sorumluluklarını, kalbî inanç esaslarını ve ihsan ufkunu tek konuşmada özetlemiştir. İhsan, kulun Allah'ı görüyormuş gibi bilinçli ve özenli bir hayat sürmesidir.",
+          "source": "İmâm Nevevî, el-Erbaûn, 2. Hadis; Sahîh-i Müslim, Îmân, 1"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch3",
+          "number": 3,
+          "title": "Helâl, Haram ve Kalbin Selâmeti",
+          "arabic": "أَلَا وَإِنَّ فِي الجَسَدِ مُضْغَةً",
+          "body": "Helâl de bellidir, haram da bellidir; ikisi arasında şüpheli alanlar vardır. Şüpheli şeylerden uzak duran kimse dinini ve onurunu korumuş olur. Hadisin sonunda bedende bir et parçası olduğu, o düzelirse bütün bedenin düzeleceği ve bunun da 'kalp' olduğu vurgulanır.",
+          "source": "İmâm Nevevî, el-Erbaûn, 6. Hadis; Sahîh-i Buhârî, Îmân, 39"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch4",
+          "number": 4,
+          "title": "Din Samimiyettir (en-Nasîha)",
+          "arabic": "الدِّينُ النَّصِيحَةُ",
+          "body": "Peygamber Efendimiz (s.a.v.) 'Din samimiyettir' buyurduğunda sahabe 'Kime karşı?' diye sormuş; O da 'Allah'a, Kitabı'na, Resûlü'ne, Müslümanların yöneticilerine ve bütün Müslümanlara karşı' cevabını vermiştir. Samimiyet; hileden uzak durmak, hayrı istemek ve sadakat göstermektir.",
+          "source": "İmâm Nevevî, el-Erbaûn, 7. Hadis; Sahîh-i Müslim, Îmân, 95"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch5",
+          "number": 5,
+          "title": "Faydasız İşleri Terk ve Kardeşlik Ölçüsü",
+          "arabic": "مِنْ حُسْنِ إِسْلَامِ المَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+          "body": "Kişinin kendini ilgilendirmeyen boş söz ve uğraşları bırakması, İslâm'ı güzel yaşamasının alâmetidir. Hemen ardından gelen hadiste ise 'Sizden biriniz kendisi için sevdiğini kardeşi için de sevmedikçe kâmil mümin olamaz' ölçüsüyle toplumsal empati kalbe nakşedilir.",
+          "source": "İmâm Nevevî, el-Erbaûn, 12–13. Hadisler; Sahîh-i Buhârî, Îmân, 7"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch6",
+          "number": 6,
+          "title": "Öfkeye Hâkimiyet ve İhsanı Yaygınlaştırmak",
+          "arabic": "لَا تَغْضَبْ",
+          "body": "Kendisine özlü bir nasihat isteyen sahabîye Resûlullah (s.a.v.) birkaç kez tekrar ederek 'Öfkelenme!' buyurmuştur. Çünkü kontrolsüz öfke aklı örter, yıllarca kurulan gönül köprülerini bir anda yıkar. Ardından Allah'ın her işte güzelliği ve nezaketi (ihsanı) yazdığı hatırlatılır.",
+          "source": "İmâm Nevevî, el-Erbaûn, 16–17. Hadisler; Sahîh-i Buhârî, Edeb, 76"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch7",
+          "number": 7,
+          "title": "Allah'ın Hakkını Koru ki O da Seni Korusun",
+          "arabic": "اِحْفَظِ اللهَ يَحْفَظْكَ",
+          "body": "İbn Abbâs'a çocuk yaşta verilen bu büyük nasihat, müminin özgüven ve tevekkül manifestosudur: 'Bir şey isteyeceksen Allah'tan iste, yardım dileyeceksen Allah'tan dile. Bil ki bütün insanlar sana fayda vermek için toplansa, Allah'ın yazdığından fazlasını veremezler.'",
+          "source": "İmâm Nevevî, el-Erbaûn, 19. Hadis; Sünen-i Tirmizî, Sıfatü'l-Kıyâme, 59"
+        },
+        {
+          "id": "klasik_kirk_hadis_ch8",
+          "number": 8,
+          "title": "Zarar Vermemek, Tevazu ve Rahmet Kapısı",
+          "arabic": "لَا ضَرَرَ وَلَا ضِرَارَ",
+          "body": "İslâm hukuk ve ahlâkının evrensel kuralı 'Ne zarar vermek ne de zarara zararla karşılık vermek vardır' ilkesidir. Son fasıllarda ise Allah'ın kullarına rahmet kapısının daima açık olduğu, samimi tevbe ve istiğfarla insanın her zaman yeni bir sayfa açabileceği müjdelenir.",
+          "source": "İmâm Nevevî, el-Erbaûn, 32. ve 42. Hadisler; Sünen-i Tirmizî, Deavât, 98"
+        }
+      ]
+    },
+    {
+      "id": "klasik_eyyuhel_veled",
+      "title": "Eyyühe'l-Veled (Ey Oğul) Nasihat Seçkisi",
+      "author": "İmâm Ebû Hâmid el-Gazâlî (1058–1111)",
+      "era": "XI–XII. Yüzyıl · Ahlâk & Terbiye",
+      "category": "Ahlâk & Terbiye",
+      "summary": "İmâm Gazâlî'nin yıllarca ilim tahsil etmiş talebesine yazdığı zamansız mektuptan, bilgiyi amele ve zarafete dönüştüren sekiz temel nasihat.",
+      "source": "İmâm Gazâlî, Eyyühe'l-Veled (Kamu Malı Klasik Eser); TDV İslâm Ansiklopedisi, 'Gazzâlî' md.",
+      "chapters": [
+        {
+          "id": "klasik_eyyuhel_veled_ch1",
+          "number": 1,
+          "title": "Ey Oğul! Nasihatin Değeri",
+          "arabic": "أَيُّهَا الوَلَدُ المُحِبُّ",
+          "body": "İmâm Gazâlî mektubuna derin bir şefkatle 'Ey sevgili oğul!' diye başlar. Nasihat vermenin kolay, fakat onu nefsin arzularına rağmen kabul edip yaşamanın zor olduğunu hatırlatır. Gerçek öğrenci, duyduğu hakikati yalnız tartışmak için değil, kendi kalbini onarmak için dinleyendir.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, Mukaddime"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch2",
+          "number": 2,
+          "title": "Amelsiz İlim Yük Olur",
+          "arabic": "العِلْمُ بِلَا عَمَلٍ جُنُونٌ",
+          "body": "Gazâlî çarpıcı bir misal verir: Bir kimse yüz bin mesele öğrense fakat onunla amel etmese, ıssız çölde silah taşıyıp kendini savunamayan yolcu gibidir. İlim yolun haritasıdır; haritayı ezberlemek değil, o haritayla yürümek insanı menzile ulaştırır.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 1. Fasıl"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch3",
+          "number": 3,
+          "title": "Zamanın Kıymeti ve Boş İşlerden Sakınmak",
+          "arabic": "",
+          "body": "Ömür, geri satın alınamayacak tek sermayedir. Gazâlî, kişinin kendini ilgilendirmeyen gereksiz uğraşlarla vaktini tüketmesini kalbin gafletine işaret sayar. Her sabah uyanan insan kendine 'Bugün ahirete ve insanlığa faydalı hangi izi bırakacağım?' diye sormalıdır.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 2. Fasıl"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch4",
+          "number": 4,
+          "title": "Gece Sükûneti ve Seher Duası",
+          "arabic": "",
+          "body": "Gündüzün koşturmacası içinde insan kendi iç sesini işitemez. Gazâlî, seher vakitlerinde birkaç dakika dahi olsa uyanıp istiğfar etmenin, kalbi yumuşattığını ve insana gündüz boyunca vakarlı bir dinginlik verdiğini öğütler.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 3. Fasıl; Kur'an-ı Kerim, Zâriyât, 51:18"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch5",
+          "number": 5,
+          "title": "Dört Temel Ölçü: İhlâs, Tevekkül, İstikamet, Edeb",
+          "arabic": "",
+          "body": "Gazâlî talebesine bütün tasavvuf ve ahlâk yolunu iki temel çizgide özetler: Allah'a karşı doğruluk ve istikamet, yaratılmışlara karşı güzel ahlâk ve nezaket. İnsanlara kibirle değil, şefkat ve anlayışla yaklaşan kimse gerçek olgunluğa ermiştir.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 4. Fasıl"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch6",
+          "number": 6,
+          "title": "İnsanlarla Tartışmaktan ve Gösterişten Uzak Durmak",
+          "arabic": "",
+          "body": "İlmi başkalarını susturmak, alkış toplamak veya makam elde etmek için kullanmak büyük bir tuzaktır. Bir mesele konuşulurken hakikatin kendi dilinden değil başkasının dilinden ortaya çıkmasına da sevinebilmek, gerçek ihlâsın alâmetidir.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 5. Fasıl"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch7",
+          "number": 7,
+          "title": "Tevekkül ve Kalbin Huzuru",
+          "arabic": "",
+          "body": "Gerçek tevekkül, sebeplere sarılırken kalbi sebeplere değil Allah'a bağlamaktır. Rızık kaygısıyla haysiyetini zedeleyen kimse tevekkülü incitmiş olur; helâl çaba ve kanaat ise gönlü ferah tutar.",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, 6. Fasıl"
+        },
+        {
+          "id": "klasik_eyyuhel_veled_ch8",
+          "number": 8,
+          "title": "Son Vasiyet: Kendine İstemediğini Başkasına Yapma",
+          "arabic": "",
+          "body": "Mektubun sonunda Gazâlî altın bir ölçü sunar: 'İnsanlara, onların sana nasıl davranmasını istiyorsan öyle davran; çünkü kulun imanı ancak başkasına da kendi hayrını dilediğinde kemâle erer.'",
+          "source": "İmâm Gazâlî, Eyyühe'l-Veled, Hatime"
+        }
+      ]
+    },
+    {
+      "id": "klasik_birgivi_vasiyetname",
+      "title": "Vasiyetnâme (Temel İtikad ve Ahlâk Özü)",
+      "author": "İmâm Muhammed b. Pîr Ali el-Birgivî (1523–1573)",
+      "era": "XVI. Yüzyıl · Anadolu İlmihal Klasiği",
+      "category": "İtikad & İlmihal",
+      "summary": "Anadolu'da asırlarca evlerde okunmuş en meşhur Türkçe ilmihal ve ahlâk klasiğinin günümüz Türkçesine sadeleştirilmiş temel bölümleri.",
+      "source": "İmâm Birgivî, Vasiyetnâme (Kamu Malı Klasik Eser); TDV İslâm Ansiklopedisi, 'Birgivî' md.",
+      "chapters": [
+        {
+          "id": "klasik_birgivi_vasiyetname_ch1",
+          "number": 1,
+          "title": "Tevhid ve Allah'ın Sıfatlarını Tanımak",
+          "arabic": "",
+          "body": "İmâm Birgivî eserine her Müslümanın açık ve berrak biçimde bilmesi gereken tevhid inancıyla başlar: Allah birdir, ezelî ve ebedîdir; diri, bilen, işiten, gören, dileyen, kudretli ve yaratan yegâne Rabdir. Hiçbir yaratılmışa benzemez.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 1. Bölüm"
+        },
+        {
+          "id": "klasik_birgivi_vasiyetname_ch2",
+          "number": 2,
+          "title": "Peygamberlik, Kitaplar ve Ahiret Bilinci",
+          "arabic": "",
+          "body": "Bütün peygamberler doğru sözlü ve güvenilirdir; son elçi Hz. Muhammed'dir (s.a.v.). Kur'an-ı Kerim kıyamete kadar geçerli son ilâhî rehberdir. Kabir, diriliş, hesap ve mîzan haktır; bu bilinç insanı dünyada sorumlu kılar.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 2. Bölüm"
+        },
+        {
+          "id": "klasik_birgivi_vasiyetname_ch3",
+          "number": 3,
+          "title": "İbadette İhlâs ve Devamlılık",
+          "arabic": "",
+          "body": "Abdest, namaz, oruç ve zekât yalnız alışkanlıkla değil, ilmiyle ve gönül huzuruyla yerine getirilmelidir. Birgivî, ibadetlerde aşırılığa kaçmadan fakat gevşekliğe de düşmeden istikrarlı olmayı öğütler.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 3. Bölüm"
+        },
+        {
+          "id": "klasik_birgivi_vasiyetname_ch4",
+          "number": 4,
+          "title": "Kalbin ve Dilin Âfetlerinden Korunmak",
+          "arabic": "",
+          "body": "Kibir, hased, kin, riyâ ve dünya hırsı kalbi karartan hastalıklardır; yalan, gıybet, koğuculuk ve kırıcı söz ise dilin âfetleridir. Bu kusurları fark edip düzeltmek en az bedenî temizlik kadar önemlidir.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 4. Bölüm"
+        },
+        {
+          "id": "klasik_birgivi_vasiyetname_ch5",
+          "number": 5,
+          "title": "Kul Hakkı, Helâl Kazanç ve Aile Sorumluluğu",
+          "arabic": "",
+          "body": "Birgivî, borçlu kalmamaya, emanete riayet etmeye, aile fertlerine merhametle ilim ve edep öğretmeye büyük yer ayırır. Helâl kazancın ibadetlerin kabulüne vesile olduğunu özellikle hatırlatır.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 5. Bölüm"
+        },
+        {
+          "id": "klasik_birgivi_vasiyetname_ch6",
+          "number": 6,
+          "title": "Ömrü Hayırla Tamamlama Vasiyeti",
+          "arabic": "",
+          "body": "Eserin sonunda insanın her gününü sanki son günüymüş gibi ölçülü ve vefalı yaşaması, arkasında helâlleşilmiş temiz ilişkiler ve hayırla anılacak bir iz bırakması öğütlenir.",
+          "source": "İmâm Birgivî, Vasiyetnâme, 6. Bölüm"
+        }
+      ]
+    },
+    {
+      "id": "klasik_hikem_ataiyye",
+      "title": "Hikem-i Atâiyye (Gönül Hikmetleri Seçkisi)",
+      "author": "İbn Atâullah el-İskenderî (1260–1309)",
+      "era": "XIII–XIV. Yüzyıl · Hikmet & Tefekkür",
+      "category": "Tefekkür & Hikmet",
+      "summary": "İslâm irfan geleneğinin en özlü hikmet metinlerinden seçilmiş yedi hikmet ve çağımız insanına dokunan yalın açıklamaları.",
+      "source": "İbn Atâullah el-İskenderî, el-Hikemü'l-Atâiyye (Kamu Malı Klasik Eser); TDV İslâm Ansiklopedisi, 'İbn Atâullah el-İskenderî' md.",
+      "chapters": [
+        {
+          "id": "klasik_hikem_ataiyye_ch1",
+          "number": 1,
+          "title": "Ameline Değil, Allah'ın Rahmetine Güven",
+          "arabic": "مِنْ عَلَامَةِ الِاعْتِمَادِ عَلَى العَمَلِ نُقْصَانُ الرَّجَاءِ عِنْدَ وُجُودِ الزَّلَلِ",
+          "body": "İlk hikmette İbn Atâullah şöyle der: 'Bir hata işlediğinde ümidinin azalması, Allah'ın rahmetine değil kendi ameline güvendiğinin alâmetidir.' Bu derin ölçü, insanı hem gururdan hem de hata sonrası ümitsizlikten kurtarır.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 1. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch2",
+          "number": 2,
+          "title": "Tedbir ve Teslimiyet Dengesi",
+          "arabic": "",
+          "body": "Kul elinden gelen tedbiri almalı, fakat Allah'ın kendisi için üstlendiği rızık ve takdir konusunda kalbini parçalayacak bir telaşa düşmemelidir. Sorumluluğu çalışmak, huzuru ise teslimiyette bulmaktır.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 4. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch3",
+          "number": 3,
+          "title": "Duaların Gecikmesindeki Hikmet",
+          "arabic": "",
+          "body": "'Israrla dua ettiğin hâlde cevabın gecikmesi seni ümitsizliğe düşürmesin; çünkü Allah sana senin dilediğin zamanda değil, O'nun hikmetle seçtiği en hayırlı vakitte karşılık vermeyi üstlenmiştir.'",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 6. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch4",
+          "number": 4,
+          "title": "Amellerin Ruhu: İhlâs",
+          "arabic": "الأَعْمَالُ صُوَرٌ قَائِمَةٌ وَأَرْوَاحُهَا وُجُودُ سِرِّ الإِخْلَاصِ فِيهَا",
+          "body": "'Dıştan görünen ameller birer sûrettir; onlara hayat veren ruh ise içlerindeki ihlâs sırrıdır.' Gösterişten uzak, sessiz ve samimi yapılan küçük bir iyilik, büyük ama riyâlı bir işten kat kat değerlidir.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 10. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch5",
+          "number": 5,
+          "title": "Şöhret Tutkusundan Özgürleşmek",
+          "arabic": "",
+          "body": "'Varlığını toprağa göm ki filizlenebilesin; toprağa ekilmeyen tohum meyve vermez.' İbn Atâullah, görünme ve alkışlanma telaşı yerine sessizce kök salmanın ve olgunlaşmanın değerini hatırlatır.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 11. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch6",
+          "number": 6,
+          "title": "Nimetin Kıymeti ve Şükür",
+          "arabic": "",
+          "body": "İnsan çoğu zaman elindeki sağlığın, huzurun ve dostluğun kıymetini ancak kaybedince anlar. Nimet elindeyken şükretmek, hem o nimeti koruyan bağdır hem de kalbin zenginliğidir.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 65. Hikmet"
+        },
+        {
+          "id": "klasik_hikem_ataiyye_ch7",
+          "number": 7,
+          "title": "İyi Arkadaş ve Gönül Aynası",
+          "arabic": "",
+          "body": "'Hâli seni hayra uyandırmayan ve sözü seni Allah'a yaklaştırmayan kimseyle dostluğunu derinleştirme.' Gönlü diri tutan arkadaşlık, insanın en büyük manevî hazinesidir.",
+          "source": "İbn Atâullah el-İskenderî, el-Hikem, 42. Hikmet"
+        }
+      ]
+    },
+    {
+      "id": "klasik_seyh_edebali",
+      "title": "Şeyh Edebali'nin Osman Gazi'ye Nasihati",
+      "author": "Şeyh Edebali (1206–1326)",
+      "era": "XIII–XIV. Yüzyıl · Anadolu İrfanı",
+      "category": "Devlet & İnsan Ahlâkı",
+      "summary": "Anadolu medeniyetinin insanı merkeze alan yönetim, sabır, adalet ve gönül ahlâkını özetleyen tarihî nasihatin bölümler hâlinde okunuşu.",
+      "source": "Âşıkpaşazâde Târihi geleneği; TDV İslâm Ansiklopedisi, 'Edebali' md., X, 393–394",
+      "chapters": [
+        {
+          "id": "klasik_seyh_edebali_ch1",
+          "number": 1,
+          "title": "İnsanı Yaşat ki Devlet Yaşasın",
+          "arabic": "",
+          "body": "Şeyh Edebali'nin asırları aşan bu temel düsturu, her türlü kurum, aile ve yönetimin gayesinin insanın onurunu, huzurunu ve adaletini korumak olduğunu bildirir. İnsanı ihmal eden hiçbir yapı kalıcı olamaz.",
+          "source": "Anadolu İrfan Geleneği; TDV İslâm Ansiklopedisi, 'Edebali' md."
+        },
+        {
+          "id": "klasik_seyh_edebali_ch2",
+          "number": 2,
+          "title": "Güçlü İken Affetmek ve Öfkeye Hâkimiyet",
+          "arabic": "",
+          "body": "'Ey oğul! Artık bey sensin; bundan sonra öfke bize, uysallık sana; güceniklik bize, gönül almak sana; suçlamak bize, katlanmak sana...' Gerçek liderlik, karşılık verme gücü varken merhameti ve serinkanlılığı seçebilmektir.",
+          "source": "Şeyh Edebali Nasihati geleneği"
+        },
+        {
+          "id": "klasik_seyh_edebali_ch3",
+          "number": 3,
+          "title": "Sabır: Vaktinden Önce Çiçek Açmaz",
+          "arabic": "",
+          "body": "'Sabretmesini bil, vaktinden önce çiçek açmaz.' Acelecilik hamlığı doğurur; büyük işler emek, sebat ve doğru zamanı bekleyen olgunlukla kök salar.",
+          "source": "Şeyh Edebali Nasihati geleneği"
+        },
+        {
+          "id": "klasik_seyh_edebali_ch4",
+          "number": 4,
+          "title": "Açık Sözlü, Adil ve İstişareci Olmak",
+          "arabic": "",
+          "body": "'Ananı, atanı say; bereket büyüklerle beraberdir. İnancını kaybedersen yeşilken çorak olur, çöllere dönersin. Açık sözlü ol; her sözü üstüne alma. Gördün söyleme, bildin bilme.' Ortak akıl ve sır saklama olgunluğu toplumu ayakta tutar.",
+          "source": "Şeyh Edebali Nasihati geleneği"
+        },
+        {
+          "id": "klasik_seyh_edebali_ch5",
+          "number": 5,
+          "title": "Geçmişini Bil ki Geleceğe Sağlam Basasın",
+          "arabic": "",
+          "body": "'Geçmişini bilmeyen geleceğini de bilemez. Nereden geldiğini unutma ki nereye gideceğini unutmayasın.' Tarih ve medeniyet hafızası, insanın yönünü kaybetmeden yürümesini sağlayan pusuladır.",
+          "source": "Şeyh Edebali Nasihati geleneği"
+        },
+        {
+          "id": "klasik_seyh_edebali_ch6",
+          "number": 6,
+          "title": "En Büyük Zafer: Nefsi Tanımak",
+          "arabic": "",
+          "body": "'En büyük zafer nefsini tanımaktır; düşman insanın kendisidir, dost ise nefsini tanıyanın kendisidir.' Dışarıyı düzeltmeden önce kendi iç dünyasını adalet ve tevazu ile terbiye etmek her başarının başlangıcıdır.",
+          "source": "Şeyh Edebali Nasihati geleneği"
+        }
+      ]
+    },
+    {
+      "id": "klasik_yunus_mevlana",
+      "title": "Yunus Emre & Mevlânâ Hikmet Seçkisi",
+      "author": "Yunus Emre (1240–1320) & Mevlânâ Celâleddîn-i Rûmî (1207–1273)",
+      "era": "XIII–XIV. Yüzyıl · Anadolu İrfanı & Edebiyat",
+      "category": "Gönül Eğitimi",
+      "summary": "Anadolu'nun iki büyük gönül mimarı Yunus Emre ve Mevlânâ'nın telifsiz klasik eserlerinden süzülmüş altı hikmetli okuma bölümü.",
+      "source": "Yunus Emre Dîvânı & Risâletü'n-Nushiyye; Mevlânâ, Mesnevî (Kamu Malı Klasik Eserler); TDV İslâm Ansiklopedisi",
+      "chapters": [
+        {
+          "id": "klasik_yunus_mevlana_ch1",
+          "number": 1,
+          "title": "İlim Kendini Bilmektir (Yunus Emre)",
+          "arabic": "",
+          "body": "'İlim ilim bilmektir / İlim kendin bilmektir / Sen kendini bilmezsin / Ya nice okumaktır.' Yunus Emre, bilginin kuru bir ezber değil insanın haddini, sorumluluğunu ve Yaradan'a kulluğunu kavraması olduğunu en berrak Türkçe ile ifade eder.",
+          "source": "Yunus Emre, Dîvân; TDV İslâm Ansiklopedisi, 'Yunus Emre' md."
+        },
+        {
+          "id": "klasik_yunus_mevlana_ch2",
+          "number": 2,
+          "title": "Sözün Edebî Ölçüsü ve Gönül Yapmak",
+          "arabic": "",
+          "body": "'Söz ola kese savaşı / Söz ola bitire başı / Söz ola ağılı aşı / Bal ile yağ ede bir söz.' Dil hem şifa hem yara olabilir. Yunus, bir kez gönül yıkmanın ağırlığını hatırlatarak 'Ben gelmedim da'vî için, benim işim sevi için; dostun evi gönüllerdir, gönüller yapmaya geldim' der.",
+          "source": "Yunus Emre, Dîvân"
+        },
+        {
+          "id": "klasik_yunus_mevlana_ch3",
+          "number": 3,
+          "title": "Yaratılanı Yaradan'dan Ötürü Sevmek",
+          "arabic": "",
+          "body": "Yunus Emre'nin insan anlayışı ayrıştırmaya değil merhamete dayanır. Yetmiş iki millete aynı şefkat gözüyle bakabilmek, hakikat yolcusunun kalbinde kibir ve önyargı bırakmamasının meyvesidir.",
+          "source": "Yunus Emre, Dîvân & Risâletü'n-Nushiyye"
+        },
+        {
+          "id": "klasik_yunus_mevlana_ch4",
+          "number": 4,
+          "title": "Tevazu, Cömertlik ve Şefkat Ölçüsü (Mevlânâ)",
+          "arabic": "",
+          "body": "Mevlânâ'nın eserlerindeki ana ahlâk ilkeleri insanı berrak bir ayna gibi arındırır: şefkat ve merhamette güneş gibi olmak, başkalarının kusurunu örtmede gece gibi olmak, cömertlikte akarsu gibi akmak ve tevazuda toprak gibi mütevazı durmak.",
+          "source": "Mevlânâ, Mesnevî ve Rubâîler geleneği; TDV İslâm Ansiklopedisi, 'Mevlânâ' md."
+        },
+        {
+          "id": "klasik_yunus_mevlana_ch5",
+          "number": 5,
+          "title": "Olduğun Gibi Görün, Göründüğün Gibi Ol",
+          "arabic": "",
+          "body": "Mevlânâ, ikiyüzlülük ve gösterişten arınmış sahici bir karakteri öğütler. Özü ile sözü bir olan insanın yürüyüşünde güven, bakışında huzur vardır; başkalarını kandırmaya çalışan ise önce kendi kalbini yorar.",
+          "source": "Mevlânâ, Rubâîler & Fîhi Mâ Fîh geleneği"
+        },
+        {
+          "id": "klasik_yunus_mevlana_ch6",
+          "number": 6,
+          "title": "Sabır, Ümit ve Hakikate Yolculuk",
+          "arabic": "",
+          "body": "Mesnevî'de zorluklar insanı kıran engeller değil, hamlıktan olgunluğa pişiren birer mektep olarak görülür. 'Ümitsizlik diyarına gitme, ümitler vardır; karanlığa yürüme, güneşler vardır' çağrısı kalbi daima diri tutar.",
+          "source": "Mevlânâ, Mesnevî; TDV İslâm Ansiklopedisi, 'Mesnevî' md."
+        }
+      ]
+    }
+  ]
+}

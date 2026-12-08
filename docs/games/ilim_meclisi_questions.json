@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "module": "ilim_meclisi",
+  "capacity_note": "500+ kaynaklı soruya hazır 5 kategorili modüler soru bankası",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "categories": [
+    "Siyer",
+    "Fıkıh",
+    "Kur'an",
+    "Sahabe",
+    "İslam Medeniyeti"
+  ],
+  "questions": [
+    {
+      "id": "m_s01",
+      "category": "Siyer",
+      "question": "Peygamber Efendimiz'in (s.a.v.) gençlik yıllarında mazlumların hakkını korumak için katıldığı ittifakın adı nedir?",
+      "options": [
+        "Hılfü'l-Fudûl",
+        "Akabe Biatı",
+        "Medine Vesikası"
+      ],
+      "correct_index": 0,
+      "explanation": "Hılfü'l-Fudûl (Erdemliler İttifakı), Mekke'de zulme uğrayan yabancı ve kimsesizlerin hakkını korumak için kuruldu.",
+      "source": "İbn Hişâm, es-Sîre, I, 133; Ahmed b. Hanbel, el-Müsned, I, 190",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_s02",
+      "category": "Siyer",
+      "question": "Hicret yolculuğunda Hz. Peygamber (s.a.v.) ile Hz. Ebû Bekir'in üç gün saklandığı mağara hangisidir?",
+      "options": [
+        "Hira Mağarası",
+        "Sevr Mağarası",
+        "Kehf Mağarası"
+      ],
+      "correct_index": 1,
+      "explanation": "Sevr Mağarası'nda yaşanan teslimiyet Tevbe Suresi 40. ayette 'Üzülme, şüphesiz Allah bizimle beraberdir' sözleriyle anılır.",
+      "source": "Kur'an-ı Kerim, Tevbe Suresi, 9:40; Sahîh-i Buhârî, Menâkıbü'l-Ensâr, 45",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_s03",
+      "category": "Siyer",
+      "question": "Bedir Gazvesi'nden sonra okuma yazma bilen esirler hangi şartla serbest bırakılmıştır?",
+      "options": [
+        "On Medineli çocuğa okuma yazma öğretmeleri",
+        "Üç ay nöbet tutmaları",
+        "Mekke'ye mektup taşımaları"
+      ],
+      "correct_index": 0,
+      "explanation": "İslâm'ın eğitime verdiği değerin göstergesi olarak okuryazar esirler, on çocuğa okuma yazma öğreterek hürriyetlerini kazandı.",
+      "source": "Ahmed b. Hanbel, el-Müsned, I, 247; İbn Sa'd, et-Tabakât, II, 22",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_s04",
+      "category": "Siyer",
+      "question": "Kur'an-ı Kerim'de 'feth-i mübîn' (apaçık fetih) olarak müjdelenen barış antlaşması hangisidir?",
+      "options": [
+        "Hudeybiye Antlaşması",
+        "Medine Vesikası",
+        "Necran Antlaşması"
+      ],
+      "correct_index": 0,
+      "explanation": "Hudeybiye ile sağlanan barış ortamı sayesinde iki yıl içinde İslâm'ı kabul edenlerin sayısı katlanarak arttı.",
+      "source": "Kur'an-ı Kerim, Fetih Suresi, 48:1; Sahîh-i Buhârî, Şurût, 15",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_s05",
+      "category": "Siyer",
+      "question": "Mekke'nin fethinde Hz. Peygamber (s.a.v.) Kâbe avlusundaki Mekkelilere hangi peygamberin sözüyle genel af ilan etti?",
+      "options": [
+        "Hz. Yûsuf (a.s.)",
+        "Hz. Mûsâ (a.s.)",
+        "Hz. Süleyman (a.s.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Yûsuf Suresi 92. ayetteki 'Bugün size kınama yoktur' sözünü hatırlatarak yıllarca eziyet edenleri affetti.",
+      "source": "Kur'an-ı Kerim, Yûsuf, 12:92; İbn Hişâm, es-Sîre, IV, 54–55",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_s06",
+      "category": "Siyer",
+      "question": "Mescid-i Nebevî'nin bitişiğinde ilim tahsil eden kimsesiz sahabelerin kaldığı mekânın adı nedir?",
+      "options": [
+        "Suffe",
+        "Dârü'l-Erkam",
+        "Dârü'n-Nedve"
+      ],
+      "correct_index": 0,
+      "explanation": "Ashâb-ı Suffe, Mescid-i Nebevî'de gece gündüz Kur'an ve sünnet öğrenip farklı bölgelere öğretmen olarak gönderilirdi.",
+      "source": "Sahîh-i Buhârî, Rikâk, 17; TDV İslâm Ansiklopedisi, 'Suffe' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_s07",
+      "category": "Siyer",
+      "question": "Peygamber Efendimiz'in (s.a.v.) 632 yılında Arafat'ta insan haklarını ve eşitliği ilan ettiği konuşma hangisidir?",
+      "options": [
+        "Vedâ Hutbesi",
+        "Hicret Hutbesi",
+        "Kuba Hitabı"
+      ],
+      "correct_index": 0,
+      "explanation": "Vedâ Hutbesi; can-mal dokunulmazlığı, ırk üstünlüğünün reddi ve kadın haklarının korunmasını tüm insanlığa vasiyet etti.",
+      "source": "Sahîh-i Müslim, Hac, 147; Ahmed b. Hanbel, el-Müsned, V, 411",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_f01",
+      "category": "Fıkıh",
+      "question": "Mâide Suresi 6. ayete göre abdestin farzları kaç tanedir?",
+      "options": [
+        "3",
+        "4",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "Yüzü yıkamak, elleri dirseklerle yıkamak, başı meshetmek ve ayakları topuklarla yıkamak Kur'an'da belirtilen 4 farzdır.",
+      "source": "Kur'an-ı Kerim, Mâide Suresi, 5:6; Diyanet İslam İlmihali, I, 193",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_f02",
+      "category": "Fıkıh",
+      "question": "Su bulunamadığında veya su kullanımı sağlık açısından zararlı olduğunda yapılan teyemmümün farzları nelerdir?",
+      "options": [
+        "Niyet ve iki darbla yüz ile kolları meshetmek",
+        "Yalnızca elleri yıkamak",
+        "Üç kez yüzü meshetmek"
+      ],
+      "correct_index": 0,
+      "explanation": "Teyemmüm temiz toprak cinsinden bir yüzeye iki kez elleri vurup niyetle yüzü ve dirseklerle kolları meshetmektir.",
+      "source": "Kur'an-ı Kerim, Nisâ, 4:43; Mâide, 5:6; Diyanet İslam İlmihali",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_f03",
+      "category": "Fıkıh",
+      "question": "Namazda bir vacibin unutularak terk edilmesi veya geciktirilmesi durumunda namazın sonunda ne yapılır?",
+      "options": [
+        "Sehiv secdesi",
+        "Tilâvet secdesi",
+        "Şükür secdesi"
+      ],
+      "correct_index": 0,
+      "explanation": "Sehiv (yanılma) secdesi, namaz içindeki vacip eksikliğini telafi etmek için son oturuşun ardından yapılan iki secdedir.",
+      "source": "Sahîh-i Buhârî, Sehv, 1–5; Diyanet İslam İlmihali, I, 289",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_f04",
+      "category": "Fıkıh",
+      "question": "Altın, nakit ve ticaret mallarında zekât nisabına ulaşan varlığın üzerinden bir kamerî yıl geçince zekât oranı nedir?",
+      "options": [
+        "Kırkta bir (%2,5)",
+        "Yirmide bir (%5)",
+        "Onda bir (%10)"
+      ],
+      "correct_index": 0,
+      "explanation": "Temel ihtiyaçlar ve borçlar düşüldükten sonra nisap miktarına ulaşan nakit, altın ve ticaret malından kırkta bir (%2,5) zekât verilir.",
+      "source": "Ebû Dâvûd, Zekât, 5; Diyanet İslam İlmihali, I, 434",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_f05",
+      "category": "Fıkıh",
+      "question": "Hac ve umrede Safâ ile Merve tepeleri arasında yedi kez gidip gelmeye ne ad verilir?",
+      "options": [
+        "Sa'y",
+        "Tavaf",
+        "Vakfe"
+      ],
+      "correct_index": 0,
+      "explanation": "Sa'y, Hz. Hâcer'in oğlu İsmâil için su arayışındaki tevekkül ve gayretini hatırlatan yedi şavtlık ibadettir.",
+      "source": "Kur'an-ı Kerim, Bakara Suresi, 2:158; Sahîh-i Müslim, Hac, 147",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_f06",
+      "category": "Fıkıh",
+      "question": "Oruçlu bir kimsenin unutarak bir şey yiyip içmesi hâlinde orucunun hükmü nedir?",
+      "options": [
+        "Orucu bozulmaz, hatırlayınca devam eder",
+        "Orucu bozulur, kaza gerekir",
+        "Keffâret gerekir"
+      ],
+      "correct_index": 0,
+      "explanation": "Peygamber Efendimiz (s.a.v.) unutarak yiyip içenin orucunu tamamlamasını, çünkü onu Allah'ın yedirip içirdiğini bildirmiştir.",
+      "source": "Sahîh-i Buhârî, Savm, 26; Sahîh-i Müslim, Sıyâm, 171",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_f07",
+      "category": "Fıkıh",
+      "question": "Öldükten sonra da insanın amel defterine sevap yazdırmaya devam eden kalıcı hayra ne ad verilir?",
+      "options": [
+        "Sadaka-i Câriye",
+        "Fitre",
+        "Fidye"
+      ],
+      "correct_index": 0,
+      "explanation": "Hadis-i şerifte kesintisiz hayır (sadaka-i câriye), faydalı ilim ve dua eden salih evladın sevabının süreceği müjdelenmiştir.",
+      "source": "Sahîh-i Müslim, Vasiyyet, 14",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_k01",
+      "category": "Kur'an",
+      "question": "Kur'an-ı Kerim'de toplam kaç sure bulunmaktadır?",
+      "options": [
+        "110",
+        "114",
+        "120"
+      ],
+      "correct_index": 1,
+      "explanation": "Kur'an-ı Kerim Fâtiha Suresi ile başlayıp Nâs Suresi ile sona eren 114 sureden oluşur.",
+      "source": "Diyanet İşleri Başkanlığı Kur'an-ı Kerim Mushafı",
+      "question_type": "kavram_kaynak"
+    },
+    {
+      "id": "m_k02",
+      "category": "Kur'an",
+      "question": "Kur'an-ı Kerim'in başında Besmele bulunmayan tek sure hangisidir?",
+      "options": [
+        "Tevbe Suresi",
+        "Enfâl Suresi",
+        "Neml Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "Tevbe Suresi Besmele ile başlamaz; buna karşılık Neml Suresi'nin içinde (27:30) Hz. Süleyman'ın mektubunda ayrıca Besmele geçer.",
+      "source": "TDV İslâm Ansiklopedisi, 'Tevbe Suresi' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_k03",
+      "category": "Kur'an",
+      "question": "'Şüphesiz güçlükle beraber bir kolaylık vardır' müjdesi hangi surede iki kez tekrarlanır?",
+      "options": [
+        "İnşirah Suresi",
+        "Duhâ Suresi",
+        "Asr Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "İnşirah Suresi 5 ve 6. ayetlerde her zorluğun yanında kolaylığın bulunduğu pekiştirilerek müjdelenir.",
+      "source": "Kur'an-ı Kerim, İnşirah Suresi, 94:5–6",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_k04",
+      "category": "Kur'an",
+      "question": "İlk nazil olan beş ayet hangi surededir?",
+      "options": [
+        "Alak Suresi",
+        "Fâtiha Suresi",
+        "Müddessir Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "Hira Mağarası'nda inen ilk vahiy Alak Suresi'nin 'Oku!' emriyle başlayan ilk beş ayetidir.",
+      "source": "Kur'an-ı Kerim, Alak Suresi, 96:1–5; Sahîh-i Buhârî, Bed'ü'l-Vahy, 3",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_k05",
+      "category": "Kur'an",
+      "question": "Peygamber Efendimiz'in (s.a.v.) fazilet bakımından Kur'an'ın üçte birine denk olduğunu bildirdiği sure hangisidir?",
+      "options": [
+        "İhlâs Suresi",
+        "Kevser Suresi",
+        "Kâfirûn Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "İhlâs Suresi tevhid akidesini en özlü şekilde ortaya koyduğu için Kur'an'ın üçte birine denk kabul edilmiştir.",
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 13; Sahîh-i Müslim, Müsâfirîn, 259",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_k06",
+      "category": "Kur'an",
+      "question": "Kur'an-ı Kerim'in en uzun suresi hangisidir?",
+      "options": [
+        "Bakara Suresi",
+        "Âl-i İmrân Suresi",
+        "Nisâ Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "Bakara Suresi 286 ayetle Kur'an-ı Kerim'in en uzun suresidir ve Âyetü'l-Kürsî'yi (2:255) de barındırır.",
+      "source": "Diyanet İşleri Başkanlığı Kur'an-ı Kerim Meali, Bakara Suresi",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_k07",
+      "category": "Kur'an",
+      "question": "Kadir Gecesi'nin bin aydan daha hayırlı olduğu hangi surede bildirilir?",
+      "options": [
+        "Kadir Suresi",
+        "Duhân Suresi",
+        "Fecr Suresi"
+      ],
+      "correct_index": 0,
+      "explanation": "Kadir Suresi 3. ayette 'Kadir gecesi bin aydan daha hayırlıdır' buyrularak bu gecenin bereketi vurgulanır.",
+      "source": "Kur'an-ı Kerim, Kadir Suresi, 97:1–5",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh01",
+      "category": "Sahabe",
+      "question": "İslâm'ın ilk müezzini olup Mekke'deki ağır işkenceler altında 'Ehad! Ehad!' diyerek direnen sahabî kimdir?",
+      "options": [
+        "Bilâl-i Habeşî (r.a.)",
+        "Ammâr bin Yâsir (r.a.)",
+        "Suheyb-i Rûmî (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Bilâl-i Habeşî (r.a.) Hz. Ebû Bekir tarafından azat edildi ve Mescid-i Nebevî'de ilk ezanı okudu.",
+      "source": "Sahîh-i Buhârî, Fezâilü Ashâbi'n-Nebî, 23; İbn Sa'd, et-Tabakât, III, 232",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh02",
+      "category": "Sahabe",
+      "question": "Medine'ye Hicret'ten önce İslâm'ı öğretmek üzere gönderilen ilk muallim sahabî kimdir?",
+      "options": [
+        "Mus'ab bin Umeyr (r.a.)",
+        "Muâz bin Cebel (r.a.)",
+        "Zeyd bin Sâbit (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Mus'ab bin Umeyr (r.a.), Medine'de pek çok eve Kur'an ve hikmetle girerek Hicret zeminini hazırladı.",
+      "source": "İbn Hişâm, es-Sîre, I, 434; TDV İslâm Ansiklopedisi, 'Mus'ab b. Umeyr' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh03",
+      "category": "Sahabe",
+      "question": "Kur'an-ı Kerim'in hem cem'i hem de çoğaltılması heyetine başkanlık eden vahiy kâtibi kimdir?",
+      "options": [
+        "Zeyd bin Sâbit (r.a.)",
+        "Abdullah bin Ömer (r.a.)",
+        "Enes bin Mâlik (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Zeyd bin Sâbit (r.a.), güçlü hafızası, dürüstlüğü ve yabancı dil bilgisiyle Kur'an'ın yazılı muhafazasında başrol oynadı.",
+      "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 3",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh04",
+      "category": "Sahabe",
+      "question": "İki binden fazla hadis rivayet ederek fıkıh ve tefsirde sahabenin en büyük başvuru kaynaklarından biri olan müminlerin annesi kimdir?",
+      "options": [
+        "Hz. Âişe (r.anhâ)",
+        "Hz. Sevde (r.anhâ)",
+        "Hz. Meymûne (r.anhâ)"
+      ],
+      "correct_index": 0,
+      "explanation": "Hz. Âişe (r.anhâ) 2210 hadis rivayet etmiş, fıkıh, kelâm ve tıpta büyük bir ilmî miras bırakmıştır.",
+      "source": "TDV İslâm Ansiklopedisi, 'Âişe' md.; Sahîh-i Buhârî, İlim, 36",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh05",
+      "category": "Sahabe",
+      "question": "Yemen'e kadı ve öğretmen olarak gönderilirken içtihat metoduyla Peygamber Efendimiz'in (s.a.v.) takdirini kazanan sahabî kimdir?",
+      "options": [
+        "Muâz bin Cebel (r.a.)",
+        "Ebû Zer el-Gıfârî (r.a.)",
+        "Hâlid bin Velîd (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Muâz bin Cebel, önce Allah'ın Kitabı, sonra Sünnet, bulamazsa reyiyle içtihat edeceğini söyleyince takdir edildi.",
+      "source": "Ebû Dâvûd, Akdıye, 11; Tirmizî, Ahkâm, 3",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh06",
+      "category": "Sahabe",
+      "question": "Peygamber Efendimiz (s.a.v.) Medine'ye hicret ettiğinde evinde yedi ay misafir ettiği ve kabri İstanbul'da bulunan sahabî kimdir?",
+      "options": [
+        "Ebû Eyyûb el-Ensârî (r.a.)",
+        "Sa'd bin Muâz (r.a.)",
+        "Übey bin Kâ'b (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Hâlid bin Zeyd Ebû Eyyûb el-Ensârî (r.a.), ileri yaşında katıldığı İstanbul seferinde vefat edip sur dışına defnedildi.",
+      "source": "İbn Sa'd, et-Tabakât, III, 484; TDV İslâm Ansiklopedisi, 'Ebû Eyyûb el-Ensârî' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_sh07",
+      "category": "Sahabe",
+      "question": "Hak ile bâtılı kesin biçimde ayıran adaleti sebebiyle 'el-Fârûk' lakabıyla anılan halife kimdir?",
+      "options": [
+        "Hz. Ömer (r.a.)",
+        "Hz. Osman (r.a.)",
+        "Hz. Ali (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Hz. Ömer (r.a.), adaletli devlet teşkilatı, beytülmâl düzeni ve istişare anlayışıyla tarihe geçti.",
+      "source": "İbn Sa'd, et-Tabakât, III, 270; TDV İslâm Ansiklopedisi, 'Ömer' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im01",
+      "category": "İslam Medeniyeti",
+      "question": "Modern optik biliminin temellerini atan ve 'Kitâbü'l-Menâzır' eserini yazan İslâm âlimi kimdir?",
+      "options": [
+        "İbnü'l-Heysem",
+        "İbn Haldûn",
+        "Bîrûnî"
+      ],
+      "correct_index": 0,
+      "explanation": "İbnü'l-Heysem, ışığın nesnelerden göze ulaştığını deneysel yöntemle kanıtlayarak modern bilimsel metoda öncülük etti.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im02",
+      "category": "İslam Medeniyeti",
+      "question": "'Mukaddime' adlı eseriyle tarih felsefesi ve sosyolojinin öncüsü kabul edilen âlim kimdir?",
+      "options": [
+        "İbn Haldûn",
+        "İmam Gazâlî",
+        "İbn Rüşd"
+      ],
+      "correct_index": 0,
+      "explanation": "İbn Haldûn, umran ilmi ve asabiyet kavramlarıyla devletlerin ve toplumların yükseliş-çöküş kanunlarını inceledi.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbn Haldûn' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im03",
+      "category": "İslam Medeniyeti",
+      "question": "Dünyanın kesintisiz eğitim veren en eski yükseköğretim kurumu kabul edilen Karaviyyîn Medresesi hangi şehirde kuruldu?",
+      "options": [
+        "Fas (Fes)",
+        "Kahire",
+        "Kurtuba"
+      ],
+      "correct_index": 0,
+      "explanation": "859 yılında Fâtıma el-Fihrî tarafından Fas'ta kurulan Karaviyyîn, yüzyıllar boyunca ilim dünyasına âlim yetiştirdi.",
+      "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn Camii ve Üniversitesi' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im04",
+      "category": "İslam Medeniyeti",
+      "question": "Mekanik mühendisliği ve sibernetiğin öncüsü kabul edilip su saatleri ve otomatik düzenekler tasarlayan âlim kimdir?",
+      "options": [
+        "El-Cezerî",
+        "Ali Kuşçu",
+        "Uluğ Bey"
+      ],
+      "correct_index": 0,
+      "explanation": "İsmail bin Rezzâz el-Cezerî, Artuklu sarayında hazırladığı 'el-Câmi beyne'l-İlm ve'l-Amel' ile mekanik sistemleri çizimlerle aktardı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Cezerî, İsmâil b. Rezzâz' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im05",
+      "category": "İslam Medeniyeti",
+      "question": "Tıp alanında yüzyıllarca Avrupa ve İslâm dünyasında temel kaynak olarak okutulan 'el-Kânûn fi't-Tıb' kime aittir?",
+      "options": [
+        "İbn Sînâ",
+        "Ebû Bekir er-Râzî",
+        "Zehrâvî"
+      ],
+      "correct_index": 0,
+      "explanation": "İbn Sînâ'nın beş ciltlik el-Kânûn fi't-Tıb eseri, klinik gözlem ve ilaç bilgisini sistematik bir bütünlüğe kavuşturdu.",
+      "source": "TDV İslâm Ansiklopedisi, 'el-Kânûn fi't-Tıb' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im06",
+      "category": "İslam Medeniyeti",
+      "question": "İmam Gazâlî'nin ahlâk, ibadet ve kalp terbiyesini dört ana bölümde işlediği meşhur eseri hangisidir?",
+      "options": [
+        "İhyâu Ulûmi'd-Dîn",
+        "El-Muvatta",
+        "Sahîh-i Buhârî"
+      ],
+      "correct_index": 0,
+      "explanation": "İhyâu Ulûmi'd-Dîn; ibadetler, âdetler, helâk edici huylar ve kurtarıcı faziletler olmak üzere dört çeyrekte kaleme alındı.",
+      "source": "TDV İslâm Ansiklopedisi, 'İhyâü Ulûmi'd-Dîn' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_im07",
+      "category": "İslam Medeniyeti",
+      "question": "Mimar Sinan'ın 'ustalık eserim' diye nitelendirdiği ve Edirne'de inşa ettiği abidevî cami hangisidir?",
+      "options": [
+        "Selimiye Camii",
+        "Süleymaniye Camii",
+        "Şehzade Camii"
+      ],
+      "correct_index": 0,
+      "explanation": "Mimar Sinan Şehzade'yi çıraklık, Süleymaniye'yi kalfalık, 1575'te tamamlanan Edirne Selimiye'yi ise ustalık eseri olarak andı.",
+      "source": "TDV İslâm Ansiklopedisi, 'Selimiye Camii ve Külliyesi' md.",
+      "question_type": "kimdir_olay"
+    },
+    {
+      "id": "m_type_senaryo_01",
+      "category": "Fıkıh",
+      "question_type": "senaryo",
+      "question": "Günlük Hayat Senaryosu: Ramazan günü oruçlu olduğunu tamamen unutarak bir bardak su içen ve hemen hatırlayıp ağzını temizleyen bir kimsenin orucu ne olur?",
+      "options": [
+        "Orucu bozulmaz, yemeyi kesip orucuna devam eder",
+        "Orucu bozulur ve kefaret gerekir",
+        "Sadece 1 gün kaza eder, o gün yiyebilir"
+      ],
+      "correct_index": 0,
+      "explanation": "Unutarak yiyip içmek orucu bozmaz; hatırladığı anda bırakıp orucuna devam eder.",
+      "source": "Sahîh-i Buhârî, Savm 26 · Sahîh-i Müslim, Sıyâm 171"
+    },
+    {
+      "id": "m_type_senaryo_02",
+      "category": "Fıkıh",
+      "question_type": "senaryo",
+      "question": "Günlük Hayat Senaryosu: Dört rekâtlı bir farz namazın ilk oturuşunu (kâde-i ûlâ) unutup doğrudan üçüncü rekâta kalkıp ayakta doğrulan bir kişi namaz sonunda ne yapmalıdır?",
+      "options": [
+        "Namazın sonunda sehiv secdesi yapmalıdır",
+        "Namazı bozup en baştan kılmalıdır",
+        "Hiçbir şey yapmasına gerek yoktur"
+      ],
+      "correct_index": 0,
+      "explanation": "İlk oturuş vâciptir; unutularak terk edilip üçüncü rekâta tam kalkıldığında oturulmaz, namaz sonunda sehiv secdesi yapılır.",
+      "source": "Sahîh-i Buhârî, Sehiv 1 · Diyanet İslam İlmihali, C. 1"
+    },
+    {
+      "id": "m_type_senaryo_03",
+      "category": "Sahabe",
+      "question_type": "senaryo",
+      "question": "Günlük Hayat Senaryosu: Bir arkadaşınızın size sır olarak emanet ettiği bir meseleyi başkasına anlatmak istediğinde hangi nebevî ilkeyi hatırlamalısınız?",
+      "options": [
+        "Meclisler ve konuşulan sırlar birer emanettir, ifşa edilmez",
+        "Sadece yakın dostlara anlatılabilir",
+        "Üzerinden bir hafta geçince söylenebilir"
+      ],
+      "correct_index": 0,
+      "explanation": "Peygamber Efendimiz (s.a.v.) bir kimse konuşurken etrafına bakınırsa o sözün dinleyen için bir emanet olduğunu bildirmiştir.",
+      "source": "Ebû Dâvûd, Edeb 32 · Tirmizî, Birr 39"
+    },
+    {
+      "id": "m_type_bosluk_01",
+      "category": "Kur'an",
+      "question_type": "bosluk_doldurma",
+      "question": "Boşluk Doldurma: 'Şüphesiz güçlükle beraber bir _____ vardır.' (İnşirâh Suresi, 94:5-6)",
+      "options": [
+        "kolaylık",
+        "uzunluk",
+        "sessizlik"
+      ],
+      "correct_index": 0,
+      "explanation": "İnşirâh Suresi'nin 5 ve 6. ayetlerinde her zorlukla birlikte mutlaka bir kolaylık bulunduğu peş peşe vurgulanır.",
+      "source": "Kur'an-ı Kerim, İnşirâh Suresi, 94:5-6 (Diyanet Meali)"
+    },
+    {
+      "id": "m_type_bosluk_02",
+      "category": "Siyer",
+      "question_type": "bosluk_doldurma",
+      "question": "Boşluk Doldurma: Hicretten sonra Medine'de Muhacirlerle Ensar arasında kurulan kardeşlik sözleşmesine _____ adı verilir.",
+      "options": [
+        "Muâhât",
+        "Mübâhele",
+        "Muvâdaa"
+      ],
+      "correct_index": 0,
+      "explanation": "Muâhât (kardeşleştirme), Mekke'den hicret eden Muhacirlerle Medineli Ensar arasında eşsiz bir dayanışma kurmuştur.",
+      "source": "İbn Hişâm, es-Sîre, II, 150 · TDV İslâm Ansiklopedisi, 'Muâhât' md."
+    },
+    {
+      "id": "m_type_bosluk_03",
+      "category": "İslam Medeniyeti",
+      "question_type": "bosluk_doldurma",
+      "question": "Boşluk Doldurma: Optik alanındaki deneysel çalışmalarıyla modern optiğin öncüsü sayılan ve 'Kitâbü'l-Menâzır'ı yazan İslam âlimi _____'dir.",
+      "options": [
+        "İbnü'l-Heysem",
+        "İbn Battûta",
+        "Mes'ûdî"
+      ],
+      "correct_index": 0,
+      "explanation": "İbnü'l-Heysem (965-1040), ışığın kırılması ve görme fizyolojisini deneysel yöntemle ispatlayarak Kitâbü'l-Menâzır'ı kaleme aldı.",
+      "source": "TDV İslâm Ansiklopedisi, 'İbnü'l-Heysem' md."
+    },
+    {
+      "id": "m_type_dy_01",
+      "category": "Kur'an",
+      "question_type": "dogru_yanlis",
+      "question": "Doğru / Yanlış: Kur'an-ı Kerim'de ismi açıkça geçen tek kadın Hz. Meryem'dir.",
+      "options": [
+        "Doğru",
+        "Yanlış"
+      ],
+      "correct_index": 0,
+      "explanation": "Kur'an-ı Kerim'de pek çok saliha hanımdan söz edilir ancak ismi açıkça zikredilen tek kadın Hz. Meryem'dir; adına bir sure de bulunmaktadır.",
+      "source": "Kur'an-ı Kerim, Meryem Suresi, 19 · TDV İslâm Ansiklopedisi, 'Meryem' md."
+    },
+    {
+      "id": "m_type_dy_02",
+      "category": "Fıkıh",
+      "question_type": "dogru_yanlis",
+      "question": "Doğru / Yanlış: Su bulunmadığında yapılan teyemmüm için mutlaka deniz kumu gerekir, temiz toprakla teyemmüm yapılamaz.",
+      "options": [
+        "Yanlış",
+        "Doğru"
+      ],
+      "correct_index": 0,
+      "explanation": "Teyemmüm, temiz toprak veya toprak cinsinden temiz bir yüzeyle (taş, kum, kireç vb.) yapılır.",
+      "source": "Kur'an-ı Kerim, Mâide 5:6 · Diyanet İslam İlmihali, C. 1"
+    },
+    {
+      "id": "m_type_dy_03",
+      "category": "İslam Medeniyeti",
+      "question_type": "dogru_yanlis",
+      "question": "Doğru / Yanlış: 859 yılında Fas'ta kurulan Karaviyyîn Medresesi ve Kütüphanesi'nin kurucusu Fâtıma el-Fihrî'dir.",
+      "options": [
+        "Doğru",
+        "Yanlış"
+      ],
+      "correct_index": 0,
+      "explanation": "Fâtıma el-Fihrî'nin vakfettiği Karaviyyîn, dünyanın kesintisiz eğitim veren en eski yükseköğretim kurumlarından biridir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Karaviyyîn Camii ve Medresesi' md."
+    },
+    {
+      "id": "m_type_kimdir_01",
+      "category": "Sahabe",
+      "question_type": "kimdir_olay",
+      "question": "Kimdir? Hicretten önce Medine'ye ilk İslam öğretmeni olarak gönderilen ve orada İslam'ın yayılmasına vesile olan genç sahabî kimdir?",
+      "options": [
+        "Mus'ab bin Umeyr (r.a.)",
+        "Hâlid bin Velîd (r.a.)",
+        "Amr bin Âs (r.a.)"
+      ],
+      "correct_index": 0,
+      "explanation": "Birinci Akabe Biatı sonrası Medine'ye gönderilen Mus'ab bin Umeyr (r.a.), hikmetli ve yumuşak tebliğiyle pek çok Medinelinin Müslüman olmasına vesile oldu.",
+      "source": "İbn Hişâm, es-Sîre, II, 76 · TDV İslâm Ansiklopedisi"
+    },
+    {
+      "id": "m_type_kimdir_02",
+      "category": "İslam Medeniyeti",
+      "question_type": "kimdir_olay",
+      "question": "Kimdir? XII. yüzyılda Artuklular döneminde su saatleri ve otomatik mekanizmalar tasarlayıp 'el-Câmi beyne'l-ilm ve'l-amel' eserini yazan mühendis kimdir?",
+      "options": [
+        "el-Cezerî",
+        "Fârâbî",
+        "İbn Haldûn"
+      ],
+      "correct_index": 0,
+      "explanation": "Ebü'l-İz el-Cezerî, sibernetik ve mekanik mühendisliğin öncü isimlerinden biri olarak Diyarbakır'da pek çok otomatik düzenek geliştirmiştir.",
+      "source": "TDV İslâm Ansiklopedisi, 'Cezerî, İsmâil b. Rezzâz' md."
+    },
+    {
+      "id": "m_type_kavram_01",
+      "category": "Fıkıh",
+      "question_type": "kavram_kaynak",
+      "question": "Kavram & Kaynak: Kişinin başkasının malını veya ihtiyacını kendi ihtiyacına tercih ederek fedakârlık yapmasına İslam ahlakında ne ad verilir?",
+      "options": [
+        "Îsâr",
+        "İstihsan",
+        "İtikâf"
+      ],
+      "correct_index": 0,
+      "explanation": "Haşr Suresi 9. ayette Ensar'ın özelliği olarak övülen 'îsâr', kendi ihtiyacı olsa bile kardeşini kendine tercih etmektir.",
+      "source": "Kur'an-ı Kerim, Haşr Suresi, 59:9 · TDV İslâm Ansiklopedisi, 'Îsâr' md."
+    },
+    {
+      "id": "m_type_kavram_02",
+      "category": "Siyer",
+      "question_type": "kavram_kaynak",
+      "question": "Kavram & Kaynak: Cibrîl hadisinde 'Allah'ı görüyormuşçasına ibadet etmek; sen O'nu görmesen de O'nun seni gördüğünü bilmek' şeklinde tanımlanan kavram hangisidir?",
+      "options": [
+        "İhsân",
+        "İcmâ",
+        "İhlâl"
+      ],
+      "correct_index": 0,
+      "explanation": "Cibrîl hadisinde iman ve İslam ile birlikte üçüncü mertebe olan 'ihsân', her an ilahî murakabe şuuruyla yaşamaktır.",
+      "source": "Sahîh-i Buhârî, Îmân 37 · Sahîh-i Müslim, Îmân 1"
+    }
+  ]
+}

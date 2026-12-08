@@ -56,8 +56,8 @@ Kur'an-ı Kerim'in 114 suresini uygulama içinde Arapça metin, Diyanet meali ve
 • 5 Özgün İlim & Aile Oyunu + Akademi (Zarsız, %100 Reklamsız)
 Selçuklu tahtalı ve Usturlap Adım Çarklı "Menzil & Hikmet", 130+ kartlı "Kelâm & Kavram", 40 olay ve 6 tematik kronoloji turlu "Tarih-i İslâm Atlası", 5 kategorili "İlim Meclisi" bilgi yarışması ve çocuklara özel "Minik Çınarlar" hafıza/abdest/masal köşesi; ayrıca 28 harfli sesli Elif-Ba, Dinimi Öğreniyorum ve adım adım Erkek/Kadın Namaz Rehberi çevrimdışı çalışır.
 
-• Zaman Aynası, 90 Markalı Yerli & Milli Rehber, İyilik Bahçesi ve Ana Ekran Widget'ı
-126 kaynaklı tarih yaprağı ve Günün İbreti sunan Zaman Aynası, 9 sektörde 90 doğrulanmış yerli üreticiyi tanıtan pozitif Yerli & Milli Üretim Rehberi, günlük anlık niyetlerle büyüyen 7 evreli 3D Zeytin Ağacı İyilik Bahçesi, çok yıllık Diyanet takvimi, Zekât/Fitre hesaplayıcı ve Android ana ekran vakit widget'ı tek çatı altındadır.
+• Zaman Aynası, 90 Markalı Yerli & Milli Rehber, İyilik Bahçesi ve 4'lü Ana Ekran Widget Stüdyosu
+126 kaynaklı tarih yaprağı ve Günün İbreti sunan Zaman Aynası, 9 sektörde 90 doğrulanmış yerli üreticiyi tanıtan pozitif Yerli & Milli Üretim Rehberi, günlük anlık niyetlerle büyüyen 7 evreli 3D Zeytin Ağacı İyilik Bahçesi, çok yıllık Diyanet takvimi, Zekât/Fitre hesaplayıcı ve uygulama içi Widget Stüdyosu ile özelleştirilebilen 4 farklı Android ana ekran widget'ı (4×2 Vakit, 4×1 Hızlı Şerit, 4×2 Günün Hikmeti, 2×2 +1 Hızlı Tesbih) tek çatı altındadır.
 
 • Derli Toplu Tesbihat, Zikir Taşları & 99 Esma
 Kısa/uzun namaz tesbihatı, sabah-akşam evrâdı, 4 gerçek akustik tesbih sesi (ahşap/kuka, kehribar, yumuşak tık, sessiz), dokunsal 3D zikir taşları ve 99 Esmâü'l-Hüsnâ tek ekranda düzenli biçimde sunulur.

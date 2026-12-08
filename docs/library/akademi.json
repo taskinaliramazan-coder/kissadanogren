@@ -1,0 +1,1475 @@
+{
+  "schema_version": 3,
+  "module": "akademi",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "modules": [
+    {
+      "id": "iman_sartlari",
+      "title": "İmanın 6 Şartı (Âmentü)",
+      "category": "İtikad",
+      "summary": "İslâm inancının temelini oluşturan altı iman esasının Kur'an ve Cibrîl hadisi ışığında anlaşılır özeti.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:285; Sahîh-i Müslim, Îmân, 1",
+      "cards": [
+        {
+          "id": "iman_sartlari_c1",
+          "title": "Allah'a İman ve Tevhid",
+          "body": "Bütün kâinatı yoktan var eden, eşi ve benzeri bulunmayan tek ilâh Allah'a gönülden inanmak tüm iman esaslarının kalbidir. Tevhid, kulun yalnız Allah'a kulluk edip yalnız O'ndan yardım dilemesidir.",
+          "daily_tip": "Güne başlarken 'Lâ ilâhe illallah' tevhid kelimesini tefekkür ederek niyetini tazele.",
+          "source": "Kur'an-ı Kerim, İhlâs, 112:1–4; Fâtiha, 1:5"
+        },
+        {
+          "id": "iman_sartlari_c2",
+          "title": "Meleklere İman",
+          "body": "Melekler nurdan yaratılmış, günah işlemeyen ve Allah'ın emirlerini eksiksiz yerine getiren latîf varlıklardır. Cebrâil vahiy, Mikâil tabiat olayları, İsrâfil Sûr ve Azrâil ruhların kabzıyla görevlidir.",
+          "daily_tip": "Sağımızda ve solumuzda sözlerimizi kaydeden Kirâmen Kâtibîn meleklerini hatırlayarak dilini hayra yönelt.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:285; İnfitâr, 82:10–12"
+        },
+        {
+          "id": "iman_sartlari_c3",
+          "title": "İlâhî Kitaplara İman",
+          "body": "Allah insanlara doğru yolu göstermek üzere suhuflar ve dört büyük kitap (Tevrat, Zebûr, İncil ve Kur'an-ı Kerim) indirmiştir. Son kitap Kur'an-ı Kerim kıyamete dek korunmuş hidayet rehberidir.",
+          "daily_tip": "Her gün en az birkaç ayet Kur'an meali okuyarak vahyi gündelik hayatınla buluştur.",
+          "source": "Kur'an-ı Kerim, Hicr, 15:9; Bakara, 2:185"
+        },
+        {
+          "id": "iman_sartlari_c4",
+          "title": "Peygamberlere ve Ahirete İman",
+          "body": "Hz. Âdem'den son peygamber Hz. Muhammed'e (s.a.v.) kadar tüm elçiler hakikati tebliğ etmiştir. Ölümden sonra diriliş, hesap, mîzan ve ebedî ahiret hayatı imanın ayrılmaz esasıdır.",
+          "daily_tip": "Bir karar verirken 'Bunun ahiretteki karşılığı ne olur?' sorusunu kendine rehber edin.",
+          "source": "Kur'an-ı Kerim, Ahzâb, 33:40; Zilzâl, 99:7–8"
+        },
+        {
+          "id": "iman_sartlari_c5",
+          "title": "Kadere ve Hayır-Şerrin Yaratıcısına İman",
+          "body": "Kader, Allah'ın ezelî ilmiyle evrende olan ve olacak her şeyi bir ölçü üzere bilip takdir etmesidir. İnsan cüz'î iradesiyle tercih yapar ve bu tercihlerinden sorumludur.",
+          "daily_tip": "Elinden gelen tüm tedbirleri aldıktan sonra sonucu gönül huzuruyla Rabbine havale et.",
+          "source": "Kur'an-ı Kerim, Kamer, 54:49; Sahîh-i Müslim, Îmân, 1"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "iman_sartlari_q1",
+          "question": "Cibrîl hadisinde bildirilen imanın şartları kaç tanedir?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "correct_index": 2,
+          "note": "İmanın 6 şartı: Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere imandır.",
+          "source": "Sahîh-i Müslim, Îmân, 1"
+        },
+        {
+          "id": "iman_sartlari_q2",
+          "question": "Vahiy getirmekle görevli büyük melek hangisidir?",
+          "options": [
+            "Mikâil (a.s.)",
+            "Cebrâil (a.s.)",
+            "İsrâfil (a.s.)",
+            "Mâlik"
+          ],
+          "correct_index": 1,
+          "note": "Cebrâil (a.s.), Allah'ın vahiylerini peygamberlere ulaştırmakla görevlidir.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:97"
+        },
+        {
+          "id": "iman_sartlari_q3",
+          "question": "Kıyamete kadar Allah'ın koruması altında olduğu bildirilen son ilâhî kitap hangisidir?",
+          "options": [
+            "Tevrat",
+            "Zebûr",
+            "İncil",
+            "Kur'an-ı Kerim"
+          ],
+          "correct_index": 3,
+          "note": "Hicr Suresi 9. ayette Kur'an-ı Kerim'in bizzat Allah tarafından korunacağı müjdelenir.",
+          "source": "Kur'an-ı Kerim, Hicr, 15:9"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "islamin_sartlari",
+      "title": "İslâm'ın 5 Şartı",
+      "category": "İbadet",
+      "summary": "İslâm binasını ayakta tutan beş temel kulluk sütununun anlamı, hikmeti ve hayatımıza yansıması.",
+      "source": "Sahîh-i Buhârî, Îmân, 2; Sahîh-i Müslim, Îmân, 21",
+      "cards": [
+        {
+          "id": "islamin_sartlari_c1",
+          "title": "Kelime-i Şehâdet",
+          "body": "Allah'tan başka ilâh olmadığına ve Hz. Muhammed'in (s.a.v.) O'nun kulu ve elçisi olduğuna kalpten inanıp dille ikrar etmektir. İslâm'a girişin anahtarı ve hayatın pusulasıdır.",
+          "daily_tip": "Şehâdeti yalnız sözde bırakma; dürüstlük ve merhametle hayatının şahidi ol.",
+          "source": "Sahîh-i Buhârî, Îmân, 2"
+        },
+        {
+          "id": "islamin_sartlari_c2",
+          "title": "Beş Vakit Namaz",
+          "body": "Namaz dinin direği, müminin miracı ve gün içinde kalbi beş kez tazeleyen ilâhî randevudur. İnsanı kötülüklerden ve aşırılıklardan alıkoyar.",
+          "daily_tip": "Ezan okunduğunda dünya işlerine kısa bir mola verip abdestini dinginlikle al.",
+          "source": "Kur'an-ı Kerim, Ankebût, 29:45; Nisâ, 4:103"
+        },
+        {
+          "id": "islamin_sartlari_c3",
+          "title": "Ramazan Orucu",
+          "body": "İmsaktan iftara dek yeme, içme ve orucu bozan davranışlardan uzak durarak nefsi terbiye etme ve takvaya ulaşma ibadetidir. Yoksulun hâlini anlamayı ve şükretmeyi öğretir.",
+          "daily_tip": "Oruçlu iken dilini kırıcı sözden, gözünü haramdan koruyarak orucunu kemale erdir.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:183"
+        },
+        {
+          "id": "islamin_sartlari_c4",
+          "title": "Zekât Vermek",
+          "body": "Temel ihtiyaçlar dışında nisap miktarı mala sahip olan ve üzerinden bir kamerî yıl geçen Müslümanın malının %2,5'ini ihtiyaç sahiplerine paylaşmasıdır. Malı arındırır ve kardeşliği büyütür.",
+          "daily_tip": "Yıllık birikim hesabını düzenli tut; sadaka ve infakla bereket kapısını açık bırak.",
+          "source": "Kur'an-ı Kerim, Tevbe, 9:60, 103"
+        },
+        {
+          "id": "islamin_sartlari_c5",
+          "title": "Hac İbadeti",
+          "body": "Sağlığı, yol güvenliği ve maddi gücü yerinde olan Müslümanın ömründe bir kez Kâbe'yi ve mukaddes mekânları ziyaret etmesidir. Irk, dil ve makam ayrımının kalktığı evrensel ümmet buluşmasıdır.",
+          "daily_tip": "Kâbe'ye yöneldiğin her namazda hac ve umre özlemini duana kat.",
+          "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:97"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "islamin_sartlari_q1",
+          "question": "Peygamber Efendimiz'in (s.a.v.) hadisinde İslâm kaç temel esas üzerine bina edilmiştir?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "7"
+          ],
+          "correct_index": 1,
+          "note": "İslâm beş esas (şehâdet, namaz, zekât, oruç, hac) üzerine kurulmuştur.",
+          "source": "Sahîh-i Buhârî, Îmân, 2"
+        },
+        {
+          "id": "islamin_sartlari_q2",
+          "question": "Zekâtın nakit, altın ve ticaret mallarındaki standart oranı nedir?",
+          "options": [
+            "%1",
+            "%2,5 (1/40)",
+            "%5",
+            "%10"
+          ],
+          "correct_index": 1,
+          "note": "Nisap miktarına ulaşıp bir kamerî yıl geçen maldan kırkta bir (%2,5) zekât verilir.",
+          "source": "Diyanet İslam İlmihali, I, 434"
+        },
+        {
+          "id": "islamin_sartlari_q3",
+          "question": "Kur'an-ı Kerim'de insanı hayasızlıktan ve kötülükten alıkoyduğu bildirilen ibadet hangisidir?",
+          "options": [
+            "Namaz",
+            "Teyemmüm",
+            "İtikâf",
+            "Adak"
+          ],
+          "correct_index": 0,
+          "note": "Ankebût Suresi 45. ayette namazın insanı kötülüklerden alıkoyduğu vurgulanır.",
+          "source": "Kur'an-ı Kerim, Ankebût, 29:45"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "otuz_iki_farz",
+      "title": "32 Farz Rehberi",
+      "category": "İlmihal",
+      "summary": "Her Müslümanın bilmesi gereken 32 temel farzın akılda kalıcı başlıklar hâlinde sistemli özeti.",
+      "source": "Diyanet İslam İlmihali, I, 73–454",
+      "cards": [
+        {
+          "id": "otuz_iki_farz_c1",
+          "title": "İmanın 6 ve İslâm'ın 5 Şartı (11 Farz)",
+          "body": "32 farzın ilk on bir maddesini imanın altı şartı ile İslâm'ın beş temel şartı oluşturur. İnanç ile ibadetin ayrılmaz bütünlüğünü gösterir.",
+          "daily_tip": "Amentü'yü anlamıyla birlikte haftada bir kez yüksek sesle okuyup hatırla.",
+          "source": "Diyanet İslam İlmihali, I, 73"
+        },
+        {
+          "id": "otuz_iki_farz_c2",
+          "title": "Abdestin 4, Guslün 3 ve Teyemmümün 2 Farzı (9 Farz)",
+          "body": "Abdestte yüzü, kolları yıkamak, başı meshetmek ve ayakları yıkamak; gusülde ağza, burna su vermek ve tüm bedeni yıkamak; teyemmümde niyet ve iki darbe ile yüz ve kolları meshetmek farzdır.",
+          "daily_tip": "Abdest alırken dirsek ve topuklarda kuru yer kalmamasına özen göster.",
+          "source": "Kur'an-ı Kerim, Mâide, 5:6"
+        },
+        {
+          "id": "otuz_iki_farz_c3",
+          "title": "Namazın Dışındaki 6 Şart (6 Farz)",
+          "body": "Hadesten taharet, necasetten taharet, setr-i avret, istikbâl-i kıble, vakit ve niyet namaza başlamadan önce hazırlanması gereken altı şarttır.",
+          "daily_tip": "Namaza durmadan önce kalben hangi vakti kıldığını bilinçli biçimde niyet et.",
+          "source": "Diyanet İslam İlmihali, I, 241"
+        },
+        {
+          "id": "otuz_iki_farz_c4",
+          "title": "Namazın İçindeki 6 Rükün (6 Farz)",
+          "body": "İftitah tekbiri, kıyam, kıraat, rükû, secde ve ka'de-i ahîre (son oturuş) namazın ayrılmaz altı iç rüknüdür.",
+          "daily_tip": "Rükû ve secdede acele etmeden 'Sübhâne Rabbiye'l-azîm / a'lâ' tesbihlerini dinginlikle oku.",
+          "source": "Diyanet İslam İlmihali, I, 250"
+        },
+        {
+          "id": "otuz_iki_farz_c5",
+          "title": "32 Farzı Hayatta Yaşamak",
+          "body": "6 iman + 5 İslâm + 4 abdest + 3 gusül + 2 teyemmüm + 12 namaz = 32 farz; temel kulluk haritasını tek bakışta kavramayı sağlar.",
+          "daily_tip": "Bu 6 grubu çocuklara ve gençlere küçük günlük sohbetlerle sevdirerek aktar.",
+          "source": "Diyanet İslam İlmihali, I, 189–258"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "otuz_iki_farz_q1",
+          "question": "32 farzın içinde temizlik (abdest + gusül + teyemmüm) kaç farz oluşturur?",
+          "options": [
+            "6",
+            "9",
+            "12",
+            "15"
+          ],
+          "correct_index": 1,
+          "note": "Abdest 4 + Gusül 3 + Teyemmüm 2 = 9 farzdır.",
+          "source": "Diyanet İslam İlmihali, I, 189–206"
+        },
+        {
+          "id": "otuz_iki_farz_q2",
+          "question": "Aşağıdakilerden hangisi namazın içindeki rükünlerden biridir?",
+          "options": [
+            "Vakit",
+            "İstikbâl-i kıble",
+            "Rükû",
+            "Setr-i avret"
+          ],
+          "correct_index": 2,
+          "note": "Rükû namazın içindeki altı rükünden biridir; diğerleri dışındaki şartlardır.",
+          "source": "Diyanet İslam İlmihali, I, 252"
+        },
+        {
+          "id": "otuz_iki_farz_q3",
+          "question": "Teyemmümün farzı kaç tanedir?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "correct_index": 0,
+          "note": "Teyemmümün iki farzı niyet etmek ve temiz toprağa vurulan ellerle yüzü ve kolları meshetmektir.",
+          "source": "Kur'an-ı Kerim, Mâide, 5:6"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "elli_dort_farz",
+      "title": "54 Farz ve Sorumluluk Bilinci",
+      "category": "Ahlâk & İlmihal",
+      "summary": "İslâm âlimlerinin günlük yaşam, ahlâk, aile ve kulluk sorumluluklarını özetlediği 54 farzdan temel ilkeler.",
+      "source": "İmam Birgivî, Vasiyetnâme; Diyanet İslam İlmihali, II, 470–515",
+      "cards": [
+        {
+          "id": "elli_dort_farz_c1",
+          "title": "Kalp ve İman Sorumlulukları",
+          "body": "Allah'ı bir bilmek, helâl lokma yemek, Allah'a tevekkül etmek, nimetlere şükretmek, kadere rıza göstermek ve günahtan derhal tevbe etmek 54 farzın ruhunu oluşturur.",
+          "daily_tip": "Her lokmadan önce 'Bismillah', sonunda 'Elhamdülillah' diyerek şükür bilincini canlı tut.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:172; İbrâhîm, 14:7"
+        },
+        {
+          "id": "elli_dort_farz_c2",
+          "title": "Dil ve Vicdan Temizliği",
+          "body": "Yalan söylememek, gıybet etmemek, iftiradan uzak durmak, kimseyle alay etmemek ve kötü zandan sakınmak dilin temel farz sorumlulukları arasındadır.",
+          "daily_tip": "Bir başkasını konuşmadan önce 'Bu sözü yüzüne söyleyebilir miyim?' diye durup düşün.",
+          "source": "Kur'an-ı Kerim, Hucurât, 49:11–12"
+        },
+        {
+          "id": "elli_dort_farz_c3",
+          "title": "Aile ve Kul Hakkı Bilinci",
+          "body": "Anne-babaya iyilik etmek, akrabayı gözetmek, yetim malını korumak, ölçü ve tartıda hile yapmamak, kimsenin malına haksız yere el uzatmamak kul hakkının kırmızı çizgileridir.",
+          "daily_tip": "Bugün anne-babanı ya da uzun süredir aramadığın bir büyüğünü arayıp gönlünü al.",
+          "source": "Kur'an-ı Kerim, İsrâ, 17:23; Mutaffifîn, 83:1–3"
+        },
+        {
+          "id": "elli_dort_farz_c4",
+          "title": "İlim, İyiliği Emretmek ve Adalet",
+          "body": "Farz-ı ayn olan temel dinî ilimleri öğrenmek, gücü yettiğince iyiliği tavsiye edip kötülükten sakındırmak, emaneti korumak ve şahitlikte adil olmak müminin toplumsal ödevidir.",
+          "daily_tip": "Her hafta yeni bir ilmihal veya siyer konusu öğrenerek ilim yolculuğunu diri tut.",
+          "source": "Kur'an-ı Kerim, Âl-i İmrân, 3:104; Nisâ, 4:58"
+        },
+        {
+          "id": "elli_dort_farz_c5",
+          "title": "Kibirden, Hasedden ve İsraftan Sakınmak",
+          "body": "Kendini üstün görmemek, başkasının nimetini kıskanmamak, cimrilikten ve israftan uzak dengeli harcamak kalbi arındıran ahlâkî farzlardır.",
+          "daily_tip": "Su, elektrik ve yiyecek kullanımında bilinçli tasarruf ederek israfa dur de.",
+          "source": "Kur'an-ı Kerim, A'râf, 7:31; Furkān, 25:67"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "elli_dort_farz_q1",
+          "question": "Hucurât Suresi'nde insanın onurunu zedelediği için kesin yasaklanan davranış hangisidir?",
+          "options": [
+            "İstişare",
+            "Gıybet ve alay etmek",
+            "Tefekkür",
+            "Kanaat"
+          ],
+          "correct_index": 1,
+          "note": "Hucurât Suresi 11–12. ayetler alay etmeyi, kötü lakap takmayı ve gıybeti kesin yasaklar.",
+          "source": "Kur'an-ı Kerim, Hucurât, 49:11–12"
+        },
+        {
+          "id": "elli_dort_farz_q2",
+          "question": "54 farz kapsamında anne-babaya karşı sorumluluk hangi ayette tevhidden hemen sonra emredilir?",
+          "options": [
+            "İsrâ, 17:23",
+            "Kevser, 108:1",
+            "Fîl, 105:1",
+            "Kureyş, 106:1"
+          ],
+          "correct_index": 0,
+          "note": "İsrâ Suresi 23. ayette yalnızca Allah'a ibadet ve anne-babaya iyilik peş peşe emredilir.",
+          "source": "Kur'an-ı Kerim, İsrâ, 17:23"
+        },
+        {
+          "id": "elli_dort_farz_q3",
+          "question": "İslâm ahlâkında harcamada ideal ölçü nasıl tanımlanır?",
+          "options": [
+            "Sadece biriktirmek",
+            "Sınırsız tüketmek",
+            "İsraf ve cimrilik arası denge",
+            "Hiç harcamamak"
+          ],
+          "correct_index": 2,
+          "note": "Furkān Suresi 67. ayette Rahmân'ın kullarının harcarken ne israf ne de cimrilik ettikleri bildirilir.",
+          "source": "Kur'an-ı Kerim, Furkān, 25:67"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "abdest_rehberi",
+      "title": "Abdestin Farz ve Sünnetleri",
+      "category": "Taharet",
+      "summary": "Bedenî arınmayı manevî dirilişe çeviren abdestin aşamaları, incelikleri ve nebevî su bilinci.",
+      "source": "Kur'an-ı Kerim, Mâide, 5:6; Diyanet İslam İlmihali, I, 189–200",
+      "cards": [
+        {
+          "id": "abdest_rehberi_c1",
+          "title": "Niyet, Besmele ve Ellerin Yıkanması",
+          "body": "Abdeste kalben niyet edip 'Eûzü-Besmele' ile başlanır; eller bileklere kadar parmak araları hilallenerek üç kez yıkanır. Bu sünnet, temizliğin bilinçli başlangıcıdır.",
+          "daily_tip": "Musluğu açmadan önce besmele çekmeyi ve suyu kısık akıtmayı alışkanlık hâline getir.",
+          "source": "Diyanet İslam İlmihali, I, 191"
+        },
+        {
+          "id": "abdest_rehberi_c2",
+          "title": "Ağza ve Burna Su Vermek",
+          "body": "Sağ avuçla ağza üç kez su alıp çalkalamak (mazmaza), ardından burna üç kez su çekip sol elle sümkürmek (istinşak) sünnettir. Oruçlu iken suyu genze kaçırmamaya özen gösterilir.",
+          "daily_tip": "Ağız temizliğinde diş fırçalama veya misvak kullanarak nebevî sünneti yaşat.",
+          "source": "Sahîh-i Buhârî, Vudû', 24"
+        },
+        {
+          "id": "abdest_rehberi_c3",
+          "title": "Yüzün ve Kolların Yıkanması (Farzlar)",
+          "body": "Saç bitiminden çene altına ve bir kulak yumuşağından diğerine kadar yüzün tamamı üç kez yıkanır. Ardından önce sağ, sonra sol kol dirseklerle birlikte üçer kez yıkanır.",
+          "daily_tip": "Kolları yıkarken saat veya bileklik altında kuru yer kalmadığından emin ol.",
+          "source": "Kur'an-ı Kerim, Mâide, 5:6"
+        },
+        {
+          "id": "abdest_rehberi_c4",
+          "title": "Başı, Kulakları ve Enseyi Meshetmek",
+          "body": "Islak ellerle başın en az dörtte birini meshetmek farz, tamamını (kaplama) meshetmek sünnettir. İşaret parmaklarıyla kulak içi, başparmaklarla kulak arkası ve el sırtıyla ense meshedilir.",
+          "daily_tip": "Meshi sakin ve düzenli yaparak zihni namazın huzuruna hazırla.",
+          "source": "Diyanet İslam İlmihali, I, 193"
+        },
+        {
+          "id": "abdest_rehberi_c5",
+          "title": "Ayakların Yıkanması ve Su İsrafından Sakınma",
+          "body": "Önce sağ, sonra sol ayak topuklarla birlikte parmak araları temizlenerek üçer kez yıkanır. Resûlullah (s.a.v.) akarsu kenarında dahi abdest alırken suyu israf etmemeyi emretmiştir.",
+          "daily_tip": "Abdest bitiminde Kelime-i Şehâdet okuyarak Peygamber Efendimiz'in (s.a.v.) müjdelediği duayı yap.",
+          "source": "Sünen-i İbn Mâce, Tahâret, 48; Sahîh-i Müslim, Tahâret, 17"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "abdest_rehberi_q1",
+          "question": "Mâide Suresi 6. ayete göre abdestin farzı kaç tanedir?",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "8"
+          ],
+          "correct_index": 1,
+          "note": "Yüzü yıkamak, kolları dirseklerle yıkamak, başı meshetmek ve ayakları topuklarla yıkamak olmak üzere 4 farzdır.",
+          "source": "Kur'an-ı Kerim, Mâide, 5:6"
+        },
+        {
+          "id": "abdest_rehberi_q2",
+          "question": "Aşağıdakilerden hangisi abdestin sünnetlerinden biridir?",
+          "options": [
+            "Yüzü yıkamak",
+            "Ağza ve burna üçer kez su vermek",
+            "Kolları dirseklerle yıkamak",
+            "Ayakları yıkamak"
+          ],
+          "correct_index": 1,
+          "note": "Ağza ve burna su vermek Hanefî mezhebinde abdestin müekked sünnetlerindendir (gusülde ise farzdır).",
+          "source": "Diyanet İslam İlmihali, I, 191"
+        },
+        {
+          "id": "abdest_rehberi_q3",
+          "question": "Peygamber Efendimiz (s.a.v.) akarsu kenarında abdest alan sahabîye hangi konuda uyarıda bulunmuştur?",
+          "options": [
+            "Hızlı olması",
+            "Su israfı yapmaması",
+            "Soğuk su kullanmaması",
+            "Gece abdest almaması"
+          ],
+          "correct_index": 1,
+          "note": "Sa'd b. Ebî Vakkās'a 'Akarsu kenarında olsan bile suyu israf etme' buyurmuştur.",
+          "source": "Sünen-i İbn Mâce, Tahâret, 48"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "namaz_farz_vacib",
+      "title": "Namazın 12 Farzı, Namazı Bozan Şeyler ve Sehiv Secdesi",
+      "category": "Namaz",
+      "summary": "Namazı sahih ve huşûlu kılan 12 farz, başlıca vacipler, tadîl-i erkân ve sehiv secdesinin pratik özeti.",
+      "source": "Diyanet İslam İlmihali, I, 241–297",
+      "cards": [
+        {
+          "id": "namaz_farz_vacib_c1",
+          "title": "Namaza Hazırlık: 6 Dış Şart",
+          "body": "Abdestli olmak (hadesten taharet), beden-elbise-mekân temizliği (necasetten taharet), örtünme (setr-i avret), kıbleye yönelmek, vaktin girmesi ve niyet namazın altı dış şartıdır.",
+          "daily_tip": "Namaz kıldığın köşeyi sade, temiz ve zihni dağıtmayan düzenli bir alana dönüştür.",
+          "source": "Diyanet İslam İlmihali, I, 241–249"
+        },
+        {
+          "id": "namaz_farz_vacib_c2",
+          "title": "Namazın 6 İç Rüknü",
+          "body": "İftitah tekbiri ile dünyayı geride bırakmak, kıyamda ayakta durmak, kıraatte Kur'an okumak, rükûya eğilmek, alnı secdeye koymak ve son oturuşta Tahiyyat miktarı oturmak namazın altı rüknüdür.",
+          "daily_tip": "'Allahu Ekber' derken dünyanın tüm kaygılarını elinin tersiyle geride bıraktığını hisset.",
+          "source": "Diyanet İslam İlmihali, I, 250–258"
+        },
+        {
+          "id": "namaz_farz_vacib_c3",
+          "title": "Namazın Başlıca Vacipleri",
+          "body": "Fâtiha suresini okumak, farzların ilk iki rekâtında ve sünnetlerin her rekâtında zamm-ı sure eklemek, ilk oturuşta Ettehiyyâtü okumak, tadîl-i erkâna uymak ve sağa-sola selâm vermek namazın vaciplerindendir.",
+          "daily_tip": "Fâtiha'nın anlamını öğrenerek her rekâtta Rabbine bilinçle hitap et.",
+          "source": "Diyanet İslam İlmihali, I, 260"
+        },
+        {
+          "id": "namaz_farz_vacib_c4",
+          "title": "Tadîl-i Erkân: Acele Etmemek",
+          "body": "Rükûdan doğrulunca ve iki secde arasında uzuvlar tamamen sükûnete erinceye kadar kısa bir an duraklamaya tadîl-i erkân denir. Acele kılınan namaz huşûyu zedeler.",
+          "daily_tip": "Her rükün geçişinde bir nefeslik dinginlik bırakarak namazın lezzetini fark et.",
+          "source": "Sahîh-i Buhârî, Ezân, 95"
+        },
+        {
+          "id": "namaz_farz_vacib_c5",
+          "title": "Hata Durumunda Sehiv Secdesi",
+          "body": "Vacip bir rükün unutularak terk edilir veya geciktirilirse namaz bozulmaz; son oturuşta Ettehiyyâtü'den sonra sağa selâm verilip iki sehiv secdesiyle namaz eksiksiz tamamlanır.",
+          "daily_tip": "Namazda rekât sayısında şüpheye düşersen en az olanı esas alıp sonunda sehiv secdesi yap.",
+          "source": "Sahîh-i Müslim, Mesâcid, 88; Diyanet İslam İlmihali, I, 294"
+        },
+        {
+          "id": "sehiv_secdesi_c1",
+          "title": "Namazı Bozan Durumlar ve Sehiv Secdesi",
+          "body": "Namazda konuşmak, yiyip içmek, kıbleden göğsü çevirmek, abdestin bozulması ve amel-i kesîr (namaz dışı belirgin hareket) namazı bozar. Bir vâcibin unutularak terk veya tehir edilmesi hâlinde ise son oturuşta Ettehiyyâtü'den sonra sağa selam verilip iki secde yapılarak (sehiv secdesi) namaz telafi edilir.",
+          "daily_tip": "Sehiv secdesi gerektiren durumları bilmek namazda telaşı önler ve huşûyu korur.",
+          "source": "Sahîh-i Buhârî, Sehiv 1 · Diyanet İslam İlmihali, C. 1"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "namaz_farz_vacib_q1",
+          "question": "Namazın farzları dışından ve içinden toplam kaç tanedir?",
+          "options": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "correct_index": 3,
+          "note": "6 dış şart + 6 iç rükün olmak üzere namazın 12 farzı vardır.",
+          "source": "Diyanet İslam İlmihali, I, 241"
+        },
+        {
+          "id": "namaz_farz_vacib_q2",
+          "question": "Namazda vaciplerden biri unutularak terk edilirse nasıl telafi edilir?",
+          "options": [
+            "Abdest yenilenir",
+            "Sehiv secdesi yapılır",
+            "Oruç tutulur",
+            "Sadaka verilir"
+          ],
+          "correct_index": 1,
+          "note": "Unutulan veya geciktirilen vacip, namazın sonunda iki sehiv secdesi ile telafi edilir.",
+          "source": "Sahîh-i Buhârî, Sehiv, 1"
+        },
+        {
+          "id": "namaz_farz_vacib_q3",
+          "question": "Rükûdan doğrulurken ve secdeler arasında acele etmeden durmaya ne ad verilir?",
+          "options": [
+            "İstikbâl-i kıble",
+            "Tadîl-i erkân",
+            "İftitah",
+            "Kıraat"
+          ],
+          "correct_index": 1,
+          "note": "Tadîl-i erkân, her rüknü hakkını vererek dinginlikle yerine getirmektir.",
+          "source": "Diyanet İslam İlmihali, I, 264"
+        }
+      ],
+      "related_concepts": [
+        "kavram_69",
+        "kavram_70",
+        "kavram_104"
+      ]
+    },
+    {
+      "id": "kuran_tecvid_temelleri",
+      "title": "Kur'an Okuma Adabı, Tecvid ve Dijital Ahlak",
+      "category": "Kur'an-ı Kerim",
+      "summary": "Kur'an-ı Kerim'in nüzûl düzeni, okuma âdâbı ve temel tecvid kurallarıyla güzel tilavete giriş.",
+      "source": "Kur'an-ı Kerim, Müzzemmil, 73:4; Diyanet Kur'an-ı Kerim Okuma Rehberi",
+      "cards": [
+        {
+          "id": "kuran_tecvid_temelleri_c1",
+          "title": "Kur'an-ı Kerim'in Yapısı",
+          "body": "Kur'an-ı Kerim 114 sure ve 30 cüzden oluşur; yaklaşık 23 yılda Mekke ve Medine dönemlerinde indirilmiştir. İlk inen ayetler Alak Suresi'nin ilk beş ayeti, Mushaf'taki ilk sure ise Fâtiha'dır.",
+          "daily_tip": "Günde bir sayfa dahi olsa düzenli okuma alışkanlığı edin; az ama sürekli olan bereketlidir.",
+          "source": "TDV İslâm Ansiklopedisi, 'Kur'an' md., XXVI, 383"
+        },
+        {
+          "id": "kuran_tecvid_temelleri_c2",
+          "title": "Tertîl: Tane Tane ve Anlayarak Okumak",
+          "body": "Müzzemmil Suresi 4. ayette 'Kur'an'ı ağır ağır, tane tane (tertîl ile) oku' buyurulur. Aceleyle harfleri yutmak yerine mahreç ve harekelerin hakkını vererek okumak esastır.",
+          "daily_tip": "Okuduğun her surenin ardından kısa mealine göz atarak mesajı kalbine indir.",
+          "source": "Kur'an-ı Kerim, Müzzemmil, 73:4"
+        },
+        {
+          "id": "kuran_tecvid_temelleri_c3",
+          "title": "Harf Mahreçleri ve Harekeler",
+          "body": "Arapça'da 28 harfin her birinin boğaz, dil veya dudakta belirli bir çıkış yeri (mahreç) vardır. Üstün (fetha), esre (kesra) ve ötre (damme) sesleri; cezm sessiz duruşu, şedde ise çift okumayı gösterir.",
+          "daily_tip": "Uygulamadaki Elif-Ba sesli alıştırmalarını günde 5 dakika tekrar ederek harf çıkışlarını pekiştir.",
+          "source": "Diyanet Elif-Bâ Öğretim Kılavuzu"
+        },
+        {
+          "id": "kuran_tecvid_temelleri_c4",
+          "title": "Med (Uzatma) Temelleri",
+          "body": "Elif (ا), Vav (و) ve Yâ (ي) harfleri kendinden önceki harekeye uygun geldiğinde sesi bir elif miktarı uzatır (Medd-i Tabiî). Sebeb-i med (hemze veya sükûn) gelirse uzatma ölçüsü artar.",
+          "daily_tip": "Uzun ve kısa heceleri karıştırmamak için sesli tilavet dinleyip gözünle Mushaf'tan takip et.",
+          "source": "TDV İslâm Ansiklopedisi, 'Tecvid' md., XL, 253"
+        },
+        {
+          "id": "kuran_tecvid_temelleri_c5",
+          "title": "Sâkin Nûn, Tenvîn ve Kalkale Özeti",
+          "body": "İzhâr harfleri açık okumayı, idğâm iki sesi birleştirmeyi, ihfâ nazikçe gizlemeyi, iklâb ise nûn sesini mîme çevirmeyi ifade eder. Kalkale harfleri (ق ط ب ج د) cezmle gelince hafifçe vurgulanır.",
+          "daily_tip": "Kısa namaz surelerini bir kârî eşliğinde dinleyerek doğal kulak aşinalığı kazan.",
+          "source": "Diyanet Tecvid Kılavuzu, s. 24–48"
+        },
+        {
+          "id": "dijital_ahlak_c1",
+          "title": "Kur'an Ölçüsüyle Dijital ve Sosyal Medya Ahlakı",
+          "body": "Hucurât Suresi 6. ayet gereği doğruluğu teyit edilmemiş haberleri paylaşmamak (tebeyyün), dijital ortamlarda alay, hakaret ve mahremiyet ihlalinden kaçınmak, ekran zamanını israf etmeden faydalı ilim için kullanmak çağımız Müslümanının ahlak sorumluluğudur.",
+          "daily_tip": "Bir gönderiyi beğenmeden veya iletmeden önce 'Doğru mu, faydalı mı, kul hakkına girer mi?' diye sor.",
+          "source": "Kur'an-ı Kerim, Hucurât 49:6, 11-12 · İsrâ 17:36"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "kuran_tecvid_temelleri_q1",
+          "question": "Kur'an-ı Kerim toplam kaç sureden oluşur?",
+          "options": [
+            "99",
+            "110",
+            "114",
+            "120"
+          ],
+          "correct_index": 2,
+          "note": "Kur'an-ı Kerim Fâtiha ile başlayıp Nâs ile biten 114 sureden oluşur.",
+          "source": "TDV İslâm Ansiklopedisi, 'Kur'an' md."
+        },
+        {
+          "id": "kuran_tecvid_temelleri_q2",
+          "question": "Kur'an'ı ağır ağır, harflerin hakkını vererek tane tane okumaya ne ad verilir?",
+          "options": [
+            "Tertîl",
+            "Teyemmüm",
+            "İtikâf",
+            "İhram"
+          ],
+          "correct_index": 0,
+          "note": "Müzzemmil Suresi 4. ayette Kur'an'ın tertîl ile okunması emredilir.",
+          "source": "Kur'an-ı Kerim, Müzzemmil, 73:4"
+        },
+        {
+          "id": "kuran_tecvid_temelleri_q3",
+          "question": "İlk inen Kur'an ayetleri hangi surededir?",
+          "options": [
+            "Fâtiha",
+            "Alak",
+            "İhlâs",
+            "Yâsîn"
+          ],
+          "correct_index": 1,
+          "note": "Hira Mağarası'nda ilk inen ayetler Alak Suresi'nin ilk beş ayetidir.",
+          "source": "Sahîh-i Buhârî, Bed'ü'l-Vahy, 3"
+        }
+      ],
+      "related_concepts": [
+        "kavram_86",
+        "kavram_82",
+        "kavram_107"
+      ]
+    },
+    {
+      "id": "peygamberler_tarihi",
+      "title": "Kur'an'da Adı Geçen 25 Peygamber",
+      "category": "Siyer & Tarih",
+      "summary": "Hz. Âdem'den Hz. Muhammed'e (s.a.v.) tüm peygamberlerin ortak tevhid ve ahlâk davetinden ibretler.",
+      "source": "Kur'an-ı Kerim, Enbiyâ, 21:25; Ahkāf, 46:35",
+      "cards": [
+        {
+          "id": "peygamberler_tarihi_c1",
+          "title": "Tüm Peygamberlerin Ortak Daveti: Tevhid",
+          "body": "Kur'an-ı Kerim'de adı geçen 25 peygamberin tamamı insanlığı aynı hakikate çağırmıştır: yalnız Allah'a kulluk, adalet, merhamet ve kul hakkına saygı. Ulü'l-azm peygamberler Hz. Nûh, Hz. İbrahim, Hz. Mûsâ, Hz. Îsâ ve Hz. Muhammed'dir (a.s.).",
+          "daily_tip": "Kur'an kıssalarını yalnızca eski haberler olarak değil, bugüne konuşan ibret aynaları olarak oku.",
+          "source": "Kur'an-ı Kerim, Enbiyâ, 21:25; Şûrâ, 42:13"
+        },
+        {
+          "id": "peygamberler_tarihi_c2",
+          "title": "Hz. Nûh ve Hz. İbrâhim: Sabır ve Tevhid",
+          "body": "Hz. Nûh asırlar boyunca yılmadan kavmini hakka davet etti; tufanda inananlarla kurtuluşa erdi. Hz. İbrâhim ise akıl ve tefekkürle tevhide ulaştı, oğlu Hz. İsmâil ile birlikte Kâbe'nin temellerini yükseltti.",
+          "daily_tip": "Zorluklar uzasa bile iyilik ve doğruluk çizgisinde sebat etmekten vazgeçme.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:127; Ankebût, 29:14"
+        },
+        {
+          "id": "peygamberler_tarihi_c3",
+          "title": "Hz. Yûsuf ve Hz. Eyyûb: İffet ve Metanet",
+          "body": "Hz. Yûsuf kuyudan zindana uzanan imtihanlarda iffetini ve affediciliğini koruyarak Mısır'ın hazinelerine emin oldu. Hz. Eyyûb ağır hastalık imtihanında ümidini ve duasını kaybetmeden şifaya kavuştu.",
+          "daily_tip": "Sana kırgınlık yaşatanlara karşı intikam yerine Hz. Yûsuf gibi gönül genişliğini seçmeyi dene.",
+          "source": "Kur'an-ı Kerim, Yûsuf, 12:92; Enbiyâ, 21:83–84"
+        },
+        {
+          "id": "peygamberler_tarihi_c4",
+          "title": "Hz. Mûsâ ve Hz. Îsâ: Adalet ve Merhamet",
+          "body": "Hz. Mûsâ Firavun'un zulmüne karşı hikmet ve cesaretle mazlumları savundu. Hz. Îsâ ise Allah'ın izniyle mucizeler gösterip şefkat, tevazu ve kalp temizliğini öğretti.",
+          "daily_tip": "Hakikat karşısında yumuşak ama ilkeli bir dil (kavl-i leyyin) kullanmaya özen göster.",
+          "source": "Kur'an-ı Kerim, Tâhâ, 20:44; Meryem, 19:30–33"
+        },
+        {
+          "id": "peygamberler_tarihi_c5",
+          "title": "Son Peygamber Hz. Muhammed (s.a.v.): Âlemlere Rahmet",
+          "body": "Bütün peygamberlik halkasını tamamlayan Resûlullah (s.a.v.), ahlâkı Kur'an olan, yetimi gözeten, sözünde güvenilir ('el-Emîn') ve bütün insanlığa rahmet olarak gönderilen son elçidir.",
+          "daily_tip": "Her gün Peygamber Efendimiz'e (s.a.v.) salavat getirip bir güzel sünnetini hayatına uygula.",
+          "source": "Kur'an-ı Kerim, Enbiyâ, 21:107; Kalem, 68:4"
+        },
+        {
+          "id": "peygamberler_25_liste",
+          "title": "Kur'an-ı Kerim'de İsmi Zikredilen 25 Peygamber",
+          "body": "Hz. Âdem, İdrîs, Nûh, Hûd, Sâlih, İbrâhîm, Lût, İsmâil, İshâk, Ya'kûb, Yûsuf, Eyyûb, Şuayb, Mûsâ, Hârûn, Dâvûd, Süleyman, İlyâs, Elyesa', Zülkifl, Yûnus, Zekeriyyâ, Yahyâ, Îsâ ve son peygamber Hz. Muhammed (s.a.v.) Kur'an-ı Kerim'de adı açıkça geçen 25 peygamberdir.",
+          "daily_tip": "Peygamberlerin ortak çağrısı olan tevhîd, sabır ve merhamet mesajını hayatına rehber edin.",
+          "source": "Kur'an-ı Kerim, En'âm 6:83-86 · Diyanet Temel Dini Bilgiler"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "peygamberler_tarihi_q1",
+          "question": "Kur'an-ı Kerim'de ismi açıkça zikredilen peygamber sayısı kaçtır?",
+          "options": [
+            "15",
+            "20",
+            "25",
+            "40"
+          ],
+          "correct_index": 2,
+          "note": "Kur'an-ı Kerim'de 25 peygamberin ismi açıkça zikredilir.",
+          "source": "TDV İslâm Ansiklopedisi, 'Peygamber' md."
+        },
+        {
+          "id": "peygamberler_tarihi_q2",
+          "question": "Kâbe'nin temellerini oğlu Hz. İsmâil ile birlikte yükselten peygamber kimdir?",
+          "options": [
+            "Hz. Yûsuf (a.s.)",
+            "Hz. İbrâhim (a.s.)",
+            "Hz. Süleyman (a.s.)",
+            "Hz. Dâvûd (a.s.)"
+          ],
+          "correct_index": 1,
+          "note": "Bakara Suresi 127. ayette Hz. İbrâhim ve Hz. İsmâil'in Kâbe'nin temellerini yükselttiği bildirilir.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:127"
+        },
+        {
+          "id": "peygamberler_tarihi_q3",
+          "question": "Kur'an'da 'Âlemlere rahmet olarak gönderilen' son peygamber kimdir?",
+          "options": [
+            "Hz. Muhammed (s.a.v.)",
+            "Hz. Mûsâ (a.s.)",
+            "Hz. Nûh (a.s.)",
+            "Hz. Hûd (a.s.)"
+          ],
+          "correct_index": 0,
+          "note": "Enbiyâ Suresi 107. ayet Hz. Muhammed'in (s.a.v.) âlemlere rahmet olduğunu bildirir.",
+          "source": "Kur'an-ı Kerim, Enbiyâ, 21:107"
+        }
+      ],
+      "related_concepts": [
+        "kavram_62",
+        "kavram_61",
+        "kavram_81"
+      ]
+    },
+    {
+      "id": "islam_ahlaki_adap",
+      "title": "Kul Hakkı, Gıybet, Emanet ve Helal Kazanç",
+      "category": "Ahlâk",
+      "summary": "İbadeti hayata taşıyan güzel ahlâk, doğruluk, nezaket, sofra ve sohbet âdâbının nebevî ölçüleri.",
+      "source": "Sahîh-i Buhârî, Edeb, 38; Muvatta', Hüsnü'l-Huluk, 8",
+      "cards": [
+        {
+          "id": "islam_ahlaki_adap_c1",
+          "title": "Güzel Ahlâkın İmandaki Yeri",
+          "body": "Peygamber Efendimiz (s.a.v.) 'Ben ancak güzel ahlâkı tamamlamak için gönderildim' buyurmuştur. Müminlerin iman bakımından en olgunu, ahlâkı en güzel olan ve ailesine en nazik davranandır.",
+          "daily_tip": "İbadetlerinin kalitesini gün içinde insanlara gösterdiğin sabır ve nezaketle ölç.",
+          "source": "Muvatta', Hüsnü'l-Huluk, 8; Sünen-i Tirmizî, Radâ', 11"
+        },
+        {
+          "id": "islam_ahlaki_adap_c2",
+          "title": "Söz ve Konuşma Âdâbı",
+          "body": "Ya hayır söylemek ya da susmak nebevî bir altın kuraldır. Yükselmeden, söz kesmeden, alay etmeden ve kırıcı üsluba düşmeden konuşmak müminin vakarını gösterir.",
+          "daily_tip": "Öfkelendiğinde cevap vermeden önce derin bir nefes al ve birkaç saniye sessiz kal.",
+          "source": "Sahîh-i Buhârî, Edeb, 31; Kur'an-ı Kerim, İsrâ, 17:53"
+        },
+        {
+          "id": "islam_ahlaki_adap_c3",
+          "title": "Sofra, Yeme ve İçme Âdâbı",
+          "body": "Yemeğe elleri yıkayıp Besmele ile başlamak, sağ elle kendi önünden yemek, yemeği kusurlamamak, doymadan kalkıp israftan kaçınmak ve sonunda hamdetmek nebevî sofra ahlâkıdır.",
+          "daily_tip": "Tabağına yalnız yiyebileceğin kadar yemek alarak bereketi ve emeği koru.",
+          "source": "Sahîh-i Buhârî, Et'ime, 2, 21"
+        },
+        {
+          "id": "islam_ahlaki_adap_c4",
+          "title": "Selâm, Nezaket ve Tebessüm",
+          "body": "Tanıdığına da tanımadığına da selâm vermek, güleryüzlü olmak ve teşekkür etmesini bilmek toplumun gönül bağını güçlendirir. Efendimiz (s.a.v.) 'İnsanlara teşekkür etmeyen Allah'a da şükretmez' buyurmuştur.",
+          "daily_tip": "Bugün karşılaştığın en az üç kişiye içten bir selâm ve tebessümle gününü aydınlat.",
+          "source": "Sahîh-i Müslim, Îmân, 93; Sünen-i Ebû Dâvûd, Edeb, 11"
+        },
+        {
+          "id": "islam_ahlaki_adap_c5",
+          "title": "Dijital Çağda Mahremiyet ve Edeb",
+          "body": "Doğruluğunu araştırmadan haber yaymamak (Hucurât, 49:6), insanların özel hayatını ifşa etmemek ve ekran başında dahi hakkaniyetli bir dil kullanmak çağımızın en önemli ahlâk imtihanıdır.",
+          "daily_tip": "Bir haberi veya yorumu paylaşmadan önce 'Doğru mu, faydalı mı, kul hakkına girer mi?' diye sor.",
+          "source": "Kur'an-ı Kerim, Hucurât, 49:6, 12"
+        },
+        {
+          "id": "kul_hakki_helal_c1",
+          "title": "Kul Hakkı ve Helal Kazanç Ölçüsü",
+          "body": "İslam'da başkasının malına, onuruna, emeğine veya ortak kamu hakkına zarar vermek ağır sorumluluk taşır; hak sahibi helallik vermedikçe kul hakkı düşmez. Helal kazanç, ölçüde ve ticarette dürüstlük, verilen sözde durmak ve gıybetten kaçınmak mümin kimliğinin temelidir.",
+          "daily_tip": "Alışverişte, trafikte ve iş hayatında kimsenin hakkına geçmemeye bugün ekstra özen göster.",
+          "source": "Sahîh-i Buhârî, Mezâlim 10 · Kur'an-ı Kerim, Nisâ 4:29 · Hucurât 49:12"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "islam_ahlaki_adap_q1",
+          "question": "Peygamber Efendimiz'e (s.a.v.) göre iman bakımından en olgun müminler kimlerdir?",
+          "options": [
+            "En çok seyahat edenler",
+            "Ahlâkı en güzel olanlar",
+            "En hızlı konuşanlar",
+            "En çok malı olanlar"
+          ],
+          "correct_index": 1,
+          "note": "Tirmizî'deki hadiste iman bakımından en kâmil müminlerin ahlâkı en güzel olanlar olduğu bildirilir.",
+          "source": "Sünen-i Tirmizî, Radâ', 11"
+        },
+        {
+          "id": "islam_ahlaki_adap_q2",
+          "question": "Hucurât Suresi 6. ayet bir haber ulaştığında müminlere ne yapmalarını emreder?",
+          "options": [
+            "Hemen yaymalarını",
+            "Doğruluğunu araştırmalarını",
+            "Abartmalarını",
+            "Görmezden gelmelerini"
+          ],
+          "correct_index": 1,
+          "note": "Bilmeden bir topluluğa zarar verip pişman olmamak için haberin doğruluğunu araştırmak emredilir.",
+          "source": "Kur'an-ı Kerim, Hucurât, 49:6"
+        },
+        {
+          "id": "islam_ahlaki_adap_q3",
+          "question": "Resûlullah'ın (s.a.v.) 'Ya hayır söyle ya da ...' hadisinin devamı nedir?",
+          "options": [
+            "Sus",
+            "Tartış",
+            "Acele et",
+            "Uzaklaş"
+          ],
+          "correct_index": 0,
+          "note": "Allah'a ve ahiret gününe inanan kimseye ya hayır söylemesi ya da susması tavsiye edilir.",
+          "source": "Sahîh-i Buhârî, Edeb, 31"
+        }
+      ],
+      "related_concepts": [
+        "kavram_110",
+        "kavram_105",
+        "kavram_111"
+      ]
+    },
+    {
+      "id": "anne_baba_komsu_hakki",
+      "title": "Anne-Baba, Aile ve Komşu Hakkı",
+      "category": "Toplumsal Hayat",
+      "summary": "Evden sokağa uzanan merhamet halkası: anne-babaya hürmet, aile içi nezaket ve komşuluk hukuku.",
+      "source": "Kur'an-ı Kerim, İsrâ, 17:23–24; Sahîh-i Buhârî, Edeb, 28",
+      "cards": [
+        {
+          "id": "anne_baba_komsu_hakki_c1",
+          "title": "Anne-Babaya İyilik ve Vefa",
+          "body": "Kur'an-ı Kerim'de anne-babaya özellikle yaşlandıklarında 'öf' bile dememek, onlara gönül alıcı söz söylemek ve 'Rabbim, beni küçükken büyüttükleri gibi onlara merhamet et' diye dua etmek emredilir.",
+          "daily_tip": "Anne-baban hayattaysa bugün onları arayarak hayır dualarını al; vefat ettilerse adlarına dua ve sadaka gönder.",
+          "source": "Kur'an-ı Kerim, İsrâ, 17:23–24"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_c2",
+          "title": "Çocuklara Merhamet ve Adil Eğitim",
+          "body": "Peygamber Efendimiz (s.a.v.) çocukları öper, omzuna alır, selâm verir ve oyunlarına katılırdı. Çocuklar arasında sevgi ve hediyede adalet gözetmeyi, onlara iyi örnek olmayı emrederdi.",
+          "daily_tip": "Çocuklarla konuşurken göz hizalarına inip sabırla dinleyerek değer gördüklerini hissettir.",
+          "source": "Sahîh-i Buhârî, Edeb, 18; Hibe, 13"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_c3",
+          "title": "Komşu Hakkının Önemi",
+          "body": "Resûlullah (s.a.v.) 'Cebrâil bana komşuya iyilik etmeyi o kadar tavsiye etti ki neredeyse komşuyu komşuya mirasçı kılacak sandım' buyurmuştur. Komşunun inancı ne olursa olsun hakkı korunur.",
+          "daily_tip": "Apartman ve sokakta gürültüye dikkat et; pişen bir yemekten komşuna küçük bir ikram uzat.",
+          "source": "Sahîh-i Buhârî, Edeb, 28"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_c4",
+          "title": "Sıla-i Rahim ve Kırgınlıkları Onarmak",
+          "body": "Müminin din kardeşiyle üç günden fazla küs durması helâl değildir; ikisinden hayırlı olanı ilk selâm verendir. Akraba bağını korumak ömre ve rızka bereket katar.",
+          "daily_tip": "Kalbinde kırgınlık bulunan bir yakınına bugün nazik bir mesajla barış adımı at.",
+          "source": "Sahîh-i Buhârî, Edeb, 12, 62"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_c5",
+          "title": "Yaşlılara Hürmet, Yetim ve Mazluma Şefkat",
+          "body": "'Küçüklerimize merhamet etmeyen ve büyüklerimize saygı göstermeyen bizden değildir' nebevî ölçüsü, kuşaklar arası sevgi köprüsünü korur. Yetimin başını okşamak kalbin katılığını giderir.",
+          "daily_tip": "Toplu taşımada veya günlük hayatta yaşlılara ve ihtiyaç sahiplerine öncelik tanıyarak zarafeti yaşat.",
+          "source": "Sünen-i Tirmizî, Birr, 15; Müsned-i Ahmed, II, 263"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "anne_baba_komsu_hakki_q1",
+          "question": "Peygamber Efendimiz (s.a.v.), Cebrâil'in (a.s.) neredeyse mirasçı kılacak kadar tavsiye ettiğini kimin hakkında buyurmuştur?",
+          "options": [
+            "Yolcu",
+            "Komşu",
+            "Tüccar",
+            "Ortak"
+          ],
+          "correct_index": 1,
+          "note": "Sahîh-i Buhârî'deki hadiste Cebrâil'in komşu hakkını ısrarla tavsiye ettiği bildirilir.",
+          "source": "Sahîh-i Buhârî, Edeb, 28"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_q2",
+          "question": "Hadis-i şerife göre bir müminin din kardeşiyle en fazla kaç günden öte küs durması yasaklanmıştır?",
+          "options": [
+            "1 gün",
+            "3 gün",
+            "7 gün",
+            "15 gün"
+          ],
+          "correct_index": 1,
+          "note": "Üç günden fazla küs durmak yasaklanmış, ilk selâm verenin daha hayırlı olduğu bildirilmiştir.",
+          "source": "Sahîh-i Buhârî, Edeb, 62"
+        },
+        {
+          "id": "anne_baba_komsu_hakki_q3",
+          "question": "Anne-babaya karşı 'öf' bile dememeyi emreden ayet hangi surededir?",
+          "options": [
+            "İsrâ Suresi",
+            "Yâsîn Suresi",
+            "Kadir Suresi",
+            "Asr Suresi"
+          ],
+          "correct_index": 0,
+          "note": "İsrâ Suresi 23. ayette anne-babaya incitici en küçük sözü dahi söylememek emredilir.",
+          "source": "Kur'an-ı Kerim, İsrâ, 17:23"
+        }
+      ],
+      "related_concepts": [
+        "kavram_61",
+        "kavram_69",
+        "kavram_02"
+      ]
+    },
+    {
+      "id": "ramazan_oruc_bilinci",
+      "title": "Orucu Bozan ve Bozmayan Durumlar & Ramazan",
+      "category": "Oruç",
+      "summary": "Kur'an ayı Ramazan'ı yalnız aç kalmakla değil; sahur, mukabele, infak, itikâf ve Kadir Gecesi bilinciyle ihya etme rehberi.",
+      "source": "Kur'an-ı Kerim, Bakara, 2:183–185; Sahîh-i Buhârî, Savm, 1–20",
+      "cards": [
+        {
+          "id": "ramazan_oruc_bilinci_c1",
+          "title": "Ramazan: Kur'an'ın İndirildiği Rahmet Ayı",
+          "body": "Bakara Suresi 185. ayette Ramazan'ın insanlara hidayet rehberi olan Kur'an'ın indirildiği ay olduğu vurgulanır. Oruç, kalbi dünya telaşından arındırıp takvaya yükseltir.",
+          "daily_tip": "Ramazan boyunca her gün belirli bir saatte Kur'an ve meal okuma planı oluştur.",
+          "source": "Kur'an-ı Kerim, Bakara, 2:185"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_c2",
+          "title": "Sahurun Bereketi ve İftarın Sevinci",
+          "body": "Peygamber Efendimiz (s.a.v.) 'Sahura kalkın, çünkü sahurda bereket vardır' buyurmuştur. Vakit girdiğinde iftarı geciktirmemek ve bir hurma veya su ile açıp dua etmek sünnettir.",
+          "daily_tip": "İftar vaktinde yapılan duanın geri çevrilmediğini hatırlayarak ailen ve ümmet için samimi dua et.",
+          "source": "Sahîh-i Buhârî, Savm, 20; Sünen-i İbn Mâce, Sıyâm, 48"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_c3",
+          "title": "Oruçta Dilin ve Kalbin Korunması",
+          "body": "Resûlullah (s.a.v.) yalanı ve kötü sözü bırakmayan kimsenin yalnız yeme-içmeyi terk etmesine Allah'ın ihtiyacı olmadığını hatırlatmıştır. Gerçek oruç bütün uzuvlarla tutulur.",
+          "daily_tip": "Biri seni tartışmaya çektiğinde 'Ben oruçluyum' diyerek sükûnetini koru.",
+          "source": "Sahîh-i Buhârî, Savm, 8–9"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_c4",
+          "title": "Teravih, Mukabele ve Paylaşma",
+          "body": "Ramazan gecelerini teravihle ihyâ etmek, Kur'an'ı karşılıklı okumak (mukabele), fitreyi bayramdan önce ihtiyaç sahiplerine ulaştırmak Ramazan'ın toplumsal bereketini çoğaltır.",
+          "daily_tip": "İftar sofralarında gösteriş ve israftan kaçınıp gerçek ihtiyaç sahiplerini gözet.",
+          "source": "Sahîh-i Buhârî, Salâtü't-Terâvîh, 1"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_c5",
+          "title": "Son On Gün, İtikâf ve Kadir Gecesi",
+          "body": "Bin aydan daha hayırlı olan Kadir Gecesi Ramazan'ın özellikle son on tek gecelerinde aranır. Hz. Âişe'ye öğretilen 'Allahümme inneke afüvvün...' duası bu gecelerin özüdür.",
+          "daily_tip": "Son on gecede ekran süreni azaltıp dua, istiğfar ve tefekküre özel zaman ayır.",
+          "source": "Kur'an-ı Kerim, Kadir, 97:1–5; Sünen-i Tirmizî, Deavât, 84"
+        },
+        {
+          "id": "oruc_bozan_bozmayan_c1",
+          "title": "Orucu Bozan ve Bozmayan Başlıca Durumlar",
+          "body": "Bile bile yiyip içmek ve besleyici gıda/serum almak orucu bozar. Unutarak yiyip içmek, diş fırçalamak (su yutmadan), kan vermek, göz damlası, astım spreyi ve koku sürünmek ise Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu kararlarına göre orucu bozmaz.",
+          "daily_tip": "Oruç yalnız mideyi değil; dili gıybetten, gözü haramdan korumakla kemâle erer.",
+          "source": "Sahîh-i Buhârî, Savm 26 · Diyanet Din İşleri Yüksek Kurulu Oruç Fetvaları"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ramazan_oruc_bilinci_q1",
+          "question": "Kur'an-ı Kerim'de bin aydan daha hayırlı olduğu bildirilen gece hangisidir?",
+          "options": [
+            "Kadir Gecesi",
+            "Yılbaşı gecesi",
+            "Hicret gecesi",
+            "Aşure gecesi"
+          ],
+          "correct_index": 0,
+          "note": "Kadir Suresi 3. ayette Kadir Gecesi'nin bin aydan daha hayırlı olduğu müjdelenir.",
+          "source": "Kur'an-ı Kerim, Kadir, 97:3"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_q2",
+          "question": "Ramazan Bayramı namazından önce verilmesi gereken vacip sadaka hangisidir?",
+          "options": [
+            "Kefaret",
+            "Sadaka-i Fıtır (Fitre)",
+            "Kurban",
+            "Fidye"
+          ],
+          "correct_index": 1,
+          "note": "Sadaka-i Fıtır (fitre), ihtiyaç sahiplerinin bayram sevincine ortak olması için bayramdan önce verilir.",
+          "source": "Diyanet İslam İlmihali, I, 454"
+        },
+        {
+          "id": "ramazan_oruc_bilinci_q3",
+          "question": "Oruçlu kimsenin unutarak bir şey yiyip içmesi durumunda hükmü nedir?",
+          "options": [
+            "Orucu bozulur, 60 gün gerekir",
+            "Orucu bozulmaz, hatırlayınca devam eder",
+            "Sadece fidye verir",
+            "Ertesi gün kaza eder"
+          ],
+          "correct_index": 1,
+          "note": "Sahîh-i Buhârî'ye göre unutarak yiyen-içen orucunu tamamlar; onu Allah yedirip içirmiştir.",
+          "source": "Sahîh-i Buhârî, Savm, 26"
+        }
+      ],
+      "related_concepts": [
+        "kavram_69",
+        "kavram_105",
+        "kavram_03"
+      ]
+    },
+    {
+      "id": "gunluk_sunnetler_dua_adabi",
+      "title": "Peygamber Efendimizin (s.a.v.) Şemaili ve Günlük Sünnetleri",
+      "category": "İbadet & Sünnet",
+      "summary": "Sabah uyanıştan gece uykusuna kadar sıradan anları ibadete dönüştüren nebevî sünnetler ve dua bilinci.",
+      "source": "Sahîh-i Buhârî, Deavât, 1–20; Sahîh-i Müslim, Zikir, 1–40",
+      "cards": [
+        {
+          "id": "gunluk_sunnetler_dua_adabi_c1",
+          "title": "Güne Şükür ve Besmele ile Başlamak",
+          "body": "Uyandığında 'Bizi öldürdükten sonra dirilten Allah'a hamdolsun' demek, sabah namazıyla güne adım atmak ve her meşrû işe Besmele ile başlamak günün tamamını bereketlendirir.",
+          "daily_tip": "Telefon ekranına bakmadan önce birkaç saniye şükür ve dua ile güne gözlerini aç.",
+          "source": "Sahîh-i Buhârî, Deavât, 7"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_c2",
+          "title": "Dua Âdâbı ve Kalpten Yöneliş",
+          "body": "Duaya Allah'a hamd ve Resûlullah'a (s.a.v.) salavatla başlamak, samimi ve ısrarlı olmak, acele edip ümitsizliğe kapılmamak ve başkalarına gıyabında hayır dua etmek duanın âdâbındandır.",
+          "daily_tip": "Sevdiklerinin ve darda olanların isimlerini anarak gıyaplarında dua et; melekler 'Âmin, sana da misli olsun' der.",
+          "source": "Sahîh-i Müslim, Zikir, 87; Sünen-i Ebû Dâvûd, Vitir, 23"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_c3",
+          "title": "Sabah-Akşam Zikirleri ve Muavvizeteyn",
+          "body": "Âyetü'l-Kürsî, İhlâs, Felâk ve Nâs sureleri ile 'Sübhânallah, Elhamdülillah, Allahu Ekber' tesbihatı kalbi huzur ve manevî koruma altına alır.",
+          "daily_tip": "Namaz sonrası 33'lü tesbihatı acele etmeden, anlamını hissederek tamamla.",
+          "source": "Sahîh-i Müslim, Mesâcid, 146; Sünen-i Ebû Dâvûd, Edeb, 101"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_c4",
+          "title": "Yolculuk, Ev Girişi ve Hasta Ziyareti Sünnetleri",
+          "body": "Eve girerken selâm vermek, yolculuğa çıkarken dua etmek, hastayı kısa ve moral verici biçimde ziyaret etmek ve cenazeyi uğurlamak müminin günlük kardeşlik görevleridir.",
+          "daily_tip": "Eve girdiğinde içeride kimse olmasa bile 'Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn' diyerek selâm ver.",
+          "source": "Kur'an-ı Kerim, Nûr, 24:61; Sahîh-i Buhârî, Merdâ, 4"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_c5",
+          "title": "Gece Muhasebesi ve Uyku Âdâbı",
+          "body": "Yatmadan önce abdest almak, günün kısa bir nefis muhasebesini yapmak, kalpteki kırgınlıkları affederek İhlâs-Felâk-Nâs ve Âyetü'l-Kürsî okuyup sağ tarafa uzanmak nebevî uyku sünnetidir.",
+          "daily_tip": "Başını yastığa koyduğunda 'Bugün kimin gönlünü aldım, yarın hangi iyiliği yapabilirim?' diye tefekkür et.",
+          "source": "Sahîh-i Buhârî, Deavât, 6; Fezâilü'l-Kur'ân, 14"
+        },
+        {
+          "id": "semail_ozet_c1",
+          "title": "Şemail-i Şerîfe: Zarafet, Tebessüm ve İtidal",
+          "body": "Hz. Peygamber (s.a.v.) güler yüzlü, yumuşak huylu ve son derece nazikti. Konuşurken kelimeleri tane tane söyler, muhatabına tüm bedeniyle döner, kimsenin sözünü kesmez, çocuklara ilk selamı kendisi verir ve giyiminde temizlik ile sadeliği tercih ederdi.",
+          "daily_tip": "Bugün konuştuğun her insana göz teması ve samimi bir tebessümle hitap et.",
+          "source": "Tirmizî, eş-Şemâilü'l-Muhammediyye · Sahîh-i Buhârî, Edeb 38"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "gunluk_sunnetler_dua_adabi_q1",
+          "question": "Din kardeşinin gıyabında hayır dua eden kişiye melekler ne karşılık verir?",
+          "options": [
+            "Sessiz kalırlar",
+            "'Âmin, sana da onun misli olsun' derler",
+            "Sadece kaydederler",
+            "Gece beklerler"
+          ],
+          "correct_index": 1,
+          "note": "Sahîh-i Müslim'de müminin kardeşine gıyabında yaptığı duaya görevli meleğin 'Âmin, aynısı sana da olsun' dediği bildirilir.",
+          "source": "Sahîh-i Müslim, Zikir, 87"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_q2",
+          "question": "Yatmadan önce okunması özellikle tavsiye edilen koruyucu iki sure (Muavvizeteyn) hangileridir?",
+          "options": [
+            "Kevser ve Mâûn",
+            "Felâk ve Nâs",
+            "Asr ve Fîl",
+            "Tîn ve Kadir"
+          ],
+          "correct_index": 1,
+          "note": "Peygamber Efendimiz (s.a.v.) yatmadan önce İhlâs, Felâk ve Nâs surelerini okuyup avuçlarına üflerdi.",
+          "source": "Sahîh-i Buhârî, Fezâilü'l-Kur'ân, 14"
+        },
+        {
+          "id": "gunluk_sunnetler_dua_adabi_q3",
+          "question": "Sabah namazından sonra güneş doğuncaya dek bereketli kabul edilen vakit için Efendimiz (s.a.v.) nasıl dua etmiştir?",
+          "options": [
+            "'Allah'ım, ümmetimin erken saatlerini bereketli kıl'",
+            "'Sadece akşam çalışsınlar'",
+            "'Gece uyumasınlar'",
+            "'Öğleden sonra başlasınlar'"
+          ],
+          "correct_index": 0,
+          "note": "Ebû Dâvûd ve Tirmizî'de Resûlullah'ın (s.a.v.) ümmetinin sabah erken saatleri için bereket duası rivayet edilir.",
+          "source": "Sünen-i Ebû Dâvûd, Cihâd, 78"
+        }
+      ],
+      "related_concepts": [
+        "kavram_98",
+        "kavram_71",
+        "kavram_93"
+      ]
+    },
+    {
+      "id": "efali_mukellefin",
+      "title": "Ef'âl-i Mükellefîn (8 Fıkıh Hükmü)",
+      "category": "Fıkıh",
+      "summary": "Farz, Vâcip, Sünnet, Müstehap, Mübah, Mekruh, Müfsid ve Haram kavramlarının açık ve anlaşılır rehberi.",
+      "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi, 'Ef'âl-i Mükellefîn' md.",
+      "related_concepts": [
+        "kavram_69",
+        "kavram_70",
+        "kavram_71",
+        "kavram_72",
+        "kavram_73",
+        "kavram_74"
+      ],
+      "cards": [
+        {
+          "id": "efal_c1",
+          "title": "Farz ve Vâcip",
+          "body": "Farz, kesin ve açık delille emredilen sorumluluktur (beş vakit namaz, Ramazan orucu). Vâcip ise Hanefî mezhebinde farz kadar kesin olmamakla birlikte kuvvetli delille sabit olan görevdir (Vitir ve bayram namazları, fitre, kurban).",
+          "daily_tip": "Önce farz ve vâcip sorumluluklarını düzenli oturt, ardından nafilelerle derinleş.",
+          "source": "Diyanet İslam İlmihali, C. 1"
+        },
+        {
+          "id": "efal_c2",
+          "title": "Sünnet, Müstehap ve Mübah",
+          "body": "Sünnet, Hz. Peygamber'in (s.a.v.) sürekli veya ara sıra uyguladığı ibadet ve güzel davranışlardır. Müstehap (mendup), yapılmasında sevap bulunan güzel işlerdir. Mübah ise helal dairesinde serbest bırakılan günlük eylemlerdir.",
+          "daily_tip": "Mübah olan işlerini güzel bir niyetle yaparak gününü ibadet bereketiyle doldur.",
+          "source": "Diyanet İslam İlmihali, C. 1"
+        },
+        {
+          "id": "efal_c3",
+          "title": "Mekruh, Müfsid ve Haram",
+          "body": "Mekruh, dinen hoş görülmeyen davranışlardır. Müfsid, başlanmış bir ibadeti geçersiz kılan fiildir (namazda konuşmak, orucu bilerek bozmak). Haram ise kesin delille yasaklanmış büyük sınır ihlalleridir.",
+          "daily_tip": "Haramlardan kesinlikle uzak durmak, şüpheli ve mekruh davranışlardan da titizlikle sakınmak kalbi arındırır.",
+          "source": "Diyanet İslam İlmihali, C. 1 · TDV İslâm Ansiklopedisi"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "efal_q1",
+          "question": "Başlanmış bir ibadeti geçersiz kılan davranışa Ef'âl-i Mükellefîn'de ne ad verilir?",
+          "options": [
+            "Müfsid",
+            "Müstehap",
+            "Mübah"
+          ],
+          "correct_index": 0,
+          "note": "Namazda konuşmak veya orucu bilerek bozmak gibi ibadeti bozan fiillere müfsid denir.",
+          "source": "Diyanet İslam İlmihali, C. 1"
+        },
+        {
+          "id": "efal_q2",
+          "question": "Hanefî mezhebinde Vitir namazı ve fitre hangi hüküm grubundadır?",
+          "options": [
+            "Vâcip",
+            "Mekruh",
+            "Mübah"
+          ],
+          "correct_index": 0,
+          "note": "Hanefî fıkhında Vitir namazı, bayram namazları, fitre ve kurban vâciptir.",
+          "source": "Diyanet İslam İlmihali, C. 1"
+        },
+        {
+          "id": "efal_q3",
+          "question": "Yapılması veya terk edilmesi mükellefin tercihine bırakılan helal fiillere ne denir?",
+          "options": [
+            "Mübah",
+            "Farz",
+            "Haram"
+          ],
+          "correct_index": 0,
+          "note": "Mübah işler helal alanda serbesttir; güzel niyetle sevap vesilesi olabilir.",
+          "source": "TDV İslâm Ansiklopedisi, 'Mübah' md."
+        }
+      ]
+    },
+    {
+      "id": "melekler_kitaplar",
+      "title": "4 Büyük Melek ve 4 İlahi Kitap",
+      "category": "Akaid",
+      "summary": "Vahiy, kâinat düzeni ve ilahî rehberlik zincirinin temel taşları: dört büyük melek ve dört büyük ilahî kitap.",
+      "source": "Kur'an-ı Kerim, Bakara 2:97-98, 285 · Diyanet İslam İlmihali, C. 1",
+      "related_concepts": [
+        "kavram_61",
+        "kavram_81",
+        "kavram_62"
+      ],
+      "cards": [
+        {
+          "id": "melkit_c1",
+          "title": "Dört Büyük Melek ve Görevleri",
+          "body": "Cebrâil (a.s.) peygamberlere vahiy getirmekle; Mîkâil (a.s.) tabiat olayları ve rızıkların sevk ve idaresiyle; İsrâfil (a.s.) kıyamet ve yeniden diriliş için Sûr'a üflemekle; Azrâil (a.s. / Melekü'l-Mevt) eceli gelen canlıların ruhunu kabzetmekle görevlidir.",
+          "daily_tip": "Ayrıca amellerimizi kaydeden Kirâmen Kâtibîn meleklerinin bilinciyle sözlerimize özen gösteririz.",
+          "source": "Kur'an-ı Kerim, Bakara 2:97-98 · Secde 32:11 · İnfitâr 82:10-12"
+        },
+        {
+          "id": "melkit_c2",
+          "title": "Dört Büyük İlahi Kitap ve Suhuflar",
+          "body": "Tevrat Hz. Mûsâ'ya, Zebûr Hz. Dâvûd'a, İncil Hz. Îsâ'ya ve son ilahî kitap Kur'an-ı Kerim Hz. Muhammed'e (s.a.v.) indirilmiştir. Bunların yanında Hz. Âdem, Şît, İdrîs ve İbrâhîm'e (a.s.) suhuflar (sayfalar) verilmiştir.",
+          "daily_tip": "Kur'an-ı Kerim, kendisinden önceki hakikatleri tasdik eden ve kıyamete dek korunmuş son vahiydir.",
+          "source": "Kur'an-ı Kerim, Âl-i İmrân 3:3 · Nisâ 4:163 · Hicr 15:9"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "melkit_q1",
+          "question": "Peygamberlere vahiy getirmekle görevli büyük melek hangisidir?",
+          "options": [
+            "Cebrâil (a.s.)",
+            "Mîkâil (a.s.)",
+            "İsrâfil (a.s.)"
+          ],
+          "correct_index": 0,
+          "note": "Cebrâil (a.s.) vahiy meleğidir; Kur'an'da Rûhu'l-Emîn olarak da anılır.",
+          "source": "Kur'an-ı Kerim, Bakara 2:97 · Şuarâ 26:193"
+        },
+        {
+          "id": "melkit_q2",
+          "question": "Zebûr hangi peygambere indirilmiştir?",
+          "options": [
+            "Hz. Dâvûd (a.s.)",
+            "Hz. Mûsâ (a.s.)",
+            "Hz. Îsâ (a.s.)"
+          ],
+          "correct_index": 0,
+          "note": "Nisâ 163 ve İsrâ 55. ayetlerde Zebûr'un Hz. Dâvûd'a (a.s.) verildiği bildirilir.",
+          "source": "Kur'an-ı Kerim, Nisâ 4:163"
+        }
+      ]
+    },
+    {
+      "id": "asere_i_mubessere",
+      "title": "Aşere-i Mübeşşere",
+      "category": "Siyer",
+      "summary": "Hayattayken cennetle müjdelenen on seçkin sahabînin isimleri, fedakârlıkları ve İslam tarihindeki yerleri.",
+      "source": "Sünen-i Tirmizî, Menâkıb 25 · Ebû Dâvûd, Sünnet 8 · TDV İslâm Ansiklopedisi",
+      "related_concepts": [
+        "kavram_95",
+        "kavram_93",
+        "kavram_94"
+      ],
+      "cards": [
+        {
+          "id": "asere_c1",
+          "title": "Dört Büyük Halife (Hulefâ-yi Râşidîn)",
+          "body": "Hz. Ebû Bekir (es-Sıddîk), Hz. Ömer (el-Fârûk), Hz. Osman (Zinnûreyn) ve Hz. Ali (r.anhüm) Aşere-i Mübeşşere'nin ilk dört ismidir. Her biri iman, adalet, cömertlik ve ilimde ümmete örnek olmuştur.",
+          "daily_tip": "Hz. Ebû Bekir'in sadakatini, Hz. Ömer'in adaletini, Hz. Osman'ın hayâsını ve Hz. Ali'nin ilmini rehber edin.",
+          "source": "Sünen-i Tirmizî, Menâkıb 25"
+        },
+        {
+          "id": "asere_c2",
+          "title": "Diğer Altı Müjdeli Sahabî",
+          "body": "Talha bin Ubeydullah, Zübeyr bin Avvâm, Abdurrahman bin Avf, Sa'd bin Ebî Vakkâs, Saîd bin Zeyd ve 'Ümmetin Emîni' Ebû Ubeyde bin Cerrâh (r.anhüm), hadis-i şerifte isimleri tek tek sayılarak cennetle müjdelenen diğer altı sahabîdir.",
+          "daily_tip": "Sahabe nesli farklı mizaç ve mesleklerden gelse de hepsini buluşturan ortak nokta samimiyet ve fedakârlıktı.",
+          "source": "Ebû Dâvûd, Sünnet 8 · TDV İslâm Ansiklopedisi, 'Aşere-i Mübeşşere' md."
+        }
+      ],
+      "quiz": [
+        {
+          "id": "asere_q1",
+          "question": "Aşere-i Mübeşşere ifadesi ne anlama gelir?",
+          "options": [
+            "Hayattayken cennetle müjdelenen on sahabî",
+            "Medine'deki ilk on mescit",
+            "Kur'an'ın son on suresi"
+          ],
+          "correct_index": 0,
+          "note": "Tirmizî ve Ebû Dâvûd'daki sahih rivayette on sahabînin cennetle müjdelendiği bildirilir.",
+          "source": "Sünen-i Tirmizî, Menâkıb 25"
+        },
+        {
+          "id": "asere_q2",
+          "question": "Aşere-i Mübeşşere içinde 'Ümmetin Emîni' unvanıyla anılan sahabî kimdir?",
+          "options": [
+            "Ebû Ubeyde bin Cerrâh (r.a.)",
+            "Halid bin Velîd (r.a.)",
+            "Bilâl-i Habeşî (r.a.)"
+          ],
+          "correct_index": 0,
+          "note": "Peygamber Efendimiz (s.a.v.), 'Her ümmetin bir emîni vardır; bu ümmetin emîni Ebû Ubeyde'dir' buyurmuştur.",
+          "source": "Sahîh-i Buhârî, Fezâilü'l-Ashâb 21"
+        }
+      ]
+    },
+    {
+      "id": "zekat_fitre_kurban",
+      "title": "Zekât, Fitre ve Kurban Temelleri",
+      "category": "Fıkıh",
+      "summary": "İslam'ın toplumsal dayanışma ve paylaşma sütunları: zekât nisabı, kimlere verileceği, fıtır sadakası ve kurban ibadeti.",
+      "source": "Kur'an-ı Kerim, Tevbe 9:60 · Diyanet İslam İlmihali, C. 1",
+      "related_concepts": [
+        "kavram_78",
+        "kavram_79",
+        "kavram_80"
+      ],
+      "cards": [
+        {
+          "id": "zfk_c1",
+          "title": "Zekâtın Şartları ve Oranı",
+          "body": "Temel ihtiyaçları ve borçları dışında nisap miktarına (80,18 g altın değeri) ulaşan ve üzerinden bir kamerî yıl geçen nakit, altın, ticaret mallarından kırkta bir (%2,5) oranında zekât vermek farzdır. Tevbe 60. ayette zekâtın verileceği 8 sınıf (fakirler, miskinler, borçlular, yolda kalmışlar vb.) açıkça belirtilir.",
+          "daily_tip": "Zekât malı eksiltmez; aksine malı arındırır ve toplumsal adaleti güçlendirir.",
+          "source": "Kur'an-ı Kerim, Tevbe 9:60 · Diyanet İslam İlmihali, C. 1"
+        },
+        {
+          "id": "zfk_c2",
+          "title": "Fıtır Sadakası (Fitre) ve Kurban",
+          "body": "Fitre, Ramazan ayına kavuşup temel ihtiyaçları dışında nisap miktarı mala sahip olanların kendileri ve bakmakla yükümlü oldukları kimseler adına bayram namazından önce ihtiyaç sahiplerine verdikleri vâcip sadakadır. Kurban ise Kurban Bayramı'nın ilk üç gününde (Şâfiî'de dört gün) Allah'a yakınlaşma ve paylaşma niyetiyle kesilen ibadettir.",
+          "daily_tip": "Kurban etinin ihtiyaç sahipleri, komşular ve aile arasında paylaşılması sünnetin en güzel ruhudur.",
+          "source": "Sahîh-i Buhârî, Zekât 70 · Hac 22:37 · Diyanet İslam İlmihali"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "zfk_q1",
+          "question": "Zekâtın kimlere verileceğini açıklayan ayet hangi surededir?",
+          "options": [
+            "Tevbe Suresi, 60. ayet",
+            "İhlâs Suresi",
+            "Kevser Suresi"
+          ],
+          "correct_index": 0,
+          "note": "Tevbe Suresi 60. ayet zekâtın sarf edileceği sekiz sınıfı açıkça belirler.",
+          "source": "Kur'an-ı Kerim, Tevbe 9:60"
+        },
+        {
+          "id": "zfk_q2",
+          "question": "Nakit para ve altın birikimlerinde zekât oranı nedir?",
+          "options": [
+            "Kırkta bir (%2,5)",
+            "Beşte bir (%20)",
+            "Yarı yarıya (%50)"
+          ],
+          "correct_index": 0,
+          "note": "Nisaba ulaşan ve üzerinden bir kamerî yıl geçen nakit ve altından %2,5 zekât verilir.",
+          "source": "Ebû Dâvûd, Zekât 5 · Diyanet İslam İlmihali"
+        }
+      ]
+    },
+    {
+      "id": "buyuk_gunahlar_helal_haram",
+      "title": "Büyük Günahlar ve Helal-Haram Ölçüleri",
+      "category": "Ahlak",
+      "summary": "Kur'an ve hadislerde sakındırılan büyük günahlar (kebâir), helal-haram sınırları ve tevbe kapısı.",
+      "source": "Sahîh-i Buhârî, Vesâyâ 23 · Nisâ 4:31 · Diyanet İslam İlmihali, C. 2",
+      "related_concepts": [
+        "kavram_73",
+        "kavram_65",
+        "kavram_110"
+      ],
+      "cards": [
+        {
+          "id": "bgunah_c1",
+          "title": "Helak Edici Büyük Günahlardan Sakınmak",
+          "body": "Sahih hadislerde Allah'a ortak koşmak (şirk), anne-babaya isyan, haksız yere cana kıymak, yetim malı yemek, faiz, yalan şahitlik ve iffetli kimselere iftira atmak en büyük günahlar arasında sayılır. Kur'an, büyük günahlardan kaçınanların küçük hatalarının örtüleceğini müjdeler (Nisâ 4:31).",
+          "daily_tip": "Şüpheli şeylerden uzak durmak, insanın dinini ve onurunu koruyan en sağlam kalkandır.",
+          "source": "Sahîh-i Buhârî, Vesâyâ 23 · Nisâ 4:31"
+        },
+        {
+          "id": "bgunah_c2",
+          "title": "Helal Dairesi Geniştir & Tevbe Kapısı Açıktır",
+          "body": "İslam'da asıl olan helal ve temizliktir; haramlar sınırlı olup insanın akıl, can, nesil, mal ve din güvenliğini korumaya yöneliktir. Bir hata işlendiğinde ümitsizliğe kapılmadan samimi pişmanlık (tevbe-i nasûh) ve kul hakkı varsa helalleşme ile arınma yolu daima açıktır.",
+          "daily_tip": "Zümer 53. ayeti hatırla: 'Allah'ın rahmetinden ümit kesmeyin.'",
+          "source": "Kur'an-ı Kerim, Zümer 39:53 · Tahrîm 66:8 · Sahîh-i Buhârî, Îmân 39"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "bgunah_q1",
+          "question": "İslam'da affedilmeyen en büyük günah hangisidir?",
+          "options": [
+            "Allah'a ortak koşmak (Şirk)",
+            "Unutarak hata yapmak",
+            "İstişare etmek"
+          ],
+          "correct_index": 0,
+          "note": "Nisâ 4:48 ayeti Allah'ın kendisine şirk koşulmasını (tevbesiz) bağışlamayacağını bildirir.",
+          "source": "Kur'an-ı Kerim, Nisâ 4:48"
+        },
+        {
+          "id": "bgunah_q2",
+          "question": "Bir kul hakkı ihlal edildiğinde tevbenin tamamlanması için ayrıca ne gerekir?",
+          "options": [
+            "Hak sahibiyle helalleşmek ve hakkını iade etmek",
+            "Sadece sessiz kalmak",
+            "Başkasına anlatmak"
+          ],
+          "correct_index": 0,
+          "note": "Kul hakkı içeren hatalarda pişmanlığın yanında hakkın iadesi ve helalleşme şarttır.",
+          "source": "Sahîh-i Buhârî, Mezâlim 10 · Diyanet İlmihali"
+        }
+      ]
+    },
+    {
+      "id": "uc_aylar_kandiller",
+      "title": "Üç Aylar, Kandiller ve Mübarek Geceler",
+      "category": "İbadet",
+      "summary": "Receb, Şaban ve Ramazan iklimi; Kadir, Regaib, Miraç, Berat, Mevlid geceleri ile Aşure ve Arefe günlerinin sahih anlamı.",
+      "source": "Kur'an-ı Kerim, Kadir 97:1-5 · Bakara 2:185 · Diyanet İşleri Başkanlığı",
+      "related_concepts": [
+        "kavram_101",
+        "kavram_104",
+        "kavram_05"
+      ],
+      "cards": [
+        {
+          "id": "ucay_c1",
+          "title": "Receb, Şaban ve Ramazan (Üç Aylar)",
+          "body": "Üç aylar, gönül muhasebesi yapmak, Kur'an okuma ve dua alışkanlığını canlandırmak için manevî bir hazırlık mevsimidir. Kadir Gecesi Kur'an-ı Kerim'de açıkça 'bin aydan daha hayırlı' olarak müjdelenmiştir (Kadir 97:3).",
+          "daily_tip": "Mübarek geceleri yalnız mesaj paylaşmakla değil; Kur'an, dua, istiğfar ve gönül almakla ihya et.",
+          "source": "Kur'an-ı Kerim, Kadir 97:1-5 · Sahîh-i Buhârî, Leyletü'l-Kadr 1"
+        },
+        {
+          "id": "ucay_c2",
+          "title": "Mübarek Gün ve Gecelerde Sahih İhya",
+          "body": "Mevlid, Regaib, Miraç ve Berat geceleri İslam kültüründe Hz. Peygamber'i (s.a.v.) anma, namaz şuurunu tazeleme ve tevbe fırsatı olarak değerlendirilir. Arefe ve Aşure günlerinde oruç tutmak ise sahih hadislerle tavsiye edilmiştir.",
+          "daily_tip": "Kadir Gecesi'nde şu nebevî duayı sıkça oku: 'Allah'ım, Sen çok affedicisin, affetmeyi seversin, beni de affet.'",
+          "source": "Tirmizî, Deavât 84 · Sahîh-i Müslim, Sıyâm 196-197"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ucay_q1",
+          "question": "Kur'an-ı Kerim'de 'bin aydan daha hayırlı' olduğu açıkça bildirilen gece hangisidir?",
+          "options": [
+            "Kadir Gecesi",
+            "Yılbaşı gecesi",
+            "Sadece bayram akşamı"
+          ],
+          "correct_index": 0,
+          "note": "Kadir Suresi 3. ayet Kadir Gecesi'nin bin aydan hayırlı olduğunu müjdeler.",
+          "source": "Kur'an-ı Kerim, Kadir 97:3"
+        },
+        {
+          "id": "ucay_q2",
+          "question": "Üç aylar hangi sırayla gelir?",
+          "options": [
+            "Receb, Şaban, Ramazan",
+            "Şevval, Zilkade, Zilhicce",
+            "Muharrem, Safer, Ramazan"
+          ],
+          "correct_index": 0,
+          "note": "Hicrî takvimin 7, 8 ve 9. ayları olan Receb, Şaban ve Ramazan üç aylar olarak anılır.",
+          "source": "Diyanet İşleri Başkanlığı Dini Günler Rehberi"
+        }
+      ]
+    }
+  ]
+}
