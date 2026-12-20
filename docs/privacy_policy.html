@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E291F" />
+  <title>Kıssadan Öğren — Gizlilik Politikası ve KVKK Aydınlatma Metni</title>
+  <style>
+    :root {
+      --bg: #F6F4EB;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE0;
+      --ink: #0E291F;
+      --ink-muted: #3F594F;
+      --accent: #0E291F;
+      --gold: #C5A862;
+      --border: rgba(14, 41, 31, 0.14);
+      --shadow: 0 8px 28px rgba(14, 41, 31, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E291F;
+        --surface: #14362A;
+        --surface-soft: #1B4435;
+        --ink: #F6F4EB;
+        --ink-muted: #CFC9B8;
+        --accent: #C5A862;
+        --gold: #C5A862;
+        --border: rgba(197, 168, 98, 0.24);
+        --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0E291F;
+      border-color: var(--gold);
+    }
+    .hero {
+      background: #0E291F;
+      color: #F6F4EB;
+      border: 1px solid rgba(197, 168, 98, 0.4);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.25;
+      color: #F6F4EB;
+    }
+    .hero-meta {
+      font-size: 14px;
+      color: #CFC9B8;
+      margin: 4px 0;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(197, 168, 98, 0.18);
+      border: 1px solid rgba(197, 168, 98, 0.55);
+      color: #F6F4EB;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      margin: 6px 0 0;
+      padding-inline-start: 20px;
+    }
+    .card li {
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .note-box {
+      background: var(--surface-soft);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    a { color: var(--gold); text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="lang-bar" aria-label="Language switcher">
+      <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+    </nav>
+
+    <!-- ===================== TÜRKÇE ===================== -->
+    <main id="lang-tr" class="lang-section active">
+      <header class="hero">
+        <h1>Kıssadan Öğren — Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
+        <p class="hero-meta"><strong>Veri Sorumlusu:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
+        <p class="hero-meta"><strong>Uygulama Paketi:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>İletişim:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>Yürürlük ve Güncelleme Tarihi:</strong> 20 Aralık 2026</p>
+        <div class="badge-row">
+          <span class="badge">%100 Reklamsız</span>
+          <span class="badge">Sıfır İzleyici</span>
+          <span class="badge">Hesap Gerektirmez</span>
+          <span class="badge">Yalnızca Yerel Depolama</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Aydınlatma Metninin Kapsamı ve Veri Sorumlusu (KVKK md. 10)</h2>
+        <p>Bu gizlilik politikası ve aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) m. 10, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ, Avrupa Birliği Genel Veri Koruma Tüzüğü (“GDPR”) ve Google Play Data Safety standartları uyarınca <strong>Kıssadan Öğren — Ali Ramazan Taşkın</strong> tarafından hazırlanmıştır.</p>
+        <p>Kıssadan Öğren uygulaması üyelik, şifre, telefon numarası veya e-posta talep etmez; reklam kimliği (<span class="ltr">AD_ID</span>) veya analitik/izleme SDK’sı içermez.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. İşlenen Veriler, Toplama Yöntemi, Amaç ve Hukuki Sebepler</h2>
+        <ul>
+          <li><strong>İsteğe Bağlı Kullanım Anı Konum Verisi (KVKK md. 5/1 — Açık Rıza):</strong> Yalnızca namaz vakitlerini ve Kıble açısını cihazınız içinde hesaplamak ile yakındaki camileri göstermek amacıyla, uygulama ön plandayken anlık olarak okunur. Arka planda konum takibi yapılmaz, konum geçmişi tutulmaz ve hiçbir sunucuya gönderilmez. Dilerseniz konum izni vermeden 81 il listesinden <em>Manuel Şehir Seç</em> ile tüm özellikleri kullanabilirsiniz.</li>
+          <li><strong>Cihaz İçi Yerel Tercihler, Sayaçlar ve Notlar (KVKK md. 5/2-c &amp; 5/2-f):</strong> Dil, tema, seçili şehir, namaz vakti bildirim tercihleri, zikirmatik ve kaza sayaçları, favoriler, İyilik Bahçesi ilerlemesi ve Besmele Defteri notları yalnızca cihazınızın yerel/şifreli deposunda saklanır; dış sunuculara aktarılmaz.</li>
+          <li><strong>Anlık Pusula Sensörü:</strong> Yalnızca Kıble Pusulası ekranı açıkken cihazın manyetik yönelimini göstermek için anlık işlenir ve kesinlikle kaydedilmez.</li>
+          <li><strong>Harita Karoları ve İsteğe Bağlı Dış Bağlantılar:</strong> Yakındaki Camiler ekranını açtığınızda harita karoları <span class="ltr">OpenStreetMap</span> sunucularından standart HTTPS bağlantısıyla yüklenir. YouTube, Instagram veya e-posta gibi dış bağlantılar yalnızca sizin açık tıklamanızla harici uygulamada açılır.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Üçüncü Taraflara Aktarım ve Güvenlik</h2>
+        <p>Kişisel verileriniz üçüncü taraflara satılmaz, kiralanmaz, reklam ağlarıyla paylaşılmaz ve profilleme amacıyla işlenmez. Uygulama düz metin HTTP trafiğini engeller (<span class="ltr">usesCleartextTraffic="false"</span>), bulut yedekleme sızıntılarını kapatır (<span class="ltr">allowBackup="false"</span>) ve reklam kimliği iznini (<span class="ltr">com.google.android.gms.permission.AD_ID</span>) bildirim düzeyinde kaldırır.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Çocukların Gizliliği (Minik Çınarlar)</h2>
+        <p>Uygulama içindeki <strong>Minik Çınarlar</strong> çocuk bölümü %100 reklamsız, tamamen çevrimdışı ve dış bağlantısız olarak tasarlanmıştır. 13 yaş altı çocuklardan bilerek hiçbir kişisel veri toplanmaz.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Yerel Verilerin Silinmesi ve KVKK md. 11 Haklarınız</h2>
+        <p>Cihazınızda saklanan tüm yerel verileri (tercihler, zikirmatik, favoriler, Besmele Defteri, önbellekler) dilediğiniz an uygulama içindeki <strong>Ayarlar &gt; Gizlilik &gt; Tüm Yerel Verilerimi Sil</strong> adımından çift onay ile kalıcı olarak silebilirsiniz.</p>
+        <p>6698 sayılı KVKK’nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını öğrenme, düzeltilmesini veya silinmesini isteme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde tazminat talep etme haklarına sahipsiniz.</p>
+        <div class="note-box">
+          <strong>Başvuru Usulü:</strong> Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca taleplerinizi <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a> adresine iletebilirsiniz. Başvurularınız niteliğine göre en geç <strong>30 (otuz) gün</strong> içinde ücretsiz olarak sonuçlandırılır.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6. Zekât &amp; Fitre Fıkhî Bilgilendirme Notu</h2>
+        <p>Uygulamadaki Zekât ve Fitre hesaplayıcı, Diyanet İşleri Başkanlığı’nın 80,18 gr (24 ayar) altın nisabı ve %2,5 (1/40) oranı esas alınarak genel bilgilendirme amacıyla sunulur. Zekâtta malın üzerinden bir kamerî yıl geçmesi ve aslî ihtiyaçlar ile vadesi gelmiş borçların düşülmesi şarttır; özel fıkhî durumlar için yetkili bir müftülüğe danışılması önerilir.</p>
+      </section>
+    </main>
+
+    <!-- ===================== ENGLISH ===================== -->
+    <main id="lang-en" class="lang-section">
+      <header class="hero">
+        <h1>Kıssadan Öğren — Privacy Policy &amp; KVKK / GDPR Notice</h1>
+        <p class="hero-meta"><strong>Data Controller:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
+        <p class="hero-meta"><strong>App Package:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>Contact:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>Effective &amp; Last Updated:</strong> December 20, 2026</p>
+        <div class="badge-row">
+          <span class="badge">100% Ad-Free</span>
+          <span class="badge">Zero Trackers</span>
+          <span class="badge">No Account Required</span>
+          <span class="badge">Local Storage Only</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Scope &amp; Data Controller</h2>
+        <p>This Privacy Policy is issued by <strong>Kıssadan Öğren — Ali Ramazan Taşkın</strong> in compliance with Turkish Personal Data Protection Law No. 6698 (KVKK Arts. 10–11), GDPR, and Google Play Data Safety requirements. The app requires no account, email, or phone number and includes zero advertising SDKs or analytics trackers.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Data Processed, Purpose &amp; Legal Basis</h2>
+        <ul>
+          <li><strong>Optional Foreground Location (KVKK Art. 5/1 — Explicit Consent):</strong> Accessed on-device only while the app is open to calculate prayer times, Qibla direction, and nearby mosques. No background tracking, no location history, and no server upload. Manual city selection is always available without granting permission.</li>
+          <li><strong>On-Device Preferences, Counters &amp; Notes (KVKK Art. 5/2-c &amp; 5/2-f):</strong> Language, theme, selected city, offline prayer alarms, tasbih/qada counters, bookmarks, and Basmala Journal notes are stored strictly in local device storage.</li>
+          <li><strong>Live Compass Sensor:</strong> Read instantaneously only while the Qibla Compass screen is active; never stored.</li>
+          <li><strong>Map Tiles &amp; Optional External Links:</strong> Map tiles in Nearby Mosques are fetched over HTTPS from <span class="ltr">OpenStreetMap</span>. External links (YouTube, Instagram, email) open only when explicitly tapped by you.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. No Third-Party Sharing &amp; Security</h2>
+        <p>We do not sell, rent, or share personal data with third parties or ad networks. Advertising ID (<span class="ltr">AD_ID</span>) is explicitly removed at the Android manifest level, cleartext traffic is disabled, and automatic cloud backup is turned off.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Children’s Privacy</h2>
+        <p>The <strong>Little Oaks (Minik Çınarlar)</strong> children’s section is 100% ad-free, offline-first, and contains zero external links. We do not knowingly collect any personal data from children.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Data Deletion &amp; Your Rights (KVKK Art. 11 / GDPR)</h2>
+        <p>You can permanently delete all local data anytime via <strong>Settings &gt; Privacy &gt; Delete All My Local Data</strong> with double confirmation. You have the right to request access, correction, or erasure of your data by emailing <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a>; all inquiries are answered free of charge within <strong>30 days</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. Zakat &amp; Fitre Jurisprudential Notice</h2>
+        <p>The Zakat &amp; Fitre calculator provides general guidance based on the 80.18 g (24k) gold nisab threshold and 2.5% (1/40) rate. Please consult a qualified scholar or mufti office for specific personal rulings.</p>
+      </section>
+    </main>
+
+    <!-- ===================== DEUTSCH ===================== -->
+    <main id="lang-de" class="lang-section">
+      <header class="hero">
+        <h1>Kıssadan Öğren — Datenschutzerklärung (KVKK &amp; DSGVO)</h1>
+        <p class="hero-meta"><strong>Verantwortlicher:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
+        <p class="hero-meta"><strong>App-Paket:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>Kontakt:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>Stand:</strong> 20. Dezember 2026</p>
+        <div class="badge-row">
+          <span class="badge">100 % Werbefrei</span>
+          <span class="badge">Keine Tracker</span>
+          <span class="badge">Kein Konto nötig</span>
+          <span class="badge">Nur lokale Speicherung</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Verantwortlicher &amp; Geltungsbereich</h2>
+        <p>Diese Datenschutzerklärung von <strong>Kıssadan Öğren — Ali Ramazan Taşkın</strong> entspricht dem türkischen Datenschutzgesetz Nr. 6698 (KVKK Art. 10–11), der DSGVO sowie den Google Play Data Safety Richtlinien. Es ist kein Benutzerkonto erforderlich; es werden keine Werbe- oder Analyse-SDKs verwendet.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Verarbeitete Daten, Zweck &amp; Rechtsgrundlage</h2>
+        <ul>
+          <li><strong>Optionaler Standort im Vordergrund (KVKK Art. 5/1 — Einwilligung):</strong> Wird nur während der aktiven Nutzung lokal auf dem Gerät zur Berechnung von Gebetszeiten, Qibla und nahegelegenen Moscheen verarbeitet. Kein Hintergrund-Tracking, keine Serverübertragung. Eine manuelle Stadtwahl ist jederzeit möglich.</li>
+          <li><strong>Lokale Einstellungen, Zähler &amp; Notizen (KVKK Art. 5/2-c &amp; 5/2-f):</strong> Sprache, Thema, Stadt, Gebetsalarme, Tasbih-/Qada-Zähler, Favoriten und Tagebuchnotizen bleiben ausschließlich auf Ihrem Gerät.</li>
+          <li><strong>Kompasssensor:</strong> Wird nur live bei geöffneter Qibla-Ansicht ausgelesen und nie gespeichert.</li>
+          <li><strong>Kartenkacheln &amp; optionale externe Links:</strong> Kartenkacheln werden bei Aufruf von <span class="ltr">OpenStreetMap</span> per HTTPS geladen; externe Links öffnen sich nur nach Ihrem bewussten Antippen.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Keine Weitergabe an Dritte &amp; Jugendschutz</h2>
+        <p>Es erfolgt keine Weitergabe oder kein Verkauf personenbezogener Daten an Dritte. Die Werbe-ID (<span class="ltr">AD_ID</span>) ist im Android-Manifest blockiert. Der Kinderbereich (<em>Minik Çınarlar</em>) ist zu 100 % werbefrei und ohne externe Links.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Datenlöschung &amp; Ihre Rechte (KVKK Art. 11 / DSGVO)</h2>
+        <p>Sie können alle lokalen Daten jederzeit unter <strong>Einstellungen &gt; Datenschutz &gt; Alle lokalen Daten löschen</strong> dauerhaft entfernen. Auskunfts-, Berichtigungs- und Löschungsanfragen richten Sie bitte an <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a> (Beantwortung binnen höchstens <strong>30 Tagen</strong>).</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Hinweis zum Zakat- &amp; Fitre-Rechner</h2>
+        <p>Der Zakat- und Fitre-Rechner dient der allgemeinen Orientierung (80,18 g 24k Gold-Nisab, 2,5 %); bei speziellen fiqh-rechtlichen Fragen wenden Sie sich bitte an eine zuständige islamische Stelle.</p>
+      </section>
+    </main>
+
+    <!-- ===================== العربية ===================== -->
+    <main id="lang-ar" class="lang-section">
+      <header class="hero">
+        <h1>قصّادن أوغرن (Kıssadan Öğren) — سياسة الخصوصية وإشعار حماية البيانات</h1>
+        <p class="hero-meta"><strong>مسؤول البيانات:</strong> Kıssadan Öğren — علي رمضان طاشقين</p>
+        <p class="hero-meta"><strong>معرّف التطبيق:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>التواصل:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>تاريخ التحديث:</strong> 20 ديسمبر 2026</p>
+        <div class="badge-row">
+          <span class="badge">خالٍ من الإعلانات 100%</span>
+          <span class="badge">دون تتبّع</span>
+          <span class="badge">دون حساب</span>
+          <span class="badge">تخزين محلي فقط</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. نطاق السياسة ومسؤول البيانات (قانون KVKK 6698)</h2>
+        <p>أُعدّت هذه السياسة من قبل <strong>Kıssadan Öğren — علي رمضان طاشقين</strong> وفقًا للمادتين 10 و11 من قانون حماية البيانات الشخصية التركي رقم 6698 (KVKK)، واللائحة الأوروبية GDPR، ومعايير أمان البيانات في Google Play. لا يتطلب التطبيق إنشاء حساب أو بريدًا إلكترونيًا، ولا يحتوي على أي إعلانات أو أدوات تتبّع.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. البيانات المعالجة والغرض والأساس القانوني</h2>
+        <ul>
+          <li><strong>الموقع الاختياري أثناء الاستخدام (المادة 5/1 — الموافقة الصريحة):</strong> يُستخدم محليًا على جهازك فقط أثناء فتح التطبيق لحساب أوقات الصلاة واتجاه القبلة وعرض المساجد القريبة. لا يتم أي تتبّع في الخلفية ولا يُرسل الموقع إلى أي خادم. يمكنك دائمًا اختيار المدينة يدويًا دون منح إذن الموقع.</li>
+          <li><strong>التفضيلات المحلية والعدادات والملاحظات (المادة 5/2-ج و5/2-و):</strong> تُحفظ اللغة والسمة والمدينة المختارة وتنبيهات الصلاة وعدّادات التسبيح والقضاء والمفضلة ودفتر البسملة حصريًا في الذاكرة المحلية للجهاز.</li>
+          <li><strong>مستشعر البوصلة:</strong> يُقرأ لحظيًا فقط أثناء فتح بوصلة القبلة ولا يُحفظ مطلقًا.</li>
+          <li><strong>خرائط <span class="ltr">OpenStreetMap</span> والروابط الخارجية الاختيارية:</strong> تُحمّل الخرائط عبر HTTPS عند فتح قسم المساجد القريبة، ولا تُفتح الروابط الخارجية إلا عند نقرك المباشر عليها.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. عدم المشاركة مع جهات خارجية وخصوصية الأطفال</h2>
+        <p>لا نبيع بياناتك الشخصية ولا نشاركها مع أي طرف ثالث أو شبكة إعلانات، ومعرّف الإعلانات (<span class="ltr">AD_ID</span>) محظور على مستوى ملف التطبيق. قسم الأطفال (<em>Minik Çınarlar</em>) خالٍ تمامًا من الإعلانات والروابط الخارجية.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. حذف البيانات وحقوقك القانونية (المادة 11 من KVKK)</h2>
+        <p>يمكنك حذف جميع بياناتك المحلية في أي وقت عبر <strong>الإعدادات &gt; الخصوصية &gt; حذف جميع بياناتي المحلية</strong> بتأكيد مزدوج. كما يحق لك الاستعلام أو التعديل أو الحذف عبر مراسلتنا على <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a>، ويتم الرد مجانًا خلال مدة أقصاها <strong>30 يومًا</strong>.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. تنبيه فقهي لحاسبة الزكاة والفطرة</h2>
+        <p>تُقدَّم حاسبة الزكاة والفطرة للإرشاد العام وفق نصاب 80.18 غرامًا من الذهب عيار 24 ونسبة 2.5% (ربع العشر)، ويُنصح باستشارة جهة إفتاء مختصة للمسائل الخاصة.</p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Kıssadan Öğren — Ali Ramazan Taşkın · <span class="ltr">com.kissadanogren.app</span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(code) {
+      document.querySelectorAll('.lang-section').forEach(function (el) {
+        el.classList.toggle('active', el.id === 'lang-' + code);
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === code);
+      });
+      document.documentElement.lang = code;
+      document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
+    }
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('lang') || '').toLowerCase();
+      if (['tr', 'en', 'de', 'ar'].indexOf(q) >= 0) {
+        setLang(q);
+      }
+    })();
+  </script>
+</body>
+</html>

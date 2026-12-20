@@ -52,6 +52,7 @@ android/key.properties
 *.jks
 *.keystore
 *.p12
+MANIFEST.json
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 
