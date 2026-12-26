@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0E291F" />
+  <meta name="theme-color" content="#090A0D" />
   <title>Kıssadan Öğren — %100 Reklamsız İslami Yaşam Uygulaması</title>
   <meta name="description" content="Reklamsız, hesapsız ve çevrimdışı öncelikli namaz vakitleri, 114 surelik Kur'an, Kıble pusulası, görsel namaz rehberi ve sahih kıssalar." />
   <link rel="icon" type="image/png" href="assets/favicon-64.png" />
@@ -18,31 +18,31 @@
   <meta name="twitter:image" content="https://taskinaliramazan-coder.github.io/kissadanogren/assets/og-card-1200x630.png" />
   <style>
     :root {
-      --bg: #F6F4EB;
-      --surface: #EFE9DC;
-      --surface-elev: #FFFFFF;
-      --ink: #0E291F;
-      --muted: #3A4D45;
-      --accent: #1F4F3E;
-      --accent-dark: #0E291F;
-      --brass: #C5A862;
-      --brass-ink: #6E572A;
-      --border: rgba(14, 41, 31, 0.13);
-      --shadow: 0 18px 46px rgba(14, 41, 31, 0.10);
+      --bg: #F7F3EA;
+      --surface: #EFEAE0;
+      --surface-elev: #FFFDF8;
+      --ink: #14161A;
+      --muted: #4A4D52;
+      --accent: #1D4B3C;
+      --accent-dark: #090A0D;
+      --brass: #E6CA88;
+      --brass-ink: #7A591B;
+      --border: rgba(20, 22, 26, 0.10);
+      --shadow: 0 18px 46px rgba(20, 22, 26, 0.08);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0E291F;
-        --surface: #142D24;
-        --surface-elev: #1A392E;
-        --ink: #F6F4EB;
-        --muted: #CFC9B8;
-        --accent: #235544;
-        --accent-dark: #0A1E16;
-        --brass: #C5A862;
-        --brass-ink: #E5CE92;
-        --border: rgba(197, 168, 98, 0.22);
-        --shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+        --bg: #090A0D;
+        --surface: #13151B;
+        --surface-elev: #1B1E26;
+        --ink: #F8F5ED;
+        --muted: #B5B0A4;
+        --accent: #1D4B3C;
+        --accent-dark: #06070A;
+        --brass: #E6CA88;
+        --brass-ink: #E6CA88;
+        --border: rgba(255, 255, 255, 0.10);
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -98,8 +98,8 @@
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
     h1 {
-      font-size: clamp(32px, 5vw, 52px); line-height: 1.07; letter-spacing: -1.4px;
-      font-weight: 800; margin-bottom: 16px;
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.11; letter-spacing: -0.028em;
+      font-weight: 700; margin-bottom: 16px;
     }
     .lead { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 540px; margin-bottom: 28px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -110,20 +110,24 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: #1F4F3E; color: #F6F4EB; border-color: rgba(229, 206, 146, 0.35);
-      box-shadow: 0 12px 26px rgba(14, 41, 31, 0.22);
+      background: #1D4B3C; color: #F8F5ED; border-color: rgba(230, 202, 136, 0.38);
+      box-shadow: 0 12px 26px rgba(9, 10, 13, 0.26);
     }
     .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
     .hero-meta { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .hero > div, .hero-visual { min-width: 0; max-width: 100%; }
     .hero-visual {
-      background: linear-gradient(145deg, #163C2E, #0A1F17);
-      border: 1px solid rgba(197, 168, 98, 0.30);
-      border-radius: 28px; padding: 24px; box-shadow: var(--shadow);
-      display: flex; justify-content: center; align-items: center; gap: 14px;
+      background: transparent;
+      border: 0;
+      padding: 8px 0;
+      box-shadow: none;
+      display: flex; justify-content: center; align-items: center; gap: 16px;
     }
     .phone-card {
-      width: 48%; max-width: 210px; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(229, 206, 146, 0.35); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+      width: 47%; max-width: 214px; border-radius: 26px; overflow: hidden;
+      border: 1.5px solid rgba(230, 202, 136, 0.36);
+      background: #090A0D;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48);
     }
     .phone-card img { width: 100%; height: auto; display: block; }
     .phone-card.offset { transform: translateY(14px); }
@@ -143,7 +147,7 @@
     /* Section */
     section.block { padding: 40px 0; }
     .sec-head { text-align: center; max-width: 680px; margin: 0 auto 32px; }
-    .sec-head h2 { font-size: clamp(25px, 3.6vw, 34px); letter-spacing: -0.8px; font-weight: 800; margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(25px, 3.6vw, 34px); letter-spacing: -0.024em; font-weight: 700; margin-bottom: 10px; }
     .sec-head p { color: var(--muted); font-size: 16px; }
 
     /* Modules Grid */
@@ -181,13 +185,13 @@
     /* Final Banner */
     .banner {
       margin: 44px 0 36px; padding: 38px 28px; text-align: center;
-      background: linear-gradient(135deg, #163C2E, #0B2018);
-      border: 1px solid rgba(197, 168, 98, 0.38); border-radius: 26px; color: #F6F4EB;
+      background: linear-gradient(135deg, #151822, #090A0D);
+      border: 1px solid rgba(230, 202, 136, 0.34); border-radius: 26px; color: #F8F5ED;
     }
     .banner h2 { font-size: clamp(24px, 3.5vw, 32px); margin-bottom: 10px; letter-spacing: -0.6px; }
     .banner p { color: #CFC9B8; max-width: 560px; margin: 0 auto 24px; font-size: 15.5px; }
-    .banner .btn-primary { background: #C5A862; color: #0E291F; }
-    .banner .btn-secondary { background: rgba(246, 244, 235, 0.08); color: #F6F4EB; border-color: rgba(229, 206, 146, 0.35); }
+    .banner .btn-primary { background: #E6CA88; color: #090A0D; border-color: transparent; }
+    .banner .btn-secondary { background: rgba(248, 245, 237, 0.08); color: #F8F5ED; border-color: rgba(230, 202, 136, 0.32); }
 
     footer {
       border-top: 1px solid var(--border); padding: 28px 0 42px;
@@ -208,12 +212,23 @@
       .trust-bar { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .nav-inner { gap: 8px; }
+      .brand { font-size: 15px; gap: 8px; }
+      .brand img { width: 28px; height: 28px; }
+      .nav-links { gap: 6px; flex-wrap: nowrap; }
+      .nav-links a { font-size: 13px; padding: 6px 8px; white-space: nowrap; }
       .nav-links .hide-sm { display: none; }
+      .eyebrow { font-size: 10.5px; letter-spacing: 0.35px; padding: 5px 11px; max-width: 100%; }
+      .lead { font-size: 15px; }
       .grid-4 { grid-template-columns: 1fr; }
-      .btn { width: 100%; }
+      .btn { width: 100%; padding: 13px 16px; font-size: 14px; white-space: normal; text-align: center; }
       .cta-row { flex-direction: column; align-items: stretch; }
-      .hero-visual { padding: 16px; }
+      .hero-visual { gap: 10px; padding: 4px 0; }
+      .phone-card { width: 47%; max-width: 170px; border-radius: 20px; }
       .phone-card.offset { transform: translateY(8px); }
+      .trust-bar { gap: 10px; }
+      .trust-item { padding: 13px 10px; }
     }
   </style>
 </head>
@@ -268,15 +283,15 @@
       <div class="trust-item"><strong data-lang="tr">%100 Reklamsız</strong><strong data-lang="en">100% Ad-Free</strong><span data-lang="tr">Banner, pop-up ve AD_ID yok</span><span data-lang="en">No banners, pop-ups, or AD_ID</span></div>
       <div class="trust-item"><strong data-lang="tr">Sıfır Hesap</strong><strong data-lang="en">No Account Needed</strong><span data-lang="tr">E-posta, telefon, şifre yok</span><span data-lang="en">No email, phone, or password</span></div>
       <div class="trust-item"><strong data-lang="tr">114 Sure Çevrimdışı</strong><strong data-lang="en">114 Surahs Offline</strong><span data-lang="tr">İnternetsiz Mushaf &amp; Meal</span><span data-lang="en">Offline script &amp; translation</span></div>
-      <div class="trust-item"><strong data-lang="tr">4 Dil &amp; Tam RTL</strong><strong data-lang="en">4 Languages &amp; RTL</strong><span data-lang="tr">Türkçe, EN, DE, العربية</span><span data-lang="en">Turkish, EN, DE, Arabic</span></div>
+      <div class="trust-item"><strong data-lang="tr">Uygulama İçi 4 Dil</strong><strong data-lang="en">In-App 4 Languages</strong><span data-lang="tr">Türkçe · English · Deutsch · العربية</span><span data-lang="en">Türkçe · English · Deutsch · العربية</span></div>
     </div>
 
     <section class="block" id="ozellikler">
       <div class="sec-head">
         <h2 data-lang="tr">Tek Uygulamada 8 Özgün Modül</h2>
         <h2 data-lang="en">8 Thoughtfully Crafted Modules</h2>
-        <p data-lang="tr">Gözü yormayan Medine Zümrüdü ve Sıcak Fildişi yüzeylerle, dikkat dağıtmadan kullanmanız için tasarlandı.</p>
-        <p data-lang="en">Built on calm Medina Emerald and Warm Ivory surfaces so nothing interrupts your focus.</p>
+        <p data-lang="tr">Gözü yormayan Obsidyen Kisve ve Sıcak Ahar yüzeylerle, dikkat dağıtmadan kullanmanız için tasarlandı.</p>
+        <p data-lang="en">Built on calm Obsidian Kiswah and Warm Parchment surfaces so nothing interrupts your focus.</p>
       </div>
       <div class="grid-4">
         <article class="card"><span class="card-num">01</span><h3 data-lang="tr">Vakitler &amp; Takvim Yaprağı</h3><h3 data-lang="en">Prayer Times &amp; Leaf</h3><p data-lang="tr">81 il çevrimdışı vakit hesabı, ezan bildirimleri, Hicrî takvim ve yırtılabilir günün yaprağı.</p><p data-lang="en">Offline prayer calculations, reminders, Hijri dates, and an interactive daily calendar leaf.</p></article>
