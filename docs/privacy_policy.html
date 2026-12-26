@@ -47,6 +47,10 @@
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 15.5px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+    .back-link { font-size: 13px; font-weight: 600; color: var(--brass-ink); text-decoration: none; white-space: nowrap; }
     .lang-bar {
       display: flex;
       flex-wrap: wrap;
@@ -159,6 +163,10 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-512.png" alt="" /><span>Kıssadan Öğren</span></a>
+      <a class="back-link" href="index.html">← Ana Sayfa</a>
+    </div>
     <nav class="lang-bar" aria-label="Language switcher">
       <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
       <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
@@ -171,7 +179,8 @@
       <header class="hero">
         <h1>Kıssadan Öğren — Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
         <p class="hero-meta"><strong>Veri Sorumlusu:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
-        <p class="hero-meta"><strong>Uygulama Paketi:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>İletişim:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>Uygulama Paketi:</strong> <span class="ltr">com.kissadanogren.app</span></p>
+        <p class="hero-meta"><strong>İletişim:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
         <p class="hero-meta"><strong>Yürürlük ve Güncelleme Tarihi:</strong> 20 Aralık 2026</p>
         <div class="badge-row">
           <span class="badge">%100 Reklamsız</span>
@@ -227,7 +236,8 @@
       <header class="hero">
         <h1>Kıssadan Öğren — Privacy Policy &amp; KVKK / GDPR Notice</h1>
         <p class="hero-meta"><strong>Data Controller:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
-        <p class="hero-meta"><strong>App Package:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>Contact:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>App Package:</strong> <span class="ltr">com.kissadanogren.app</span></p>
+        <p class="hero-meta"><strong>Contact:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
         <p class="hero-meta"><strong>Effective &amp; Last Updated:</strong> December 20, 2026</p>
         <div class="badge-row">
           <span class="badge">100% Ad-Free</span>
@@ -278,7 +288,8 @@
       <header class="hero">
         <h1>Kıssadan Öğren — Datenschutzerklärung (KVKK &amp; DSGVO)</h1>
         <p class="hero-meta"><strong>Verantwortlicher:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
-        <p class="hero-meta"><strong>App-Paket:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>Kontakt:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>App-Paket:</strong> <span class="ltr">com.kissadanogren.app</span></p>
+        <p class="hero-meta"><strong>Kontakt:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
         <p class="hero-meta"><strong>Stand:</strong> 20. Dezember 2026</p>
         <div class="badge-row">
           <span class="badge">100 % Werbefrei</span>
@@ -324,7 +335,8 @@
       <header class="hero">
         <h1>قصّادن أوغرن (Kıssadan Öğren) — سياسة الخصوصية وإشعار حماية البيانات</h1>
         <p class="hero-meta"><strong>مسؤول البيانات:</strong> Kıssadan Öğren — علي رمضان طاشقين</p>
-        <p class="hero-meta"><strong>معرّف التطبيق:</strong> <span class="ltr">com.kissadanogren.app</span> · <strong>التواصل:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
+        <p class="hero-meta"><strong>معرّف التطبيق:</strong> <span class="ltr">com.kissadanogren.app</span></p>
+        <p class="hero-meta"><strong>التواصل:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
         <p class="hero-meta"><strong>تاريخ التحديث:</strong> 20 ديسمبر 2026</p>
         <div class="badge-row">
           <span class="badge">خالٍ من الإعلانات 100%</span>

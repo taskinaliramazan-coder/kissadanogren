@@ -76,6 +76,14 @@
     html:not(.lang-en) [data-lang="en"],
     html.lang-en [data-lang="tr"] { display: none !important; }
     html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 480px) {
+      .topbar { flex-wrap: nowrap; }
+      .brand { font-size: 14.5px; gap: 7px; white-space: nowrap; }
+      .brand img { width: 26px; height: 26px; }
+      .top-actions { gap: 8px; flex-wrap: nowrap; }
+      .top-actions a { font-size: 12px; white-space: nowrap; }
+      .btn { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
