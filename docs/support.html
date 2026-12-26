@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0E291F" />
+  <meta name="theme-color" content="#090A0D" />
   <title>Destek &amp; SSS — Kıssadan Öğren</title>
   <meta name="description" content="Kıssadan Öğren resmi destek sayfası, sık sorulan sorular ve geri bildirim kanalı." />
   <link rel="icon" type="image/png" href="assets/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png" />
   <style>
     :root {
-      --bg: #F6F4EB;
-      --surface: #EFE9DC;
-      --card: #FFFFFF;
-      --ink: #0E291F;
-      --muted: #3A4D45;
-      --accent: #1F4F3E;
-      --brass-ink: #6E572A;
-      --border: rgba(14, 41, 31, 0.13);
-      --shadow: 0 12px 32px rgba(14, 41, 31, 0.08);
+      --bg: #F7F3EA;
+      --surface: #EFEAE0;
+      --card: #FFFDF8;
+      --ink: #14161A;
+      --muted: #4A4D52;
+      --accent: #1D4B3C;
+      --brass: #E6CA88;
+      --brass-ink: #7A591B;
+      --border: rgba(20, 22, 26, 0.10);
+      --shadow: 0 14px 36px rgba(20, 22, 26, 0.08);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0E291F;
-        --surface: #142D24;
-        --card: #163329;
-        --ink: #F6F4EB;
-        --muted: #CFC9B8;
-        --accent: #235544;
-        --brass-ink: #E5CE92;
-        --border: rgba(197, 168, 98, 0.24);
-        --shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+        --bg: #090A0D;
+        --surface: #13151B;
+        --card: #1B1E26;
+        --ink: #F8F5ED;
+        --muted: #B5B0A4;
+        --accent: #1D4B3C;
+        --brass: #E6CA88;
+        --brass-ink: #E6CA88;
+        --border: rgba(255, 255, 255, 0.10);
+        --shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,8 +50,8 @@
     .lang-toggle button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
     .lang-toggle button.active { background: var(--accent); color: #F6F4EB; }
     .hero {
-      background: linear-gradient(140deg, #163C2E, #0B2018);
-      border: 1px solid rgba(197, 168, 98, 0.4); color: #F6F4EB;
+      background: linear-gradient(135deg, #151822, #090A0D);
+      border: 1px solid rgba(230, 202, 136, 0.34); color: #F8F5ED;
       border-radius: 22px; padding: 26px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
     .hero h1 { font-size: clamp(23px, 4.5vw, 31px); margin-bottom: 6px; letter-spacing: -0.5px; }
@@ -64,7 +66,7 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px;
-      background: #1F4F3E; color: #F6F4EB; border: 1px solid rgba(229, 206, 146, 0.35); margin-top: 6px;
+      background: #1D4B3C; color: #F8F5ED; border: 1px solid rgba(230, 202, 136, 0.38); margin-top: 6px;
     }
     details { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 15px; margin-bottom: 9px; }
     summary { font-weight: 700; font-size: 14.5px; cursor: pointer; }
