@@ -1,118 +1,373 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kıssadan Öğren — Resmi Sayfa</title>
-  <meta name="description" content="Kıssadan Öğren: Reklamsız, çevrimdışı namaz vakitleri, kıble, zikirmatik ve sahih kıssalar.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E291F" />
+  <title>Kıssadan Öğren — %100 Reklamsız İslami Yaşam Uygulaması</title>
+  <meta name="description" content="Reklamsız, hesapsız ve çevrimdışı öncelikli namaz vakitleri, 114 surelik Kur'an, Kıble pusulası, görsel namaz rehberi ve sahih kıssalar." />
+  <link rel="icon" type="image/png" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png" />
+  <link rel="canonical" href="https://taskinaliramazan-coder.github.io/kissadanogren/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kıssadan Öğren — %100 Reklamsız İslami Yaşam Uygulaması" />
+  <meta property="og:description" content="Vakitler, 114 surelik çevrimdışı Kur'an, Kıble pusulası, görsel namaz rehberi ve sahih kıssalar. Sıfır reklam, sıfır izleyici, sıfır hesap." />
+  <meta property="og:url" content="https://taskinaliramazan-coder.github.io/kissadanogren/" />
+  <meta property="og:image" content="https://taskinaliramazan-coder.github.io/kissadanogren/assets/og-card-1200x630.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://taskinaliramazan-coder.github.io/kissadanogren/assets/og-card-1200x630.png" />
   <style>
     :root {
-      --bg: #FCFBF7;
-      --surface: #F3EFE5;
-      --primary: #275345;
-      --accent: #84B8A0;
-      --text: #1E2E29;
-      --muted: #526760;
-      --border: #E0D9CA;
+      --bg: #F6F4EB;
+      --surface: #EFE9DC;
+      --surface-elev: #FFFFFF;
+      --ink: #0E291F;
+      --muted: #3A4D45;
+      --accent: #1F4F3E;
+      --accent-dark: #0E291F;
+      --brass: #C5A862;
+      --brass-ink: #6E572A;
+      --border: rgba(14, 41, 31, 0.13);
+      --shadow: 0 18px 46px rgba(14, 41, 31, 0.10);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141D1A;
-        --surface: #1D2A26;
-        --primary: #84B8A0;
-        --accent: #5B8A72;
-        --text: #F3EFE5;
-        --muted: #B6C6BE;
-        --border: #2C3E38;
+        --bg: #0E291F;
+        --surface: #142D24;
+        --surface-elev: #1A392E;
+        --ink: #F6F4EB;
+        --muted: #CFC9B8;
+        --accent: #235544;
+        --accent-dark: #0A1E16;
+        --brass: #C5A862;
+        --brass-ink: #E5CE92;
+        --border: rgba(197, 168, 98, 0.22);
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 620px;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 28px;
-      text-align: center;
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(132, 184, 160, 0.22);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 0;
     }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600;
+      padding: 7px 12px; border-radius: 10px; transition: color 0.16s, background 0.16s;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--surface); }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-toggle button {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #F6F4EB; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(197, 168, 98, 0.55);
+      background: rgba(197, 168, 98, 0.12);
+      color: var(--brass-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.7px;
+      margin-bottom: 18px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
     h1 {
-      font-size: 1.85rem;
-      color: var(--primary);
-      margin-bottom: 10px;
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.07; letter-spacing: -1.4px;
+      font-weight: 800; margin-bottom: 16px;
     }
-    p {
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 0.98rem;
+    .lead { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 540px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 24px; border-radius: 14px; font-size: 15px; font-weight: 700;
+      text-decoration: none; border: 1px solid transparent; transition: transform 0.15s, box-shadow 0.15s;
     }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-bottom: 26px;
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: #1F4F3E; color: #F6F4EB; border-color: rgba(229, 206, 146, 0.35);
+      box-shadow: 0 12px 26px rgba(14, 41, 31, 0.22);
     }
-    a.btn {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94rem;
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .hero-meta { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .hero-visual {
+      background: linear-gradient(145deg, #163C2E, #0A1F17);
+      border: 1px solid rgba(197, 168, 98, 0.30);
+      border-radius: 28px; padding: 24px; box-shadow: var(--shadow);
+      display: flex; justify-content: center; align-items: center; gap: 14px;
     }
-    a.primary {
-      background: var(--primary);
-      color: var(--bg);
+    .phone-card {
+      width: 48%; max-width: 210px; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(229, 206, 146, 0.35); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
     }
-    a.secondary {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--bg);
+    .phone-card img { width: 100%; height: auto; display: block; }
+    .phone-card.offset { transform: translateY(14px); }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: 12px 0 56px;
     }
+    .trust-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 14px; text-align: center;
+    }
+    .trust-item strong { display: block; font-size: 15px; margin-bottom: 2px; color: var(--ink); }
+    .trust-item span { font-size: 12.5px; color: var(--muted); }
+
+    /* Section */
+    section.block { padding: 40px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+    .sec-head h2 { font-size: clamp(25px, 3.6vw, 34px); letter-spacing: -0.8px; font-weight: 800; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* Modules Grid */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
+    }
+    .card-num {
+      display: inline-block; font-size: 11px; font-weight: 700; color: var(--brass-ink);
+      background: rgba(197, 168, 98, 0.14); border: 1px solid rgba(197, 168, 98, 0.35);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 0.6px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Preview Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 10px; overflow: hidden;
+    }
+    .shot img { width: 100%; height: auto; border-radius: 13px; display: block; }
+    .shot figcaption { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 9px 4px 3px; }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 14.5px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); background: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
+    .yes { color: var(--brass-ink); font-weight: 800; }
+    .no { color: var(--muted); }
+
+    /* Final Banner */
+    .banner {
+      margin: 44px 0 36px; padding: 38px 28px; text-align: center;
+      background: linear-gradient(135deg, #163C2E, #0B2018);
+      border: 1px solid rgba(197, 168, 98, 0.38); border-radius: 26px; color: #F6F4EB;
+    }
+    .banner h2 { font-size: clamp(24px, 3.5vw, 32px); margin-bottom: 10px; letter-spacing: -0.6px; }
+    .banner p { color: #CFC9B8; max-width: 560px; margin: 0 auto 24px; font-size: 15.5px; }
+    .banner .btn-primary { background: #C5A862; color: #0E291F; }
+    .banner .btn-secondary { background: rgba(246, 244, 235, 0.08); color: #F6F4EB; border-color: rgba(229, 206, 146, 0.35); }
+
     footer {
-      font-size: 0.84rem;
-      color: var(--muted);
+      border-top: 1px solid var(--border); padding: 28px 0 42px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      font-size: 13.5px; color: var(--muted);
     }
-    footer a { color: var(--primary); text-decoration: none; }
+    footer .flinks { display: flex; flex-wrap: wrap; gap: 16px; }
+    footer a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--brass-ink); }
+
+    html:not(.lang-en) [data-lang="en"],
+    html.lang-en [data-lang="tr"] { display: none !important; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .grid-4, .gallery { grid-template-columns: repeat(2, 1fr); }
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .nav-links .hide-sm { display: none; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .hero-visual { padding: 16px; }
+      .phone-card.offset { transform: translateY(8px); }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="badge">com.kissadanogren.app</div>
-    <h1>Kıssadan Öğren</h1>
-    <p>
-      Reklamsız, izlemesiz ve çevrimdışı öncelikli namaz vakitleri, seccade kıble pusulası,
-      114 sure dizini, zikirmatik, kaza namazı takibi ve sahih günlük okumalar.
-    </p>
-    <div class="links">
-      <a class="btn primary" href="privacy.html">Gizlilik Politikası ve KVKK</a>
-      <a class="btn secondary" href="mailto:kissadaogren@gmail.com">Destek &amp; İletişim</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-512.png" alt="Kıssadan Öğren" />
+        <span>Kıssadan Öğren</span>
+      </a>
+      <nav class="nav-links" aria-label="Menü">
+        <a class="hide-sm" href="#ozellikler" data-lang="tr">Özellikler</a>
+        <a class="hide-sm" href="#ozellikler" data-lang="en">Features</a>
+        <a href="test.html" data-lang="tr">Teste Katıl</a>
+        <a href="test.html" data-lang="en">Join Test</a>
+        <a class="hide-sm" href="support.html" data-lang="tr">Destek</a>
+        <a class="hide-sm" href="support.html" data-lang="en">Support</a>
+        <a class="hide-sm" href="privacy_policy.html" data-lang="tr">Gizlilik</a>
+        <a class="hide-sm" href="privacy_policy.html" data-lang="en">Privacy</a>
+        <div class="lang-toggle" role="group" aria-label="Dil">
+          <button id="btn-tr" class="active" onclick="setLang('tr')">TR</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
     </div>
-    <footer>
-      Veri Sorumlusu: Kıssadan Öğren · <a href="mailto:kissadaogren@gmail.com">kissadaogren@gmail.com</a>
-    </footer>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-lang="tr">%100 REKLAMSIZ · HESAPSIZ · ÇEVRİMDIŞI</span><span data-lang="en">100% AD-FREE · NO ACCOUNT · OFFLINE</span></div>
+        <h1 data-lang="tr">İbadete ve ilme<br>sakin bir alan.</h1>
+        <h1 data-lang="en">A calm space for<br>worship and wisdom.</h1>
+        <p class="lead" data-lang="tr">Namaz vakitleri, 114 surelik çevrimdışı Kur'an, dokunsal Kıble pusulası, görsel namaz rehberi ve sahih kıssalar — hiçbir reklam, abonelik duvarı veya izleyici olmadan.</p>
+        <p class="lead" data-lang="en">Prayer times, a full 114-surah offline Quran, haptic Qibla compass, visual salah guide, and authentic stories — with zero ads, zero paywalls, and zero trackers.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="test.html" data-lang="tr">Google Play Kapalı Teste Katıl →</a>
+          <a class="btn btn-primary" href="test.html" data-lang="en">Join Google Play Closed Test →</a>
+          <a class="btn btn-secondary" href="privacy_policy.html" data-lang="tr">Gizlilik Taahhüdü</a>
+          <a class="btn btn-secondary" href="privacy_policy.html" data-lang="en">Privacy Promise</a>
+        </div>
+        <p class="hero-meta" data-lang="tr">Android (Google Play Kapalı Test Açık) · iOS / App Store (Hazırlanıyor) · TR / EN / DE / AR</p>
+        <p class="hero-meta" data-lang="en">Android (Google Play Closed Testing Open) · iOS / App Store (Coming Soon) · TR / EN / DE / AR</p>
+      </div>
+      <div class="hero-visual" aria-label="Uygulama önizlemesi">
+        <div class="phone-card"><img src="assets/preview/01.jpg" alt="Kıssadan Öğren Bugün Ekranı" /></div>
+        <div class="phone-card offset"><img src="assets/preview/02.jpg" alt="Kıssadan Öğren Kur'an Ekranı" /></div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="trust-item"><strong data-lang="tr">%100 Reklamsız</strong><strong data-lang="en">100% Ad-Free</strong><span data-lang="tr">Banner, pop-up ve AD_ID yok</span><span data-lang="en">No banners, pop-ups, or AD_ID</span></div>
+      <div class="trust-item"><strong data-lang="tr">Sıfır Hesap</strong><strong data-lang="en">No Account Needed</strong><span data-lang="tr">E-posta, telefon, şifre yok</span><span data-lang="en">No email, phone, or password</span></div>
+      <div class="trust-item"><strong data-lang="tr">114 Sure Çevrimdışı</strong><strong data-lang="en">114 Surahs Offline</strong><span data-lang="tr">İnternetsiz Mushaf &amp; Meal</span><span data-lang="en">Offline script &amp; translation</span></div>
+      <div class="trust-item"><strong data-lang="tr">4 Dil &amp; Tam RTL</strong><strong data-lang="en">4 Languages &amp; RTL</strong><span data-lang="tr">Türkçe, EN, DE, العربية</span><span data-lang="en">Turkish, EN, DE, Arabic</span></div>
+    </div>
+
+    <section class="block" id="ozellikler">
+      <div class="sec-head">
+        <h2 data-lang="tr">Tek Uygulamada 8 Özgün Modül</h2>
+        <h2 data-lang="en">8 Thoughtfully Crafted Modules</h2>
+        <p data-lang="tr">Gözü yormayan Medine Zümrüdü ve Sıcak Fildişi yüzeylerle, dikkat dağıtmadan kullanmanız için tasarlandı.</p>
+        <p data-lang="en">Built on calm Medina Emerald and Warm Ivory surfaces so nothing interrupts your focus.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card"><span class="card-num">01</span><h3 data-lang="tr">Vakitler &amp; Takvim Yaprağı</h3><h3 data-lang="en">Prayer Times &amp; Leaf</h3><p data-lang="tr">81 il çevrimdışı vakit hesabı, ezan bildirimleri, Hicrî takvim ve yırtılabilir günün yaprağı.</p><p data-lang="en">Offline prayer calculations, reminders, Hijri dates, and an interactive daily calendar leaf.</p></article>
+        <article class="card"><span class="card-num">02</span><h3 data-lang="tr">114 Sure Mushaf</h3><h3 data-lang="en">114-Surah Quran</h3><p data-lang="tr">Tam çevrimdışı Mushaf, Diyanet meali, kalıcı yer imi ve sesle otomatik sayfa çevirme.</p><p data-lang="en">Offline Mushaf layout, translation, persistent bookmarks, and audio-synced page turning.</p></article>
+        <article class="card"><span class="card-num">03</span><h3 data-lang="tr">Kıble &amp; Yakın Camiler</h3><h3 data-lang="en">Qibla &amp; Mosques</h3><p data-lang="tr">Dokunsal hizalamalı canlı pusula ve gizlilik dostu OpenStreetMap cami haritası.</p><p data-lang="en">Live magnetic compass with haptic alignment and privacy-first OpenStreetMap mosques.</p></article>
+        <article class="card"><span class="card-num">04</span><h3 data-lang="tr">Namaz &amp; Abdest Rehberi</h3><h3 data-lang="en">Salah &amp; Wudu Guide</h3><p data-lang="tr">Kadın/erkek adım adım görsel sahneler, Şâfiî notları ve sesli dua anlatımı.</p><p data-lang="en">Step-by-step illustrated guide with scholarly notes and audio recitations.</p></article>
+        <article class="card"><span class="card-num">05</span><h3 data-lang="tr">99 Esma &amp; Sessiz Tesbih</h3><h3 data-lang="en">99 Names &amp; Tasbih</h3><p data-lang="tr">Kısa/uzun namaz tesbihatı, dokunsal taşlar, hedef takibi ve kaza namazı defteri.</p><p data-lang="en">Tactile beads, prayer tasbihat sequences, daily targets, and qada tracker.</p></article>
+        <article class="card"><span class="card-num">06</span><h3 data-lang="tr">Minik Çınarlar</h3><h3 data-lang="en">Children's Corner</h3><p data-lang="tr">Tamamen çevrimdışı, reklamsız ve dış bağlantısız masallar ile harf etkinlikleri.</p><p data-lang="en">100% offline, ad-free, zero-external-link stories and learning activities.</p></article>
+        <article class="card"><span class="card-num">07</span><h3 data-lang="tr">5 İslami Oyun</h3><h3 data-lang="en">5 Islamic Games</h3><p data-lang="tr">Tek başına veya ailece oynanan bilgi yarışmaları, tarih atlası ve kelime oyunları.</p><p data-lang="en">Original quizzes, history atlas, and word games for solo or family play.</p></article>
+        <article class="card"><span class="card-num">08</span><h3 data-lang="tr">Cuma Kartları &amp; 5 Tema</h3><h3 data-lang="en">Friday Cards &amp; Themes</h3><p data-lang="tr">16 özel paylaşım şablonu, 5 seçkin renk paleti ve koyu/aydınlık mod.</p><p data-lang="en">16 greeting templates, 5 distinct palettes, and dark/light appearance.</p></article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2 data-lang="tr">Gerçek Ekranlardan</h2>
+        <h2 data-lang="en">Inside the App</h2>
+        <p data-lang="tr">Android sürümünden alınmış birebir arayüz görüntüleri.</p>
+        <p data-lang="en">Actual screenshots captured directly from the Android release.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot"><img src="assets/preview/01.jpg" alt="Bugün ve Takvim Yaprağı" /><figcaption data-lang="tr">Vakitler &amp; Yaprak</figcaption><figcaption data-lang="en">Times &amp; Leaf</figcaption></figure>
+        <figure class="shot"><img src="assets/preview/02.jpg" alt="Kur'an Okuma" /><figcaption data-lang="tr">Kur'an-ı Kerim</figcaption><figcaption data-lang="en">Quran Reader</figcaption></figure>
+        <figure class="shot"><img src="assets/preview/03.jpg" alt="Kıble Pusulası" /><figcaption data-lang="tr">Kıble Pusulası</figcaption><figcaption data-lang="en">Qibla Compass</figcaption></figure>
+        <figure class="shot"><img src="assets/preview/05.jpg" alt="Tesbih ve Esma" /><figcaption data-lang="tr">Tesbih &amp; 99 Esma</figcaption><figcaption data-lang="en">Tasbih &amp; 99 Names</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head">
+        <h2 data-lang="tr">Neden Kıssadan Öğren?</h2>
+        <h2 data-lang="en">Why Kıssadan Öğren?</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-lang="tr">Özellik</th><th data-lang="en">Feature</th>
+              <th>Kıssadan Öğren</th>
+              <th data-lang="tr">Sıradan Vakit Uygulamaları</th><th data-lang="en">Typical Ad-Supported Apps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-lang="tr">Ezan &amp; Kur'an sırasında reklam</td><td data-lang="en">Ads during prayer / Quran</td><td class="yes" data-lang="tr">✓ Asla (%0)</td><td class="yes" data-lang="en">✓ Never (0%)</td><td class="no" data-lang="tr">Sık banner / tam ekran</td><td class="no" data-lang="en">Frequent banners &amp; pop-ups</td></tr>
+            <tr><td data-lang="tr">Üyelik / veri toplama</td><td data-lang="en">Account / data tracking</td><td class="yes" data-lang="tr">✓ Yok (Yalnızca cihaz içi)</td><td class="yes" data-lang="en">✓ None (Local only)</td><td class="no" data-lang="tr">Zorunlu kayıt &amp; izleyici</td><td class="no" data-lang="en">Login &amp; analytics trackers</td></tr>
+            <tr><td data-lang="tr">Çevrimdışı 114 sure Mushaf</td><td data-lang="en">Offline 114-surah Quran</td><td class="yes" data-lang="tr">✓ Dahil (Ücretsiz)</td><td class="yes" data-lang="en">✓ Built-in (Free)</td><td class="no" data-lang="tr">Çoğu abonelik ister</td><td class="no" data-lang="en">Often paywalled</td></tr>
+            <tr><td data-lang="tr">Çocuk bölümü dış bağlantı güvenliği</td><td data-lang="en">Safe zero-link kids corner</td><td class="yes" data-lang="tr">✓ %100 İzole</td><td class="yes" data-lang="en">✓ 100% Isolated</td><td class="no" data-lang="tr">Çoğu uygulamada yok</td><td class="no" data-lang="en">Rarely included</td></tr>
+            <tr><td data-lang="tr">4 dil &amp; tam Arapça RTL</td><td data-lang="en">4 languages &amp; full RTL</td><td class="yes">✓ TR / EN / DE / AR</td><td class="no" data-lang="tr">Kısmi çeviri</td><td class="no" data-lang="en">Partial localization</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="banner">
+      <h2 data-lang="tr">Google Play Yayın Öncesi Testimize Katılın</h2>
+      <h2 data-lang="en">Join Our Google Play Closed Beta</h2>
+      <p data-lang="tr">Uygulamayı ilk deneyenlerden olun ve herkesin reklamsız kullanabilmesi için 14 günlük kapalı test sürecine 1 dakikada destek verin.</p>
+      <p data-lang="en">Try the app early and support our 14-day closed testing phase so we can launch ad-free for everyone on Google Play.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a class="btn btn-primary" href="test.html" data-lang="tr">3 Adımda Teste Katıl →</a>
+        <a class="btn btn-primary" href="test.html" data-lang="en">Join in 3 Easy Steps →</a>
+        <a class="btn btn-secondary" href="support.html" data-lang="tr">Destek &amp; Geri Bildirim</a>
+        <a class="btn btn-secondary" href="support.html" data-lang="en">Support &amp; Feedback</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <div>© 2026 Kıssadan Öğren — Ali Ramazan Taşkın · <code>com.kissadanogren.app</code></div>
+    <div class="flinks">
+      <a href="test.html">Kapalı Test</a>
+      <a href="support.html">Destek</a>
+      <a href="privacy_policy.html">Gizlilik / KVKK</a>
+      <a href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(code) {
+      document.documentElement.classList.toggle('lang-en', code === 'en');
+      document.documentElement.lang = code;
+      document.getElementById('btn-tr').classList.toggle('active', code === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', code === 'en');
+      try { localStorage.setItem('ko_lang', code); } catch (_) {}
+    }
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('ko_lang'); } catch (_) {}
+      if (q === 'en' || (!q && saved === 'en')) setLang('en');
+    })();
+  </script>
 </body>
 </html>

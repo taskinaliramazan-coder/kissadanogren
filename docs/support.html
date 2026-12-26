@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E291F" />
+  <title>Destek &amp; SSS — Kıssadan Öğren</title>
+  <meta name="description" content="Kıssadan Öğren resmi destek sayfası, sık sorulan sorular ve geri bildirim kanalı." />
+  <link rel="icon" type="image/png" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png" />
+  <style>
+    :root {
+      --bg: #F6F4EB;
+      --surface: #EFE9DC;
+      --card: #FFFFFF;
+      --ink: #0E291F;
+      --muted: #3A4D45;
+      --accent: #1F4F3E;
+      --brass-ink: #6E572A;
+      --border: rgba(14, 41, 31, 0.13);
+      --shadow: 0 12px 32px rgba(14, 41, 31, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E291F;
+        --surface: #142D24;
+        --card: #163329;
+        --ink: #F6F4EB;
+        --muted: #CFC9B8;
+        --accent: #235544;
+        --brass-ink: #E5CE92;
+        --border: rgba(197, 168, 98, 0.24);
+        --shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-actions a { color: var(--brass-ink); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .lang-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang-toggle button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .lang-toggle button.active { background: var(--accent); color: #F6F4EB; }
+    .hero {
+      background: linear-gradient(140deg, #163C2E, #0B2018);
+      border: 1px solid rgba(197, 168, 98, 0.4); color: #F6F4EB;
+      border-radius: 22px; padding: 26px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: clamp(23px, 4.5vw, 31px); margin-bottom: 6px; letter-spacing: -0.5px; }
+    .hero p { color: #CFC9B8; font-size: 15px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px;
+      background: #1F4F3E; color: #F6F4EB; border: 1px solid rgba(229, 206, 146, 0.35); margin-top: 6px;
+    }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 15px; margin-bottom: 9px; }
+    summary { font-weight: 700; font-size: 14.5px; cursor: pointer; }
+    details p { margin-top: 8px; margin-bottom: 0; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 26px; }
+    footer a { color: var(--brass-ink); text-decoration: none; font-weight: 600; }
+    html:not(.lang-en) [data-lang="en"],
+    html.lang-en [data-lang="tr"] { display: none !important; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-512.png" alt="" /><span>Kıssadan Öğren</span></a>
+      <div class="top-actions">
+        <a href="test.html" data-lang="tr">Kapalı Test</a>
+        <a href="test.html" data-lang="en">Closed Test</a>
+        <a href="privacy_policy.html" data-lang="tr">Gizlilik</a>
+        <a href="privacy_policy.html" data-lang="en">Privacy</a>
+        <div class="lang-toggle">
+          <button id="btn-tr" class="active" onclick="setLang('tr')">TR</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1 data-lang="tr">Destek ve Yardım Merkezi</h1>
+      <h1 data-lang="en">Support &amp; Help Center</h1>
+      <p data-lang="tr">Kıssadan Öğren (com.kissadanogren.app) için resmi iletişim, hata bildirimi ve sık sorulan sorular.</p>
+      <p data-lang="en">Official support, bug reporting, and frequently asked questions for Kıssadan Öğren (com.kissadanogren.app).</p>
+    </header>
+
+    <section class="card">
+      <h2 data-lang="tr">Hızlı İletişim &amp; Hata Bildirimi</h2>
+      <h2 data-lang="en">Direct Contact &amp; Bug Reports</h2>
+      <p data-lang="tr">Her türlü soru, içerik düzeltme önerisi veya teknik bildirim için bize doğrudan e-posta gönderebilirsiniz. Yanıt süremiz genellikle 1–2 iş günüdür.</p>
+      <p data-lang="en">Reach out anytime for support, content corrections, or technical feedback. We typically reply within 1–2 business days.</p>
+      <a class="btn" data-lang="tr" href="mailto:kissadanogren@gmail.com?subject=K%C4%B1ssadan%20%C3%96%C4%9Fren%20Destek%20%2F%20Hata%20Bildirimi&body=Cihaz%20modeli%3A%0A%C4%B0%C5%9Fletim%20sistemi%20s%C3%BCr%C3%BCm%C3%BC%3A%0AUygulama%20s%C3%BCr%C3%BCm%C3%BC%3A%201.1.0%0AA%C3%A7%C4%B1klama%3A%20">E-posta Gönder (kissadanogren@gmail.com)</a>
+      <a class="btn" data-lang="en" href="mailto:kissadanogren@gmail.com?subject=K%C4%B1ssadan%20%C3%96%C4%9Fren%20Support&body=Device%20model%3A%0AOS%20version%3A%0AApp%20version%3A%201.1.0%0ADetails%3A%20">Send Email (kissadanogren@gmail.com)</a>
+    </section>
+
+    <section class="card">
+      <h2 data-lang="tr">Sık Sorulan Sorular</h2>
+      <h2 data-lang="en">Frequently Asked Questions</h2>
+      <details>
+        <summary data-lang="tr">Konum izni vermeden uygulamayı kullanabilir miyim?</summary>
+        <summary data-lang="en">Can I use the app without granting location permission?</summary>
+        <p data-lang="tr">Evet. Ana ekrandaki şehir seçicisinden 81 il arasından manuel seçim yaparak tüm vakitleri, kıble açısını ve takvim yaprağını kullanabilirsiniz.</p>
+        <p data-lang="en">Yes. You can pick any city manually from the home screen to use prayer times, Qibla bearing, and the daily calendar leaf without sharing location.</p>
+      </details>
+      <details>
+        <summary data-lang="tr">Kur'an okumak için internet gerekiyor mu?</summary>
+        <summary data-lang="en">Does Quran reading require an internet connection?</summary>
+        <p data-lang="tr">Hayır. 114 surenin Arapça metni ve meali uygulama içinde çevrimdışı olarak sunulur; yalnızca sesli tilavet akışı internet gerektirir.</p>
+        <p data-lang="en">No. All 114 surahs and translations are bundled offline. Only streaming audio recitation uses internet.</p>
+      </details>
+      <details>
+        <summary data-lang="tr">Verilerimi nasıl silebilirim?</summary>
+        <summary data-lang="en">How do I delete my local data?</summary>
+        <p data-lang="tr">Uygulamada <strong>Ayarlar &gt; Gizlilik &gt; Tüm Yerel Verilerimi Sil</strong> adımından sayaç, favori, yer imi ve notlarınızı kalıcı olarak silebilirsiniz. Hesap sistemi olmadığı için sunucularımızda hiçbir veriniz tutulmaz.</p>
+        <p data-lang="en">Open <strong>Settings &gt; Privacy &gt; Delete All My Local Data</strong> to erase all counters, bookmarks, and notes permanently. Since there is no account system, zero data is stored on our servers.</p>
+      </details>
+      <details>
+        <summary data-lang="tr">Zekât ve Fitre hesabı bağlayıcı fetva mıdır?</summary>
+        <summary data-lang="en">Is the Zakat &amp; Fitre calculator a formal religious ruling?</summary>
+        <p data-lang="tr">Hayır; 80,18 gr (24 ayar) altın nisabı ve %2,5 oranı esas alan genel bir rehberdir. Özel durumlar için yetkili bir müftülüğe danışılması önerilir.</p>
+        <p data-lang="en">No; it provides general guidance based on the 80.18 g gold nisab and 2.5% rate. Please consult a qualified scholar for personal rulings.</p>
+      </details>
+    </section>
+
+    <footer>
+      © 2026 Kıssadan Öğren — Ali Ramazan Taşkın · <a href="index.html">Ana Sayfa</a> · <a href="privacy_policy.html">Gizlilik / KVKK</a>
+    </footer>
+  </div>
+  <script>
+    function setLang(code) {
+      document.documentElement.classList.toggle('lang-en', code === 'en');
+      document.documentElement.lang = code;
+      document.getElementById('btn-tr').classList.toggle('active', code === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', code === 'en');
+    }
+    if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+  </script>
+</body>
+</html>

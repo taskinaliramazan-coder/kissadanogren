@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E291F" />
+  <title>Google Play Kapalı Test — Kıssadan Öğren</title>
+  <meta name="description" content="Kıssadan Öğren Android uygulamasını 3 kolay adımda Google Play Kapalı Test ile ücretsiz deneyin." />
+  <link rel="icon" type="image/png" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png" />
+  <meta property="og:title" content="Kıssadan Öğren — Google Play Kapalı Teste Katıl" />
+  <meta property="og:description" content="3 kolay adımda katılın, 14 gün boyunca %100 reklamsız ve hesapsız kullanın." />
+  <meta property="og:image" content="https://taskinaliramazan-coder.github.io/kissadanogren/assets/og-card-1200x630.png" />
+  <style>
+    :root {
+      --bg: #F6F4EB;
+      --surface: #EFE9DC;
+      --card: #FFFFFF;
+      --ink: #0E291F;
+      --muted: #3A4D45;
+      --accent: #1F4F3E;
+      --brass: #C5A862;
+      --brass-ink: #6E572A;
+      --border: rgba(14, 41, 31, 0.13);
+      --shadow: 0 12px 34px rgba(14, 41, 31, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E291F;
+        --surface: #142D24;
+        --card: #163329;
+        --ink: #F6F4EB;
+        --muted: #CFC9B8;
+        --accent: #235544;
+        --brass: #C5A862;
+        --brass-ink: #E5CE92;
+        --border: rgba(197, 168, 98, 0.24);
+        --shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .back-link { font-size: 13.5px; font-weight: 600; color: var(--brass-ink); text-decoration: none; }
+
+    .hero {
+      background: linear-gradient(140deg, #163C2E, #0B2018);
+      border: 1px solid rgba(197, 168, 98, 0.42);
+      color: #F6F4EB; border-radius: 24px; padding: 28px 22px; text-align: center;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
+      background: rgba(197, 168, 98, 0.16); border: 1px solid rgba(229, 206, 146, 0.55);
+      color: #E5CE92; font-size: 11.5px; font-weight: 700; letter-spacing: 0.9px; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(24px, 5.5vw, 33px); line-height: 1.15; letter-spacing: -0.7px; margin-bottom: 10px; }
+    .hero p { font-size: 15px; color: #CFC9B8; max-width: 520px; margin: 0 auto; }
+
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: #1F4F3E; color: #E5CE92; border: 1px solid rgba(229, 206, 146, 0.45);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+    }
+    .step h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+    .step p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 18px; border-radius: 14px; font-size: 15px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform 0.14s;
+      margin-bottom: 8px;
+    }
+    .btn:last-child { margin-bottom: 0; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #1F4F3E; color: #F6F4EB; border-color: rgba(229, 206, 146, 0.30); }
+    .btn-gold { background: #C5A862; color: #0E291F; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-wa { background: #1E5E45; color: #F6F4EB; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hint {
+      font-size: 12.5px; color: var(--muted); background: var(--surface);
+      padding: 10px 12px; border-radius: 11px; margin-top: 8px;
+    }
+
+    /* 14-Day Tracker */
+    .tracker-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px; margin-bottom: 12px;
+    }
+    .tracker-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+    .bar { height: 9px; background: rgba(197, 168, 98, 0.20); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1F4F3E, #C5A862); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* FAQ */
+    .faq { margin-top: 24px; }
+    .faq h3 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+    details {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 16px; margin-bottom: 9px;
+    }
+    summary { font-weight: 700; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-size: 18px; color: var(--brass-ink); font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { font-size: 13.5px; color: var(--muted); margin-top: 9px; }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+    footer a { color: var(--brass-ink); text-decoration: none; font-weight: 600; }
+    @media (max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="index.html"><img src="assets/icon-512.png" alt="" /><span>Kıssadan Öğren</span></a>
+      <a class="back-link" href="index.html">← Ana Sayfa</a>
+    </div>
+
+    <header class="hero">
+      <div class="pill">GOOGLE PLAY KAPALI TEST · 12 TESTÇİ / 14 GÜN</div>
+      <h1>30 Saniyede Teste Katılın</h1>
+      <p>%100 reklamsız, hesapsız ve çevrimdışı Kıssadan Öğren Android uygulamasını ilk deneyenlerden olun. Tek yapmanız gereken aşağıdaki 3 adımı tamamlamak.</p>
+    </header>
+
+    <!-- ADIM 1 -->
+    <section class="step">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <h2>Test Listesine Kaydolun</h2>
+      </div>
+      <p id="step1-desc">Android telefonunuzdaki <strong>Google Play / Gmail adresinizi</strong> test listemize eklememiz için tek dokunuşla gönderin.</p>
+      <a id="step1-btn" class="btn btn-gold" href="mailto:kissadanogren@gmail.com?subject=K%C4%B1ssadan%20%C3%96%C4%9Fren%20Kapal%C4%B1%20Test%20Kat%C4%B1l%C4%B1m%C4%B1&body=Merhaba%2C%20Google%20Play%20kapal%C4%B1%20test%20listesine%20eklenmek%20istiyorum.%0AGmail%20adresim%3A%20">Gmail'imi Test Listesine Gönder</a>
+      <div id="step1-hint" class="hint"><strong>İpucu:</strong> E-posta yalnız Google Play test yetkisi açmak için kullanılır; reklam veya pazarlama amaçlı saklanmaz.</div>
+    </section>
+
+    <!-- ADIM 2 -->
+    <section class="step">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <h2>Katılımı Onaylayın &amp; İndirin</h2>
+      </div>
+      <p>Listeye eklendikten sonra aşağıdaki 1. butondan <strong>“Test kullanıcısı ol”</strong> seçeneğine dokunun, ardından 2. butondan Google Play'den ücretsiz kurun.</p>
+      <a id="btn-optin" class="btn btn-primary" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.kissadanogren.app">1) Teste Katılımı Onayla (Web)</a>
+      <a id="btn-store" class="btn btn-outline" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.kissadanogren.app">2) Google Play'de Aç &amp; Yükle</a>
+    </section>
+
+    <!-- ADIM 3 -->
+    <section class="step">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <h2>14 Gün Boyunca Silmeden Kullanın</h2>
+      </div>
+      <p>Google Play kuralları gereği uygulamanın <strong>14 gün kesintisiz</strong> telefonunuzda yüklü kalması ve ara sıra açılması gerekir. Kendi gününüzü buradan takip edebilirsiniz:</p>
+      <div class="tracker-box">
+        <div class="tracker-top">
+          <span id="tracker-label">Sayaç başlatılmadı</span>
+          <span id="tracker-pct">0 / 14 gün</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="tracker-fill"></div></div>
+      </div>
+      <div class="row-2">
+        <button id="btn-start-timer" class="btn btn-gold" onclick="startTracker()">Katıldım, Sayacı Başlat</button>
+        <button id="btn-reset-timer" class="btn btn-outline" onclick="resetTracker()">Sayacı Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- PAYLAŞ -->
+    <section class="step">
+      <div class="step-head">
+        <div class="step-num">★</div>
+        <h2>Bize Destek Olun — Arkadaşlarınızı Davet Edin</h2>
+      </div>
+      <p>12 test kullanıcısına hızla ulaşmamız için bu sayfayı tanıdıklarınızla paylaşabilirsiniz.</p>
+      <div class="row-2">
+        <a id="btn-wa" class="btn btn-wa" target="_blank" rel="noopener" href="#">WhatsApp'ta Paylaş</a>
+        <button class="btn btn-outline" id="btn-copy" onclick="copyLink()">Bağlantıyı Kopyala</button>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h3>Sık Sorulan Sorular</h3>
+      <details open>
+        <summary>“Öğe bulunamadı” veya “Bu uygulama kullanılamıyor” hatası alıyorum</summary>
+        <p>Tarayıcınızda Google Play'de kullandığınız aynı Gmail hesabıyla oturum açtığınızdan ve 1. Adım'daki test listesine eklendiğinizden emin olun. Eklenme sonrası Google'ın yetkiyi etkinleştirmesi birkaç dakika sürebilir.</p>
+      </details>
+      <details>
+        <summary>Uygulama ücretli mi, reklam var mı?</summary>
+        <p>Hayır. Kıssadan Öğren %100 ücretsiz, reklamsız, hesapsız ve gizlilik odaklıdır. Hiçbir kişisel veriniz toplanmaz veya satılmaz.</p>
+      </details>
+      <details>
+        <summary>Hata görürsem veya önerim olursa nereye yazayım?</summary>
+        <p>Doğrudan <a href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a> adresine telefon modeliniz ve kısa bir ekran görüntüsüyle yazabilirsiniz.</p>
+      </details>
+      <details>
+        <summary>iPhone (iOS) sürümü ne zaman geliyor?</summary>
+        <p>iOS App Store hazırlıkları ve gizlilik bildirimleri tamamlanmaktadır; Android yayınının ardından TestFlight davetiyeleri bu sayfada duyurulacaktır.</p>
+      </details>
+    </section>
+
+    <footer>
+      © 2026 Kıssadan Öğren · <a href="support.html">Destek</a> · <a href="privacy_policy.html">Gizlilik Politikası</a> · <a href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TEK AYAR NOKTASI: Play Console'da Google Grubu kurduğunuzda bağlantıyı
+    // googleGroupUrl içine yapıştırın; 1. Adım otomatik olarak tek tıkla
+    // Google Grubuna katılım butonuna dönüşür.
+    // Ayrıca linke ?group=https://groups.google.com/g/... parametresi de eklenebilir.
+    // =========================================================================
+    var TEST_CONFIG = {
+      googleGroupUrl: "",
+      playOptInUrl: "https://play.google.com/apps/testing/com.kissadanogren.app",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.kissadanogren.app",
+      feedbackEmail: "kissadanogren@gmail.com"
+    };
+
+    (function init() {
+      var params = new URLSearchParams(location.search);
+      var groupUrl = params.get("group") || TEST_CONFIG.googleGroupUrl;
+      if (groupUrl && groupUrl.indexOf("https://") === 0) {
+        var btn = document.getElementById("step1-btn");
+        var desc = document.getElementById("step1-desc");
+        var hint = document.getElementById("step1-hint");
+        btn.href = groupUrl;
+        btn.target = "_blank";
+        btn.rel = "noopener";
+        btn.textContent = "Google Test Grubuna Katıl →";
+        desc.innerHTML = "Android telefonunuzdaki <strong>Google (Gmail) hesabıyla</strong> gruba katılın; erişim anında açılır.";
+        hint.innerHTML = "<strong>İpucu:</strong> Gruba katıldıktan sonra hemen 2. Adım'daki web onay bağlantısına geçebilirsiniz.";
+      }
+      document.getElementById("btn-optin").href = TEST_CONFIG.playOptInUrl;
+      document.getElementById("btn-store").href = TEST_CONFIG.playStoreUrl;
+
+      var shareUrl = location.href.split("#")[0];
+      var shareText = "Kıssadan Öğren (%100 reklamsız İslami yaşam uygulaması) Google Play Kapalı Testine 3 kolay adımda katılabilirsiniz: " + shareUrl;
+      document.getElementById("btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+      renderTracker();
+    })();
+
+    var STORAGE_KEY = "ko_closed_test_start_ms";
+    function startTracker() {
+      try {
+        if (!localStorage.getItem(STORAGE_KEY)) {
+          localStorage.setItem(STORAGE_KEY, String(Date.now()));
+        }
+      } catch (_) {}
+      renderTracker();
+    }
+    function resetTracker() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      renderTracker();
+    }
+    function renderTracker() {
+      var raw = null;
+      try { raw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+      var label = document.getElementById("tracker-label");
+      var pct = document.getElementById("tracker-pct");
+      var fill = document.getElementById("tracker-fill");
+      var startBtn = document.getElementById("btn-start-timer");
+      if (!raw) {
+        label.textContent = "Sayaç başlatılmadı";
+        pct.textContent = "0 / 14 gün";
+        fill.style.width = "0%";
+        startBtn.textContent = "Katıldım, Sayacı Başlat";
+        return;
+      }
+      var days = Math.min(14, Math.max(1, Math.floor((Date.now() - Number(raw)) / 86400000) + 1));
+      label.textContent = days >= 14 ? "Tebrikler! 14 gün tamamlandı" : "Test süreciniz devam ediyor";
+      pct.textContent = days + " / 14 gün";
+      fill.style.width = Math.round((days / 14) * 100) + "%";
+      startBtn.textContent = days >= 14 ? "14 Gün Tamamlandı ✓" : "Sayaç Aktif (" + days + ". gün)";
+    }
+    function copyLink() {
+      var url = location.href.split("#")[0];
+      var btn = document.getElementById("btn-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.textContent = "Kopyalandı ✓";
+          setTimeout(function () { btn.textContent = "Bağlantıyı Kopyala"; }, 2200);
+        });
+      } else {
+        prompt("Bağlantıyı kopyalayın:", url);
+      }
+    }
+  </script>
+</body>
+</html>
