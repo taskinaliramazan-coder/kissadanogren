@@ -181,7 +181,7 @@
         <p class="hero-meta"><strong>Veri Sorumlusu:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
         <p class="hero-meta"><strong>Uygulama Paketi:</strong> <span class="ltr">com.kissadanogren.app</span></p>
         <p class="hero-meta"><strong>İletişim:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
-        <p class="hero-meta"><strong>Yürürlük ve Güncelleme Tarihi:</strong> 20 Aralık 2026</p>
+        <p class="hero-meta"><strong>Yürürlük ve Güncelleme Tarihi:</strong> 27 Aralık 2026</p>
         <div class="badge-row">
           <span class="badge">%100 Reklamsız</span>
           <span class="badge">Sıfır İzleyici</span>
@@ -199,7 +199,7 @@
       <section class="card">
         <h2>2. İşlenen Veriler, Toplama Yöntemi, Amaç ve Hukuki Sebepler</h2>
         <ul>
-          <li><strong>İsteğe Bağlı Kullanım Anı Konum Verisi (KVKK md. 5/1 — Açık Rıza):</strong> Yalnızca namaz vakitlerini ve Kıble açısını cihazınız içinde hesaplamak ile yakındaki camileri göstermek amacıyla, uygulama ön plandayken anlık olarak okunur. Arka planda konum takibi yapılmaz, konum geçmişi tutulmaz ve hiçbir sunucuya gönderilmez. Dilerseniz konum izni vermeden 81 il listesinden <em>Manuel Şehir Seç</em> ile tüm özellikleri kullanabilirsiniz.</li>
+          <li><strong>İsteğe Bağlı Yaklaşık Konum Verisi (KVKK md. 5/1 — Açık Rıza):</strong> Yalnızca namaz vakitlerini ve Kıble açısını cihazınız içinde hesaplamak ile yakındaki camileri göstermek amacıyla, uygulama ön plandayken yaklaşık konum (<span class="ltr">ACCESS_COARSE_LOCATION</span>) anlık olarak okunur; hassas GPS (<span class="ltr">ACCESS_FINE_LOCATION</span>) istenmez ve kullanılmaz. Arka planda konum takibi yapılmaz, konum geçmişi tutulmaz ve hiçbir sunucuya gönderilmez. Dilerseniz konum izni vermeden 81 il listesinden <em>Manuel Şehir Seç</em> ile tüm özellikleri kullanabilirsiniz.</li>
           <li><strong>Cihaz İçi Yerel Tercihler, Sayaçlar ve Notlar (KVKK md. 5/2-c &amp; 5/2-f):</strong> Dil, tema, seçili şehir, namaz vakti bildirim tercihleri, zikirmatik ve kaza sayaçları, favoriler, İyilik Bahçesi ilerlemesi ve Besmele Defteri notları yalnızca cihazınızın yerel/şifreli deposunda saklanır; dış sunuculara aktarılmaz.</li>
           <li><strong>Anlık Pusula Sensörü:</strong> Yalnızca Kıble Pusulası ekranı açıkken cihazın manyetik yönelimini göstermek için anlık işlenir ve kesinlikle kaydedilmez.</li>
           <li><strong>Harita Karoları ve İsteğe Bağlı Dış Bağlantılar:</strong> Yakındaki Camiler ekranını açtığınızda harita karoları <span class="ltr">OpenStreetMap</span> sunucularından ve yakın cami listesi <span class="ltr">OpenStreetMap Overpass API</span> üzerinden, namaz vakitleri ise önbellek yenilemesi gerektiğinde <span class="ltr">AlAdhan API</span> üzerinden standart HTTPS bağlantısıyla yüklenir. Çevrimdışı ezan alarmlarının cihaz yeniden başladığında devam etmesi için yalnızca yerel <span class="ltr">RECEIVE_BOOT_COMPLETED</span> izni kullanılır. YouTube, Instagram veya e-posta gibi dış bağlantılar yalnızca sizin açık tıklamanızla harici uygulamada açılır.</li>
@@ -238,7 +238,7 @@
         <p class="hero-meta"><strong>Data Controller:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
         <p class="hero-meta"><strong>App Package:</strong> <span class="ltr">com.kissadanogren.app</span></p>
         <p class="hero-meta"><strong>Contact:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
-        <p class="hero-meta"><strong>Effective &amp; Last Updated:</strong> December 20, 2026</p>
+        <p class="hero-meta"><strong>Effective &amp; Last Updated:</strong> December 27, 2026</p>
         <div class="badge-row">
           <span class="badge">100% Ad-Free</span>
           <span class="badge">Zero Trackers</span>
@@ -255,10 +255,10 @@
       <section class="card">
         <h2>2. Data Processed, Purpose &amp; Legal Basis</h2>
         <ul>
-          <li><strong>Optional Foreground Location (KVKK Art. 5/1 — Explicit Consent):</strong> Accessed on-device only while the app is open to calculate prayer times, Qibla direction, and nearby mosques. No background tracking, no location history, and no server upload. Manual city selection is always available without granting permission.</li>
+          <li><strong>Optional Approximate Foreground Location (KVKK Art. 5/1 — Explicit Consent):</strong> Accessed on-device only while the app is open using approximate location (<span class="ltr">ACCESS_COARSE_LOCATION</span>) to calculate prayer times, Qibla direction, and nearby mosques; precise GPS (<span class="ltr">ACCESS_FINE_LOCATION</span>) is neither requested nor used. No background tracking, no location history, and no server upload. Manual city selection is always available without granting permission.</li>
           <li><strong>On-Device Preferences, Counters &amp; Notes (KVKK Art. 5/2-c &amp; 5/2-f):</strong> Language, theme, selected city, offline prayer alarms, tasbih/qada counters, bookmarks, and Basmala Journal notes are stored strictly in local device storage.</li>
           <li><strong>Live Compass Sensor:</strong> Read instantaneously only while the Qibla Compass screen is active; never stored.</li>
-          <li><strong>Map Tiles &amp; Optional External Links:</strong> Map tiles in Nearby Mosques are fetched over HTTPS from <span class="ltr">OpenStreetMap</span>. External links (YouTube, Instagram, email) open only when explicitly tapped by you.</li>
+          <li><strong>Map Tiles, Prayer API &amp; Optional External Links:</strong> When you open Nearby Mosques, map tiles are fetched over HTTPS from <span class="ltr">OpenStreetMap</span> and the mosque list via the <span class="ltr">OpenStreetMap Overpass API</span>; prayer schedules are refreshed over HTTPS via the <span class="ltr">AlAdhan API</span> when needed. Only the local <span class="ltr">RECEIVE_BOOT_COMPLETED</span> permission is used so offline adhan alarms reschedule after a device restart. External links (YouTube, Instagram, email) open only when explicitly tapped by you.</li>
         </ul>
       </section>
 
@@ -290,7 +290,7 @@
         <p class="hero-meta"><strong>Verantwortlicher:</strong> Kıssadan Öğren — Ali Ramazan Taşkın</p>
         <p class="hero-meta"><strong>App-Paket:</strong> <span class="ltr">com.kissadanogren.app</span></p>
         <p class="hero-meta"><strong>Kontakt:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
-        <p class="hero-meta"><strong>Stand:</strong> 20. Dezember 2026</p>
+        <p class="hero-meta"><strong>Stand:</strong> 27. Dezember 2026</p>
         <div class="badge-row">
           <span class="badge">100 % Werbefrei</span>
           <span class="badge">Keine Tracker</span>
@@ -307,10 +307,10 @@
       <section class="card">
         <h2>2. Verarbeitete Daten, Zweck &amp; Rechtsgrundlage</h2>
         <ul>
-          <li><strong>Optionaler Standort im Vordergrund (KVKK Art. 5/1 — Einwilligung):</strong> Wird nur während der aktiven Nutzung lokal auf dem Gerät zur Berechnung von Gebetszeiten, Qibla und nahegelegenen Moscheen verarbeitet. Kein Hintergrund-Tracking, keine Serverübertragung. Eine manuelle Stadtwahl ist jederzeit möglich.</li>
+          <li><strong>Optionaler ungefährer Standort im Vordergrund (KVKK Art. 5/1 — Einwilligung):</strong> Wird nur während der aktiven Nutzung lokal auf dem Gerät als ungefährer Standort (<span class="ltr">ACCESS_COARSE_LOCATION</span>) zur Berechnung von Gebetszeiten, Qibla und nahegelegenen Moscheen verarbeitet; ein präziser GPS-Standort (<span class="ltr">ACCESS_FINE_LOCATION</span>) wird weder angefordert noch verwendet. Kein Hintergrund-Tracking, keine Serverübertragung. Eine manuelle Stadtwahl ist jederzeit möglich.</li>
           <li><strong>Lokale Einstellungen, Zähler &amp; Notizen (KVKK Art. 5/2-c &amp; 5/2-f):</strong> Sprache, Thema, Stadt, Gebetsalarme, Tasbih-/Qada-Zähler, Favoriten und Tagebuchnotizen bleiben ausschließlich auf Ihrem Gerät.</li>
           <li><strong>Kompasssensor:</strong> Wird nur live bei geöffneter Qibla-Ansicht ausgelesen und nie gespeichert.</li>
-          <li><strong>Kartenkacheln &amp; optionale externe Links:</strong> Kartenkacheln werden bei Aufruf von <span class="ltr">OpenStreetMap</span> per HTTPS geladen; externe Links öffnen sich nur nach Ihrem bewussten Antippen.</li>
+          <li><strong>Kartenkacheln, Gebetszeit-API &amp; optionale externe Links:</strong> Beim Öffnen von Moscheen in der Nähe werden Kartenkacheln über HTTPS von <span class="ltr">OpenStreetMap</span> und die Moscheeliste über die <span class="ltr">OpenStreetMap Overpass API</span> geladen; Gebetszeiten werden bei Bedarf über die <span class="ltr">AlAdhan API</span> (HTTPS) aktualisiert. Für die Wiederherstellung lokaler Offline-Adhan-Alarme nach einem Neustart wird ausschließlich <span class="ltr">RECEIVE_BOOT_COMPLETED</span> genutzt. Externe Links öffnen sich nur nach Ihrem bewussten Antippen.</li>
         </ul>
       </section>
 
@@ -337,7 +337,7 @@
         <p class="hero-meta"><strong>مسؤول البيانات:</strong> Kıssadan Öğren — علي رمضان طاشقين</p>
         <p class="hero-meta"><strong>معرّف التطبيق:</strong> <span class="ltr">com.kissadanogren.app</span></p>
         <p class="hero-meta"><strong>التواصل:</strong> <a class="ltr" href="mailto:kissadanogren@gmail.com">kissadanogren@gmail.com</a></p>
-        <p class="hero-meta"><strong>تاريخ التحديث:</strong> 20 ديسمبر 2026</p>
+        <p class="hero-meta"><strong>تاريخ التحديث:</strong> 27 ديسمبر 2026</p>
         <div class="badge-row">
           <span class="badge">خالٍ من الإعلانات 100%</span>
           <span class="badge">دون تتبّع</span>
@@ -354,10 +354,10 @@
       <section class="card">
         <h2>2. البيانات المعالجة والغرض والأساس القانوني</h2>
         <ul>
-          <li><strong>الموقع الاختياري أثناء الاستخدام (المادة 5/1 — الموافقة الصريحة):</strong> يُستخدم محليًا على جهازك فقط أثناء فتح التطبيق لحساب أوقات الصلاة واتجاه القبلة وعرض المساجد القريبة. لا يتم أي تتبّع في الخلفية ولا يُرسل الموقع إلى أي خادم. يمكنك دائمًا اختيار المدينة يدويًا دون منح إذن الموقع.</li>
+          <li><strong>الموقع التقريبي الاختياري أثناء الاستخدام (المادة 5/1 — الموافقة الصريحة):</strong> يُستخدم محليًا على جهازك فقط أثناء فتح التطبيق كـموقع تقريبي (<span class="ltr">ACCESS_COARSE_LOCATION</span>) لحساب أوقات الصلاة واتجاه القبلة وعرض المساجد القريبة؛ ولا يُطلب أو يُستخدم الموقع الدقيق (<span class="ltr">ACCESS_FINE_LOCATION</span>). لا يتم أي تتبّع في الخلفية ولا يُرسل الموقع إلى أي خادم. يمكنك دائمًا اختيار المدينة يدويًا دون منح إذن الموقع.</li>
           <li><strong>التفضيلات المحلية والعدادات والملاحظات (المادة 5/2-ج و5/2-و):</strong> تُحفظ اللغة والسمة والمدينة المختارة وتنبيهات الصلاة وعدّادات التسبيح والقضاء والمفضلة ودفتر البسملة حصريًا في الذاكرة المحلية للجهاز.</li>
           <li><strong>مستشعر البوصلة:</strong> يُقرأ لحظيًا فقط أثناء فتح بوصلة القبلة ولا يُحفظ مطلقًا.</li>
-          <li><strong>خرائط <span class="ltr">OpenStreetMap</span> والروابط الخارجية الاختيارية:</strong> تُحمّل الخرائط عبر HTTPS عند فتح قسم المساجد القريبة، ولا تُفتح الروابط الخارجية إلا عند نقرك المباشر عليها.</li>
+          <li><strong>خرائط <span class="ltr">OpenStreetMap</span> وواجهة مواقيت الصلاة والروابط الاختيارية:</strong> عند فتح قسم المساجد القريبة تُحمّل الخرائط عبر HTTPS من <span class="ltr">OpenStreetMap</span> وقائمة المساجد عبر <span class="ltr">OpenStreetMap Overpass API</span>، وتُحدّث مواقيت الصلاة عند الحاجة عبر <span class="ltr">AlAdhan API</span> باستخدام HTTPS. كما يُستخدم الإذن المحلي <span class="ltr">RECEIVE_BOOT_COMPLETED</span> لإعادة جدولة تنبيهات الأذان بعد إعادة تشغيل الجهاز. ولا تُفتح الروابط الخارجية إلا عند نقرك المباشر عليها.</li>
         </ul>
       </section>
 
